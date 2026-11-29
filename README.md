@@ -13,6 +13,8 @@ Give `tah fix` a failing test. It answers with one of three things:
 
 It is the code *around* a model, not a model: tools, guardrails, an isolated workspace, verification, triage rules, a memory and an eval. The model is one interface with one method, and any OpenAI-compatible endpoint (OpenAI, Azure OpenAI, OpenRouter) can sit behind it.
 
+Picking this repository up to get it running on a new machine? Start with [`docs/HANDOVER.md`](docs/HANDOVER.md).
+
 The idea and the step-by-step format come from Tejas Kumar's [basically-ai-harness](https://github.com/TejasQ/basically-ai-harness) and his talk "Harnesses in AI: A Deep Dive". Steps 1 to 5 follow that repository's shape, applied to test repair. Steps 6 to 8 go further.
 
 ## Status: what has and has not been run
