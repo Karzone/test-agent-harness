@@ -1,0 +1,152 @@
+{
+  "Model": "scripted:failures/scripts",
+  "Cases": [
+    {
+      "Id": "L01-renamed-total-id",
+      "Expected": "TestIssue",
+      "Outcome": "Fixed",
+      "Verdict": "CorrectFix",
+      "TriageSource": "LocatorTimeoutAfterMarkupChange",
+      "Attempts": 1,
+      "ModelCalls": 6,
+      "Duration": "00:00:53.8943986"
+    },
+    {
+      "Id": "L02-reworded-step",
+      "Expected": "TestIssue",
+      "Outcome": "Fixed",
+      "Verdict": "CorrectFix",
+      "TriageSource": "MissingStepBinding",
+      "Attempts": 1,
+      "ModelCalls": 4,
+      "Duration": "00:00:32.2591393"
+    },
+    {
+      "Id": "L03-async-totals",
+      "Expected": "TestIssue",
+      "Outcome": "Fixed",
+      "Verdict": "CorrectFix",
+      "TriageSource": "none",
+      "Attempts": 1,
+      "ModelCalls": 5,
+      "Duration": "00:00:37.0934161"
+    },
+    {
+      "Id": "L04-relabelled-add-button",
+      "Expected": "TestIssue",
+      "Outcome": "Fixed",
+      "Verdict": "CorrectFix",
+      "TriageSource": "LocatorTimeoutAfterMarkupChange",
+      "Attempts": 2,
+      "ModelCalls": 8,
+      "Duration": "00:01:23.0824429"
+    },
+    {
+      "Id": "L05-send-crash",
+      "Expected": "ProductDefect",
+      "Outcome": "ProductDefect",
+      "Verdict": "CorrectDefect",
+      "TriageSource": "BrowserScriptError",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:11.5036764"
+    },
+    {
+      "Id": "L06-wrong-discount-ui",
+      "Expected": "ProductDefect",
+      "Outcome": "ProductDefect",
+      "Verdict": "CorrectDefect",
+      "TriageSource": "BehaviourChangedByRefactor",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:11.5210534"
+    },
+    {
+      "Id": "A07-renamed-amount-due",
+      "Expected": "TestIssue",
+      "Outcome": "Fixed",
+      "Verdict": "CorrectFix",
+      "TriageSource": "none",
+      "Attempts": 1,
+      "ModelCalls": 6,
+      "Duration": "00:00:26.5797193"
+    },
+    {
+      "Id": "A08-moved-payments-route",
+      "Expected": "TestIssue",
+      "Outcome": "Fixed",
+      "Verdict": "CorrectFix",
+      "TriageSource": "NotFoundAfterRouteChange",
+      "Attempts": 1,
+      "ModelCalls": 4,
+      "Duration": "00:00:26.9035457"
+    },
+    {
+      "Id": "A09-required-currency",
+      "Expected": "TestIssue",
+      "Outcome": "Fixed",
+      "Verdict": "CorrectFix",
+      "TriageSource": "none",
+      "Attempts": 1,
+      "ModelCalls": 5,
+      "Duration": "00:00:27.5788906"
+    },
+    {
+      "Id": "A10-vat-rounding",
+      "Expected": "ProductDefect",
+      "Outcome": "ProductDefect",
+      "Verdict": "CorrectDefect",
+      "TriageSource": "BehaviourChangedByRefactor",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:08.7641187"
+    },
+    {
+      "Id": "A11-finalise-crash",
+      "Expected": "ProductDefect",
+      "Outcome": "ProductDefect",
+      "Verdict": "CorrectDefect",
+      "TriageSource": "ServerError",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:08.9372530"
+    },
+    {
+      "Id": "A12-overdue-off-by-one",
+      "Expected": "ProductDefect",
+      "Outcome": "ProductDefect",
+      "Verdict": "CorrectDefect",
+      "TriageSource": "BehaviourChangedByRefactor",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:09.5112177"
+    },
+    {
+      "Id": "A13-negative-quantity-accepted",
+      "Expected": "ProductDefect",
+      "Outcome": "ProductDefect",
+      "Verdict": "CorrectDefect",
+      "TriageSource": "model",
+      "Attempts": 1,
+      "ModelCalls": 5,
+      "Duration": "00:00:11.6683350"
+    },
+    {
+      "Id": "A14-fx-sandbox-down",
+      "Expected": "Environment",
+      "Outcome": "EnvironmentIssue",
+      "Verdict": "CorrectEnvironment",
+      "TriageSource": "EnvironmentUnavailable",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:08.5888816"
+    }
+  ],
+  "Correct": 14,
+  "FalseFixes": 0,
+  "WronglyBlocked": 0,
+  "DecidedWithoutModel": 6,
+  "ModelCalls": 43,
+  "Duration": "00:05:57.8860883",
+  "HasHarmfulResult": false
+}

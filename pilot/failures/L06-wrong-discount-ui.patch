@@ -1,0 +1,13 @@
+diff --git a/Ledgerly.Web/app.js b/Ledgerly.Web/app.js
+index 0a85d3f..b2cba3a 100644
+--- a/Ledgerly.Web/app.js
++++ b/Ledgerly.Web/app.js
+@@ -22,7 +22,7 @@ function percentOf(pence, percent) {
+ 
+ function totals() {
+   const subtotal = invoice.lines.reduce((sum, line) => sum + line.quantity * line.unitPence, 0);
+-  const discount = percentOf(subtotal, invoice.discountPercent);
++  const discount = invoice.discountPercent;
+   const vat = percentOf(subtotal - discount, VAT_PERCENT);
+   return { subtotal, discount, vat, total: subtotal - discount + vat };
+ }

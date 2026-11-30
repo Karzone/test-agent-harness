@@ -1,0 +1,26 @@
+diff --git a/Ledgerly.Web/app.js b/Ledgerly.Web/app.js
+index 0a85d3f..b0300cb 100644
+--- a/Ledgerly.Web/app.js
++++ b/Ledgerly.Web/app.js
+@@ -32,7 +32,7 @@ function renderTotals() {
+   el("subtotal").textContent = money(t.subtotal);
+   el("discount").textContent = money(t.discount);
+   el("vat").textContent = money(t.vat);
+-  el("invoice-total").textContent = money(t.total);
++  el("grand-total").textContent = money(t.total);
+ }
+ 
+ function renderLines() {
+diff --git a/Ledgerly.Web/index.html b/Ledgerly.Web/index.html
+index 2fc3de5..47ef131 100644
+--- a/Ledgerly.Web/index.html
++++ b/Ledgerly.Web/index.html
+@@ -48,7 +48,7 @@
+     <dt>Subtotal</dt><dd data-testid="subtotal">£0.00</dd>
+     <dt>Discount</dt><dd data-testid="discount">£0.00</dd>
+     <dt>VAT (20%)</dt><dd data-testid="vat">£0.00</dd>
+-    <dt>Total</dt><dd data-testid="invoice-total">£0.00</dd>
++    <dt>Total</dt><dd data-testid="grand-total">£0.00</dd>
+   </dl>
+ 
+   <button data-testid="send-invoice" disabled>Send invoice</button>

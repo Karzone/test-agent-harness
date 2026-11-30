@@ -76,6 +76,24 @@ public static class BackendTests
             Check.Equal(0, Violations(new PatchPolicy(new PatchPolicyOptions(ApiTestRoots, AllowExpectationChanges: true)), test, before, before.Replace("EqualTo(350)", "EqualTo(0)")).Count, "can be switched off");
         });
 
+        suite.Add("policy: a fix may not rewrite an expected status code, even when the file repeats it", () =>
+        {
+            // Found by the Ledgerly pilot: an enum expectation is not a number or a string, and the
+            // same expectation appears in several tests of one file, so a set comparison missed it.
+            const string test = "sample/TinyShop.ApiTests/ValidationTests.cs";
+            const string before =
+                "        var response = await Shop.PostLineAsync(id, \"Refund?\", -2, 5000);\n\n        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));\n" +
+                "        var other = await Shop.PostLineAsync(id, \"Nothing\", 0, 5000);\n\n        Assert.That(other.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));\n";
+            var policy = new PatchPolicy(new PatchPolicyOptions(ApiTestRoots));
+            var changed = before.Replace("-2, 5000);\n\n        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest))", "-2, 5000);\n\n        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK))");
+
+            Check.True(changed != before, "the test edit applies");
+            Check.True(Violations(policy, test, before, changed).Any(v => v.Contains("rewrites an expected value") && v.Contains("HttpStatusCode.BadRequest")), "changing BadRequest to OK is rejected");
+            Check.True(Violations(policy, test, "Assert.That(a, Is.EqualTo(0));\nAssert.That(b, Is.EqualTo(0));", "Assert.That(a, Is.EqualTo(0));\nAssert.That(b, Is.EqualTo(5));").Any(v => v.Contains("rewrites an expected value")), "changing one of two equal numbers is rejected");
+            Check.Equal(0, Violations(policy, test, "Assert.That(actual, Is.EqualTo(expected));", "await Expect(Page.Total).ToHaveTextAsync(expected);").Count, "a retrying assertion in place of a one-shot read is allowed");
+            Check.Equal(0, Violations(policy, test, "await Expect(Shop.BasketTotal).ToHaveTextAsync(expected);", "await Expect(Shop.OrderTotal).ToHaveTextAsync(expected);").Count, "changing the element under test is allowed");
+        });
+
         suite.Add("harness: an unreachable API ends as an environment issue with no model call and no patch", async () =>
         {
             using var repo = await TempRepo.CreateAsync();

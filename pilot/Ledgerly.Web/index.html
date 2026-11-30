@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Ledgerly</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    td, th { border-bottom: 1px solid #ddd; padding: 0.3rem; text-align: left; }
+    dl { display: grid; grid-template-columns: 8rem auto; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Ledgerly</h1>
+  <h2>New invoice</h2>
+
+  <p>
+    <label>Customer
+      <select data-testid="customer">
+        <option value="acme">Acme Ltd</option>
+        <option value="bolt">Bolt &amp; Co</option>
+      </select>
+    </label>
+  </p>
+  <p>Issued: <span data-testid="issue-date">1 Dec 2026</span>. Due: <span data-testid="due-date"></span></p>
+
+  <fieldset>
+    <legend>Add a line</legend>
+    <label>Description <input data-testid="line-description"></label>
+    <label>Quantity <input data-testid="line-quantity" type="number" min="1" value="1"></label>
+    <label>Unit price (£) <input data-testid="line-price" type="number" min="0" step="0.01"></label>
+    <button id="add-line">Add line</button>
+  </fieldset>
+
+  <table>
+    <thead><tr><th>Description</th><th>Qty</th><th>Unit</th><th>Net</th><th></th></tr></thead>
+    <tbody data-testid="lines"></tbody>
+  </table>
+
+  <p>
+    <label>Discount code <input data-testid="discount-code"></label>
+    <button data-testid="apply-discount">Apply</button>
+    <span data-testid="discount-message" class="error"></span>
+  </p>
+
+  <dl aria-label="Totals">
+    <dt>Subtotal</dt><dd data-testid="subtotal">£0.00</dd>
+    <dt>Discount</dt><dd data-testid="discount">£0.00</dd>
+    <dt>VAT (20%)</dt><dd data-testid="vat">£0.00</dd>
+    <dt>Total</dt><dd data-testid="invoice-total">£0.00</dd>
+  </dl>
+
+  <button data-testid="send-invoice" disabled>Send invoice</button>
+  <p data-testid="confirmation" hidden></p>
+
+  <script src="app.js"></script>
+</body>
+</html>

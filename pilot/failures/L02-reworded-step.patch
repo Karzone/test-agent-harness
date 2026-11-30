@@ -1,0 +1,13 @@
+diff --git a/Ledgerly.UiTests/Features/Invoice.feature b/Ledgerly.UiTests/Features/Invoice.feature
+index 7313a2e..679da04 100644
+--- a/Ledgerly.UiTests/Features/Invoice.feature
++++ b/Ledgerly.UiTests/Features/Invoice.feature
+@@ -4,7 +4,7 @@ Feature: Invoice
+     Given a new invoice for "Acme Ltd"
+ 
+   Scenario: Adding a line shows it on the invoice
+-    When I add a line "Consulting" of 3 at "90.00"
++    When I add an invoice line "Consulting" of 3 at "90.00"
+     Then the invoice has 1 line
+     And the subtotal is "£270.00"
+ 

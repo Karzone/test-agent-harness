@@ -1,0 +1,51 @@
+{
+  "description": "Scripted 'model' for pilot failure A09-required-currency. Sends the newly required currency from the test client.",
+  "attempts": [
+    [
+      {
+        "calls": [
+          {
+            "tool": "read_file",
+            "args": {
+              "path": "Ledgerly.ApiTests/LedgerlyClient.cs"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "tool": "search",
+            "args": {
+              "text": "currency is required"
+            }
+          }
+        ]
+      },
+      {
+        "say": "The API now rejects invoices without a currency. The client has to send one.",
+        "calls": [
+          {
+            "tool": "replace_in_file",
+            "args": {
+              "path": "Ledgerly.ApiTests/LedgerlyClient.cs",
+              "old_text": "new { customerId, issueDate = IssueDate }",
+              "new_text": "new { customerId, issueDate = IssueDate, currency = \"GBP\" }"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "tool": "run_test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "say": "The v2 contract makes currency required on new invoices, and the test client did not send one, so every create returned 400. The client now sends currency GBP; run_test passes.\nVERDICT: TEST_ISSUE"
+      }
+    ]
+  ]
+}

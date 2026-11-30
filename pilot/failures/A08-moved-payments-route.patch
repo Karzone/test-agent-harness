@@ -1,0 +1,13 @@
+diff --git a/Ledgerly.Api/InvoiceApi.cs b/Ledgerly.Api/InvoiceApi.cs
+index 23212d6..f02877e 100644
+--- a/Ledgerly.Api/InvoiceApi.cs
++++ b/Ledgerly.Api/InvoiceApi.cs
+@@ -117,7 +117,7 @@ public static class InvoiceApi
+             return Results.Ok(ToResponse(invoice));
+         });
+ 
+-        app.MapPost("/invoices/{id}/payments", (string id, PaymentRequest request) =>
++        app.MapPost("/invoices/{id}/settlements", (string id, PaymentRequest request) =>
+         {
+             if (!invoices.TryGetValue(id, out var invoice)) return NoSuchInvoice();
+             if (invoice.Number is null) return Results.Conflict(new ErrorResponse("Only an issued invoice can be paid"));

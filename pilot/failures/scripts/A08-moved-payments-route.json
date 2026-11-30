@@ -1,0 +1,40 @@
+{
+  "description": "Scripted 'model' for pilot failure A08-moved-payments-route. Updates the moved route in the test client.",
+  "attempts": [
+    [
+      {
+        "calls": [
+          {
+            "tool": "search",
+            "args": {
+              "text": "/payments"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "tool": "replace_in_file",
+            "args": {
+              "path": "Ledgerly.ApiTests/LedgerlyClient.cs",
+              "old_text": "$\"/invoices/{invoiceId}/payments\"",
+              "new_text": "$\"/invoices/{invoiceId}/settlements\""
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "tool": "run_test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "say": "The payments endpoint moved from /invoices/{id}/payments to /invoices/{id}/settlements (an intended clean-up). Updated the route in LedgerlyClient.cs; run_test passes.\nVERDICT: TEST_ISSUE"
+      }
+    ]
+  ]
+}

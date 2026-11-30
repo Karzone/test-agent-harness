@@ -1,0 +1,12 @@
+diff --git a/Ledgerly.Api/InvoiceApi.cs b/Ledgerly.Api/InvoiceApi.cs
+index 23212d6..8dd55e2 100644
+--- a/Ledgerly.Api/InvoiceApi.cs
++++ b/Ledgerly.Api/InvoiceApi.cs
+@@ -113,6 +113,7 @@ public static class InvoiceApi
+             if (!invoices.TryGetValue(id, out var invoice)) return NoSuchInvoice();
+             if (invoice.Lines.Count == 0) return Results.Conflict(new ErrorResponse("An invoice needs at least one line"));
+ 
++            var prefix = invoice.Customer.Id[..5].ToUpperInvariant();
+             invoice.Number ??= $"INV-{Interlocked.Increment(ref nextNumber):0000}";
+             return Results.Ok(ToResponse(invoice));
+         });

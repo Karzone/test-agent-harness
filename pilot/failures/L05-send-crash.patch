@@ -1,0 +1,13 @@
+diff --git a/Ledgerly.Web/app.js b/Ledgerly.Web/app.js
+index 0a85d3f..0f4dc3a 100644
+--- a/Ledgerly.Web/app.js
++++ b/Ledgerly.Web/app.js
+@@ -101,7 +101,7 @@ el("customer").addEventListener("change", render);
+ 
+ el("send-invoice").addEventListener("click", () => {
+   const number = `INV-${String(nextNumber++).padStart(4, "0")}`;
+-  const customer = CUSTOMERS[el("customer").value];
++  const customer = CUSTOMERS[el("customer").selectedOptions[0].dataset.customerId];
+   invoice.sent = true;
+   el("confirmation").textContent = `Invoice ${number} sent to ${customer.name}`;
+   el("confirmation").hidden = false;

@@ -1,0 +1,13 @@
+diff --git a/Ledgerly.Api/Money.cs b/Ledgerly.Api/Money.cs
+index 786a1a5..2d166aa 100644
+--- a/Ledgerly.Api/Money.cs
++++ b/Ledgerly.Api/Money.cs
+@@ -7,7 +7,7 @@ public static class Money
+ 
+     /// <summary>A percentage of an amount, rounded half away from zero (HMRC style).</summary>
+     public static int PercentOf(int pence, int percent) =>
+-        (int)Math.Round(pence * percent / 100m, MidpointRounding.AwayFromZero);
++        pence * percent / 100;
+ 
+     public static int Vat(int netPence) => PercentOf(netPence, VatRatePercent);
+ }
