@@ -1,0 +1,41 @@
+{
+  "Outcome": "ProductDefect",
+  "Summary": "Product defect, decided by BehaviourChangedByRefactor without calling the model. The change was described as having no behaviour change, but an assertion now sees a different value after product code changed: Ledgerly.Web/app.js",
+  "Filter": "FullyQualifiedName~InvoiceFeature.EarlyPaymentCodeTakesFivePercentOff",
+  "Model": "claude-opus-5-5",
+  "Baseline": {
+    "BuildSucceeded": true,
+    "Tests": [
+      {
+        "Name": "EarlyPaymentCodeTakesFivePercentOff",
+        "Outcome": "Failed",
+        "ErrorMessage": "Microsoft.Playwright.PlaywrightException : Locator expected to have text \u0027\u00A310.00\u0027\nBut was: \u0027\u00A30.05\u0027 \nCall log:\n  - Expect \u0022ToHaveTextAsync\u0022 Locator(\u0022[data-testid=\u0027discount\u0027]\u0022) with timeout 5000ms\n  - waiting for Locator(\u0022[data-testid=\u0027discount\u0027]\u0022)\n    14 \u00D7 locator resolved to \u003Cdd data-testid=\u0022discount\u0022\u003E\u00A30.05\u003C/dd\u003E\n       - unexpected value \u0022\u00A30.05\u0022\nAria snapshot:\n- definition: \u00A30.05",
+        "StackTrace": "   at Microsoft.Playwright.Core.AssertionsBase.ExpectImplAsync(String expression, FrameExpectOptions expectOptions, Object expected, String message, String title) in /_/src/Playwright/Core/AssertionsBase.cs:line 97\n   at Microsoft.Playwright.Core.AssertionsBase.ExpectImplAsync(String expression, ExpectedTextValue[] expectedText, Object expected, String message, String title, FrameExpectOptions options) in /_/src/Playwright/Core/AssertionsBase.cs:line 69\n   at Microsoft.Playwright.Core.AssertionsBase.ExpectImplAsync(String expression, ExpectedTextValue textValue, Object expected, String message, String title, FrameExpectOptions options) in /_/src/Playwright/Core/AssertionsBase.cs:line 61\n   at Ledgerly.UiTests.Steps.InvoiceSteps.ThenTheDiscountIs(String expected) in /tmp/tah-ws-4682f70595/Ledgerly.UiTests/Steps/InvoiceSteps.cs:line 66\n   at Reqnroll.Bindings.AsyncMethodHelper.ConvertTaskOfT(Task task, Boolean getValue)\n   at Reqnroll.Bindings.BindingDelegateInvoker.InvokeDelegateAsync(Delegate bindingDelegate, Object[] invokeArgs, ExecutionContextHolder executionContext)\n   at Reqnroll.Bindings.BindingInvoker.InvokeBindingAsync(IBinding binding, IContextManager contextManager, Objec...",
+        "StdOut": "Given a new invoice for \u0022Acme Ltd\u0022\n-\u003E done: InvoiceSteps.GivenANewInvoiceFor(\u0022Acme Ltd\u0022) (0.1s)\nWhen I add a line \u0022Support plan\u0022 of 1 at \u0022200.00\u0022\n-\u003E done: InvoiceSteps.WhenIAddALine(\u0022Support plan\u0022, 1, \u0022200.00\u0022) (0.1s)\nAnd I apply the discount code \u0022EARLY5\u0022\n-\u003E done: InvoiceSteps.WhenIApplyTheDiscountCode(\u0022EARLY5\u0022) (0.0s)\nThen the discount is \u0022\u00A310.00\u0022\n-\u003E error: Locator expected to have text \u0027\u00A310.00\u0027\nBut was: \u0027\u00A30.05\u0027 \nCall log:\n  - Expect \u0022ToHaveTextAsync\u0022 Locator(\u0022[data-testid=\u0027discount\u0027]\u0022) with timeout 5000ms\n  - waiting for Locator(\u0022[data-testid=\u0027discount\u0027]\u0022)\n    14 \u00D7 locator resolved to \u003Cdd data-testid=\u0022discount\u0022\u003E\u00A30.05\u003C/dd\u003E\n       - unexpected value \u0022\u00A30.05\u0022\nAria snapshot:\n- definition: \u00A30.05 (5.0s)\nAnd the total is \u0022\u00A3228.00\u0022\n-\u003E skipped because of previous errors"
+      }
+    ],
+    "OutputTail": "...ndingMatch match, Object[] arguments, DurationHolder durationHolder)\n   at Reqnroll.Infrastructure.TestExecutionEngine.ExecuteStepAsync(IContextManager contextManager, StepInstance stepInstance)\n   at Reqnroll.Infrastructure.TestExecutionEngine.OnAfterLastStepAsync()\n   at Reqnroll.TestRunner.CollectScenarioErrorsAsync()\n   at Ledgerly.UiTests.Features.InvoiceFeature.ScenarioCleanupAsync()\n   at Ledgerly.UiTests.Features.InvoiceFeature.EarlyPaymentCodeTakesFivePercentOff() in /tmp/tah-ws-4682f70595/Ledgerly.UiTests/Features/Invoice.feature:line 27\n   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter\u00601.BlockUntilCompleted()\n   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)\n   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func\u00601 invoke)\n   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)\n   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)\n   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.\u003C\u003Ec__DisplayClass1_0.\u003CExecute\u003Eb__0()\n   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)\n\n  Standard Output Messages:\n Given a new invoice for \u0022Acme Ltd\u0022\n -\u003E done: InvoiceSteps.GivenANewInvoiceFor(\u0022Acme Ltd\u0022) (0.1s)\n When I add a line \u0022Support plan\u0022 of 1 at \u0022200.00\u0022\n -\u003E done: InvoiceSteps.WhenIAddALine(\u0022Support plan\u0022, 1, \u0022200.00\u0022) (0.1s)\n And I apply the discount code \u0022EARLY5\u0022\n -\u003E done: InvoiceSteps.WhenIApplyTheDiscountCode(\u0022EARLY5\u0022) (0.0s)\n Then the discount is \u0022\u00A310.00\u0022\n -\u003E error: Locator expected to have text \u0027\u00A310.00\u0027\n But was: \u0027\u00A30.05\u0027 \n Call log:\n   - Expect \u0022ToHaveTextAsync\u0022 Locator(\u0022[data-testid=\u0027discount\u0027]\u0022) with timeout 5000ms\n   - waiting for Locator(\u0022[data-testid=\u0027discount\u0027]\u0022)\n     14 \u00D7 locator resolved to \u003Cdd data-testid=\u0022discount\u0022\u003E\u00A30.05\u003C/dd\u003E\n        - unexpected value \u0022\u00A30.05\u0022\n Aria snapshot:\n - definition: \u00A30.05 (5.0s)\n And the total is \u0022\u00A3228.00\u0022\n -\u003E skipped because of previous errors\n\n\nResults File: /tmp/tah-trx-395d68f379cb408abcd5ba5f291eefff/results.trx\n\nFailed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 5 s - Ledgerly.UiTests.dll (net8.0)\nVSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.\n",
+    "NoTestsMatched": false,
+    "AllPassed": false,
+    "IsEnvironmentFailure": false,
+    "NotPassedNames": [
+      "EarlyPaymentCodeTakesFivePercentOff"
+    ]
+  },
+  "Signature": {
+    "ExactKey": "c193ea33b1da1d55",
+    "Shape": "microsoft.playwright.playwrightexception : locator expected to have text * but was: * call log: - expect * locator(*) with timeout #ms - waiting for locator(*) # \u00D7 locator resolved to \u003Cdd data-testid=*\u003E\u00A3#.#\u003C/dd\u003E - unexpected value * aria snapshot:",
+    "Headline": "Microsoft.Playwright.PlaywrightException : Locator expected to have text \u0027\u00A310.00\u0027"
+  },
+  "Triage": {
+    "Kind": "ProductDefect",
+    "Source": "BehaviourChangedByRefactor",
+    "Reason": "The change was described as having no behaviour change, but an assertion now sees a different value after product code changed: Ledgerly.Web/app.js"
+  },
+  "Attempts": [],
+  "Patch": null,
+  "ReplayedFromMemory": false,
+  "LessonsUsed": [],
+  "Duration": "00:00:09.1522269",
+  "ModelCalls": 0
+}

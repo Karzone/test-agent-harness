@@ -1,0 +1,13 @@
+diff --git a/Ledgerly.UiTests/Pages/InvoicePage.cs b/Ledgerly.UiTests/Pages/InvoicePage.cs
+index 114cdab..e412c1c 100644
+--- a/Ledgerly.UiTests/Pages/InvoicePage.cs
++++ b/Ledgerly.UiTests/Pages/InvoicePage.cs
+@@ -18,7 +18,7 @@ public sealed class InvoicePage(IPage page)
+     public ILocator LineDescription => page.Locator("[data-testid='line-description']");
+     public ILocator LineQuantity => page.Locator("[data-testid='line-quantity']");
+     public ILocator LinePrice => page.Locator("[data-testid='line-price']");
+-    public ILocator AddLineButton => page.GetByRole(AriaRole.Button, new() { Name = "Add line" });
++    public ILocator AddLineButton => page.GetByRole(AriaRole.Button, new() { Name = "Add to invoice" });
+     public ILocator LineRows => page.Locator("[data-testid='lines'] tr");
+ 
+     public async Task AddLineAsync(string description, int quantity, string unitPrice)

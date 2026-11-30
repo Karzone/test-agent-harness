@@ -1,0 +1,19 @@
+diff --git a/Ledgerly.ApiTests/LedgerlyClient.cs b/Ledgerly.ApiTests/LedgerlyClient.cs
+index 7b85f4b..19b9863 100644
+--- a/Ledgerly.ApiTests/LedgerlyClient.cs
++++ b/Ledgerly.ApiTests/LedgerlyClient.cs
+@@ -33,10 +33,13 @@ public sealed class LedgerlyClient(HttpClient http)
+ {
+     public static readonly DateOnly IssueDate = new(2026, 12, 1);
+ 
++    // Callers must send a currency since the v2 contract (PR #436). GBP is the base currency.
++    public const string DefaultCurrency = "GBP";
++
+     // ── Invoices ─────────────────────────────────────────────────────────
+ 
+     public Task<HttpResponseMessage> PostInvoiceAsync(string customerId) =>
+-        http.PostAsJsonAsync("/invoices", new { customerId, issueDate = IssueDate });
++        http.PostAsJsonAsync("/invoices", new { customerId, issueDate = IssueDate, currency = DefaultCurrency });
+ 
+     public async Task<InvoiceDto> CreateInvoiceAsync(string customerId = "acme")
+     {

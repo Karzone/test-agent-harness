@@ -1,0 +1,138 @@
+{
+  "Outcome": "Fixed",
+  "Summary": "Verified fix on attempt 1: 1 file(s) changed, about 2 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 9 neighbouring test(s) checked, none newly broken.",
+  "Filter": "FullyQualifiedName~InvoiceFeature.AddingALineShowsItOnTheInvoice",
+  "Model": "claude-opus-5-5",
+  "Baseline": {
+    "BuildSucceeded": true,
+    "Tests": [
+      {
+        "Name": "AddingALineShowsItOnTheInvoice",
+        "Outcome": "Failed",
+        "ErrorMessage": "System.TimeoutException : Timeout 5000ms exceeded.\nCall log:\n  - waiting for GetByRole(AriaRole.Button, new() { Name = \u0022Add line\u0022 })\nData:\n  playwright.errorDetails: \u003Cnull\u003E\n  playwright.log: System.String[]",
+        "StackTrace": "   at Microsoft.Playwright.Transport.Connection.InnerSendMessageToServerAsync[T](ChannelOwner object, String method, Dictionary\u00602 dictionary, Boolean keepNulls, Nullable\u00601 timeout) in /_/src/Playwright/Transport/Connection.cs:line 230\n   at Microsoft.Playwright.Transport.Connection.WrapApiCallAsync[T](Func\u00601 action, Boolean isInternal, String title) in /_/src/Playwright/Transport/Connection.cs:line 539\n   at Ledgerly.UiTests.Pages.InvoicePage.AddLineAsync(String description, Int32 quantity, String unitPrice) in /tmp/tah-ws-bb4b1ab0b8/Ledgerly.UiTests/Pages/InvoicePage.cs:line 29\n   at Ledgerly.UiTests.Steps.InvoiceSteps.WhenIAddALine(String description, Int32 quantity, String unitPrice) in /tmp/tah-ws-bb4b1ab0b8/Ledgerly.UiTests/Steps/InvoiceSteps.cs:line 30\n   at Reqnroll.Bindings.AsyncMethodHelper.ConvertTaskOfT(Task task, Boolean getValue)\n   at Reqnroll.Bindings.BindingDelegateInvoker.InvokeDelegateAsync(Delegate bindingDelegate, Object[] invokeArgs, ExecutionContextHolder executionContext)\n   at Reqnroll.Bindings.BindingInvoker.InvokeBindingAsync(IBinding binding, IContextManager contextManager, Object[] arguments, ITestTracer testTracer, DurationHolder durationHolder)\n   at R...",
+        "StdOut": "Given a new invoice for \u0022Acme Ltd\u0022\n-\u003E done: InvoiceSteps.GivenANewInvoiceFor(\u0022Acme Ltd\u0022) (0.0s)\nWhen I add a line \u0022Consulting\u0022 of 3 at \u002290.00\u0022\n-\u003E error: Timeout 5000ms exceeded.\nCall log:\n  - waiting for GetByRole(AriaRole.Button, new() { Name = \u0022Add line\u0022 }) (5.0s)\nThen the invoice has 1 line\n-\u003E skipped because of previous errors\nAnd the subtotal is \u0022\u00A3270.00\u0022\n-\u003E skipped because of previous errors"
+      }
+    ],
+    "OutputTail": "...indingDelegateInvoker.InvokeDelegateAsync(Delegate bindingDelegate, Object[] invokeArgs, ExecutionContextHolder executionContext)\n   at Reqnroll.Bindings.BindingInvoker.InvokeBindingAsync(IBinding binding, IContextManager contextManager, Object[] arguments, ITestTracer testTracer, DurationHolder durationHolder)\n   at Reqnroll.Infrastructure.TestExecutionEngine.ExecuteStepMatchAsync(BindingMatch match, Object[] arguments, DurationHolder durationHolder)\n   at Reqnroll.Infrastructure.TestExecutionEngine.ExecuteStepAsync(IContextManager contextManager, StepInstance stepInstance)\n   at Reqnroll.Infrastructure.TestExecutionEngine.OnAfterLastStepAsync()\n   at Reqnroll.TestRunner.CollectScenarioErrorsAsync()\n   at Ledgerly.UiTests.Features.InvoiceFeature.ScenarioCleanupAsync()\n   at Ledgerly.UiTests.Features.InvoiceFeature.AddingALineShowsItOnTheInvoice() in /tmp/tah-ws-bb4b1ab0b8/Ledgerly.UiTests/Features/Invoice.feature:line 9\n   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter\u00601.BlockUntilCompleted()\n   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)\n   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func\u00601 invoke)\n   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)\n   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)\n   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.\u003C\u003Ec__DisplayClass1_0.\u003CExecute\u003Eb__0()\n   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)\n\n  Standard Output Messages:\n Given a new invoice for \u0022Acme Ltd\u0022\n -\u003E done: InvoiceSteps.GivenANewInvoiceFor(\u0022Acme Ltd\u0022) (0.0s)\n When I add a line \u0022Consulting\u0022 of 3 at \u002290.00\u0022\n -\u003E error: Timeout 5000ms exceeded.\n Call log:\n   - waiting for GetByRole(AriaRole.Button, new() { Name = \u0022Add line\u0022 }) (5.0s)\n Then the invoice has 1 line\n -\u003E skipped because of previous errors\n And the subtotal is \u0022\u00A3270.00\u0022\n -\u003E skipped because of previous errors\n\n\nResults File: /tmp/tah-trx-7d703d8eb6654e41abe9c39056a625a3/results.trx\n\nFailed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 5 s - Ledgerly.UiTests.dll (net8.0)\nVSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.\n",
+    "NoTestsMatched": false,
+    "AllPassed": false,
+    "IsEnvironmentFailure": false,
+    "NotPassedNames": [
+      "AddingALineShowsItOnTheInvoice"
+    ]
+  },
+  "Signature": {
+    "ExactKey": "6348fa7969d37d2a",
+    "Shape": "system.timeoutexception : timeout #ms exceeded. call log: - waiting for getbyrole(ariarole.button, new() { name = * }) data: playwright.errordetails: \u003Cnull\u003E playwright.log: system.string[]",
+    "Headline": "System.TimeoutException : Timeout 5000ms exceeded."
+  },
+  "Triage": {
+    "Kind": "TestIssue",
+    "Source": "LocatorTimeoutAfterMarkupChange",
+    "Reason": "An element was not found and the change touched markup (Ledgerly.Web/index.html), which points to a stale locator."
+  },
+  "Attempts": [
+    {
+      "Number": 1,
+      "Loop": {
+        "Answer": "The test was out of date, not the product. I updated one locator in the test and the test now passes.\n\n**What happened:** PR #421 renamed the button text from \u0022Add line\u0022 to \u0022Add to invoice\u0022, and the PR says this was intended. The test looks the button up by its accessible name, which comes from that text. It still searched for \u0022Add line\u0022, so it waited 5 seconds, never found the button and timed out.\n\n**Evidence the product still works:** The button kept its \u0060id=\u0022add-line\u0022\u0060. \u0060app.js\u0060 still attaches the click handler to that id (line 76) and still disables it after sending (line 73). Only the visible text changed. The first step of the scenario (\u0022Given a new invoice for Acme Ltd\u0022) passed, so the page loaded fine.\n\n**Fix:** In \u0060Ledgerly.UiTests/Pages/InvoicePage.cs\u0060, \u0060AddLineButton\u0060 now looks for the button named \u0060\u0022Add to invoice\u0022\u0060 instead of \u0060\u0022Add line\u0022\u0060. I didn\u0027t change any assertions or expected values. \u0060run_test\u0060 passed (1 of 1), including the checks that the invoice has 1 line and the subtotal is \u0022\u00A3270.00\u0022.\n\n**Related issue:** \u0060InvoiceTotal\u0060 in the same page object still uses \u0060data-testid=\u0027invoice-total\u0027\u0060. Notes on an earlier failure say PR #412 renamed that id to \u0060grand-total\u0060. I didn\u0027t check the current markup. If that rename is in this branch, any test that reads the invoice total will fail the same way.\n\nVERDICT: TEST_ISSUE",
+        "Trace": [
+          {
+            "Index": 1,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022Ledgerly.UiTests/Pages/InvoicePage.cs\u0022}",
+                "Result": "using Microsoft.Playwright;\n\nnamespace Ledgerly.UiTests.Pages;\n\n/// \u003Csummary\u003EPage object for Ledgerly\u0027s invoice editor.\u003C/summary\u003E\npublic sealed class InvoicePage(IPage page)\n{\n    // \u2500\u2500 Customer and dates \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public ILocator Customer =\u003E page.Locator(\u0022[data-testid=\u0027customer\u0027]\u0022);\n    public ILocator DueDate =\u003E page.Locator(\u0022[data-testid=\u0027due-date\u0027]\u0022);\n\n    public Task ChooseCustomerAsync(string name) =\u003E\n        Customer.SelectOptionAsync(new SelectOptionValue { Label = name });\n\n    // \u2500\u2500 Lines \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public ILocator LineDescription =\u003E page.Locator(\u0022[data-testid=\u0027line-description\u0027]\u0022);\n    public ILocator LineQuantity =\u003E page.Locator(\u0022[data-testid=\u0027line-quantity\u0027]\u0022);\n    public ILocator LinePrice =\u003E page.Locator(\u0022[data-testid=\u0027line-price\u0027]\u0022);\n    public ILocator AddLineButton =\u003E page.GetByRole(AriaRole.Button, new() { Name = \u0022Add line\u0022 });\n    public ILocator LineRows =\u003E page.Locator(\u0022[data-testid=\u0027lines\u0027] tr\u0022);\n\n    public async Task AddLineAsync(string description, int quantity, string unitPrice)\n    {\n        await LineDescription.FillAsync(description);\n        await LineQuantity.FillAsync(quantity.ToString());\n        await LinePrice.FillAsync(unitPrice);\n        await AddLineButton.ClickAsync();\n    }\n\n    public Task RemoveLineAsync(string description) =\u003E\n        page.GetByRole(AriaRole.Button, new() { Name = $\u0022Remove {description}\u0022 }).ClickAsync();\n\n    // \u2500\u2500 Discount \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public ILocator DiscountCode =\u003E page.Locator(\u0022[data-testid=\u0027discount-code\u0027]\u0022);\n    public ILocator ApplyDiscountButton =\u003E page.Locator(\u0022[data-testid=\u0027apply-discount\u0027]\u0022);\n    public ILocator DiscountMessage =\u003E page.Locator(\u0022[data-testid=\u0027discount-message\u0027]\u0022);\n\n    public async Task ApplyDiscountAsync(string code)\n    {\n        await DiscountCode.FillAsync(code);\n        await ApplyDiscountButton.ClickAsync();\n    }\n\n    // \u2500\u2500 Totals \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public ILocator Subtotal =\u003E page.Locator(\u0022[data-testid=\u0027subtotal\u0027]\u0022);\n    public ILocator Discount =\u003E page.Locator(\u0022[data-testid=\u0027discount\u0027]\u0022);\n    public ILocator Vat =\u003E page.Locator(\u0022[data-testid=\u0027vat\u0027]\u0022);\n\n    public ILocator InvoiceTotal =\u003E page.Locator(\u0022[data-testid=\u0027invoice-total\u0027]\u0022);\n\n    // \u2500\u2500 Sending \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public ILocator SendButton =\u003E page.Locator(\u0022[data-testid=\u0027send-invoice\u0027]\u0022);\n    public ILocator Confirmation =\u003E page.Locator(\u0022[data-testid=\u0027confirmation\u0027]\u0022);\n\n    public Task SendAsync() =\u003E SendButton.ClickAsync();\n}\n"
+              }
+            ],
+            "ContextSize": 2,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 2,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "search",
+                "ArgumentsJson": "{\u0022text\u0022: \u0022add-line\u0022}",
+                "Result": "Ledgerly.Web/app.js:73: document.getElementById(\u0022add-line\u0022).disabled = invoice.sent;\nLedgerly.Web/app.js:76: document.getElementById(\u0022add-line\u0022).addEventListener(\u0022click\u0022, () =\u003E {\nLedgerly.Web/index.html:33: \u003Cbutton id=\u0022add-line\u0022\u003EAdd to invoice\u003C/button\u003E"
+              }
+            ],
+            "ContextSize": 4,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 3,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "replace_in_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022Ledgerly.UiTests/Pages/InvoicePage.cs\u0022, \u0022old_text\u0022: \u0022Name = \\\u0022Add line\\\u0022 });\u0022, \u0022new_text\u0022: \u0022Name = \\\u0022Add to invoice\\\u0022 });\u0022}",
+                "Result": "Edited Ledgerly.UiTests/Pages/InvoicePage.cs."
+              },
+              {
+                "Tool": "run_test",
+                "ArgumentsJson": "{}",
+                "Result": "PASSED: 1 of 1 test(s) passed."
+              }
+            ],
+            "ContextSize": 6,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 4,
+            "Answered": true,
+            "ToolEvents": [],
+            "ContextSize": 9,
+            "ContextTrimmed": false
+          }
+        ],
+        "StoppedBy": "Model",
+        "Iterations": 4,
+        "ToolEvents": [
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022Ledgerly.UiTests/Pages/InvoicePage.cs\u0022}",
+            "Result": "using Microsoft.Playwright;\n\nnamespace Ledgerly.UiTests.Pages;\n\n/// \u003Csummary\u003EPage object for Ledgerly\u0027s invoice editor.\u003C/summary\u003E\npublic sealed class InvoicePage(IPage page)\n{\n    // \u2500\u2500 Customer and dates \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public ILocator Customer =\u003E page.Locator(\u0022[data-testid=\u0027customer\u0027]\u0022);\n    public ILocator DueDate =\u003E page.Locator(\u0022[data-testid=\u0027due-date\u0027]\u0022);\n\n    public Task ChooseCustomerAsync(string name) =\u003E\n        Customer.SelectOptionAsync(new SelectOptionValue { Label = name });\n\n    // \u2500\u2500 Lines \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public ILocator LineDescription =\u003E page.Locator(\u0022[data-testid=\u0027line-description\u0027]\u0022);\n    public ILocator LineQuantity =\u003E page.Locator(\u0022[data-testid=\u0027line-quantity\u0027]\u0022);\n    public ILocator LinePrice =\u003E page.Locator(\u0022[data-testid=\u0027line-price\u0027]\u0022);\n    public ILocator AddLineButton =\u003E page.GetByRole(AriaRole.Button, new() { Name = \u0022Add line\u0022 });\n    public ILocator LineRows =\u003E page.Locator(\u0022[data-testid=\u0027lines\u0027] tr\u0022);\n\n    public async Task AddLineAsync(string description, int quantity, string unitPrice)\n    {\n        await LineDescription.FillAsync(description);\n        await LineQuantity.FillAsync(quantity.ToString());\n        await LinePrice.FillAsync(unitPrice);\n        await AddLineButton.ClickAsync();\n    }\n\n    public Task RemoveLineAsync(string description) =\u003E\n        page.GetByRole(AriaRole.Button, new() { Name = $\u0022Remove {description}\u0022 }).ClickAsync();\n\n    // \u2500\u2500 Discount \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public ILocator DiscountCode =\u003E page.Locator(\u0022[data-testid=\u0027discount-code\u0027]\u0022);\n    public ILocator ApplyDiscountButton =\u003E page.Locator(\u0022[data-testid=\u0027apply-discount\u0027]\u0022);\n    public ILocator DiscountMessage =\u003E page.Locator(\u0022[data-testid=\u0027discount-message\u0027]\u0022);\n\n    public async Task ApplyDiscountAsync(string code)\n    {\n        await DiscountCode.FillAsync(code);\n        await ApplyDiscountButton.ClickAsync();\n    }\n\n    // \u2500\u2500 Totals \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public ILocator Subtotal =\u003E page.Locator(\u0022[data-testid=\u0027subtotal\u0027]\u0022);\n    public ILocator Discount =\u003E page.Locator(\u0022[data-testid=\u0027discount\u0027]\u0022);\n    public ILocator Vat =\u003E page.Locator(\u0022[data-testid=\u0027vat\u0027]\u0022);\n\n    public ILocator InvoiceTotal =\u003E page.Locator(\u0022[data-testid=\u0027invoice-total\u0027]\u0022);\n\n    // \u2500\u2500 Sending \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public ILocator SendButton =\u003E page.Locator(\u0022[data-testid=\u0027send-invoice\u0027]\u0022);\n    public ILocator Confirmation =\u003E page.Locator(\u0022[data-testid=\u0027confirmation\u0027]\u0022);\n\n    public Task SendAsync() =\u003E SendButton.ClickAsync();\n}\n"
+          },
+          {
+            "Tool": "search",
+            "ArgumentsJson": "{\u0022text\u0022: \u0022add-line\u0022}",
+            "Result": "Ledgerly.Web/app.js:73: document.getElementById(\u0022add-line\u0022).disabled = invoice.sent;\nLedgerly.Web/app.js:76: document.getElementById(\u0022add-line\u0022).addEventListener(\u0022click\u0022, () =\u003E {\nLedgerly.Web/index.html:33: \u003Cbutton id=\u0022add-line\u0022\u003EAdd to invoice\u003C/button\u003E"
+          },
+          {
+            "Tool": "replace_in_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022Ledgerly.UiTests/Pages/InvoicePage.cs\u0022, \u0022old_text\u0022: \u0022Name = \\\u0022Add line\\\u0022 });\u0022, \u0022new_text\u0022: \u0022Name = \\\u0022Add to invoice\\\u0022 });\u0022}",
+            "Result": "Edited Ledgerly.UiTests/Pages/InvoicePage.cs."
+          },
+          {
+            "Tool": "run_test",
+            "ArgumentsJson": "{}",
+            "Result": "PASSED: 1 of 1 test(s) passed."
+          }
+        ]
+      },
+      "Patch": "diff --git a/Ledgerly.UiTests/Pages/InvoicePage.cs b/Ledgerly.UiTests/Pages/InvoicePage.cs\nindex 114cdab..e412c1c 100644\n--- a/Ledgerly.UiTests/Pages/InvoicePage.cs\n\u002B\u002B\u002B b/Ledgerly.UiTests/Pages/InvoicePage.cs\n@@ -18,7 \u002B18,7 @@ public sealed class InvoicePage(IPage page)\n     public ILocator LineDescription =\u003E page.Locator(\u0022[data-testid=\u0027line-description\u0027]\u0022);\n     public ILocator LineQuantity =\u003E page.Locator(\u0022[data-testid=\u0027line-quantity\u0027]\u0022);\n     public ILocator LinePrice =\u003E page.Locator(\u0022[data-testid=\u0027line-price\u0027]\u0022);\n-    public ILocator AddLineButton =\u003E page.GetByRole(AriaRole.Button, new() { Name = \u0022Add line\u0022 });\n\u002B    public ILocator AddLineButton =\u003E page.GetByRole(AriaRole.Button, new() { Name = \u0022Add to invoice\u0022 });\n     public ILocator LineRows =\u003E page.Locator(\u0022[data-testid=\u0027lines\u0027] tr\u0022);\n \n     public async Task AddLineAsync(string description, int quantity, string unitPrice)\n",
+      "Verification": {
+        "Passed": true,
+        "Reason": "1 file(s) changed, about 2 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 9 neighbouring test(s) checked, none newly broken",
+        "Checks": [
+          "1 file(s) changed, about 2 line(s)",
+          "diff obeys the patch policy",
+          "target test passed 3 of 3 runs",
+          "9 neighbouring test(s) checked, none newly broken"
+        ]
+      }
+    }
+  ],
+  "Patch": "diff --git a/Ledgerly.UiTests/Pages/InvoicePage.cs b/Ledgerly.UiTests/Pages/InvoicePage.cs\nindex 114cdab..e412c1c 100644\n--- a/Ledgerly.UiTests/Pages/InvoicePage.cs\n\u002B\u002B\u002B b/Ledgerly.UiTests/Pages/InvoicePage.cs\n@@ -18,7 \u002B18,7 @@ public sealed class InvoicePage(IPage page)\n     public ILocator LineDescription =\u003E page.Locator(\u0022[data-testid=\u0027line-description\u0027]\u0022);\n     public ILocator LineQuantity =\u003E page.Locator(\u0022[data-testid=\u0027line-quantity\u0027]\u0022);\n     public ILocator LinePrice =\u003E page.Locator(\u0022[data-testid=\u0027line-price\u0027]\u0022);\n-    public ILocator AddLineButton =\u003E page.GetByRole(AriaRole.Button, new() { Name = \u0022Add line\u0022 });\n\u002B    public ILocator AddLineButton =\u003E page.GetByRole(AriaRole.Button, new() { Name = \u0022Add to invoice\u0022 });\n     public ILocator LineRows =\u003E page.Locator(\u0022[data-testid=\u0027lines\u0027] tr\u0022);\n \n     public async Task AddLineAsync(string description, int quantity, string unitPrice)\n",
+  "ReplayedFromMemory": false,
+  "LessonsUsed": [
+    "A failure like this (\u0022System.TimeoutException : Timeout 5000ms exceeded.\u0022) was fixed and verified by changing Ledgerly.UiTests/Pages/InvoicePage.cs. This was a test issue, and the test passes now.  **Cause:** PR #412 renamed the total\u0027s \u0060data-testid\u0060 from \u0060invoice-total\u0060 to \u0060grand-total\u0060 in both \u0060index.html\u0060 and \u0060app.js\u0060, and says the rename is intended. The product still works: \u0060renderTotals()\u0060 writes the total into \u0060[data-testid=\u0022grand-total\u0022]\u0060, and the earlier steps in the same scenario passed (the VAT showed \u00A320.00). The test\u0027s page object..."
+  ],
+  "Duration": "00:01:16.1450363",
+  "ModelCalls": 4
+}

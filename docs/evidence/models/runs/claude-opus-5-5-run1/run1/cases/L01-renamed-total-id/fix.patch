@@ -1,0 +1,13 @@
+diff --git a/Ledgerly.UiTests/Pages/InvoicePage.cs b/Ledgerly.UiTests/Pages/InvoicePage.cs
+index 114cdab..f8db1ff 100644
+--- a/Ledgerly.UiTests/Pages/InvoicePage.cs
++++ b/Ledgerly.UiTests/Pages/InvoicePage.cs
+@@ -50,7 +50,7 @@ public sealed class InvoicePage(IPage page)
+     public ILocator Discount => page.Locator("[data-testid='discount']");
+     public ILocator Vat => page.Locator("[data-testid='vat']");
+ 
+-    public ILocator InvoiceTotal => page.Locator("[data-testid='invoice-total']");
++    public ILocator InvoiceTotal => page.Locator("[data-testid='grand-total']");
+ 
+     // ── Sending ──────────────────────────────────────────────────────────
+ 
