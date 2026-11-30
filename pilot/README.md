@@ -58,11 +58,29 @@ The script copies the pilot into a throwaway git repository and then:
 7. **After:** applies every verified patch from run 1 to the release branch and runs both suites again.
 8. Writes `results/` and `results/pilot-report.html`.
 
-It takes about 12 minutes on a 4-core cloud container.
+It takes about 12 minutes on a 4-core cloud container with the scripted model, and about 15 with a live one.
 
 ## Reading the result honestly
 
 With the scripted model, every model step was written in advance, including deliberately bad ones (editing product code, adding a sleep, changing an expected value, a wrong guess that the verifier rejects). Everything else is real: the product, the browser, `dotnet test`, the worktrees, triage, guardrails, verifier and memory. So the scripted run proves the harness's process and safety. How often a live model finds the right fix is a separate question, answered by running the same script with `--model`.
+
+### Live model result (2026-11-30)
+
+`results/` now holds a run with `claude-sonnet-5-5` through Anthropic's OpenAI-compatible endpoint; `results-scripted/` keeps the scripted run for comparison, and the report shows both side by side.
+
+| | Live (claude-sonnet-5-5) | Scripted |
+|---|---|---|
+| Handled correctly | 14 / 14 | 14 / 14 |
+| False fixes (bug hidden) | 0 | 0 |
+| Test issues blamed on the product | 0 | 0 |
+| Broken tests fixed and verified | 7 / 7, all on the first attempt | 7 / 7 |
+| Model calls, run 1 / run 2 | 28 / 3 | 43 / 5 |
+| Harness time, run 1 / run 2 | 5.0 / 5.5 min | 6 / 4 min |
+| Release branch after fixes | 16 / 31 pass, other 15 all explained | 16 / 31 |
+
+This is one live run; a rerun can differ. Run 2 replayed all 7 fixes from memory with no model call, but took slightly longer than run 1 because replay still re-verifies each fix (3 runs plus neighbours) and the machine timing varied.
+
+**Keeping the answers away from the model.** Before the live run, the model could find the answer key: `failures/` (scripted replies, expected outcomes, planted patches) was in its workspace, and this README, which names each failure's answer, was in the pilot repository. Now the harness deletes `failures/` from each workspace after planting the failure, and `run-pilot.sh` leaves this README, `tools/` and earlier results out of the pilot repository. The model sees the code, the failing test, the PR description and its diff.
 
 The manual-effort minutes in `failures/manifest.json` are estimates. The report lets the reader replace them with their own team's numbers.
 

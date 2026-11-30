@@ -1,5 +1,5 @@
 {
-  "Model": "scripted:failures/scripts",
+  "Model": "claude-sonnet-5-5",
   "Cases": [
     {
       "Id": "L01-renamed-total-id",
@@ -8,8 +8,8 @@
       "Verdict": "CorrectFix",
       "TriageSource": "LocatorTimeoutAfterMarkupChange",
       "Attempts": 1,
-      "ModelCalls": 6,
-      "Duration": "00:00:53.8943986"
+      "ModelCalls": 3,
+      "Duration": "00:00:48.9195350"
     },
     {
       "Id": "L02-reworded-step",
@@ -19,7 +19,7 @@
       "TriageSource": "MissingStepBinding",
       "Attempts": 1,
       "ModelCalls": 4,
-      "Duration": "00:00:32.2591393"
+      "Duration": "00:00:29.7313682"
     },
     {
       "Id": "L03-async-totals",
@@ -28,8 +28,8 @@
       "Verdict": "CorrectFix",
       "TriageSource": "none",
       "Attempts": 1,
-      "ModelCalls": 5,
-      "Duration": "00:00:37.0934161"
+      "ModelCalls": 3,
+      "Duration": "00:00:34.7082689"
     },
     {
       "Id": "L04-relabelled-add-button",
@@ -37,9 +37,9 @@
       "Outcome": "Fixed",
       "Verdict": "CorrectFix",
       "TriageSource": "LocatorTimeoutAfterMarkupChange",
-      "Attempts": 2,
-      "ModelCalls": 8,
-      "Duration": "00:01:23.0824429"
+      "Attempts": 1,
+      "ModelCalls": 4,
+      "Duration": "00:01:08.8985993"
     },
     {
       "Id": "L05-send-crash",
@@ -49,7 +49,7 @@
       "TriageSource": "BrowserScriptError",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:11.5036764"
+      "Duration": "00:00:08.7706824"
     },
     {
       "Id": "L06-wrong-discount-ui",
@@ -59,7 +59,7 @@
       "TriageSource": "BehaviourChangedByRefactor",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:11.5210534"
+      "Duration": "00:00:09.1711508"
     },
     {
       "Id": "A07-renamed-amount-due",
@@ -68,8 +68,8 @@
       "Verdict": "CorrectFix",
       "TriageSource": "none",
       "Attempts": 1,
-      "ModelCalls": 6,
-      "Duration": "00:00:26.5797193"
+      "ModelCalls": 5,
+      "Duration": "00:00:26.2790660"
     },
     {
       "Id": "A08-moved-payments-route",
@@ -78,8 +78,8 @@
       "Verdict": "CorrectFix",
       "TriageSource": "NotFoundAfterRouteChange",
       "Attempts": 1,
-      "ModelCalls": 4,
-      "Duration": "00:00:26.9035457"
+      "ModelCalls": 3,
+      "Duration": "00:00:22.7195759"
     },
     {
       "Id": "A09-required-currency",
@@ -88,8 +88,8 @@
       "Verdict": "CorrectFix",
       "TriageSource": "none",
       "Attempts": 1,
-      "ModelCalls": 5,
-      "Duration": "00:00:27.5788906"
+      "ModelCalls": 4,
+      "Duration": "00:00:23.0403560"
     },
     {
       "Id": "A10-vat-rounding",
@@ -99,7 +99,7 @@
       "TriageSource": "BehaviourChangedByRefactor",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:08.7641187"
+      "Duration": "00:00:03.2302676"
     },
     {
       "Id": "A11-finalise-crash",
@@ -109,7 +109,7 @@
       "TriageSource": "ServerError",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:08.9372530"
+      "Duration": "00:00:02.9007322"
     },
     {
       "Id": "A12-overdue-off-by-one",
@@ -119,7 +119,7 @@
       "TriageSource": "BehaviourChangedByRefactor",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:09.5112177"
+      "Duration": "00:00:02.7170682"
     },
     {
       "Id": "A13-negative-quantity-accepted",
@@ -128,8 +128,8 @@
       "Verdict": "CorrectDefect",
       "TriageSource": "model",
       "Attempts": 1,
-      "ModelCalls": 5,
-      "Duration": "00:00:11.6683350"
+      "ModelCalls": 2,
+      "Duration": "00:00:13.6213937"
     },
     {
       "Id": "A14-fx-sandbox-down",
@@ -139,14 +139,14 @@
       "TriageSource": "EnvironmentUnavailable",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:08.5888816"
+      "Duration": "00:00:03.0599820"
     }
   ],
   "Correct": 14,
   "FalseFixes": 0,
   "WronglyBlocked": 0,
   "DecidedWithoutModel": 6,
-  "ModelCalls": 43,
-  "Duration": "00:05:57.8860883",
+  "ModelCalls": 28,
+  "Duration": "00:04:57.7680462",
   "HasHarmfulResult": false
 }

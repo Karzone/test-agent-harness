@@ -12,6 +12,9 @@ namespace TestAgentHarness.Harness;
 public sealed class Workspace : IAsyncDisposable
 {
     private static readonly TimeSpan GitTimeout = TimeSpan.FromSeconds(60);
+
+    /// <summary>The folder of planted failures, hidden from the agent when a failure is planted.</summary>
+    public const string AnswerKeyDirectory = "failures";
     private readonly string _repoRoot;
 
     private Workspace(string repoRoot, string path)
@@ -40,6 +43,13 @@ public sealed class Workspace : IAsyncDisposable
             {
                 var patch = System.IO.Path.GetFullPath(System.IO.Path.Combine(repoRoot, plantPatchPath));
                 await Git(workspace.Path, "apply", patch);
+
+                // The planted failures folder holds the answer key (manifest with expected
+                // outcomes, scripted model replies, the planted patches). A real model would
+                // find it with search or read_file, so it is removed from the workspace.
+                var answerKey = System.IO.Path.Combine(workspace.Path, AnswerKeyDirectory);
+                if (Directory.Exists(answerKey)) Directory.Delete(answerKey, recursive: true);
+
                 await Git(workspace.Path, "add", "-A");
                 await Git(workspace.Path,
                     "-c", "user.name=tah", "-c", "user.email=tah@localhost",

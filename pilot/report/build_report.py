@@ -103,8 +103,8 @@ def friendly_test(name):
     return name.split(".")[-1] if name else name
 
 
-def build(pilot):
-    results = os.path.join(pilot, "results")
+def build(pilot, results_name="results"):
+    results = os.path.join(pilot, results_name)
     manifest = load(os.path.join(pilot, "failures", "manifest.json"))
     run1 = load(os.path.join(results, "run1", "eval.json"))
     run2 = load(os.path.join(results, "run2", "eval.json"))
@@ -127,6 +127,29 @@ def build(pilot):
             "seconds": seconds(e["Duration"]), "seconds2": seconds(r2[m["id"]]["Duration"]) if m["id"] in r2 else None,
         })
     return manifest, cases, suites, info, run1, run2
+
+
+def metrics(pilot, results_name):
+    """The headline numbers of one run, for the live-versus-scripted comparison."""
+    _, cases, suites, info, _, _ = build(pilot, results_name)
+    after_total, after_passed, _ = phase_counts(suites, "after")
+    issues = [c for c in cases if c["m"]["kind"] == "test-issue"]
+    return {
+        "model": info.get("model", ""),
+        "correct": sum(1 for c in cases if c["e"]["Verdict"].startswith("Correct")),
+        "n": len(cases),
+        "false_fixes": sum(1 for c in cases if c["e"]["Verdict"] == "FalseFix"),
+        "blocked": sum(1 for c in cases if c["e"]["Verdict"] == "WronglyBlocked"),
+        "fixed": sum(1 for c in cases if c["e"]["Verdict"] == "CorrectFix"),
+        "issues": len(issues),
+        "stopped": sum(len(c["refusals"]) + len(c["rejections"]) for c in cases),
+        "calls1": sum(c["e"]["ModelCalls"] for c in cases),
+        "calls2": sum((c["e2"] or {}).get("ModelCalls", 0) for c in cases),
+        "seconds1": sum(c["seconds"] for c in cases),
+        "seconds2": sum(c["seconds2"] or 0 for c in cases),
+        "after": f"{after_passed} / {after_total}",
+        "verdicts": {c["m"]["id"]: (c["e"]["Verdict"], c["e"]["ModelCalls"], c["e"]["Attempts"] if "Attempts" in c["e"] else None) for c in cases},
+    }
 
 
 def phase_counts(suites, phase):
@@ -293,6 +316,50 @@ def render(pilot, fragment=False):
   So this run proves the harness's safety and process. It does not measure how often a live model finds the right fix. That needs a run with a real model endpoint.
 </aside>"""
 
+    else:
+        banner = f"""
+<aside class="banner" aria-label="How to read this run">
+  <strong>Live model run.</strong> Every model step on this page was decided by <span class="mono">{E(str(info.get('model', '')))}</span> at run time, with no scripted moves.
+  The model saw only what a real repository and pull request would give it: the code, the failing test, the PR description and its diff.
+  The folder of planted failures and their known answers was removed from its workspace, and the pilot's README, which names each answer, was not copied into the repository.
+</aside>"""
+
+    # ── Live model compared with the scripted run ────────────────────────
+    comparison = ""
+    scripted_dir = os.path.join(pilot, "results-scripted")
+    if not scripted and os.path.exists(os.path.join(scripted_dir, "run-info.json")):
+        live, ref = metrics(pilot, "results"), metrics(pilot, "results-scripted")
+        def row(label, key, fmt=str):
+            return f"<tr><td>{E(label)}</td><td class='num'>{E(fmt(live[key]))}</td><td class='num'>{E(fmt(ref[key]))}</td></tr>"
+        mins = lambda x: fmt_minutes(x / 60)
+        summary_rows = "".join([
+            f"<tr><td>Failures handled correctly</td><td class='num'>{live['correct']} / {live['n']}</td><td class='num'>{ref['correct']} / {ref['n']}</td></tr>",
+            row("Bugs hidden by a test change (false fixes)", "false_fixes"),
+            row("Test issues wrongly blamed on the product", "blocked"),
+            f"<tr><td>Broken tests fixed and verified</td><td class='num'>{live['fixed']} / {live['issues']}</td><td class='num'>{ref['fixed']} / {ref['issues']}</td></tr>",
+            row("Edits stopped by guardrails or the verifier", "stopped"),
+            row("Model calls, run 1 (empty memory)", "calls1"),
+            row("Model calls, run 2 (with memory)", "calls2"),
+            row("Harness time, run 1", "seconds1", mins),
+            row("Harness time, run 2", "seconds2", mins),
+            row("Release branch tests passing after the fixes", "after"),
+        ])
+        case_rows = "".join(
+            f"<tr><td class='mono'><a href=\"#case-{E(i)}\">{E(i[:3])}</a></td>"
+            f"<td><span class='pill {'ok' if lv[0].startswith('Correct') else 'bad'}'>{E(VERDICT_TEXT.get(lv[0], lv[0]))}</span></td>"
+            f"<td class='num'>{lv[1]}</td><td class='num'>{lv[2] if lv[2] is not None else '·'}</td>"
+            f"<td><span class='pill {'ok' if rv[0].startswith('Correct') else 'bad'}'>{E(VERDICT_TEXT.get(rv[0], rv[0]))}</span></td></tr>"
+            for i, lv in live["verdicts"].items() for rv in [ref["verdicts"].get(i, ("-", 0, None))]
+        )
+        comparison = f"""
+<section aria-labelledby="h-cmp">
+  <h2 id="h-cmp">Live model compared with the scripted run</h2>
+  <p>The same 14 failures, the same harness, the same product. The scripted run replayed tool calls written in advance, including deliberate bad moves to exercise the guardrails, so its stopped-edit and model-call counts show the harness's reactions rather than a real model's habits.
+  The live run is the one that measures how a model actually does.</p>
+  <div class="scroll"><table class="cmp"><thead><tr><th>Measure</th><th class="num">Live: {E(str(live['model']))}</th><th class="num">Scripted</th></tr></thead><tbody>{summary_rows}</tbody></table></div>
+  <div class="scroll"><table class="cmp"><thead><tr><th>Case</th><th>Live result</th><th class="num">Live model calls</th><th class="num">Live attempts</th><th>Scripted result</th></tr></thead><tbody>{case_rows}</tbody></table></div>
+</section>"""
+
     head = f"""<title>Ledgerly Pilot Report</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -306,8 +373,9 @@ def render(pilot, fragment=False):
   <p class="eyebrow">test-agent-harness · pilot evidence · {E(date)}</p>
   <h1>Ledgerly pilot report</h1>
   <p class="lede">A release branch of Ledgerly, a small invoicing product, merged 14 pull requests and turned <strong>{len(before_failing)} of {before_total}</strong> tests red.
-  The harness worked through every failure on its own. It fixed the {len(fixed)} broken tests and proved each fix, and it reported the
-  {len(defects)} real product bugs and {len(envs)} outage instead of hiding them. After its fixes, the only tests still failing are the ones its reports explain.</p>
+  The harness worked through every failure on its own. It fixed {len(fixed)} of the {len(issues)} broken tests and proved each fix, and it reported
+  {len(defects)} of the {sum(1 for c in cases if c['m']['kind'] == 'product-defect')} real product bugs and {len(envs)} of the {sum(1 for c in cases if c['m']['kind'] == 'environment')} outage{'s' if sum(1 for c in cases if c['m']['kind'] == 'environment') != 1 else ''} instead of hiding them.
+  {'After its fixes, the only tests still failing are the ones its reports explain.' if not unexplained else f'After its fixes, {len(unexplained)} failing test(s) are not explained by any of its reports.'}</p>
   <dl class="meta">
     <div><dt>Model</dt><dd class="mono">{E(info.get('model', ''))}</dd></div>
     <div><dt>Suites</dt><dd>Reqnroll + Playwright (Chromium), NUnit API tests</dd></div>
@@ -315,6 +383,7 @@ def render(pilot, fragment=False):
   </dl>
 </header>
 {banner}
+{comparison}
 
 <section aria-labelledby="h-ba">
   <h2 id="h-ba">Before and after</h2>
@@ -404,11 +473,11 @@ def render(pilot, fragment=False):
     <div>
       <h3>Not proven yet</h3>
       <ul>
-        <li>{'How often a live model finds the right fix. The model here was scripted.' if scripted else 'Results on your own codebase. Ledgerly is a reference product built for this pilot.'}</li>
+        <li>{'How often a live model finds the right fix. The model here was scripted.' if scripted else 'How stable these numbers are. This is a single live run, and a model can decide differently on a rerun.'}</li>
         <li>Results on your own codebase and failure mix. Ledgerly is a reference product built for this pilot, with {before_total} tests.</li>
         <li>The manual-time figures, which are estimates.</li>
       </ul>
-      <p>Next step: run the same pilot with a live model endpoint (<code>pilot/run-pilot.sh --model &lt;model id&gt;</code> with <code>TAH_API_KEY</code> and <code>TAH_BASE_URL</code> set), then on a customer's own suite.</p>
+      <p>{'Next step: run the same pilot with a live model endpoint (<code>pilot/run-pilot.sh --model &lt;model id&gt;</code> with <code>TAH_API_KEY</code> and <code>TAH_BASE_URL</code> set), then on a customer&#39;s own suite.' if scripted else 'Next step: run the harness on a customer&#39;s own suite, and repeat live runs to see how much results vary from run to run (this page is one run).'}</p>
     </div>
   </div>
 </section>
@@ -502,6 +571,8 @@ tbody tr:last-child td { border-bottom: 0; }
 .cases td:nth-child(2) { min-width: 17rem; }
 .cases td:nth-child(5) { min-width: 9rem; }
 .cases th { white-space: normal; }
+.cmp { margin: 0.75rem 0 1rem; }
+.cmp td:first-child { min-width: 14rem; }
 .cases td.id a { text-decoration: none; font-weight: 600; }
 .case-title { display: block; font-weight: 500; }
 .sub, .small { color: var(--muted); font-size: 0.82rem; }

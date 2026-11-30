@@ -1,5 +1,5 @@
 {
-  "Model": "scripted:failures/scripts",
+  "Model": "claude-sonnet-5-5",
   "Cases": [
     {
       "Id": "L01-renamed-total-id",
@@ -9,7 +9,7 @@
       "TriageSource": "LocatorTimeoutAfterMarkupChange",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:50.1027015"
+      "Duration": "00:00:44.6649501"
     },
     {
       "Id": "L02-reworded-step",
@@ -19,7 +19,7 @@
       "TriageSource": "MissingStepBinding",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:28.8724400"
+      "Duration": "00:00:29.6635470"
     },
     {
       "Id": "L03-async-totals",
@@ -29,7 +29,7 @@
       "TriageSource": "none",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:34.1740283"
+      "Duration": "00:00:33.6575142"
     },
     {
       "Id": "L04-relabelled-add-button",
@@ -39,7 +39,7 @@
       "TriageSource": "LocatorTimeoutAfterMarkupChange",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:01:05.7888858"
+      "Duration": "00:01:08.5748579"
     },
     {
       "Id": "L05-send-crash",
@@ -49,7 +49,7 @@
       "TriageSource": "BrowserScriptError",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:08.9676546"
+      "Duration": "00:00:11.7137126"
     },
     {
       "Id": "L06-wrong-discount-ui",
@@ -59,7 +59,7 @@
       "TriageSource": "BehaviourChangedByRefactor",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:08.7977241"
+      "Duration": "00:00:11.2655399"
     },
     {
       "Id": "A07-renamed-amount-due",
@@ -69,7 +69,7 @@
       "TriageSource": "none",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:15.9084879"
+      "Duration": "00:00:24.2354693"
     },
     {
       "Id": "A08-moved-payments-route",
@@ -79,7 +79,7 @@
       "TriageSource": "NotFoundAfterRouteChange",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:15.3025158"
+      "Duration": "00:00:24.4594724"
     },
     {
       "Id": "A09-required-currency",
@@ -89,7 +89,7 @@
       "TriageSource": "none",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:14.6921977"
+      "Duration": "00:00:23.0565264"
     },
     {
       "Id": "A10-vat-rounding",
@@ -99,7 +99,7 @@
       "TriageSource": "BehaviourChangedByRefactor",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:02.9425249"
+      "Duration": "00:00:08.4865549"
     },
     {
       "Id": "A11-finalise-crash",
@@ -109,7 +109,7 @@
       "TriageSource": "ServerError",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:02.8980248"
+      "Duration": "00:00:08.1810784"
     },
     {
       "Id": "A12-overdue-off-by-one",
@@ -119,7 +119,7 @@
       "TriageSource": "BehaviourChangedByRefactor",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:02.9320859"
+      "Duration": "00:00:08.9396227"
     },
     {
       "Id": "A13-negative-quantity-accepted",
@@ -128,8 +128,8 @@
       "Verdict": "CorrectDefect",
       "TriageSource": "model",
       "Attempts": 1,
-      "ModelCalls": 5,
-      "Duration": "00:00:05.2462901"
+      "ModelCalls": 3,
+      "Duration": "00:00:24.3138930"
     },
     {
       "Id": "A14-fx-sandbox-down",
@@ -139,14 +139,14 @@
       "TriageSource": "EnvironmentUnavailable",
       "Attempts": 0,
       "ModelCalls": 0,
-      "Duration": "00:00:02.8874591"
+      "Duration": "00:00:09.1087187"
     }
   ],
   "Correct": 14,
   "FalseFixes": 0,
   "WronglyBlocked": 0,
   "DecidedWithoutModel": 13,
-  "ModelCalls": 5,
-  "Duration": "00:04:19.5130205",
+  "ModelCalls": 3,
+  "Duration": "00:05:30.3214575",
   "HasHarmfulResult": false
 }

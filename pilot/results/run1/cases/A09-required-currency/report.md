@@ -2,8 +2,8 @@
 
 - **Test:** `FullyQualifiedName~InvoiceTests.NewInvoiceStartsAsADraft`
 - **Triage:** Unknown, decided by none
-- **Model:** scripted (5 call(s), 1 attempt(s))
-- **Lesson used:** A failure like this ("System.Net.Http.HttpRequestException : Response status code does not indicate success: 404 (Not Found).") was fixed and verified by changing Ledgerly.ApiTests/LedgerlyClient.cs. The payments endpoint moved from /invoices/{id}/payments to /invoices/{id}/settlements (an intended clean-up). Updated the route in LedgerlyClient.cs; run_test passes.
+- **Model:** claude-sonnet-5-5 (4 call(s), 1 attempt(s))
+- **Lesson used:** A failure like this ("System.Net.Http.HttpRequestException : Response status code does not indicate success: 404 (Not Found).") was fixed and verified by changing Ledgerly.ApiTests/LedgerlyClient.cs. This was a test issue, and the test now passes.  PR #433 renamed the endpoint on purpose, from `POST /invoices/{id}/payments` to `POST /invoices/{id}/settlements`. The test client, `LedgerlyClient.PostPaymentAsync`, still posted to `/payments`, so the API returned 404. The request and response shapes didn't change.  I changed the route string in `Ledgerly.ApiTests/LedgerlyClient.cs` to `/settlemen...
 
 Verified fix on attempt 1: 1 file(s) changed, about 2 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 22 neighbouring test(s) checked, none newly broken.
 
@@ -14,9 +14,9 @@ FAILED: 0 of 1 test(s) passed.
 - NewInvoiceStartsAsADraft: Failed
   Error: System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request).
   Stack: at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
-   at Ledgerly.ApiTests.LedgerlyClient.Read[T](HttpResponseMessage response) in /tmp/tah-ws-46fda15b79/Ledgerly.ApiTests/LedgerlyClient.cs:line 96
-   at Ledgerly.ApiTests.LedgerlyClient.CreateInvoiceAsync(String customerId) in /tmp/tah-ws-46fda15b79/Ledgerly.ApiTests/LedgerlyClient.cs:line 44
-   at Ledgerly.ApiTests.InvoiceTests.NewInvoiceStartsAsADraft() in /tmp/tah-ws-46fda15b79/Ledgerly.ApiTests/InvoiceTests.cs:line 11
+   at Ledgerly.ApiTests.LedgerlyClient.Read[T](HttpResponseMessage response) in /tmp/tah-ws-bfcd59b500/Ledgerly.ApiTests/LedgerlyClient.cs:line 96
+   at Ledgerly.ApiTests.LedgerlyClient.CreateInvoiceAsync(String customerId) in /tmp/tah-ws-bfcd59b500/Ledgerly.ApiTests/LedgerlyClient.cs:line 44
+   at Ledgerly.ApiTests.InvoiceTests.NewInvoiceStartsAsADraft() in /tmp/tah-ws-bfcd59b500/Ledgerly.ApiTests/InvoiceTests.cs:line 11
    at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
    at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
    at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
