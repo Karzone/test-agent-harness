@@ -2,7 +2,7 @@
 
 - **Test:** `FullyQualifiedName~SendingFeature.SendingAnInvoiceShowsAConfirmation`
 - **Triage:** ProductDefect, decided by BrowserScriptError
-- **Model:** scripted (0 call(s), 0 attempt(s))
+- **Model:** claude-sonnet-5-5 (0 call(s), 0 attempt(s))
 
 Product defect, decided by BrowserScriptError without calling the model. The application threw a script error during the test: pageerror: Uncaught TypeError: Cannot read properties of undefined (reading 'name')
 

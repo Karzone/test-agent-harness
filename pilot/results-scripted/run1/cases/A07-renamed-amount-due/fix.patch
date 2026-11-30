@@ -1,0 +1,13 @@
+diff --git a/Ledgerly.ApiTests/LedgerlyClient.cs b/Ledgerly.ApiTests/LedgerlyClient.cs
+index 7b85f4b..2343f7d 100644
+--- a/Ledgerly.ApiTests/LedgerlyClient.cs
++++ b/Ledgerly.ApiTests/LedgerlyClient.cs
+@@ -17,7 +17,7 @@ public sealed record InvoiceDto(
+     int DiscountPence,
+     int VatPence,
+     int TotalPence,
+-    int AmountDuePence,
++    [property: System.Text.Json.Serialization.JsonPropertyName("balanceDuePence")] int AmountDuePence,
+     DateOnly IssueDate,
+     DateOnly DueDate);
+ 

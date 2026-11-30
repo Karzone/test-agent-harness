@@ -21,7 +21,7 @@ The idea and the step-by-step format come from Tejas Kumar's [basically-ai-harne
 
 | Part | State |
 |---|---|
-| Harness core, CLI, eval | Compiled and covered by 57 self-tests, including end-to-end runs against real git worktrees. |
+| Harness core, CLI, eval | Compiled and covered by 58 self-tests, including end-to-end runs against real git worktrees. |
 | Pilot (`pilot/`) | Run end to end on its own repository: a reference invoicing product with 31 real tests (Reqnroll + Playwright in Chromium, NUnit over HTTP), 14 planted failures, a scripted model. 14 of 14 handled correctly, 0 false fixes. See [`pilot/README.md`](pilot/README.md). |
 | Story testing (`tah story`) | Run end to end in a real Chromium against the sample page, with scripted testers. |
 | Backend (API) support | The sample API is real and runs. Fixes were verified by compiling the test client and calling the API over HTTP, through a package-free mirror of the API tests (`tests/ApiProbe`). |

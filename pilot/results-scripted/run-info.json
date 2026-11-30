@@ -1,0 +1,9 @@
+{
+  "model": "scripted:failures/scripts",
+  "date": "2026-11-30T18:01:08Z",
+  "dotnet": "8.0.134",
+  "os": "Ubuntu 24.04.5 LTS",
+  "beforeSuiteSeconds": 37.1,
+  "run1Seconds": 358.9,
+  "run2Seconds": 260.5
+}

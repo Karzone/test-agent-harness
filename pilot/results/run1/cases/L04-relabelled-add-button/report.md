@@ -2,10 +2,10 @@
 
 - **Test:** `FullyQualifiedName~InvoiceFeature.AddingALineShowsItOnTheInvoice`
 - **Triage:** TestIssue, decided by LocatorTimeoutAfterMarkupChange
-- **Model:** scripted (8 call(s), 2 attempt(s))
-- **Lesson used:** A failure like this ("System.TimeoutException : Timeout 5000ms exceeded.") was fixed and verified by changing Ledgerly.UiTests/Pages/InvoicePage.cs. The product renamed the total's test id from invoice-total to grand-total (an intended change in the PR). Updated the InvoiceTotal locator in Pages/InvoicePage.cs; run_test passes.
+- **Model:** claude-sonnet-5-5 (4 call(s), 1 attempt(s))
+- **Lesson used:** A failure like this ("System.TimeoutException : Timeout 5000ms exceeded.") was fixed and verified by changing Ledgerly.UiTests/Pages/InvoicePage.cs. This was a test issue. The test passes now.  PR #412 deliberately renamed `data-testid="invoice-total"` to `grand-total` in `index.html` and `app.js`. The page object `Ledgerly.UiTests/Pages/InvoicePage.cs` still used the old selector, so the step timed out waiting for an element that no longer exists.  I changed the locator in `InvoicePage.cs` to `[data-testid='grand-total']`. The expected value ...
 
-Verified fix on attempt 2: 1 file(s) changed, about 2 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 9 neighbouring test(s) checked, none newly broken.
+Verified fix on attempt 1: 1 file(s) changed, about 2 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 9 neighbouring test(s) checked, none newly broken.
 
 ### Failure
 
@@ -20,8 +20,8 @@ Data:
   playwright.log: System.String[]
   Stack: at Microsoft.Playwright.Transport.Connection.InnerSendMessageToServerAsync[T](ChannelOwner object, String method, Dictionary`2 dictionary, Boolean keepNulls, Nullable`1 timeout) in /_/src/Playwright/Transport/Connection.cs:line 230
    at Microsoft.Playwright.Transport.Connection.WrapApiCallAsync[T](Func`1 action, Boolean isInternal, String title) in /_/src/Playwright/Transport/Connection.cs:line 539
-   at Ledgerly.UiTests.Pages.InvoicePage.AddLineAsync(String description, Int32 quantity, String unitPrice) in /tmp/tah-ws-590eea4379/Ledgerly.UiTests/Pages/InvoicePage.cs:line 29
-   at Ledgerly.UiTests.Steps.InvoiceSteps.WhenIAddALine(String description, Int32 quantity, String unitPrice) in /tmp/tah-ws-590eea4379/Ledgerly.UiTests/Steps/InvoiceSteps.cs:line 30
+   at Ledgerly.UiTests.Pages.InvoicePage.AddLineAsync(String description, Int32 quantity, String unitPrice) in /tmp/tah-ws-7bda1b642e/Ledgerly.UiTests/Pages/InvoicePage.cs:line 29
+   at Ledgerly.UiTests.Steps.InvoiceSteps.WhenIAddALine(String description, Int32 quantity, String unitPrice) in /tmp/tah-ws-7bda1b642e/Ledgerly.UiTests/Steps/InvoiceSteps.cs:line 30
    at Reqnroll.Bindings.AsyncMethodHelper.ConvertTaskOfT(Task task, Boolean getValue)
    at Reqnroll.Bindings.BindingDelegateInvoker.InvokeDelegateAsync(Delegate bindingDelegate, Object[] invokeArgs, ExecutionContextHolder executionContext)
    at Reqnroll.Bindings.BindingInvoker.InvokeBindingAsync(IBinding binding, IContextManager contextManager, Object[] arguments, ITestTracer testTracer, DurationHolder durationHolder)
@@ -30,26 +30,7 @@ Data:
 ...(truncated)
 ```
 
-### Attempt 1: rejected
-
-The target test still fails (run 1 of 3).
-FAILED: 0 of 1 test(s) passed.
-- AddingALineShowsItOnTheInvoice: Failed
-  Error: System.TimeoutException : Timeout 5000ms exceeded.
-Call log:
-  - waiting for GetByRole(AriaRole.Button, new() { Name = "Add item" })
-Data:
-  playwright.errorDetails: <null>
-  playwright.log: System.String[]
-  Stack: at Microsoft.Playwright.Transport.Connection.InnerSendMessageToServerAsync[T](ChannelOwner object, String method, Dictionary`2 dictionary, Boolean keepNulls, Nullable`1 timeout) in /_/src/Playwright/Transport/Connection.cs:line 230
-   at Microsoft.Playwright.Transport.Connection.WrapApiCallAsync[T](Func`1 action, Boolean isInternal, String title) in /_/src/Playwright/Transport/Connection.cs:line 539
-   at Ledgerly.UiTests.Pages.InvoicePage.AddLineAsync(String description, Int32 quantity, String unitPrice) in /tmp/tah-ws-590eea4379/Ledgerly.UiTests/Pages/InvoicePage.cs:line 29
-   at Ledgerly.UiTests.Steps.InvoiceSteps.WhenIAddALine(String description, Int32 quantity, String unitPrice) in /tmp/tah-ws-590eea4379/Ledgerly.UiTests/Steps/InvoiceSteps.cs:line 30
-   at Reqnroll.Bindings.AsyncMethodHelper.ConvertTaskOfT(Task task, Boolean getValue)
-   at Reqnroll.Bindings.BindingDelegateInvoker.Invo
-...(truncated)
-
-### Attempt 2: verified
+### Attempt 1: verified
 
 1 file(s) changed, about 2 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 9 neighbouring test(s) checked, none newly broken
 

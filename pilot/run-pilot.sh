@@ -34,7 +34,11 @@ TAH=(dotnet "$ROOT/src/TestAgentHarness.Cli/bin/Debug/net8.0/tah.dll")
 log "copying the pilot into its own repository at $REPO"
 mkdir -p "$REPO"
 (cd "$PILOT" && git ls-files --cached --others --exclude-standard -z . | xargs -0 -I{} cp --parents {} "$REPO/")
-rm -rf "$REPO/results" "$REPO/run-pilot.sh" "$REPO/report"
+# Keep only what a customer's repository would hold. The README describes each planted
+# failure's answer, tools/ builds the plants and results*/ hold earlier runs' fixes, so a
+# live model must not see them. failures/ stays here for tah eval, and the harness hides
+# it from the model inside each workspace.
+rm -rf "$REPO"/results* "$REPO/run-pilot.sh" "$REPO/report" "$REPO/README.md" "$REPO/tools"
 cd "$REPO"
 git init -q -b main
 git add -A

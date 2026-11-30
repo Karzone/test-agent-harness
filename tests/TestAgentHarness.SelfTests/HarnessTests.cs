@@ -51,6 +51,20 @@ public static class HarnessTests
             File.Delete(patchFile);
         });
 
+        suite.Add("harness: the agent cannot see the planted failures folder (the answer key)", async () =>
+        {
+            using var repo = await TempRepo.CreateAsync();
+            await using (var workspace = await Workspace.CreateAsync(repo.Path, "failures/01-renamed-locator.patch"))
+            {
+                Check.True(!Directory.Exists(Path.Combine(workspace.Path, "failures")), "failures/ removed after planting");
+
+                await workspace.ResetAsync();
+                Check.True(!Directory.Exists(Path.Combine(workspace.Path, "failures")), "failures/ stays gone after a reset between attempts");
+            }
+            Check.True(Directory.Exists(Path.Combine(repo.Path, "failures")), "the repository itself keeps failures/");
+            await AssertRepoUntouched(repo);
+        });
+
         suite.Add("harness: a passing test is reported as not reproduced, without calling the model", async () =>
         {
             using var repo = await TempRepo.CreateAsync();

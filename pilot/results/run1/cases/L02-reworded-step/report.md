@@ -2,7 +2,7 @@
 
 - **Test:** `FullyQualifiedName~InvoiceFeature.AddingALineShowsItOnTheInvoice`
 - **Triage:** TestIssue, decided by MissingStepBinding
-- **Model:** scripted (4 call(s), 1 attempt(s))
+- **Model:** claude-sonnet-5-5 (4 call(s), 1 attempt(s))
 
 Verified fix on attempt 1: 1 file(s) changed, about 1 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 9 neighbouring test(s) checked, none newly broken.
 

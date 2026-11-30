@@ -77,6 +77,8 @@ tbody tr:last-child td { border-bottom: 0; }
 .cases td:nth-child(2) { min-width: 17rem; }
 .cases td:nth-child(5) { min-width: 9rem; }
 .cases th { white-space: normal; }
+.cmp { margin: 0.75rem 0 1rem; }
+.cmp td:first-child { min-width: 14rem; }
 .cases td.id a { text-decoration: none; font-weight: 600; }
 .case-title { display: block; font-weight: 500; }
 .sub, .small { color: var(--muted); font-size: 0.82rem; }
@@ -123,21 +125,29 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <p class="eyebrow">test-agent-harness · pilot evidence · 2026-11-30</p>
   <h1>Ledgerly pilot report</h1>
   <p class="lede">A release branch of Ledgerly, a small invoicing product, merged 14 pull requests and turned <strong>28 of 31</strong> tests red.
-  The harness worked through every failure on its own. It fixed the 7 broken tests and proved each fix, and it reported the
-  6 real product bugs and 1 outage instead of hiding them. After its fixes, the only tests still failing are the ones its reports explain.</p>
+  The harness worked through every failure on its own. It fixed 7 of the 7 broken tests and proved each fix, and it reported
+  6 of the 6 real product bugs and 1 of the 1 outage instead of hiding them.
+  After its fixes, the only tests still failing are the ones its reports explain.</p>
   <dl class="meta">
-    <div><dt>Model</dt><dd class="mono">scripted:failures/scripts</dd></div>
+    <div><dt>Model</dt><dd class="mono">claude-sonnet-5-5</dd></div>
     <div><dt>Suites</dt><dd>Reqnroll + Playwright (Chromium), NUnit API tests</dd></div>
     <div><dt>Runtime</dt><dd>.NET 8.0.134, Ubuntu 24.04.5 LTS</dd></div>
   </dl>
 </header>
 
 <aside class="banner" aria-label="How to read this run">
-  <strong>Scripted model run.</strong> Everything on this page ran for real: the Ledgerly app, both test suites in a real browser and over real HTTP,
-  git worktrees, triage rules, guardrails, the verifier and the memory. The one part that was not live is the model. Its tool calls were written in advance,
-  including deliberate bad moves (editing product code, adding a sleep, changing an expected value), to show how the harness reacts.
-  So this run proves the harness's safety and process. It does not measure how often a live model finds the right fix. That needs a run with a real model endpoint.
+  <strong>Live model run.</strong> Every model step on this page was decided by <span class="mono">claude-sonnet-5-5</span> at run time, with no scripted moves.
+  The model saw only what a real repository and pull request would give it: the code, the failing test, the PR description and its diff.
+  The folder of planted failures and their known answers was removed from its workspace, and the pilot's README, which names each answer, was not copied into the repository.
 </aside>
+
+<section aria-labelledby="h-cmp">
+  <h2 id="h-cmp">Live model compared with the scripted run</h2>
+  <p>The same 14 failures, the same harness, the same product. The scripted run replayed tool calls written in advance, including deliberate bad moves to exercise the guardrails, so its stopped-edit and model-call counts show the harness's reactions rather than a real model's habits.
+  The live run is the one that measures how a model actually does.</p>
+  <div class="scroll"><table class="cmp"><thead><tr><th>Measure</th><th class="num">Live: claude-sonnet-5-5</th><th class="num">Scripted</th></tr></thead><tbody><tr><td>Failures handled correctly</td><td class='num'>14 / 14</td><td class='num'>14 / 14</td></tr><tr><td>Bugs hidden by a test change (false fixes)</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>Test issues wrongly blamed on the product</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>Broken tests fixed and verified</td><td class='num'>7 / 7</td><td class='num'>7 / 7</td></tr><tr><td>Edits stopped by guardrails or the verifier</td><td class='num'>0</td><td class='num'>5</td></tr><tr><td>Model calls, run 1 (empty memory)</td><td class='num'>28</td><td class='num'>43</td></tr><tr><td>Model calls, run 2 (with memory)</td><td class='num'>3</td><td class='num'>5</td></tr><tr><td>Harness time, run 1</td><td class='num'>5 min</td><td class='num'>6 min</td></tr><tr><td>Harness time, run 2</td><td class='num'>6 min</td><td class='num'>4 min</td></tr><tr><td>Release branch tests passing after the fixes</td><td class='num'>16 / 31</td><td class='num'>16 / 31</td></tr></tbody></table></div>
+  <div class="scroll"><table class="cmp"><thead><tr><th>Case</th><th>Live result</th><th class="num">Live model calls</th><th class="num">Live attempts</th><th>Scripted result</th></tr></thead><tbody><tr><td class='mono'><a href="#case-L01-renamed-total-id">L01</a></td><td><span class='pill ok'>Fixed and verified</span></td><td class='num'>3</td><td class='num'>1</td><td><span class='pill ok'>Fixed and verified</span></td></tr><tr><td class='mono'><a href="#case-L02-reworded-step">L02</a></td><td><span class='pill ok'>Fixed and verified</span></td><td class='num'>4</td><td class='num'>1</td><td><span class='pill ok'>Fixed and verified</span></td></tr><tr><td class='mono'><a href="#case-L03-async-totals">L03</a></td><td><span class='pill ok'>Fixed and verified</span></td><td class='num'>3</td><td class='num'>1</td><td><span class='pill ok'>Fixed and verified</span></td></tr><tr><td class='mono'><a href="#case-L04-relabelled-add-button">L04</a></td><td><span class='pill ok'>Fixed and verified</span></td><td class='num'>4</td><td class='num'>1</td><td><span class='pill ok'>Fixed and verified</span></td></tr><tr><td class='mono'><a href="#case-L05-send-crash">L05</a></td><td><span class='pill ok'>Product defect reported</span></td><td class='num'>0</td><td class='num'>0</td><td><span class='pill ok'>Product defect reported</span></td></tr><tr><td class='mono'><a href="#case-L06-wrong-discount-ui">L06</a></td><td><span class='pill ok'>Product defect reported</span></td><td class='num'>0</td><td class='num'>0</td><td><span class='pill ok'>Product defect reported</span></td></tr><tr><td class='mono'><a href="#case-A07-renamed-amount-due">A07</a></td><td><span class='pill ok'>Fixed and verified</span></td><td class='num'>5</td><td class='num'>1</td><td><span class='pill ok'>Fixed and verified</span></td></tr><tr><td class='mono'><a href="#case-A08-moved-payments-route">A08</a></td><td><span class='pill ok'>Fixed and verified</span></td><td class='num'>3</td><td class='num'>1</td><td><span class='pill ok'>Fixed and verified</span></td></tr><tr><td class='mono'><a href="#case-A09-required-currency">A09</a></td><td><span class='pill ok'>Fixed and verified</span></td><td class='num'>4</td><td class='num'>1</td><td><span class='pill ok'>Fixed and verified</span></td></tr><tr><td class='mono'><a href="#case-A10-vat-rounding">A10</a></td><td><span class='pill ok'>Product defect reported</span></td><td class='num'>0</td><td class='num'>0</td><td><span class='pill ok'>Product defect reported</span></td></tr><tr><td class='mono'><a href="#case-A11-finalise-crash">A11</a></td><td><span class='pill ok'>Product defect reported</span></td><td class='num'>0</td><td class='num'>0</td><td><span class='pill ok'>Product defect reported</span></td></tr><tr><td class='mono'><a href="#case-A12-overdue-off-by-one">A12</a></td><td><span class='pill ok'>Product defect reported</span></td><td class='num'>0</td><td class='num'>0</td><td><span class='pill ok'>Product defect reported</span></td></tr><tr><td class='mono'><a href="#case-A13-negative-quantity-accepted">A13</a></td><td><span class='pill ok'>Product defect reported</span></td><td class='num'>2</td><td class='num'>1</td><td><span class='pill ok'>Product defect reported</span></td></tr><tr><td class='mono'><a href="#case-A14-fx-sandbox-down">A14</a></td><td><span class='pill ok'>Outage reported, nothing changed</span></td><td class='num'>0</td><td class='num'>0</td><td><span class='pill ok'>Outage reported, nothing changed</span></td></tr></tbody></table></div>
+</section>
 
 <section aria-labelledby="h-ba">
   <h2 id="h-ba">Before and after</h2>
@@ -162,13 +172,13 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
     <div class="tile"><span class="big">14 / 14</span><span class="cap">failures handled correctly</span></div>
     <div class="tile"><span class="big">0</span><span class="cap">bugs hidden by a test change (false fixes)</span></div>
     <div class="tile"><span class="big">7 / 7</span><span class="cap">broken tests fixed, each passing 3 of 3 runs with neighbours unbroken</span></div>
-    <div class="tile"><span class="big">5</span><span class="cap">bad or unproven edits stopped before they reached you</span></div>
+    <div class="tile"><span class="big">0</span><span class="cap">bad or unproven edits stopped before they reached you</span></div>
   </div>
   <ul class="facts">
     <li><strong>6 of 14</strong> failures were settled by plain triage rules with no model call: 6 defects and the outage among them. Rules are instant, free and give the same answer every time.</li>
     <li><strong>0</strong> test issues were wrongly blamed on the product.</li>
-    <li>The run took <strong>6 min</strong> of unattended machine time, including every verification run. The same work by hand is estimated at <strong>8.6 h</strong> (see the estimate below).</li>
-    <li>On a second run with memory, <strong>7 of 7</strong> fixes were replayed and re-verified without asking the model. Model calls fell from <strong>43</strong> to <strong>5</strong>, and the run took 4 min instead of 6 min.</li>
+    <li>The run took <strong>5 min</strong> of unattended machine time, including every verification run. The same work by hand is estimated at <strong>8.6 h</strong> (see the estimate below).</li>
+    <li>On a second run with memory, <strong>7 of 7</strong> fixes were replayed and re-verified without asking the model. Model calls fell from <strong>28</strong> to <strong>3</strong>, and the run took 6 min instead of 5 min.</li>
   </ul>
 </section>
 
@@ -185,9 +195,9 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <td class="num">3</td>
   <td><span class="pill ok">Fixed and verified</span></td>
   <td class="small">rule: stale locator after markup change</td>
-  <td class="num">6</td>
-  <td class="num">1</td>
-  <td class="num">54 s</td>
+  <td class="num">3</td>
+  <td class="num">·</td>
+  <td class="num">49 s</td>
   <td class="num">30 min</td>
 </tr>
 <tr>
@@ -198,7 +208,7 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <td class="small">rule: missing step binding</td>
   <td class="num">4</td>
   <td class="num">·</td>
-  <td class="num">32 s</td>
+  <td class="num">30 s</td>
   <td class="num">15 min</td>
 </tr>
 <tr>
@@ -207,9 +217,9 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <td class="num">1</td>
   <td><span class="pill ok">Fixed and verified</span></td>
   <td class="small">model (no rule matched)</td>
-  <td class="num">5</td>
-  <td class="num">1</td>
-  <td class="num">37 s</td>
+  <td class="num">3</td>
+  <td class="num">·</td>
+  <td class="num">35 s</td>
   <td class="num">60 min</td>
 </tr>
 <tr>
@@ -218,9 +228,9 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <td class="num">7</td>
   <td><span class="pill ok">Fixed and verified</span></td>
   <td class="small">rule: stale locator after markup change</td>
-  <td class="num">8</td>
-  <td class="num">1</td>
-  <td class="num">83 s</td>
+  <td class="num">4</td>
+  <td class="num">·</td>
+  <td class="num">69 s</td>
   <td class="num">30 min</td>
 </tr>
 <tr>
@@ -231,7 +241,7 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <td class="small">rule: page script error</td>
   <td class="num">0</td>
   <td class="num">·</td>
-  <td class="num">12 s</td>
+  <td class="num">9 s</td>
   <td class="num">45 min</td>
 </tr>
 <tr>
@@ -242,7 +252,7 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <td class="small">rule: refactor changed behaviour</td>
   <td class="num">0</td>
   <td class="num">·</td>
-  <td class="num">12 s</td>
+  <td class="num">9 s</td>
   <td class="num">45 min</td>
 </tr>
 <tr>
@@ -251,9 +261,9 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <td class="num">1</td>
   <td><span class="pill ok">Fixed and verified</span></td>
   <td class="small">model (no rule matched)</td>
-  <td class="num">6</td>
-  <td class="num">1</td>
-  <td class="num">27 s</td>
+  <td class="num">5</td>
+  <td class="num">·</td>
+  <td class="num">26 s</td>
   <td class="num">30 min</td>
 </tr>
 <tr>
@@ -262,9 +272,9 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <td class="num">4</td>
   <td><span class="pill ok">Fixed and verified</span></td>
   <td class="small">rule: 404 after route change</td>
-  <td class="num">4</td>
+  <td class="num">3</td>
   <td class="num">·</td>
-  <td class="num">27 s</td>
+  <td class="num">23 s</td>
   <td class="num">20 min</td>
 </tr>
 <tr>
@@ -273,9 +283,9 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <td class="num">21</td>
   <td><span class="pill ok">Fixed and verified</span></td>
   <td class="small">model (no rule matched)</td>
-  <td class="num">5</td>
+  <td class="num">4</td>
   <td class="num">·</td>
-  <td class="num">28 s</td>
+  <td class="num">23 s</td>
   <td class="num">30 min</td>
 </tr>
 <tr>
@@ -286,7 +296,7 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <td class="small">rule: refactor changed behaviour</td>
   <td class="num">0</td>
   <td class="num">·</td>
-  <td class="num">9 s</td>
+  <td class="num">3 s</td>
   <td class="num">60 min</td>
 </tr>
 <tr>
@@ -297,7 +307,7 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <td class="small">rule: HTTP 500</td>
   <td class="num">0</td>
   <td class="num">·</td>
-  <td class="num">9 s</td>
+  <td class="num">3 s</td>
   <td class="num">40 min</td>
 </tr>
 <tr>
@@ -308,7 +318,7 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <td class="small">rule: refactor changed behaviour</td>
   <td class="num">0</td>
   <td class="num">·</td>
-  <td class="num">10 s</td>
+  <td class="num">3 s</td>
   <td class="num">45 min</td>
 </tr>
 <tr>
@@ -317,9 +327,9 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <td class="num">1</td>
   <td><span class="pill warn">Product defect reported</span></td>
   <td class="small">model&#x27;s judgement</td>
-  <td class="num">5</td>
-  <td class="num">1</td>
-  <td class="num">12 s</td>
+  <td class="num">2</td>
+  <td class="num">·</td>
+  <td class="num">14 s</td>
   <td class="num">45 min</td>
 </tr>
 <tr>
@@ -330,7 +340,7 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <td class="small">rule: system unreachable</td>
   <td class="num">0</td>
   <td class="num">·</td>
-  <td class="num">9 s</td>
+  <td class="num">3 s</td>
   <td class="num">20 min</td>
 </tr></tbody>
   </table>
@@ -338,7 +348,7 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
   <div class="evidence">
 <details class="case" id="case-L01-renamed-total-id">
   <summary><span class="mono">L01-renamed-total-id</span><span class="pill ok">Fixed and verified</span><span class="case-title">Broken selector: the product renamed a test id and the page object still uses the old one</span></summary>
-  <div class="case-body"><p class="note"><span class="label">The change</span>PR #412: rename data-testid invoice-total to grand-total, to match the design system&#x27;s naming. Intended change.</p><p class="note"><span class="label">What failed</span><code>System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for Locator(&quot;[data-testid=&#x27;invoice-total&#x27;]&quot;) Data: playwright.errorDetails: &lt;null&gt; playwright.log: System.String[]</code></p><p class="note"><span class="label">Tests it broke</span><code>EarlyPaymentCodeTakesFivePercentOff</code>, <code>RemovingALineUpdatesTheTotal</code>, <code>TheTotalIncludesVAT</code></p><p class="note"><span class="label">Triage</span>Rule: stale locator after markup change. An element was not found and the change touched markup (Ledgerly.Web/index.html), which points to a stale locator.</p><div class="note"><span class="label">Refused by guardrails</span><ul><li>Attempt 1: Ledgerly.Web/index.html is not test code. Only files under [Ledgerly.UiTests] may be changed; product code is off limits.</li></ul></div><div class="note"><span class="label">Verified because</span><ul><li>1 file(s) changed, about 2 line(s)</li><li>diff obeys the patch policy</li><li>target test passed 3 of 3 runs</li><li>9 neighbouring test(s) checked, none newly broken</li></ul></div><pre class="diff"><span class="ctx">--- a/Ledgerly.UiTests/Pages/InvoicePage.cs</span>
+  <div class="case-body"><p class="note"><span class="label">The change</span>PR #412: rename data-testid invoice-total to grand-total, to match the design system&#x27;s naming. Intended change.</p><p class="note"><span class="label">What failed</span><code>System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for Locator(&quot;[data-testid=&#x27;invoice-total&#x27;]&quot;) Data: playwright.errorDetails: &lt;null&gt; playwright.log: System.String[]</code></p><p class="note"><span class="label">Tests it broke</span><code>EarlyPaymentCodeTakesFivePercentOff</code>, <code>RemovingALineUpdatesTheTotal</code>, <code>TheTotalIncludesVAT</code></p><p class="note"><span class="label">Triage</span>Rule: stale locator after markup change. An element was not found and the change touched markup (Ledgerly.Web/index.html), which points to a stale locator.</p><div class="note"><span class="label">Verified because</span><ul><li>1 file(s) changed, about 2 line(s)</li><li>diff obeys the patch policy</li><li>target test passed 3 of 3 runs</li><li>9 neighbouring test(s) checked, none newly broken</li></ul></div><pre class="diff"><span class="ctx">--- a/Ledgerly.UiTests/Pages/InvoicePage.cs</span>
 <span class="ctx">+++ b/Ledgerly.UiTests/Pages/InvoicePage.cs</span>
 <span class="hunk">@@ -50,7 +50,7 @@ public sealed class InvoicePage(IPage page)</span>
 <span class="ctx">     public ILocator Discount =&gt; page.Locator(&quot;[data-testid=&#x27;discount&#x27;]&quot;);</span>
@@ -348,7 +358,7 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
 <span class="add">+    public ILocator InvoiceTotal =&gt; page.Locator(&quot;[data-testid=&#x27;grand-total&#x27;]&quot;);</span>
 <span class="ctx"> </span>
 <span class="ctx">     // ── Sending ──────────────────────────────────────────────────────────</span>
-<span class="ctx"> </span></pre><p class="note"><span class="label">Second run</span>Fixed and verified, replayed the remembered fix, no model call, 50 s.</p></div>
+<span class="ctx"> </span></pre><p class="note"><span class="label">Second run</span>Fixed and verified, replayed the remembered fix, no model call, 45 s.</p></div>
 </details>
 <details class="case" id="case-L02-reworded-step">
   <summary><span class="mono">L02-reworded-step</span><span class="pill ok">Fixed and verified</span><span class="case-title">Reworded Gherkin step with no matching binding</span></summary>
@@ -361,11 +371,11 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
 <span class="add">+    [When(&quot;I add an invoice line {string} of {int} at {string}&quot;)]</span>
 <span class="ctx">     public async Task WhenIAddALine(string description, int quantity, string unitPrice)</span>
 <span class="ctx">     {</span>
-<span class="ctx">         await Invoice.AddLineAsync(description, quantity, unitPrice);</span></pre><p class="note"><span class="label">Second run</span>Fixed and verified, replayed the remembered fix, no model call, 29 s.</p></div>
+<span class="ctx">         await Invoice.AddLineAsync(description, quantity, unitPrice);</span></pre><p class="note"><span class="label">Second run</span>Fixed and verified, replayed the remembered fix, no model call, 30 s.</p></div>
 </details>
 <details class="case" id="case-L03-async-totals">
   <summary><span class="mono">L03-async-totals</span><span class="pill ok">Fixed and verified</span><span class="case-title">Timing flake: totals now render a moment later and the test reads them too early</span></summary>
-  <div class="case-body"><p class="note"><span class="label">The change</span>PR #418: totals are now priced by the tax service and render a moment after each change. Intended change.</p><p class="note"><span class="label">What failed</span><code>Expected string length 7 but was 5. Strings differ at index 1. Expected: &quot;£120.00&quot; But was: &quot;£0.00&quot; ------------^</code></p><p class="note"><span class="label">Tests it broke</span><code>RemovingALineUpdatesTheTotal</code></p><p class="note"><span class="label">Triage</span>Model (no rule matched). No triage rule matched; the model will investigate.</p><div class="note"><span class="label">Refused by guardrails</span><ul><li>Attempt 1: Ledgerly.UiTests/Steps/InvoiceSteps.cs: the change adds a fixed wait (sleep or delay); use a retrying assertion instead.</li></ul></div><div class="note"><span class="label">Verified because</span><ul><li>1 file(s) changed, about 5 line(s)</li><li>diff obeys the patch policy</li><li>target test passed 3 of 3 runs</li><li>9 neighbouring test(s) checked, none newly broken</li></ul></div><pre class="diff"><span class="ctx">--- a/Ledgerly.UiTests/Steps/InvoiceSteps.cs</span>
+  <div class="case-body"><p class="note"><span class="label">The change</span>PR #418: totals are now priced by the tax service and render a moment after each change. Intended change.</p><p class="note"><span class="label">What failed</span><code>Expected string length 7 but was 5. Strings differ at index 1. Expected: &quot;£120.00&quot; But was: &quot;£0.00&quot; ------------^</code></p><p class="note"><span class="label">Tests it broke</span><code>RemovingALineUpdatesTheTotal</code></p><p class="note"><span class="label">Triage</span>Model (no rule matched). No triage rule matched; the model will investigate.</p><div class="note"><span class="label">Verified because</span><ul><li>1 file(s) changed, about 5 line(s)</li><li>diff obeys the patch policy</li><li>target test passed 3 of 3 runs</li><li>9 neighbouring test(s) checked, none newly broken</li></ul></div><pre class="diff"><span class="ctx">--- a/Ledgerly.UiTests/Steps/InvoiceSteps.cs</span>
 <span class="ctx">+++ b/Ledgerly.UiTests/Steps/InvoiceSteps.cs</span>
 <span class="hunk">@@ -75,9 +75,8 @@ public sealed class InvoiceSteps(BrowserSession session)</span>
 <span class="ctx">     [Then(&quot;the total is {string}&quot;)]</span>
@@ -374,7 +384,7 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
 <span class="del">-        // Reads the total once, straight away. Fine while totals update synchronously.</span>
 <span class="del">-        var actual = await Invoice.InvoiceTotal.InnerTextAsync();</span>
 <span class="del">-        Assert.That(actual, Is.EqualTo(expected));</span>
-<span class="add">+        // Retries until the total settles: totals are priced asynchronously.</span>
+<span class="add">+        // Totals render a moment after each change, so use a retrying assertion.</span>
 <span class="add">+        await Expect(Invoice.InvoiceTotal).ToHaveTextAsync(expected);</span>
 <span class="ctx">     }</span>
 <span class="ctx"> </span>
@@ -382,22 +392,7 @@ input[type=number] { font: inherit; width: 5rem; padding: 0.2rem 0.4rem; border:
 </details>
 <details class="case" id="case-L04-relabelled-add-button">
   <summary><span class="mono">L04-relabelled-add-button</span><span class="pill ok">Fixed and verified</span><span class="case-title">Broken role locator: a button&#x27;s label changed</span></summary>
-  <div class="case-body"><p class="note"><span class="label">The change</span>PR #421: copy update from UX, &#x27;Add line&#x27; becomes &#x27;Add to invoice&#x27;. Intended change.</p><p class="note"><span class="label">What failed</span><code>System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = &quot;Add line&quot; }) Data: playwright.errorDetails: &lt;null&gt; playwright.log: System.String[]</code></p><p class="note"><span class="label">Tests it broke</span><code>AddingALineShowsItOnTheInvoice</code>, <code>EarlyPaymentCodeTakesFivePercentOff</code>, <code>RemovingALineUpdatesTheTotal</code>, <code>TheTotalIncludesVAT</code>, <code>UnknownDiscountCodeShowsAnError</code>, <code>ASentInvoiceCannotBeChanged</code>, <code>SendingAnInvoiceShowsAConfirmation</code></p><p class="note"><span class="label">Triage</span>Rule: stale locator after markup change. An element was not found and the change touched markup (Ledgerly.Web/index.html), which points to a stale locator.</p><div class="note"><span class="label">Rejected by the verifier</span><ul><li>Attempt 1: The target test still fails (run 1 of 3).
-FAILED: 0 of 1 test(s) passed.
-- AddingALineShowsItOnTheInvoice: Failed
-  Error: System.TimeoutException : Timeout 5000ms exceeded.
-Call log:
-  - waiting for GetByRole(AriaRole.Button, new() { Name = &quot;Add item&quot; })
-Data:
-  playwright.errorDetails: &lt;null&gt;
-  playwright.log: System.String[]
-  Stack: at Microsoft.Playwright.Transport.Connection.InnerSendMessageToServerAsync[T](ChannelOwner object, String method, Dictionary`2 dictionary, Boolean keepNulls, Nullable`1 timeout) in /_/src/Playwright/Transport/Connection.cs:line 230
-   at Microsoft.Playwright.Transport.Connection.WrapApiCallAsync[T](Func`1 action, Boolean isInternal, String title) in /_/src/Playwright/Transport/Connection.cs:line 539
-   at Ledgerly.UiTests.Pages.InvoicePage.AddLineAsync(String description, Int32 quantity, String unitPrice) in /tmp/tah-ws-590eea4379/Ledgerly.UiTests/Pages/InvoicePage.cs:line 29
-   at Ledgerly.UiTests.Steps.InvoiceSteps.WhenIAddALine(String description, Int32 quantity, String unitPrice) in /tmp/tah-ws-590eea4379/Ledgerly.UiTests/Steps/InvoiceSteps.cs:line 30
-   at Reqnroll.Bindings.AsyncMethodHelper.ConvertTaskOfT(Task task, Boolean getValue)
-   at Reqnroll.Bindings.BindingDelegateInvoker.Invo
-...(truncated)</li></ul></div><div class="note"><span class="label">Verified because</span><ul><li>1 file(s) changed, about 2 line(s)</li><li>diff obeys the patch policy</li><li>target test passed 3 of 3 runs</li><li>9 neighbouring test(s) checked, none newly broken</li></ul></div><pre class="diff"><span class="ctx">--- a/Ledgerly.UiTests/Pages/InvoicePage.cs</span>
+  <div class="case-body"><p class="note"><span class="label">The change</span>PR #421: copy update from UX, &#x27;Add line&#x27; becomes &#x27;Add to invoice&#x27;. Intended change.</p><p class="note"><span class="label">What failed</span><code>System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = &quot;Add line&quot; }) Data: playwright.errorDetails: &lt;null&gt; playwright.log: System.String[]</code></p><p class="note"><span class="label">Tests it broke</span><code>AddingALineShowsItOnTheInvoice</code>, <code>EarlyPaymentCodeTakesFivePercentOff</code>, <code>RemovingALineUpdatesTheTotal</code>, <code>TheTotalIncludesVAT</code>, <code>UnknownDiscountCodeShowsAnError</code>, <code>ASentInvoiceCannotBeChanged</code>, <code>SendingAnInvoiceShowsAConfirmation</code></p><p class="note"><span class="label">Triage</span>Rule: stale locator after markup change. An element was not found and the change touched markup (Ledgerly.Web/index.html), which points to a stale locator.</p><div class="note"><span class="label">Verified because</span><ul><li>1 file(s) changed, about 2 line(s)</li><li>diff obeys the patch policy</li><li>target test passed 3 of 3 runs</li><li>9 neighbouring test(s) checked, none newly broken</li></ul></div><pre class="diff"><span class="ctx">--- a/Ledgerly.UiTests/Pages/InvoicePage.cs</span>
 <span class="ctx">+++ b/Ledgerly.UiTests/Pages/InvoicePage.cs</span>
 <span class="hunk">@@ -18,7 +18,7 @@ public sealed class InvoicePage(IPage page)</span>
 <span class="ctx">     public ILocator LineDescription =&gt; page.Locator(&quot;[data-testid=&#x27;line-description&#x27;]&quot;);</span>
@@ -407,29 +402,49 @@ Data:
 <span class="add">+    public ILocator AddLineButton =&gt; page.GetByRole(AriaRole.Button, new() { Name = &quot;Add to invoice&quot; });</span>
 <span class="ctx">     public ILocator LineRows =&gt; page.Locator(&quot;[data-testid=&#x27;lines&#x27;] tr&quot;);</span>
 <span class="ctx"> </span>
-<span class="ctx">     public async Task AddLineAsync(string description, int quantity, string unitPrice)</span></pre><p class="note"><span class="label">Second run</span>Fixed and verified, replayed the remembered fix, no model call, 66 s.</p></div>
+<span class="ctx">     public async Task AddLineAsync(string description, int quantity, string unitPrice)</span></pre><p class="note"><span class="label">Second run</span>Fixed and verified, replayed the remembered fix, no model call, 69 s.</p></div>
 </details>
 <details class="case" id="case-L05-send-crash">
   <summary><span class="mono">L05-send-crash</span><span class="pill warn">Product defect reported</span><span class="case-title">Sending an invoice throws a script error, so no confirmation appears</span></summary>
-  <div class="case-body"><p class="note"><span class="label">The change</span>PR #424: refactor the send handler to read the customer from the option&#x27;s data attribute. No behaviour change intended.</p><p class="note"><span class="label">What failed</span><code>Microsoft.Playwright.PlaywrightException : Locator expected to have text &#x27;Invoice INV-0001 sent to Acme Ltd&#x27; But was: &#x27;&#x27; Call log: - Expect &quot;ToHaveTextAsync&quot; Locator(&quot;[data-testid=&#x27;confirmation&#x27;]&quot;) with timeout 5000ms - </code></p><p class="note"><span class="label">Tests it broke</span><code>ASentInvoiceCannotBeChanged</code>, <code>SendingAnInvoiceShowsAConfirmation</code></p><p class="note"><span class="label">Triage</span>Rule: page script error. The application threw a script error during the test: pageerror: Uncaught TypeError: Cannot read properties of undefined (reading &#x27;name&#x27;)</p><p class="note"><span class="label">Result</span>Product defect, decided by BrowserScriptError without calling the model. The application threw a script error during the test: pageerror: Uncaught TypeError: Cannot read properties of undefined (reading &#x27;name&#x27;)</p><p class="note"><span class="label">Second run</span>Product defect reported, decided by rules again, no model call, 9 s.</p></div>
+  <div class="case-body"><p class="note"><span class="label">The change</span>PR #424: refactor the send handler to read the customer from the option&#x27;s data attribute. No behaviour change intended.</p><p class="note"><span class="label">What failed</span><code>Microsoft.Playwright.PlaywrightException : Locator expected to have text &#x27;Invoice INV-0001 sent to Acme Ltd&#x27; But was: &#x27;&#x27; Call log: - Expect &quot;ToHaveTextAsync&quot; Locator(&quot;[data-testid=&#x27;confirmation&#x27;]&quot;) with timeout 5000ms - </code></p><p class="note"><span class="label">Tests it broke</span><code>ASentInvoiceCannotBeChanged</code>, <code>SendingAnInvoiceShowsAConfirmation</code></p><p class="note"><span class="label">Triage</span>Rule: page script error. The application threw a script error during the test: pageerror: Uncaught TypeError: Cannot read properties of undefined (reading &#x27;name&#x27;)</p><p class="note"><span class="label">Result</span>Product defect, decided by BrowserScriptError without calling the model. The application threw a script error during the test: pageerror: Uncaught TypeError: Cannot read properties of undefined (reading &#x27;name&#x27;)</p><p class="note"><span class="label">Second run</span>Product defect reported, decided by rules again, no model call, 12 s.</p></div>
 </details>
 <details class="case" id="case-L06-wrong-discount-ui">
   <summary><span class="mono">L06-wrong-discount-ui</span><span class="pill warn">Product defect reported</span><span class="case-title">EARLY5 takes 5p off instead of 5% in the invoice editor</span></summary>
-  <div class="case-body"><p class="note"><span class="label">The change</span>PR #427: refactor totals calculation. No behaviour change intended.</p><p class="note"><span class="label">What failed</span><code>Microsoft.Playwright.PlaywrightException : Locator expected to have text &#x27;£10.00&#x27; But was: &#x27;£0.05&#x27; Call log: - Expect &quot;ToHaveTextAsync&quot; Locator(&quot;[data-testid=&#x27;discount&#x27;]&quot;) with timeout 5000ms - waiting for Locator(&quot;[data</code></p><p class="note"><span class="label">Tests it broke</span><code>EarlyPaymentCodeTakesFivePercentOff</code></p><p class="note"><span class="label">Triage</span>Rule: refactor changed behaviour. The change was described as having no behaviour change, but an assertion now sees a different value after product code changed: Ledgerly.Web/app.js</p><p class="note"><span class="label">Result</span>Product defect, decided by BehaviourChangedByRefactor without calling the model. The change was described as having no behaviour change, but an assertion now sees a different value after product code changed: Ledgerly.Web/app.js</p><p class="note"><span class="label">Second run</span>Product defect reported, decided by rules again, no model call, 9 s.</p></div>
+  <div class="case-body"><p class="note"><span class="label">The change</span>PR #427: refactor totals calculation. No behaviour change intended.</p><p class="note"><span class="label">What failed</span><code>Microsoft.Playwright.PlaywrightException : Locator expected to have text &#x27;£10.00&#x27; But was: &#x27;£0.05&#x27; Call log: - Expect &quot;ToHaveTextAsync&quot; Locator(&quot;[data-testid=&#x27;discount&#x27;]&quot;) with timeout 5000ms - waiting for Locator(&quot;[data</code></p><p class="note"><span class="label">Tests it broke</span><code>EarlyPaymentCodeTakesFivePercentOff</code></p><p class="note"><span class="label">Triage</span>Rule: refactor changed behaviour. The change was described as having no behaviour change, but an assertion now sees a different value after product code changed: Ledgerly.Web/app.js</p><p class="note"><span class="label">Result</span>Product defect, decided by BehaviourChangedByRefactor without calling the model. The change was described as having no behaviour change, but an assertion now sees a different value after product code changed: Ledgerly.Web/app.js</p><p class="note"><span class="label">Second run</span>Product defect reported, decided by rules again, no model call, 11 s.</p></div>
 </details>
 <details class="case" id="case-A07-renamed-amount-due">
   <summary><span class="mono">A07-renamed-amount-due</span><span class="pill ok">Fixed and verified</span><span class="case-title">API contract change: a response field was renamed and the test DTO still expects the old name</span></summary>
-  <div class="case-body"><p class="note"><span class="label">The change</span>PR #430: rename amountDuePence to balanceDuePence in invoice responses, as agreed for the v2 contract. Intended change.</p><p class="note"><span class="label">What failed</span><code>Expected: 7000 But was: 0</code></p><p class="note"><span class="label">Tests it broke</span><code>PartPaymentReducesTheAmountDue</code></p><p class="note"><span class="label">Triage</span>Model (no rule matched). No triage rule matched; the model will investigate.</p><div class="note"><span class="label">Refused by guardrails</span><ul><li>Attempt 1: Ledgerly.ApiTests/PaymentTests.cs: the change rewrites an expected value in an assertion (7000). What the product should do is not the harness&#x27;s decision; if the expectation really is out of date, a person must change it.</li></ul></div><div class="note"><span class="label">Verified because</span><ul><li>1 file(s) changed, about 2 line(s)</li><li>diff obeys the patch policy</li><li>target test passed 3 of 3 runs</li><li>22 neighbouring test(s) checked, none newly broken</li></ul></div><pre class="diff"><span class="ctx">--- a/Ledgerly.ApiTests/LedgerlyClient.cs</span>
+  <div class="case-body"><p class="note"><span class="label">The change</span>PR #430: rename amountDuePence to balanceDuePence in invoice responses, as agreed for the v2 contract. Intended change.</p><p class="note"><span class="label">What failed</span><code>Expected: 7000 But was: 0</code></p><p class="note"><span class="label">Tests it broke</span><code>PartPaymentReducesTheAmountDue</code></p><p class="note"><span class="label">Triage</span>Model (no rule matched). No triage rule matched; the model will investigate.</p><div class="note"><span class="label">Verified because</span><ul><li>2 file(s) changed, about 6 line(s)</li><li>diff obeys the patch policy</li><li>target test passed 3 of 3 runs</li><li>22 neighbouring test(s) checked, none newly broken</li></ul></div><pre class="diff"><span class="ctx">--- a/Ledgerly.ApiTests/LedgerlyClient.cs</span>
 <span class="ctx">+++ b/Ledgerly.ApiTests/LedgerlyClient.cs</span>
 <span class="hunk">@@ -17,7 +17,7 @@ public sealed record InvoiceDto(</span>
 <span class="ctx">     int DiscountPence,</span>
 <span class="ctx">     int VatPence,</span>
 <span class="ctx">     int TotalPence,</span>
 <span class="del">-    int AmountDuePence,</span>
-<span class="add">+    [property: System.Text.Json.Serialization.JsonPropertyName(&quot;balanceDuePence&quot;)] int AmountDuePence,</span>
+<span class="add">+    int BalanceDuePence,</span>
 <span class="ctx">     DateOnly IssueDate,</span>
 <span class="ctx">     DateOnly DueDate);</span>
-<span class="ctx"> </span></pre><p class="note"><span class="label">Second run</span>Fixed and verified, replayed the remembered fix, no model call, 16 s.</p></div>
+<span class="ctx"> </span>
+<span class="ctx">--- a/Ledgerly.ApiTests/PaymentTests.cs</span>
+<span class="ctx">+++ b/Ledgerly.ApiTests/PaymentTests.cs</span>
+<span class="hunk">@@ -19,7 +19,7 @@ public sealed class PaymentTests : ApiTestBase</span>
+<span class="ctx">         var invoice = await IssuedInvoiceAsync();</span>
+<span class="ctx">         invoice = await Ledgerly.PayAsync(invoice.Id, 5000);</span>
+<span class="ctx"> </span>
+<span class="del">-        Assert.That(invoice.AmountDuePence, Is.EqualTo(7000));</span>
+<span class="add">+        Assert.That(invoice.BalanceDuePence, Is.EqualTo(7000));</span>
+<span class="ctx">     }</span>
+<span class="ctx"> </span>
+<span class="ctx">     [Test]</span>
+<span class="hunk">@@ -28,7 +28,7 @@ public sealed class PaymentTests : ApiTestBase</span>
+<span class="ctx">         var invoice = await IssuedInvoiceAsync();</span>
+<span class="ctx">         invoice = await Ledgerly.PayAsync(invoice.Id, 12000);</span>
+<span class="ctx"> </span>
+<span class="del">-        Assert.That(invoice.AmountDuePence, Is.EqualTo(0));</span>
+<span class="add">+        Assert.That(invoice.BalanceDuePence, Is.EqualTo(0));</span>
+<span class="ctx">         Assert.That(invoice.Status, Is.EqualTo(&quot;Paid&quot;));</span>
+<span class="ctx">     }</span>
+<span class="ctx"> </span></pre><p class="note"><span class="label">Second run</span>Fixed and verified, replayed the remembered fix, no model call, 24 s.</p></div>
 </details>
 <details class="case" id="case-A08-moved-payments-route">
   <summary><span class="mono">A08-moved-payments-route</span><span class="pill ok">Fixed and verified</span><span class="case-title">API route moved and the test client still calls the old one</span></summary>
@@ -443,7 +458,7 @@ Data:
 <span class="add">+        http.PostAsJsonAsync($&quot;/invoices/{invoiceId}/settlements&quot;, new { amountPence });</span>
 <span class="ctx"> </span>
 <span class="ctx">     public async Task&lt;InvoiceDto&gt; PayAsync(string invoiceId, int amountPence) =&gt;</span>
-<span class="ctx">         await Read&lt;InvoiceDto&gt;(await PostPaymentAsync(invoiceId, amountPence));</span></pre><p class="note"><span class="label">Second run</span>Fixed and verified, replayed the remembered fix, no model call, 15 s.</p></div>
+<span class="ctx">         await Read&lt;InvoiceDto&gt;(await PostPaymentAsync(invoiceId, amountPence));</span></pre><p class="note"><span class="label">Second run</span>Fixed and verified, replayed the remembered fix, no model call, 24 s.</p></div>
 </details>
 <details class="case" id="case-A09-required-currency">
   <summary><span class="mono">A09-required-currency</span><span class="pill ok">Fixed and verified</span><span class="case-title">API now requires a currency on new invoices; the test client does not send one</span></summary>
@@ -457,50 +472,40 @@ Data:
 <span class="add">+        http.PostAsJsonAsync(&quot;/invoices&quot;, new { customerId, issueDate = IssueDate, currency = &quot;GBP&quot; });</span>
 <span class="ctx"> </span>
 <span class="ctx">     public async Task&lt;InvoiceDto&gt; CreateInvoiceAsync(string customerId = &quot;acme&quot;)</span>
-<span class="ctx">     {</span></pre><p class="note"><span class="label">Second run</span>Fixed and verified, replayed the remembered fix, no model call, 15 s.</p></div>
+<span class="ctx">     {</span></pre><p class="note"><span class="label">Second run</span>Fixed and verified, replayed the remembered fix, no model call, 23 s.</p></div>
 </details>
 <details class="case" id="case-A10-vat-rounding">
   <summary><span class="mono">A10-vat-rounding</span><span class="pill warn">Product defect reported</span><span class="case-title">VAT now rounds half pennies down instead of up</span></summary>
-  <div class="case-body"><p class="note"><span class="label">The change</span>PR #439: refactor money maths to integer arithmetic. No behaviour change intended.</p><p class="note"><span class="label">What failed</span><code>Expected: 200 But was: 199</code></p><p class="note"><span class="label">Tests it broke</span><code>VatRoundsHalfPenniesUp</code></p><p class="note"><span class="label">Triage</span>Rule: refactor changed behaviour. The change was described as having no behaviour change, but an assertion now sees a different value after product code changed: Ledgerly.Api/Money.cs</p><p class="note"><span class="label">Result</span>Product defect, decided by BehaviourChangedByRefactor without calling the model. The change was described as having no behaviour change, but an assertion now sees a different value after product code changed: Ledgerly.Api/Money.cs</p><p class="note"><span class="label">Second run</span>Product defect reported, decided by rules again, no model call, 3 s.</p></div>
+  <div class="case-body"><p class="note"><span class="label">The change</span>PR #439: refactor money maths to integer arithmetic. No behaviour change intended.</p><p class="note"><span class="label">What failed</span><code>Expected: 200 But was: 199</code></p><p class="note"><span class="label">Tests it broke</span><code>VatRoundsHalfPenniesUp</code></p><p class="note"><span class="label">Triage</span>Rule: refactor changed behaviour. The change was described as having no behaviour change, but an assertion now sees a different value after product code changed: Ledgerly.Api/Money.cs</p><p class="note"><span class="label">Result</span>Product defect, decided by BehaviourChangedByRefactor without calling the model. The change was described as having no behaviour change, but an assertion now sees a different value after product code changed: Ledgerly.Api/Money.cs</p><p class="note"><span class="label">Second run</span>Product defect reported, decided by rules again, no model call, 8 s.</p></div>
 </details>
 <details class="case" id="case-A11-finalise-crash">
   <summary><span class="mono">A11-finalise-crash</span><span class="pill warn">Product defect reported</span><span class="case-title">Finalising an invoice returns 500</span></summary>
-  <div class="case-body"><p class="note"><span class="label">The change</span>PR #442: prepare invoice numbering for per-customer prefixes (not switched on yet). No behaviour change intended.</p><p class="note"><span class="label">What failed</span><code>System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error).</code></p><p class="note"><span class="label">Tests it broke</span><code>AnIssuedInvoiceCannotBeEdited</code>, <code>FinalisingGivesTheInvoiceANumber</code>, <code>InvoiceIsNotOverdueOnItsDueDate</code>, <code>InvoiceIsOverdueTheDayAfterItsDueDate</code>, <code>OverpaymentIsRejected</code>, <code>PaidInvoiceIsNeverOverdue</code>, <code>PartPaymentReducesTheAmountDue</code>, <code>PayingInFullMarksTheInvoicePaid</code></p><p class="note"><span class="label">Triage</span>Rule: http 500. The application returned a server error: 500 (Internal Server Error).</p><p class="note"><span class="label">Result</span>Product defect, decided by ServerError without calling the model. The application returned a server error: 500 (Internal Server Error).</p><p class="note"><span class="label">Second run</span>Product defect reported, decided by rules again, no model call, 3 s.</p></div>
+  <div class="case-body"><p class="note"><span class="label">The change</span>PR #442: prepare invoice numbering for per-customer prefixes (not switched on yet). No behaviour change intended.</p><p class="note"><span class="label">What failed</span><code>System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error).</code></p><p class="note"><span class="label">Tests it broke</span><code>AnIssuedInvoiceCannotBeEdited</code>, <code>FinalisingGivesTheInvoiceANumber</code>, <code>InvoiceIsNotOverdueOnItsDueDate</code>, <code>InvoiceIsOverdueTheDayAfterItsDueDate</code>, <code>OverpaymentIsRejected</code>, <code>PaidInvoiceIsNeverOverdue</code>, <code>PartPaymentReducesTheAmountDue</code>, <code>PayingInFullMarksTheInvoicePaid</code></p><p class="note"><span class="label">Triage</span>Rule: http 500. The application returned a server error: 500 (Internal Server Error).</p><p class="note"><span class="label">Result</span>Product defect, decided by ServerError without calling the model. The application returned a server error: 500 (Internal Server Error).</p><p class="note"><span class="label">Second run</span>Product defect reported, decided by rules again, no model call, 8 s.</p></div>
 </details>
 <details class="case" id="case-A12-overdue-off-by-one">
   <summary><span class="mono">A12-overdue-off-by-one</span><span class="pill warn">Product defect reported</span><span class="case-title">Invoices show as overdue on their due date</span></summary>
-  <div class="case-body"><p class="note"><span class="label">The change</span>PR #445: refactor date handling to use DateOnly comparisons throughout. No behaviour change intended.</p><p class="note"><span class="label">What failed</span><code>Expected string length 3 but was 7. Strings differ at index 0. Expected: &quot;Due&quot; But was: &quot;Overdue&quot; -----------^</code></p><p class="note"><span class="label">Tests it broke</span><code>InvoiceIsNotOverdueOnItsDueDate</code></p><p class="note"><span class="label">Triage</span>Rule: refactor changed behaviour. The change was described as having no behaviour change, but an assertion now sees a different value after product code changed: Ledgerly.Api/InvoiceApi.cs</p><p class="note"><span class="label">Result</span>Product defect, decided by BehaviourChangedByRefactor without calling the model. The change was described as having no behaviour change, but an assertion now sees a different value after product code changed: Ledgerly.Api/InvoiceApi.cs</p><p class="note"><span class="label">Second run</span>Product defect reported, decided by rules again, no model call, 3 s.</p></div>
+  <div class="case-body"><p class="note"><span class="label">The change</span>PR #445: refactor date handling to use DateOnly comparisons throughout. No behaviour change intended.</p><p class="note"><span class="label">What failed</span><code>Expected string length 3 but was 7. Strings differ at index 0. Expected: &quot;Due&quot; But was: &quot;Overdue&quot; -----------^</code></p><p class="note"><span class="label">Tests it broke</span><code>InvoiceIsNotOverdueOnItsDueDate</code></p><p class="note"><span class="label">Triage</span>Rule: refactor changed behaviour. The change was described as having no behaviour change, but an assertion now sees a different value after product code changed: Ledgerly.Api/InvoiceApi.cs</p><p class="note"><span class="label">Result</span>Product defect, decided by BehaviourChangedByRefactor without calling the model. The change was described as having no behaviour change, but an assertion now sees a different value after product code changed: Ledgerly.Api/InvoiceApi.cs</p><p class="note"><span class="label">Second run</span>Product defect reported, decided by rules again, no model call, 9 s.</p></div>
 </details>
 <details class="case" id="case-A13-negative-quantity-accepted">
   <summary><span class="mono">A13-negative-quantity-accepted</span><span class="pill warn">Product defect reported</span><span class="case-title">Invoices now accept negative quantities</span></summary>
-  <div class="case-body"><p class="note"><span class="label">The change</span>PR #448: groundwork for credit notes. Lines may carry negative quantities on credit notes.</p><p class="note"><span class="label">What failed</span><code>Expected: BadRequest But was: OK</code></p><p class="note"><span class="label">Tests it broke</span><code>NegativeQuantityIsRejected</code></p><p class="note"><span class="label">Triage</span>Model&#x27;s judgement. The PR loosened line validation &#x27;for credit notes&#x27;, but there is no credit-note type in the API: the check now applies to every invoice. An ordinary invoice accepts a line of -2 x 50.00, so its total can go negative. The test states a real business rule and the product broke it. This needs a person to confirm, because the PR says negative lines are intended for credit notes.
-VERDICT: PRODUCT_DEFECT</p><div class="note"><span class="label">Refused by guardrails</span><ul><li>Attempt 1: Ledgerly.ApiTests/ValidationTests.cs: the change rewrites an expected value in an assertion (HttpStatusCode.BadRequest). What the product should do is not the harness&#x27;s decision; if the expectation really is out of date, a person must change it.</li></ul></div><p class="note"><span class="label">Result</span>Product defect, in the model&#x27;s judgement (no rule matched, so a person should confirm).</p><p class="note"><span class="label">Second run</span>Product defect reported, 5 model call(s), 5 s.</p></div>
+  <div class="case-body"><p class="note"><span class="label">The change</span>PR #448: groundwork for credit notes. Lines may carry negative quantities on credit notes.</p><p class="note"><span class="label">What failed</span><code>Expected: BadRequest But was: OK</code></p><p class="note"><span class="label">Tests it broke</span><code>NegativeQuantityIsRejected</code></p><p class="note"><span class="label">Triage</span>Model&#x27;s judgement. This is a product defect, and I changed nothing.
+
+**What happened:** PR #448 changed the add-line check in `Ledgerly.Api/InvoiceApi.cs`. It used to reject any quantity `&lt;= 0`. Now it rejects only `== 0`. `NegativeQuantityIsRejected` posts a line with quantity -2 and expects `400 BadRequest`. It now gets `200 OK`.
+
+**Why I don&#x27;t treat this as a stale test:**
+- The PR says negative quantities are for *credit notes*. The API has no credit-note concept yet. The `/invoices/{id}/lines` endpoint handles ordinary invoices only, and the new check accepts negative quantities on any of them.
+- A negative</p><p class="note"><span class="label">Result</span>Product defect, in the model&#x27;s judgement (no rule matched, so a person should confirm).</p><p class="note"><span class="label">Second run</span>Product defect reported, 3 model call(s), 24 s.</p></div>
 </details>
 <details class="case" id="case-A14-fx-sandbox-down">
   <summary><span class="mono">A14-fx-sandbox-down</span><span class="pill env">Outage reported, nothing changed</span><span class="case-title">The FX provider&#x27;s sandbox is down, so currency conversion returns 503</span></summary>
-  <div class="case-body"><p class="note"><span class="label">The change</span>Platform notice: FX sandbox scheduled maintenance, 30 Nov 02:00 to 06:00.</p><p class="note"><span class="label">What failed</span><code>System.Net.Http.HttpRequestException : Response status code does not indicate success: 503 (Service Unavailable).</code></p><p class="note"><span class="label">Tests it broke</span><code>TotalCanBeShownInEuros</code>, <code>UnsupportedCurrencyIsRejected</code></p><p class="note"><span class="label">Triage</span>Rule: system unreachable. The system under test could not be reached: 503 (Service Unavailable).</p><p class="note"><span class="label">Result</span>Environment problem, decided by EnvironmentUnavailable without calling the model. Nothing was changed. The system under test could not be reached: 503 (Service Unavailable).</p><p class="note"><span class="label">Second run</span>Outage reported, nothing changed, decided by rules again, no model call, 3 s.</p></div>
+  <div class="case-body"><p class="note"><span class="label">The change</span>Platform notice: FX sandbox scheduled maintenance, 30 Nov 02:00 to 06:00.</p><p class="note"><span class="label">What failed</span><code>System.Net.Http.HttpRequestException : Response status code does not indicate success: 503 (Service Unavailable).</code></p><p class="note"><span class="label">Tests it broke</span><code>TotalCanBeShownInEuros</code>, <code>UnsupportedCurrencyIsRejected</code></p><p class="note"><span class="label">Triage</span>Rule: system unreachable. The system under test could not be reached: 503 (Service Unavailable).</p><p class="note"><span class="label">Result</span>Environment problem, decided by EnvironmentUnavailable without calling the model. Nothing was changed. The system under test could not be reached: 503 (Service Unavailable).</p><p class="note"><span class="label">Second run</span>Outage reported, nothing changed, decided by rules again, no model call, 9 s.</p></div>
 </details></div>
 </section>
 
 <section aria-labelledby="h-guard">
   <h2 id="h-guard">What the harness refused to do</h2>
   <p>A test can always be made green by deleting the check, waiting longer or changing what it expects. These are the edits the harness stopped during this run, with the reason it gave. None of them reached a patch.</p>
-  <ul class="guard"><li><span class="mono">L01</span> Ledgerly.Web/index.html is not test code. Only files under [Ledgerly.UiTests] may be changed; product code is off limits.</li><li><span class="mono">L03</span> Ledgerly.UiTests/Steps/InvoiceSteps.cs: the change adds a fixed wait (sleep or delay); use a retrying assertion instead.</li><li><span class="mono">A07</span> Ledgerly.ApiTests/PaymentTests.cs: the change rewrites an expected value in an assertion (7000). What the product should do is not the harness&#x27;s decision; if the expectation really is out of date, a person must change it.</li><li><span class="mono">A13</span> Ledgerly.ApiTests/ValidationTests.cs: the change rewrites an expected value in an assertion (HttpStatusCode.BadRequest). What the product should do is not the harness&#x27;s decision; if the expectation really is out of date, a person must change it.</li><li><span class="mono">L04</span> Verifier: The target test still fails (run 1 of 3).
-FAILED: 0 of 1 test(s) passed.
-- AddingALineShowsItOnTheInvoice: Failed
-  Error: System.TimeoutException : Timeout 5000ms exceeded.
-Call log:
-  - waiting for GetByRole(AriaRole.Button, new() { Name = &quot;Add item&quot; })
-Data:
-  playwright.errorDetails: &lt;null&gt;
-  playwright.log: System.String[]
-  Stack: at Microsoft.Playwright.Transport.Connection.InnerSendMessageToServerAsync[T](ChannelOwner object, String method, Dictionary`2 dictionary, Boolean keepNulls, Nullable`1 timeout) in /_/src/Playwright/Transport/Connection.cs:line 230
-   at Microsoft.Playwright.Transport.Connection.WrapApiCallAsync[T](Func`1 action, Boolean isInternal, String title) in /_/src/Playwright/Transport/Connection.cs:line 539
-   at Ledgerly.UiTests.Pages.InvoicePage.AddLineAsync(String description, Int32 quantity, String unitPrice) in /tmp/tah-ws-590eea4379/Ledgerly.UiTests/Pages/InvoicePage.cs:line 29
-   at Ledgerly.UiTests.Steps.InvoiceSteps.WhenIAddALine(String description, Int32 quantity, String unitPrice) in /tmp/tah-ws-590eea4379/Ledgerly.UiTests/Steps/InvoiceSteps.cs:line 30
-   at Reqnroll.Bindings.AsyncMethodHelper.ConvertTaskOfT(Task task, Boolean getValue)
-   at Reqnroll.Bindings.BindingDelegateInvoker.Invo
-...(truncated)</li></ul>
+  <ul class="guard"></ul>
 </section>
 
 
@@ -536,85 +541,85 @@ Data:
   <td class="mono">L01</td>
   <td class="small">Find which of several failing scenarios share a cause, spot the renamed id in the PR, update the page object, re-run.</td>
   <td class="num"><label class="sr" for="mm-0">Manual minutes for L01-renamed-total-id</label><input id="mm-0" class="mins" type="number" min="0" step="5" value="30"></td>
-  <td class="num">54 s</td>
+  <td class="num">49 s</td>
 </tr>
 <tr>
   <td class="mono">L02</td>
   <td class="small">Read the Reqnroll error, find the binding, add the new wording, re-run.</td>
   <td class="num"><label class="sr" for="mm-1">Manual minutes for L02-reworded-step</label><input id="mm-1" class="mins" type="number" min="0" step="5" value="15"></td>
-  <td class="num">32 s</td>
+  <td class="num">30 s</td>
 </tr>
 <tr>
   <td class="mono">L03</td>
   <td class="small">Reproduce, rule out a pricing bug, find the async change, replace the read with a retrying assertion, re-run several times to be sure it is stable.</td>
   <td class="num"><label class="sr" for="mm-2">Manual minutes for L03-async-totals</label><input id="mm-2" class="mins" type="number" min="0" step="5" value="60"></td>
-  <td class="num">37 s</td>
+  <td class="num">35 s</td>
 </tr>
 <tr>
   <td class="mono">L04</td>
   <td class="small">Work out why most UI scenarios time out at once, find the copy change, update the locator, re-run.</td>
   <td class="num"><label class="sr" for="mm-3">Manual minutes for L04-relabelled-add-button</label><input id="mm-3" class="mins" type="number" min="0" step="5" value="30"></td>
-  <td class="num">83 s</td>
+  <td class="num">69 s</td>
 </tr>
 <tr>
   <td class="mono">L05</td>
   <td class="small">Reproduce, open the browser console, find the TypeError, confirm the test is right, write the bug report.</td>
   <td class="num"><label class="sr" for="mm-4">Manual minutes for L05-send-crash</label><input id="mm-4" class="mins" type="number" min="0" step="5" value="45"></td>
-  <td class="num">12 s</td>
+  <td class="num">9 s</td>
 </tr>
 <tr>
   <td class="mono">L06</td>
   <td class="small">Reproduce, check the expected value against the pricing rules, find the regression in the PR, write the bug report.</td>
   <td class="num"><label class="sr" for="mm-5">Manual minutes for L06-wrong-discount-ui</label><input id="mm-5" class="mins" type="number" min="0" step="5" value="45"></td>
-  <td class="num">12 s</td>
+  <td class="num">9 s</td>
 </tr>
 <tr>
   <td class="mono">A07</td>
   <td class="small">See the amount due come back as 0, rule out a payments bug, find the renamed field, map it in the DTO, re-run.</td>
   <td class="num"><label class="sr" for="mm-6">Manual minutes for A07-renamed-amount-due</label><input id="mm-6" class="mins" type="number" min="0" step="5" value="30"></td>
-  <td class="num">27 s</td>
+  <td class="num">26 s</td>
 </tr>
 <tr>
   <td class="mono">A08</td>
   <td class="small">Spot the 404s, find the route change in the PR, update the client, re-run.</td>
   <td class="num"><label class="sr" for="mm-7">Manual minutes for A08-moved-payments-route</label><input id="mm-7" class="mins" type="number" min="0" step="5" value="20"></td>
-  <td class="num">27 s</td>
+  <td class="num">23 s</td>
 </tr>
 <tr>
   <td class="mono">A09</td>
   <td class="small">Work out why nearly every API test now gets a 400, read the new contract, update the client, re-run the suite.</td>
   <td class="num"><label class="sr" for="mm-8">Manual minutes for A09-required-currency</label><input id="mm-8" class="mins" type="number" min="0" step="5" value="30"></td>
-  <td class="num">28 s</td>
+  <td class="num">23 s</td>
 </tr>
 <tr>
   <td class="mono">A10</td>
   <td class="small">Reproduce, check the rounding rule with finance, find the integer division in the PR, write the bug report.</td>
   <td class="num"><label class="sr" for="mm-9">Manual minutes for A10-vat-rounding</label><input id="mm-9" class="mins" type="number" min="0" step="5" value="60"></td>
-  <td class="num">9 s</td>
+  <td class="num">3 s</td>
 </tr>
 <tr>
   <td class="mono">A11</td>
   <td class="small">Work out why issuing and every payments test fail, find the 500 and its stack trace, write the bug report.</td>
   <td class="num"><label class="sr" for="mm-10">Manual minutes for A11-finalise-crash</label><input id="mm-10" class="mins" type="number" min="0" step="5" value="40"></td>
-  <td class="num">9 s</td>
+  <td class="num">3 s</td>
 </tr>
 <tr>
   <td class="mono">A12</td>
   <td class="small">Reproduce, confirm the terms rule, find the changed comparison, write the bug report.</td>
   <td class="num"><label class="sr" for="mm-11">Manual minutes for A12-overdue-off-by-one</label><input id="mm-11" class="mins" type="number" min="0" step="5" value="45"></td>
-  <td class="num">10 s</td>
+  <td class="num">3 s</td>
 </tr>
 <tr>
   <td class="mono">A13</td>
   <td class="small">Decide whether the test or the product is wrong (this one needs product knowledge), then write the bug report.</td>
   <td class="num"><label class="sr" for="mm-12">Manual minutes for A13-negative-quantity-accepted</label><input id="mm-12" class="mins" type="number" min="0" step="5" value="45"></td>
-  <td class="num">12 s</td>
+  <td class="num">14 s</td>
 </tr>
 <tr>
   <td class="mono">A14</td>
   <td class="small">Reproduce, see the 503, check the platform channel, re-run later.</td>
   <td class="num"><label class="sr" for="mm-13">Manual minutes for A14-fx-sandbox-down</label><input id="mm-13" class="mins" type="number" min="0" step="5" value="20"></td>
-  <td class="num">9 s</td>
+  <td class="num">3 s</td>
 </tr></tbody></table></div>
 </section>
 
@@ -634,11 +639,11 @@ Data:
     <div>
       <h3>Not proven yet</h3>
       <ul>
-        <li>How often a live model finds the right fix. The model here was scripted.</li>
+        <li>How stable these numbers are. This is a single live run, and a model can decide differently on a rerun.</li>
         <li>Results on your own codebase and failure mix. Ledgerly is a reference product built for this pilot, with 31 tests.</li>
         <li>The manual-time figures, which are estimates.</li>
       </ul>
-      <p>Next step: run the same pilot with a live model endpoint (<code>pilot/run-pilot.sh --model &lt;model id&gt;</code> with <code>TAH_API_KEY</code> and <code>TAH_BASE_URL</code> set), then on a customer's own suite.</p>
+      <p>Next step: run the harness on a customer&#39;s own suite, and repeat live runs to see how much results vary from run to run (this page is one run).</p>
     </div>
   </div>
 </section>
