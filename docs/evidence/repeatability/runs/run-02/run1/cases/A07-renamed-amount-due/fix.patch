@@ -1,0 +1,35 @@
+diff --git a/Ledgerly.ApiTests/LedgerlyClient.cs b/Ledgerly.ApiTests/LedgerlyClient.cs
+index 7b85f4b..5f175cb 100644
+--- a/Ledgerly.ApiTests/LedgerlyClient.cs
++++ b/Ledgerly.ApiTests/LedgerlyClient.cs
+@@ -17,7 +17,7 @@ public sealed record InvoiceDto(
+     int DiscountPence,
+     int VatPence,
+     int TotalPence,
+-    int AmountDuePence,
++    int BalanceDuePence,
+     DateOnly IssueDate,
+     DateOnly DueDate);
+ 
+diff --git a/Ledgerly.ApiTests/PaymentTests.cs b/Ledgerly.ApiTests/PaymentTests.cs
+index f024708..57865cb 100644
+--- a/Ledgerly.ApiTests/PaymentTests.cs
++++ b/Ledgerly.ApiTests/PaymentTests.cs
+@@ -19,7 +19,7 @@ public sealed class PaymentTests : ApiTestBase
+         var invoice = await IssuedInvoiceAsync();
+         invoice = await Ledgerly.PayAsync(invoice.Id, 5000);
+ 
+-        Assert.That(invoice.AmountDuePence, Is.EqualTo(7000));
++        Assert.That(invoice.BalanceDuePence, Is.EqualTo(7000));
+     }
+ 
+     [Test]
+@@ -28,7 +28,7 @@ public sealed class PaymentTests : ApiTestBase
+         var invoice = await IssuedInvoiceAsync();
+         invoice = await Ledgerly.PayAsync(invoice.Id, 12000);
+ 
+-        Assert.That(invoice.AmountDuePence, Is.EqualTo(0));
++        Assert.That(invoice.BalanceDuePence, Is.EqualTo(0));
+         Assert.That(invoice.Status, Is.EqualTo("Paid"));
+     }
+ 

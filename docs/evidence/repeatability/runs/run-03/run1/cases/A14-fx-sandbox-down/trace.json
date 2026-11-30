@@ -1,0 +1,41 @@
+{
+  "Outcome": "EnvironmentIssue",
+  "Summary": "Environment problem, decided by EnvironmentUnavailable without calling the model. Nothing was changed. The system under test could not be reached: 503 (Service Unavailable).",
+  "Filter": "FullyQualifiedName~CurrencyTests.TotalCanBeShownInEuros",
+  "Model": "claude-sonnet-5-5",
+  "Baseline": {
+    "BuildSucceeded": true,
+    "Tests": [
+      {
+        "Name": "TotalCanBeShownInEuros",
+        "Outcome": "Failed",
+        "ErrorMessage": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 503 (Service Unavailable).",
+        "StackTrace": "   at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()\n   at Ledgerly.ApiTests.LedgerlyClient.Read[T](HttpResponseMessage response) in /tmp/tah-ws-c6d05efe23/Ledgerly.ApiTests/LedgerlyClient.cs:line 96\n   at Ledgerly.ApiTests.LedgerlyClient.TotalInAsync(String invoiceId, String currency) in /tmp/tah-ws-c6d05efe23/Ledgerly.ApiTests/LedgerlyClient.cs:line 92\n   at Ledgerly.ApiTests.CurrencyTests.TotalCanBeShownInEuros() in /tmp/tah-ws-c6d05efe23/Ledgerly.ApiTests/CurrencyTests.cs:line 14\n   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter\u00601.BlockUntilCompleted()\n   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)\n   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func\u00601 invoke)\n   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)\n   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)\n   at NUnit.Framework.Internal.Execution.SimpleWorkItem.\u003C\u003Ec__DisplayClass4_0.\u003CPerformWork\u003Eb__0()\n   at NUnit.Framework.Internal.ContextUtils.\u003C\u003Ec__DisplayClass1_0\u00601.\u003CDoIsolated\u003Eb__0(Object _)\n   at System.Threading.ExecutionCont...",
+        "StdOut": null
+      }
+    ],
+    "OutputTail": "...c6d05efe23/Ledgerly.ApiTests/bin/Debug/net8.0/Ledgerly.ApiTests.dll (.NETCoreApp,Version=v8.0)\nStarting test execution, please wait...\nA total of 1 test files matched the specified pattern.\n  Failed TotalCanBeShownInEuros [259 ms]\n  Error Message:\n   System.Net.Http.HttpRequestException : Response status code does not indicate success: 503 (Service Unavailable).\n  Stack Trace:\n     at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()\n   at Ledgerly.ApiTests.LedgerlyClient.Read[T](HttpResponseMessage response) in /tmp/tah-ws-c6d05efe23/Ledgerly.ApiTests/LedgerlyClient.cs:line 96\n   at Ledgerly.ApiTests.LedgerlyClient.TotalInAsync(String invoiceId, String currency) in /tmp/tah-ws-c6d05efe23/Ledgerly.ApiTests/LedgerlyClient.cs:line 92\n   at Ledgerly.ApiTests.CurrencyTests.TotalCanBeShownInEuros() in /tmp/tah-ws-c6d05efe23/Ledgerly.ApiTests/CurrencyTests.cs:line 14\n   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter\u00601.BlockUntilCompleted()\n   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)\n   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func\u00601 invoke)\n   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)\n   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)\n   at NUnit.Framework.Internal.Execution.SimpleWorkItem.\u003C\u003Ec__DisplayClass4_0.\u003CPerformWork\u003Eb__0()\n   at NUnit.Framework.Internal.ContextUtils.\u003C\u003Ec__DisplayClass1_0\u00601.\u003CDoIsolated\u003Eb__0(Object _)\n   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)\n--- End of stack trace from previous location ---\n   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)\n   at NUnit.Framework.Internal.ContextUtils.DoIsolated(ContextCallback callback, Object state)\n   at NUnit.Framework.Internal.ContextUtils.DoIsolated[T](Func\u00601 func)\n   at NUnit.Framework.Internal.Execution.SimpleWorkItem.PerformWork()\n\nResults File: /tmp/tah-trx-b7d6191e76be42b681893dcf099d2c59/results.trx\n\nFailed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 259 ms - Ledgerly.ApiTests.dll (net8.0)\nVSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.\n",
+    "NoTestsMatched": false,
+    "AllPassed": false,
+    "IsEnvironmentFailure": false,
+    "NotPassedNames": [
+      "TotalCanBeShownInEuros"
+    ]
+  },
+  "Signature": {
+    "ExactKey": "90fcbba008797f74",
+    "Shape": "system.net.http.httprequestexception : response status code does not indicate success: # (service unavailable).",
+    "Headline": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 503 (Service Unavailable)."
+  },
+  "Triage": {
+    "Kind": "Environment",
+    "Source": "EnvironmentUnavailable",
+    "Reason": "The system under test could not be reached: 503 (Service Unavailable)."
+  },
+  "Attempts": [],
+  "Patch": null,
+  "ReplayedFromMemory": false,
+  "LessonsUsed": [],
+  "Duration": "00:00:03.9178299",
+  "ModelCalls": 0
+}

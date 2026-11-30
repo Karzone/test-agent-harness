@@ -1,0 +1,16 @@
+diff --git a/Ledgerly.UiTests/Steps/InvoiceSteps.cs b/Ledgerly.UiTests/Steps/InvoiceSteps.cs
+index 62e09f0..9613910 100644
+--- a/Ledgerly.UiTests/Steps/InvoiceSteps.cs
++++ b/Ledgerly.UiTests/Steps/InvoiceSteps.cs
+@@ -75,9 +75,8 @@ public sealed class InvoiceSteps(BrowserSession session)
+     [Then("the total is {string}")]
+     public async Task ThenTheTotalIs(string expected)
+     {
+-        // Reads the total once, straight away. Fine while totals update synchronously.
+-        var actual = await Invoice.InvoiceTotal.InnerTextAsync();
+-        Assert.That(actual, Is.EqualTo(expected));
++        // Totals render asynchronously (priced by the tax service), so wait for the expected text.
++        await Expect(Invoice.InvoiceTotal).ToHaveTextAsync(expected);
+     }
+ 
+     [Then("I see the discount error {string}")]
