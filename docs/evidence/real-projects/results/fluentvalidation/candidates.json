@@ -1,0 +1,1104 @@
+[
+ {
+  "sha": "5903fa65863ec66dabf10646b9c09b33130a03e8",
+  "title": "Add Formidable to the Blazor integration list",
+  "date": "2026-11-13",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "f7fab32616087cff42682a3ff7b27bdc148ccbf3",
+  "title": "Select a flags enum's underlying type by type code, not by name",
+  "date": "2026-11-13",
+  "productFiles": [
+   "src/FluentValidation/Validators/EnumValidator.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a8ca6ac3e7f35da9448a28e0ab84ae914cca4fb1",
+  "title": "Fix OverflowException in IsInEnum for ulong flags enums",
+  "date": "2026-11-03",
+  "productFiles": [
+   "src/FluentValidation/Validators/EnumValidator.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/EnumValidatorTests.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "FluentValidation.Tests.EnumValidatorTests.Flags_enum_with_high_bit_set_in_ulong_is_invalid_when_using_undefined_value",
+   "FluentValidation.Tests.EnumValidatorTests.Flags_enum_with_high_bit_set_in_ulong_is_valid"
+  ],
+  "filter": "FullyQualifiedName~FluentValidation.Tests.EnumValidatorTests.Flags_enum_with_high_bit_set_in_ulong_is_invalid_when_using_undefined_value|FullyQualifiedName~FluentValidation.Tests.EnumValidatorTests.Flags_enum_with_high_bit_set_in_ulong_is_valid",
+  "badBase": "a8ca6ac3e7f35da9448a28e0ab84ae914cca4fb1",
+  "goodSha": "a8ca6ac3e7f35da9448a28e0ab84ae914cca4fb1",
+  "mineSeconds": 45
+ },
+ {
+  "sha": "82348e50e1d4a74ae9b93d29b4a10a7118c81286",
+  "title": "Reject non-ASCII digits in CreditCard validator",
+  "date": "2026-11-03",
+  "productFiles": [
+   "src/FluentValidation/Validators/CreditCardValidator.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/CreditCardValidatorTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 25
+ },
+ {
+  "sha": "f95dbd5c8166a10e38f7a8bca4d752abd641a453",
+  "title": "test: verify regex options change validation results",
+  "date": "2026-10-23",
+  "productFiles": [],
+  "testFiles": [
+   "src/FluentValidation.Tests/RegularExpressionValidatorTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "299ef377bde844af7d28b7aa21786a6853f930e3",
+  "title": "Bump version to 12.2.0",
+  "date": "2026-10-10",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "fa3c160b17796ff67d6aa5ae6c4b05b471f1a791",
+  "title": "Refinement + Selector test",
+  "date": "2026-09-27",
+  "productFiles": [],
+  "testFiles": [
+   "src/FluentValidation.Tests/ConditionTests.cs",
+   "src/FluentValidation.Tests/ValidatorSelectorTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "aab9419556ad021ebe0659ac8ef6efc7027913fe",
+  "title": "fix(CollectionPropertyRule): initialize context for CanExecute",
+  "date": "2026-09-27",
+  "productFiles": [
+   "src/FluentValidation/Internal/CollectionPropertyRule.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d4ca5ba318f067e797921d8d79ac3a188bade27d",
+  "title": "test(ConditionTests): add tests for accessing property paths in conditions",
+  "date": "2026-09-27",
+  "productFiles": [],
+  "testFiles": [
+   "src/FluentValidation.Tests/ConditionTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "710df336e05546353cf14e558a1fcd64e6a8c2a6",
+  "title": "docs: remove client-side info as no longer supported",
+  "date": "2026-09-27",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d35e9e5261646d0f645ca50c1b419aa2cc6c4525",
+  "title": "docs: Clarify RegularExpressionValidator anchoring/newline semantics",
+  "date": "2026-09-27",
+  "productFiles": [],
+  "testFiles": [
+   "src/FluentValidation.Tests/RegularExpressionValidatorTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ef4933f197829f8b6689e83ac82159400cd88901",
+  "title": "Fix PropertyChain.IsChildChainOf for sibling chains that share a name prefix",
+  "date": "2026-09-27",
+  "productFiles": [
+   "src/FluentValidation/Internal/PropertyChain.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/PropertyChainTests.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix",
+   "FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix"
+  ],
+  "filter": "FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix|FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix",
+  "badBase": "ef4933f197829f8b6689e83ac82159400cd88901",
+  "goodSha": "ef4933f197829f8b6689e83ac82159400cd88901",
+  "mineSeconds": 30
+ },
+ {
+  "sha": "57061a26d18bc278d09168aebfc4f46126268344",
+  "title": "fix: GetValues crashed at runtime in AOT builds",
+  "date": "2026-09-27",
+  "productFiles": [
+   "src/FluentValidation/Validators/EnumValidator.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "fa9787a0d4fd0c0b99f9682292d76d5ad97ba6cb",
+  "title": "fix: reject inverted range when comparer returns negative other than -1",
+  "date": "2026-09-09",
+  "productFiles": [
+   "src/FluentValidation/Validators/RangeValidator.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/ExclusiveBetweenValidatorTests.cs",
+   "src/FluentValidation.Tests/InclusiveBetweenValidatorTests.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "FluentValidation.Tests.ExclusiveBetweenValidatorTests.When_the_to_is_smaller_than_the_from_then_the_validator_should_throw_for_chars",
+   "FluentValidation.Tests.InclusiveBetweenValidatorTests.When_the_to_is_smaller_than_the_from_then_the_validator_should_throw_for_chars"
+  ],
+  "filter": "FullyQualifiedName~FluentValidation.Tests.ExclusiveBetweenValidatorTests.When_the_to_is_smaller_than_the_from_then_the_validator_should_throw_for_chars|FullyQualifiedName~FluentValidation.Tests.InclusiveBetweenValidatorTests.When_the_to_is_smaller_than_the_from_then_the_validator_should_throw_for_chars",
+  "badBase": "fa9787a0d4fd0c0b99f9682292d76d5ad97ba6cb",
+  "goodSha": "fa9787a0d4fd0c0b99f9682292d76d5ad97ba6cb",
+  "mineSeconds": 26
+ },
+ {
+  "sha": "daa00b795450881c233253488e3ddeb362f59f56",
+  "title": "fix typo in \"upgrading-to-10.md\"",
+  "date": "2026-08-12",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ea299fe59719950018fa240dab86da414190d7f4",
+  "title": "Bump Zomp.SyncMethodGenerator to 1.6.17 and add sync/async parity tests",
+  "date": "2026-08-02",
+  "productFiles": [],
+  "testFiles": [
+   "src/FluentValidation.Tests/SyncAsyncParityTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "7af1c799b0a0d23df4ad95d56834b17bfeeff59a",
+  "title": "Remove redundant package references.",
+  "date": "2026-08-01",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "0f02e0aaabbf1812c87d23865c723e952d39c927",
+  "title": "Fix spelling typos in code comments and test names",
+  "date": "2026-07-21",
+  "productFiles": [
+   "src/FluentValidation/Internal/CollectionPropertyRule.cs",
+   "src/FluentValidation/Internal/PropertyRule.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/CollectionValidatorWithParentTests.cs",
+   "src/FluentValidation.Tests/ValidateAndThrowTester.cs",
+   "src/FluentValidation.Tests/ValidatorSelectorTests.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 30
+ },
+ {
+  "sha": "80b84955278851462150d7833abc66b0b3df124f",
+  "title": "Fix ValidatorSelectorTests failing under non-English cultures",
+  "date": "2026-07-21",
+  "productFiles": [],
+  "testFiles": [
+   "src/FluentValidation.Tests/ValidatorSelectorTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "bae8916523805170e5dee6ee3e23c2937d2e2ec3",
+  "title": "Fix ArgumentNullException in TestValidationResult when a failure has a null PropertyName",
+  "date": "2026-07-06",
+  "productFiles": [
+   "src/FluentValidation/TestHelper/TestValidationResult.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/ValidatorTesterTester.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "FluentValidation.Tests.ValidatorTesterTester.Does_not_throw_when_a_failure_has_a_null_property_name"
+  ],
+  "filter": "FullyQualifiedName~FluentValidation.Tests.ValidatorTesterTester.Does_not_throw_when_a_failure_has_a_null_property_name",
+  "badBase": "bae8916523805170e5dee6ee3e23c2937d2e2ec3",
+  "goodSha": "bae8916523805170e5dee6ee3e23c2937d2e2ec3",
+  "mineSeconds": 30
+ },
+ {
+  "sha": "943979089b55664ceb8390547ea1eb84ee99252a",
+  "title": "feat(PropertyChain): add GetParentChain() to resolve parent property path",
+  "date": "2026-06-04",
+  "productFiles": [
+   "src/FluentValidation/Internal/PropertyChain.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/PropertyChainTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 22
+ },
+ {
+  "sha": "058865db479cc5389e00273f1afdbe22ed450bfb",
+  "title": "Add Belarusian language",
+  "date": "2026-05-08",
+  "productFiles": [
+   "src/FluentValidation/Resources/LanguageManager.cs",
+   "src/FluentValidation/Resources/Languages/BelarusianLanguage.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "4984ff538e26b03c296f1fbc41085e9d6d687206",
+  "title": "Use ArgumentNullException.ThrowIfNull",
+  "date": "2026-03-25",
+  "productFiles": [
+   "src/FluentValidation/DefaultValidatorExtensions.cs",
+   "src/FluentValidation/DefaultValidatorOptions.cs",
+   "src/FluentValidation/IValidationContext.cs",
+   "src/FluentValidation/Internal/RuleBase.cs",
+   "src/FluentValidation/Internal/RuleBuilder.cs",
+   "src/FluentValidation/Internal/ValidationStrategy.cs",
+   "src/FluentValidation/Results/ValidationResult.cs",
+   "src/FluentValidation/ValidationException.cs",
+   "src/FluentValidation/Validators/PolymorphicValidator.cs",
+   "src/FluentValidation/Validators/StringEnumValidator.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "1e6eee2711b53e4f4b8411207fc6ba63b77ea8f2",
+  "title": "Add Lithuanian language.",
+  "date": "2026-03-18",
+  "productFiles": [
+   "src/FluentValidation/Resources/LanguageManager.cs",
+   "src/FluentValidation/Resources/Languages/LithuanianLanguage.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d06e3f0d733468b25e031f3d7a99d66ec275e973",
+  "title": "Add Tenekon.FluentValidation.Extensions.AspNetCore.Components link to Blazor docs",
+  "date": "2026-03-10",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "cc9917c3688d790f7a414b17d1e03ce337a4151c",
+  "title": "Update blazor.md",
+  "date": "2026-02-20",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "37eb7c195b7daa94e7f2a73dc82e7ba5fce6b1a3",
+  "title": "Attempt to fix docs build",
+  "date": "2026-02-20",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "16b5334de03cccb6df2cec0985a8e435559634df",
+  "title": "Add clarification on supported versions to index page",
+  "date": "2026-02-20",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "78421663ecbf6da2a8ac73b633ac89239f8513cd",
+  "title": "Update .NET SDK to 10.0 and update tests to additionally run against .NET 10  (#2347)",
+  "date": "2026-02-20",
+  "productFiles": [],
+  "testFiles": [
+   "src/FluentValidation.Tests/FluentValidation.Tests.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a712e36fdb3b5fc92559c0d19367bf3b046d4e8d",
+  "title": "Three comparison validators in the built-in validators    documentation    were missing the 'String format args:' section header    before their    parameter lists:    - Less Than Or Equal Validator    - Greater Than Validator    - Greater Than Or Equal Validator",
+  "date": "2025-12-14",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "71b3c60cb5a16e02cb7957e478ec3fb6b983a73c",
+  "title": "Update changelog and version",
+  "date": "2025-12-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "73cba1e7a674a8878b5ab964c1916bf277479cb9",
+  "title": "fix: incorrect casing of Microsoft.Extensions.DependencyInjection.Abstractions causing bad nuget cache",
+  "date": "2025-12-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ce67635f762a43f51f73ce395a5928d428d38881",
+  "title": "Docs: Add a section for the OverrideIndexer extension method (#2343)",
+  "date": "2025-11-23",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ef930119a1dbc34ae84dbd438b4f48b3c51bd485",
+  "title": "Use CDATA toe improve readabllity of code examples",
+  "date": "2025-11-23",
+  "productFiles": [
+   "src/FluentValidation/InlineValidator.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "b960f42b6065d1aeecddb0c747e532b1842a96ef",
+  "title": "Update changelog and bump version",
+  "date": "2025-11-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "db10946b42e0f77706fc2ead202964af20fd8451",
+  "title": "Merge branch '11.x'",
+  "date": "2025-11-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "f5ccb17ae8e21651f9061a9c2d60712eb7348821",
+  "title": "Fix typo in Japanese translation (#2340)",
+  "date": "2025-10-27",
+  "productFiles": [
+   "src/FluentValidation/Resources/Languages/JapaneseLanguage.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "298069b4ef88241013d0573f38e25c936e80685f",
+  "title": "docs: Document how RuleSets and SetValidator (child validators) work togeher (#2337)",
+  "date": "2025-08-30",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "4c3791228dcb2442fc985a2238f312a7eaba3a31",
+  "title": "Fix typo in comment",
+  "date": "2025-08-27",
+  "productFiles": [
+   "src/FluentValidation/AbstractValidator.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "5bd6b4619ab79e444752da7f21d7a730fbabfacc",
+  "title": "remove Microsoft.SourceLink.GitHub",
+  "date": "2025-07-13",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "79687a5f9d450ca634c63c3f0a980e8ec9bbac8e",
+  "title": "Temporarily disable issue tracker",
+  "date": "2025-06-27",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "26ce760d4678835911aa82308ec6ff76e89af001",
+  "title": "Fixed typo in \"Update upgrading-to-9.md\" (#2330)",
+  "date": "2025-06-27",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "19881736782bf0cc5197c0dcd3d77019ea383ada",
+  "title": "Removed deprecated reference to `WithLocalizedMessage` in \"Update localization.md\" (#2331)",
+  "date": "2025-06-27",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "e90dc5cb4ff2a130cb62e6a0bcd59a717c839053",
+  "title": "Update CI runner",
+  "date": "2025-06-02",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "0b31bfa2201fbc21b97f1116f0f4dfb5fc554b9a",
+  "title": "Update inheritance validation docs",
+  "date": "2025-05-09",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "fa2b23abf1ada19a2965b74888caefe35d9585ee",
+  "title": "Re-enable package validation",
+  "date": "2025-05-05",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ff4808bd18361fb127dc2f58383cbabe8415a8e6",
+  "title": "Update docs/changelog",
+  "date": "2025-05-05",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "604011347cb2bdb46551d29b4f3afb2bd153dcfa",
+  "title": "Update CI",
+  "date": "2025-05-04",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "5365d9294812c8a5c5a7f4d7447c9a65b79a025b",
+  "title": "Prepare for 12.0 release",
+  "date": "2025-05-04",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "52c75319a6f226319b85c2651fa5d6e93bf172f1",
+  "title": "Update docs",
+  "date": "2025-05-04",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "469a5b7806e54c6cd9dcf94a9a1bf3c55bad9597",
+  "title": "Update docs for auto-registration recommendation",
+  "date": "2025-02-25",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "fd4028ca6b89c026ddb4db22d4cd1a4829e71b2c",
+  "title": "Use discard for unused lambda arguments (#2302)",
+  "date": "2025-01-22",
+  "productFiles": [
+   "src/FluentValidation/DefaultValidatorExtensions.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "49c0da4dcaef998446f0b844780aa9eb9ab5e10c",
+  "title": "Update copyright",
+  "date": "2025-01-14",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "53b565eb30cdcc96b6ae59d9f08098307b05f10b",
+  "title": "Update docs",
+  "date": "2025-01-05",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "e88796a3cfce7c64aed4224f7c5087bbe90a0c53",
+  "title": "Rename ScalePrecisionValidatorTests -> PrecisionScaleValidatorTests",
+  "date": "2025-01-05",
+  "productFiles": [],
+  "testFiles": [
+   "src/FluentValidation.Tests/PrecisionScaleValidatorTests.cs",
+   "src/FluentValidation.Tests/ScalePrecisionValidatorTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "c715c0327333c5f59cf0a882c06ab56d05aaf761",
+  "title": "Revert change to ScalePrecisionValidatorTests",
+  "date": "2025-01-05",
+  "productFiles": [],
+  "testFiles": [
+   "src/FluentValidation.Tests/ScalePrecisionValidatorTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "f0d51d2109b04aa35f0119a715ef6ab413765263",
+  "title": "Use decimal scale to simplify PrecisionScaleValidator (#2295)",
+  "date": "2025-01-05",
+  "productFiles": [
+   "src/FluentValidation/Validators/PrecisionScaleValidator.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/ScalePrecisionValidatorTests.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: src/FluentValidation.Tests.Benchmarks/FluentValidation.Tests.Benchmarks.csproj"
+ },
+ {
+  "sha": "52e214762a7213bcbaed0f61f6df91d2621f89cc",
+  "title": "Align Func arguments of comparable rules (#2297)",
+  "date": "2025-01-05",
+  "productFiles": [
+   "src/FluentValidation/DefaultValidatorExtensions.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "f07241c2c5c421cc19a3edb1ee3a1178fe81cf8c",
+  "title": "Ordered and grouped overloads in DefaultValidatorExtensions.cs (#2292)",
+  "date": "2025-01-03",
+  "productFiles": [
+   "src/FluentValidation/DefaultValidatorExtensions.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d82adcd3c2d56cc5386e8e30861f17d134c27bf6",
+  "title": "Allow tests to run on .net 9",
+  "date": "2025-01-02",
+  "productFiles": [],
+  "testFiles": [
+   "src/FluentValidation.Tests/FluentValidation.Tests.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "c3e5f4a44cc3376f07708d1f70bf5fbb9eb05e6c",
+  "title": "Update changelog and upgrade guide",
+  "date": "2025-01-02",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "6eac0afe0f7c406a5ac3e9830fa4d9d7b03c25dc",
+  "title": "Improve performance by removing sync-over-async by generating sync methods using Zomp.SyncMethodGenerator (#2136)",
+  "date": "2025-01-02",
+  "productFiles": [
+   "src/FluentValidation/AbstractValidator.cs",
+   "src/FluentValidation/IValidationRuleInternal.cs",
+   "src/FluentValidation/Internal/CollectionPropertyRule.cs",
+   "src/FluentValidation/Internal/IncludeRule.cs",
+   "src/FluentValidation/Internal/PropertyRule.cs",
+   "src/FluentValidation/Internal/RuleComponent.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ef50516decf652fd9f97090a4a4a9e114d458ce8",
+  "title": "Add Serbian Cyrillic language",
+  "date": "2024-12-24",
+  "productFiles": [
+   "src/FluentValidation/Resources/LanguageManager.cs",
+   "src/FluentValidation/Resources/Languages/SerbianCyrillicLanguage.cs",
+   "src/FluentValidation/Resources/Languages/SerbianLanguage.cs",
+   "src/FluentValidation/Resources/Languages/SerbianLatinLanguage.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/LanguageManagerTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 23
+ },
+ {
+  "sha": "792ce73236dda4de85dec81676248255a7e7fde7",
+  "title": "Merge branch 'main' into 12.x-dev",
+  "date": "2024-11-16",
+  "productFiles": [
+   "src/FluentValidation/DefaultValidatorOptions.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/UserStateTester.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 25
+ },
+ {
+  "sha": "303c6adb108ef6b55be897e3e758b52ced04502c",
+  "title": "Switch compiled regexes to use source generators",
+  "date": "2024-10-15",
+  "productFiles": [
+   "src/FluentValidation/Internal/MemberNameValidatorSelector.cs",
+   "src/FluentValidation/Internal/MessageFormatter.cs",
+   "src/FluentValidation/Validators/EmailValidator.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "6c6af27db36e51d63f02fabf3467dbe64ae422d7",
+  "title": "Merge remote-tracking branch 'origin/main' into 12.x-dev",
+  "date": "2024-10-06",
+  "productFiles": [
+   "src/FluentValidation/Internal/RulesetValidatorSelector.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "9a953f3933fb11b0ae46aa53a7f3cc9478116d18",
+  "title": "Update references",
+  "date": "2024-10-05",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "9d32ae98242a245370ca86d7b93dc986f1eb7f79",
+  "title": "Merge branch 'main' into 12.x-dev",
+  "date": "2024-10-05",
+  "productFiles": [
+   "src/FluentValidation/DefaultValidatorExtensions.cs",
+   "src/FluentValidation/DefaultValidatorOptions.cs",
+   "src/FluentValidation/IValidationContext.cs",
+   "src/FluentValidation/IValidator.cs",
+   "src/FluentValidation/InlineValidator.cs",
+   "src/FluentValidation/Internal/ConditionBuilder.cs",
+   "src/FluentValidation/Internal/MessageBuilderContext.cs",
+   "src/FluentValidation/Internal/RulesetValidatorSelector.cs",
+   "src/FluentValidation/Resources/Languages/AlbanianLanguage.cs",
+   "src/FluentValidation/Resources/Languages/ThaiLanguage.cs",
+   "src/FluentValidation/TestHelper/TestValidationResult.cs",
+   "src/FluentValidation/ValidatorOptions.cs",
+   "src/FluentValidation/Validators/AbstractComparisonValidator.cs",
+   "src/FluentValidation/Validators/AsyncPredicateValidator.cs",
+   "src/FluentValidation/Validators/CreditCardValidator.cs",
+   "src/FluentValidation/Validators/EqualValidator.cs",
+   "src/FluentValidation/Validators/GreaterThanValidator.cs",
+   "src/FluentValidation/Validators/NoopPropertyValidator.cs",
+   "src/FluentValidation/Validators/NotEqualValidator.cs",
+   "src/FluentValidation/Validators/NotNullValidator.cs",
+   "src/FluentValidation/Validators/StringEnumValidator.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/AbstractValidatorTester.cs",
+   "src/FluentValidation.Tests/ChildRulesTests.cs",
+   "src/FluentValidation.Tests/ComplexValidationTester.cs",
+   "src/FluentValidation.Tests/FluentValidation.Tests.csproj",
+   "src/FluentValidation.Tests/InheritanceValidatorTest.cs",
+   "src/FluentValidation.Tests/LanguageManagerTests.cs",
+   "src/FluentValidation.Tests/NullTester.cs",
+   "src/FluentValidation.Tests/RuleDependencyTests.cs",
+   "src/FluentValidation.Tests/TestValidatorWithPreValidate.cs",
+   "src/FluentValidation.Tests/ValidateAndThrowTester.cs",
+   "src/FluentValidation.Tests/ValidatorSelectorTests.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: FluentValidation.sln, global.json, src/Directory.Build.props"
+ },
+ {
+  "sha": "b81bb537e7633645546d203ed23f67081d2ee863",
+  "title": "Drop support for .NET 6 & .NET 7",
+  "date": "2024-09-15",
+  "productFiles": [],
+  "testFiles": [
+   "src/FluentValidation.Tests/FluentValidation.Tests.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "330f63546f25d9e9fd9aa68ce87c7b8a1564f076",
+  "title": "Merge branch 'main' into 12.x-dev",
+  "date": "2024-09-15",
+  "productFiles": [
+   "src/FluentValidation/Resources/LanguageManager.cs",
+   "src/FluentValidation/Resources/Languages/RomanshLanguage.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "c2b9c5bd33932be2d349529dab7fa808ea4f8781",
+  "title": "Add tests for TryGetPropertyValue (#2216)",
+  "date": "2024-06-01",
+  "productFiles": [],
+  "testFiles": [
+   "src/FluentValidation.Tests/ConditionTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "5bcab9055d75d2f2d32e3a36d369dfc010f95fd2",
+  "title": "Add TryGetPropertyValue to IValidationRule (#2124)",
+  "date": "2024-05-25",
+  "productFiles": [
+   "src/FluentValidation/IValidationRule.cs",
+   "src/FluentValidation/Internal/RuleBase.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "23d7682bb4834d4b121e60217b7dba2f9d84f8e4",
+  "title": "Move the IValidationRule<T, TProperty>.SetDisplayName(string) method to the IValidationRule interface. (#2215)",
+  "date": "2024-05-25",
+  "productFiles": [
+   "src/FluentValidation/IValidationRule.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "4054037bbf6fc38d0fa22e22384f15ba133e516d",
+  "title": "Improved AccessorCache<T> (#2200)",
+  "date": "2024-03-13",
+  "productFiles": [
+   "src/FluentValidation/Internal/AccessorCache.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "24805a2b23d1b456361acabf1884bc8d7550a237",
+  "title": "Update changelog",
+  "date": "2024-02-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "2dbf0e58540300510b611f3bc7d5a05b5b5af139",
+  "title": "Merge branch 'main' into 12.x-dev",
+  "date": "2024-02-03",
+  "productFiles": [
+   "src/FluentValidation.DependencyInjectionExtensions/ServiceCollectionExtensions.cs",
+   "src/FluentValidation/Internal/AccessorCache.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/DependencyInjectionExtensions/ServiceCollectionExtensionsTests.cs",
+   "src/FluentValidation.Tests/FluentValidation.Tests.csproj"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: src/FluentValidation.Tests/FluentValidation.Tests.csproj"
+ },
+ {
+  "sha": "1726f06f6bd24343b90c5c6d402fe1aee51cbe52",
+  "title": "add tamil language",
+  "date": "2025-07-03",
+  "productFiles": [
+   "src/FluentValidation/Resources/LanguageManager.cs",
+   "src/FluentValidation/Resources/Languages/TamilLanguage.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/LanguageManagerTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 23
+ },
+ {
+  "sha": "5c36e71f6b43d02758e4d04c0709cc392594d385",
+  "title": "Init: Add Telugu Language",
+  "date": "2025-07-03",
+  "productFiles": [
+   "src/FluentValidation/Resources/LanguageManager.cs",
+   "src/FluentValidation/Resources/Languages/TeluguLanguage.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/LanguageManagerTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 22
+ },
+ {
+  "sha": "daceb391a3841185bbccbd865339ca77a6c20a3b",
+  "title": "Merge branch 'main' into 12.x-dev",
+  "date": "2024-09-14",
+  "productFiles": [
+   "src/FluentValidation/DefaultValidatorOptions.cs",
+   "src/FluentValidation/ICollectionRule.cs",
+   "src/FluentValidation/Internal/CollectionPropertyRule.cs",
+   "src/FluentValidation/Resources/LanguageManager.cs",
+   "src/FluentValidation/Resources/Languages/LatvianLanguage.cs",
+   "src/FluentValidation/Resources/Languages/RussianLanguage.cs",
+   "src/FluentValidation/Results/ValidationResult.cs",
+   "src/FluentValidation/Syntax.cs",
+   "src/FluentValidation/Validators/EnumValidator.cs",
+   "src/FluentValidation/Validators/PrecisionScaleValidator.cs",
+   "src/FluentValidation/Validators/StringEnumValidator.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/ForEachRuleTests.cs",
+   "src/FluentValidation.Tests/ScalePrecisionValidatorTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 4,
+  "allFailing": [
+   "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid",
+   "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_nullable",
+   "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_ignoring_trailing_zeroes",
+   "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_they_are_equal"
+  ],
+  "filter": "FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_nullable|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_ignoring_trailing_zeroes|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_they_are_equal",
+  "badBase": "c2b9c5bd33932be2d349529dab7fa808ea4f8781",
+  "goodSha": "daceb391a3841185bbccbd865339ca77a6c20a3b",
+  "mineSeconds": 31
+ },
+ {
+  "sha": "14cef8c70a4ce8584a1842405467b39d43dc5e2c",
+  "title": "Merge branch 'main' into 12.x-dev",
+  "date": "2024-04-23",
+  "productFiles": [
+   "src/FluentValidation/AbstractValidator.cs",
+   "src/FluentValidation/Resources/LanguageManager.cs",
+   "src/FluentValidation/Resources/Languages/GermanLanguage.cs",
+   "src/FluentValidation/Resources/Languages/NorwegianNynorskLanguage.cs",
+   "src/FluentValidation/Resources/Languages/PolishLanguage.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/CascadingFailuresTester.cs",
+   "src/FluentValidation.Tests/ValidatorTesterTester.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws"
+  ],
+  "filter": "FullyQualifiedName~FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws",
+  "badBase": "4054037bbf6fc38d0fa22e22384f15ba133e516d",
+  "goodSha": "14cef8c70a4ce8584a1842405467b39d43dc5e2c",
+  "mineSeconds": 29
+ },
+ {
+  "sha": "a6199dc9833ff7e2beeef84299257e69e8c930a6",
+  "title": "Add support for dependent rules for custom rules #2170",
+  "date": "2024-02-03",
+  "productFiles": [
+   "src/FluentValidation/Internal/RuleBuilder.cs",
+   "src/FluentValidation/Syntax.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/RuleDependencyTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 25
+ }
+]

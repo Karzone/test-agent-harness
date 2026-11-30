@@ -1,0 +1,9 @@
+{
+ "id": "MD-T-148fd08",
+ "note": "Add span validation/update APIs and tests",
+ "outcome": "ProductDefect",
+ "seconds": 65,
+ "modelCalls": 11,
+ "promptTokens": 158871,
+ "completionTokens": 4902
+}

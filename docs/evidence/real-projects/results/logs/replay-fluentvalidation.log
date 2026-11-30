@@ -1,0 +1,7 @@
+FV-B-a8ca6ac: ProductDefect (model) 26s calls=5
+FV-B-ef4933f: ProductDefect (model) 25s calls=2
+FV-B-fa9787a: ProductDefect (model) 20s calls=2
+FV-B-bae8916: ProductDefect (model) 25s calls=6
+FV-T-daceb39: ProductDefect (model) 32s calls=4
+FV-T-14cef8c: NotFixed (none) 160s calls=60
+replay fluentvalidation finished

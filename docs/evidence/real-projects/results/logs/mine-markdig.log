@@ -1,0 +1,145 @@
+743e6f756 test-side   skip     only adds tests; no existing test was modified | Add DebuggerDisplay summaries for syntax nodes (#982)
+df722d0de test-side   skip     only adds tests; no existing test was modified | Add TOML front matter support (#980)
+28d18567e test-side   skip     only adds tests; no existing test was modified | Add ConfigureHtmlRenderer to MarkdownPipelineBuilder (#385) 
+e244cd0d8 test-side   no-failure no test fails in the broken state | Treat - and + as punctuation for * and _ emphasis flanking (
+797ae6637 product-bug case     tests-fail | Fix empty paragraph before pipe tables with trailing pipes (
+ac4f83e79 -           skip     does not change both product and test code | Simplify OrderedList.Replace and renderer setup. (#976)
+8b4ffd59b product-bug case     tests-fail | Fix Markdown.Normalize for custom containers and footnotes
+58d9752a6 test-side   no-failure no test fails in the broken state | Add Table of Contents Extension (#975)
+bbf197eaf product-bug skip     also changes build files: src/Markdig/Markdig.targets | Fix doc and rename ParseSetexHeadings to ParseSetextHeadings
+8946b4249 product-bug case     tests-fail | Fix autolink scheme length check to allow 2 to 32 characters
+a973d0e43 product-bug case     tests-fail | Fix renderers writing HTML when HTML output is disabled (#97
+f36a2548d product-bug skip     category quota already reached | Fix thematic break inside a list item closing the list (#970
+ac2134b46 product-bug skip     category quota already reached | Fix tabs after quote markers and in fenced code indentation 
+9900e46ea product-bug skip     category quota already reached | Fix unescaped source URL in media links (#969)
+18037fea2 product-bug skip     category quota already reached | Fix escaped backslash in info strings (#967)
+13b2d9a53 test-side   no-failure no test fails in the broken state | Add relative file links extension (#897) (#968)
+96a7f45ad product-bug skip     category quota already reached | Fix trimming of Unicode whitespace other than spaces and tab
+6a410393b product-bug skip     category quota already reached | Fix FindClosestBlock/FindBlockAtPosition with definition gro
+55e9ec7a7 -           skip     does not change both product and test code | Add IsAotCompatible for net8.0 and later targets (#963)
+f1381b61f product-bug skip     category quota already reached | Fix setext underlines in block quotes and list items (#965)
+78d68077b product-bug skip     category quota already reached | Fix setext heading line breaks and indented lazy quote lines
+ccb9d8593 -           skip     does not change both product and test code | Fix concurrent spec generation in parallel builds
+b58e83b42 -           skip     does not change both product and test code | Update doc for definition-list continuation rules
+a998839f5 product-bug skip     category quota already reached | Fix definition paragraphs inside tight lists
+d33c703de product-bug skip     category quota already reached | Fix CommonMark inline HTML declarations
+2fec20858 product-bug skip     category quota already reached | Fix empty list items with trailing marker whitespace
+05e638f90 product-bug skip     category quota already reached | Fix CommonMark closing-tag block starts and whitespace
+d5462ae54 product-bug skip     category quota already reached | Fix CommonMark HTML block start character classes
+e068f060a product-bug skip     category quota already reached | Fix definition-list marker whitespace requirements (#959)
+76afbbfc4 product-bug skip     category quota already reached | Fix empty list items after closed paragraphs (#961)
+cdf8aedd8 product-bug skip     category quota already reached | Fix HTML block whitespace terminators and roundtripping (#96
+55edc078e product-bug skip     category quota already reached | Fix grid-table open last-cell boundaries (#958)
+1211a1ac7 product-bug skip     category quota already reached | Fix definition-list continuation markers and source location
+56e9c2385 -           skip     does not change both product and test code | Use NuGet Trusted Publishing via dotnet-releaser
+c6b186b4c -           skip     does not change both product and test code | Bump deps
+96b024c2d -           skip     does not change both product and test code | Fix tests warnings
+237ef72a0 test-side   skip     only adds tests; no existing test was modified | Reject emoji-parsing if the slice ends with `**` (#947)
+86866b919 product-bug skip     also changes build files: src/Markdig.Tests/Markdig.Tests.csproj, tool | Fix strict GFM tables against native cmark-gfm
+14cd25c74 test-side   case     tests-fail | Add strict GFM pipe table parsing mode
+ad7cc00ac product-bug skip     category quota already reached | Fix partially empty pipe table separator regression (#955)
+6168275c3 test-side   no-failure no test fails in the broken state | Add Normalization Support for PipeTables (GFM) (#954)
+209b347ac product-bug skip     category quota already reached | Fix indent on first list item (#482) (#953)
+27b8c9eb5 product-bug skip     category quota already reached | Fix: keep trailing content out of an unmatched emphasis clos
+baa95a9ca product-bug skip     category quota already reached | Fix heading auto-link hijacking nested link labels (#668) (#
+b07b98e1b -           skip     does not change both product and test code | Update 3rd party extensions (#945)
+fc705234f product-bug skip     category quota already reached | Fix emoji table alignment regression (#943)
+25506f20d product-bug skip     category quota already reached | Fix plus superscript parsing (#791)
+50061841a product-bug skip     category quota already reached | Fix LinkHelper non-ASCII urilize (#942)
+bc4e39908 product-bug skip     category quota already reached | Fix blockquote ordered list parsing (#887)
+9dffce52b product-bug skip     category quota already reached | Fix NormalizeRenderer auto identifiers output (#930)
+d7f13b03c product-bug skip     category quota already reached | Fix configurable nesting depth limit (#892)
+b83641351 product-bug skip     category quota already reached | Fix roundtrip autolink URLs (#919)
+0f98267a8 product-bug skip     category quota already reached | Fix pipe table cells with unmatched subscript (#932)
+fcbf81706 product-bug skip     category quota already reached | Fix CJK emphasis after HTML entity newlines (#941)
+5dca4149a -           skip     does not change both product and test code | Update AGENTS.md
+31c2baadd -           skip     does not change both product and test code | Update readme with Alert extension details (#940)
+d72da576e -           skip     does not change both product and test code | add InferColumnWidthsFromSeparator docs (#939)
+be4da8b42 -           skip     does not change both product and test code | Remove old changelog.md
+7dceff213 test-side   no-failure no test fails in the broken state | Add opt-in support for nested alert blocks (#938)
+3d6993320 -           skip     does not change both product and test code | Attribute with StringSyntax (#937)
+5365879a2 product-bug skip     category quota already reached | Fix AbbreviationExtension corrupting emphasis/bold/italic re
+a9bd7c6a5 product-bug skip     category quota already reached | Fix to calculate LinkReferenceDefinition span positions from
+7cb7583fd product-bug skip     category quota already reached | Fix emoji not rendering in table cells (#928)
+bddaa55da -           skip     does not change both product and test code | docs(site): document CJK friendly emphasis extension
+6d5a12486 test-side   skip     also changes build files: src/Markdig.Tests/Markdig.Tests.csproj | Add CJK-friendly Emphasis Extension (#921)
+7959e3b91 product-bug skip     category quota already reached | Reject pipe-only rows as pipe table separators (Fixes #927)
+391e03b8d -           skip     does not change both product and test code | Update readme
+361231dc9 -           skip     does not change both product and test code | Fix ci
+3167f8ef9 -           skip     does not change both product and test code | Add missing markdown example
+682a30c1f -           skip     does not change both product and test code | Add mermaid and katex
+162c0d226 -           skip     does not change both product and test code | Simplify NuGet description (#925)
+f735314a7 -           skip     does not change both product and test code | Improve site documentation accuracy and structure
+5de7e42a8 -           skip     does not change both product and test code | Add namespace API docs for Markdig
+3fb74a0f2 test-side   case     compile-break | Remove obsolete APIs (#926)
+b370c5cca -           skip     does not change both product and test code | Update banner
+d1ce18868 -           skip     does not change both product and test code | Add playground to frontpage
+999ccbc7c -           skip     does not change both product and test code | Fix top level readme about documentation
+94cb00d19 -           skip     does not change both product and test code | Add GitHub action for site
+74f429c42 -           skip     does not change both product and test code | Add comprehensive documentation site
+020a8490d -           skip     does not change both product and test code | Add DotSettings
+310f084c9 -           skip     does not change both product and test code | Move doc to site
+0cc463b6e -           skip     does not change both product and test code | Add XML docs for public Markdig API
+148fd08b1 test-side   case     tests-fail | Add span validation/update APIs and tests
+c488a2749 -           skip     does not change both product and test code | Document parser authoring contracts and migration risks
+58e8217dd test-side   skip     only adds tests; no existing test was modified | Add typed markdown object data key helpers
+2c9a9a308 test-side   no-failure no test fails in the broken state | Add AST mutation helpers for block and inline trees
+ab6204cf6 test-side   skip     only adds tests; no existing test was modified | Add parser authoring helper APIs and tests
+5e5112ccc test-side   skip     only adds tests; no existing test was modified | Expose parser parity APIs for extension authors
+e9d582a16 -           skip     does not change both product and test code | Update deps NuGet
+e5c88eff0 -           skip     does not change both product and test code | Move from net9.0 to net10.0
+1a96addeb -           skip     does not change both product and test code | Add api authoring 1.0
+3f7c09c44 -           skip     does not change both product and test code | Add instructions
+d47fbc757 -           skip     does not change both product and test code | Optimize PipeTable parsing: O(n²) → O(n) for 3.7x–85x speedu
+3602433b8 -           skip     does not change both product and test code | Replace null checks with IsEmpty property for ReadOnlySpan<c
+1bac4afc9 -           skip     does not change both product and test code | Use Dictionary.TryAdd instead of ContainsKey and indexer by 
+a89056d96 test-side   no-failure no test fails in the broken state | Recognize supplementary characters (#913)
+cd7b9ca0e -           skip     does not change both product and test code | Test netstandard (#915)
+fb698598e -           skip     does not change both product and test code | Use central package management
+12590e5fb test-side   no-failure no test fails in the broken state | feat(link-helper): improve ASCII normalization handling (#91
+8c01cf054 -           skip     does not change both product and test code | Add another test for pipe tables (#907)
+bcbd8e47a -           skip     does not change both product and test code | Lazily allocate ProcessInlinesBegin/End delegates on Blocks 
+d6e88f16f product-bug skip     category quota already reached | Fix pipe table parsing with a leading paragraph (#905)
+03bdf6008 -           skip     does not change both product and test code | Add a basic fuzzing project (#903)
+5c78932f5 product-bug skip     category quota already reached | Fix edge cases in EmphasisInlineParser (#902)
+191e33ab3 product-bug skip     also changes build files: src/Markdig.Tests/Markdig.Tests.csproj, src/ | Fix build warnings (#899)
+800235ba7 product-bug skip     category quota already reached | Fix IndexOutOfRangeException in CodeInlineParser (#900)
+d5f8a809a -           skip     does not change both product and test code | Move sln to slnx (#901)
+781d9b536 test-side   no-failure no test fails in the broken state | Remove leading newline in block attributes (#896)
+543570224 product-bug skip     category quota already reached | Fix issue where an inline code block that spans multiple lin
+4dc0be88b -           skip     does not change both product and test code | add options for link inline (#894)
+0e9e80e1c product-bug skip     category quota already reached | Fix for table depth error when cell contains backticks (#891
+1b04599c4 product-bug skip     category quota already reached | Fixes issue #845
+2aa6780a3 test-side   no-failure no test fails in the broken state | Add source position tracking for grid tables
+c43646586 test-side   no-failure no test fails in the broken state | Add support for a table without an extra new line before it
+7ff8db901 -           skip     does not change both product and test code | Update readme.md
+c69fb9ae7 product-bug skip     category quota already reached | Fixes #878: RoundtripRenderer: render indent and 0 blocks fo
+682c72728 product-bug skip     category quota already reached | Fix #872 by reserve null title string.
+3535701d7 product-bug skip     category quota already reached | Fix bug in `Markdown.ToPlainText` with code blocks
+09a4b81a6 -           skip     does not change both product and test code | Update tests
+7b14e2e09 test-side   excluded test project stops compiling and no changed test class could be named | Update to CommonMark 0.31.2
+1e17dcdd0 -           skip     does not change both product and test code | Improve Alert parsing perf
+40e5ab151 test-side   no-failure no test fails in the broken state | Infer pipe table column widths from separator row
+2953b026f -           skip     does not change both product and test code | Fix `MathInline` is called "math block"
+7a83a1fd3 test-side   skip     also changes build files: src/Markdig/Markdig.targets | A couple perf improvements
+8b8454252 -           skip     does not change both product and test code | chore: update repository's github path
+97470bd61 test-side   skip     only adds tests; no existing test was modified | Add AutoLinkOptions.AllowDomainWithoutPeriod
+fb3fe8b26 -           skip     does not change both product and test code | Implemented better indent control in TextRendererBase
+abb19ecf3 -           skip     does not change both product and test code | Replace encoding polyfill with NET5+ one.
+5b3239134 -           skip     does not change both product and test code | Update dependencies NuGet
+552802315 test-side   no-failure no test fails in the broken state | Prevent GridTableParser from looking beyond the end of a lin
+d53fd0e87 product-bug skip     category quota already reached | Fixes exception in DefinitionListParser.GetCurrentDefinition
+9b3f44276 test-side   no-failure no test fails in the broken state | Check that the alert candidate is not already in an alert bl
+d1233ffe6 product-bug skip     category quota already reached | Fix errors in LinkHelper and LinkInlineParser.
+fdaef7747 -           skip     does not change both product and test code | Update ci badge
+733c02831 product-bug skip     category quota already reached | Fix an error in the AbbreviationParser.
+a8de2087d test-side   no-failure no test fails in the broken state | Include opening and closing pipes in the table span
+b8a3c270c -           skip     does not change both product and test code | Fix an incorrect offset in GridTableParser.
+57fad6fc1 test-side   skip     also changes build files: src/Markdig.Tests/Markdig.Tests.csproj, src/ | Add .NET 9 target, drop .NET 6
+260f4d5ac -           skip     does not change both product and test code | Set the correct source location in Footnote and FootnoteLink
+102d02a6c -           skip     does not change both product and test code | Set delimiter char and count in CustomContainerInline instan
+5ae8ab7a7 product-bug skip     category quota already reached | Fix incorrect emphasis span calculation.
+49cf59b81 product-bug skip     category quota already reached | Fix extra line feeds in link title (#826)
+310a55c72 -           skip     does not change both product and test code | Update readme.md
+f734e9156 test-side   no-failure no test fails in the broken state | Update DiagramExtension.cs
+kept {'test-side': 3, 'product-bug': 4} examined {'test-side': 20, 'product-bug': 4}

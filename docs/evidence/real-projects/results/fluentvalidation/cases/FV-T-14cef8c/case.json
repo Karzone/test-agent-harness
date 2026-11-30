@@ -1,0 +1,25 @@
+{
+ "id": "FV-T-14cef8c",
+ "project": "FluentValidation",
+ "sha": "14cef8c70a4ce8584a1842405467b39d43dc5e2c",
+ "title": "Merge branch 'main' into 12.x-dev",
+ "date": "2024-04-23",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws"
+ ],
+ "filter": "FullyQualifiedName~FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws",
+ "exitCode": 1,
+ "outcome": "NotFixed",
+ "triageSource": "none",
+ "triageReason": "No triage rule matched; the model will investigate.",
+ "attempts": 3,
+ "summary": "No verified fix after 3 attempt(s). Last rejection: No changes were made, so nothing can have been fixed.",
+ "seconds": 160,
+ "modelCalls": 60,
+ "promptTokens": 1092516,
+ "completionTokens": 14273,
+ "httpErrors": 0
+}

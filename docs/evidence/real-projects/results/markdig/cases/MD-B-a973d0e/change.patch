@@ -1,0 +1,80 @@
+diff --git a/src/Markdig/Extensions/CustomContainers/HtmlCustomContainerInlineRenderer.cs b/src/Markdig/Extensions/CustomContainers/HtmlCustomContainerInlineRenderer.cs
+index 3687e47..109226d 100644
+--- a/src/Markdig/Extensions/CustomContainers/HtmlCustomContainerInlineRenderer.cs
++++ b/src/Markdig/Extensions/CustomContainers/HtmlCustomContainerInlineRenderer.cs
+@@ -18,14 +18,8 @@ public class HtmlCustomContainerInlineRenderer : HtmlObjectRenderer<CustomContai
+     /// </summary>
+     protected override void Write(HtmlRenderer renderer, CustomContainerInline obj)
+     {
+-        if (renderer.EnableHtmlForInline)
+-        {
+-            renderer.Write("<span").WriteAttributes(obj).Write('>');
+-        }
++        renderer.Write("<span").WriteAttributes(obj).Write('>');
+         renderer.WriteChildren(obj);
+-        if (renderer.EnableHtmlForInline)
+-        {
+-            renderer.Write("</span>");
+-        }
++        renderer.Write("</span>");
+     }
+ }
+diff --git a/src/Markdig/Extensions/Footnotes/HtmlFootnoteGroupRenderer.cs b/src/Markdig/Extensions/Footnotes/HtmlFootnoteGroupRenderer.cs
+index 6f564b4..768b878 100644
+--- a/src/Markdig/Extensions/Footnotes/HtmlFootnoteGroupRenderer.cs
++++ b/src/Markdig/Extensions/Footnotes/HtmlFootnoteGroupRenderer.cs
+@@ -32,31 +32,18 @@ public HtmlFootnoteGroupRenderer()
+     protected override void Write(HtmlRenderer renderer, FootnoteGroup footnotes)
+     {
+         renderer.EnsureLine();
+-        if (renderer.EnableHtmlForBlock)
+-        {
+-            renderer.WriteLine($"<div class=\"{GroupClass}\">");
+-            renderer.WriteLine("<hr />");
+-            renderer.WriteLine("<ol>");
+-        }
++        renderer.WriteLine($"<div class=\"{GroupClass}\">");
++        renderer.WriteLine("<hr />");
++        renderer.WriteLine("<ol>");
+ 
+         for (int i = 0; i < footnotes.Count; i++)
+         {
+             var footnote = (Footnote)footnotes[i];
+-            if (renderer.EnableHtmlForBlock)
+-            {
+-                renderer.WriteLine($"<li id=\"fn:{footnote.Order}\">");
+-            }
++            renderer.WriteLine($"<li id=\"fn:{footnote.Order}\">");
+             renderer.WriteChildren(footnote);
+-            if (renderer.EnableHtmlForBlock)
+-            {
+-                renderer.WriteLine("</li>");
+-            }
+-        }
+-
+-        if (renderer.EnableHtmlForBlock)
+-        {
+-            renderer.WriteLine("</ol>");
+-            renderer.WriteLine("</div>");
++            renderer.WriteLine("</li>");
+         }
++        renderer.WriteLine("</ol>");
++        renderer.WriteLine("</div>");
+     }
+ }
+diff --git a/src/Markdig/Extensions/Footnotes/HtmlFootnoteLinkRenderer.cs b/src/Markdig/Extensions/Footnotes/HtmlFootnoteLinkRenderer.cs
+index e224b37..4ae0cc5 100644
+--- a/src/Markdig/Extensions/Footnotes/HtmlFootnoteLinkRenderer.cs
++++ b/src/Markdig/Extensions/Footnotes/HtmlFootnoteLinkRenderer.cs
+@@ -42,11 +42,6 @@ public HtmlFootnoteLinkRenderer()
+     /// </summary>
+     protected override void Write(HtmlRenderer renderer, FootnoteLink link)
+     {
+-        if (!renderer.EnableHtmlForInline)
+-        {
+-            return;
+-        }
+-
+         var order = link.Footnote.Order;
+         renderer.Write(link.IsBackLink
+             ? $"<a href=\"#fnref:{link.Index}\" class=\"{FootnoteBackLinkClass}\">{BackLinkString}</a>"

@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph",
+  "ExactKey": "c6b7b589b5346750",
+  "Shape": "assert.that(document, has.count.equalto(#)) expected: property count equal to # but was: #",
+  "Headline": "Assert.That(document, Has.Count.EqualTo(1))"
+}

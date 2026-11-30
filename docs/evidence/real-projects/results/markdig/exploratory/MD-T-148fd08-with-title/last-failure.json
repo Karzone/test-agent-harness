@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~Markdig.Tests.TestSourcePosition.TestDefinitionList|FullyQualifiedName~Markdig.Tests.TestSourcePosition.TestDefinitionList2",
+  "ExactKey": "a6ef235005e32433",
+  "Shape": "assert.that(actual, is.equalto(expected)) string lengths are both #. strings differ at index #. expected: * but was: * -----------------------------------------------------------------^",
+  "Headline": "Assert.That(actual, Is.EqualTo(expected))"
+}

@@ -1,0 +1,82 @@
+5903fa658 -           skip     does not change both product and test code | Add Formidable to the Blazor integration list
+f7fab3261 -           skip     does not change both product and test code | Select a flags enum's underlying type by type code, not by n
+a8ca6ac3e product-bug case     tests-fail | Fix OverflowException in IsInEnum for ulong flags enums
+82348e50e test-side   no-failure no test fails in the broken state | Reject non-ASCII digits in CreditCard validator
+f95dbd5c8 -           skip     does not change both product and test code | test: verify regex options change validation results
+299ef377b -           skip     does not change both product and test code | Bump version to 12.2.0
+fa3c160b1 -           skip     does not change both product and test code | Refinement + Selector test
+aab941955 -           skip     does not change both product and test code | fix(CollectionPropertyRule): initialize context for CanExecu
+d4ca5ba31 -           skip     does not change both product and test code | test(ConditionTests): add tests for accessing property paths
+710df336e -           skip     does not change both product and test code | docs: remove client-side info as no longer supported
+d35e9e526 -           skip     does not change both product and test code | docs: Clarify RegularExpressionValidator anchoring/newline s
+ef4933f19 product-bug case     tests-fail | Fix PropertyChain.IsChildChainOf for sibling chains that sha
+57061a26d -           skip     does not change both product and test code | fix: GetValues crashed at runtime in AOT builds
+fa9787a0d product-bug case     tests-fail | fix: reject inverted range when comparer returns negative ot
+daa00b795 -           skip     does not change both product and test code | fix typo in "upgrading-to-10.md"
+ea299fe59 -           skip     does not change both product and test code | Bump Zomp.SyncMethodGenerator to 1.6.17 and add sync/async p
+7af1c799b -           skip     does not change both product and test code | Remove redundant package references.
+0f02e0aaa product-bug no-failure no test fails in the broken state | Fix spelling typos in code comments and test names
+80b849552 -           skip     does not change both product and test code | Fix ValidatorSelectorTests failing under non-English culture
+bae891652 product-bug case     tests-fail | Fix ArgumentNullException in TestValidationResult when a fai
+943979089 test-side   no-failure no test fails in the broken state | feat(PropertyChain): add GetParentChain() to resolve parent 
+058865db4 -           skip     does not change both product and test code | Add Belarusian language
+4984ff538 -           skip     does not change both product and test code | Use ArgumentNullException.ThrowIfNull
+1e6eee271 -           skip     does not change both product and test code | Add Lithuanian language.
+d06e3f0d7 -           skip     does not change both product and test code | Add Tenekon.FluentValidation.Extensions.AspNetCore.Component
+cc9917c36 -           skip     does not change both product and test code | Update blazor.md
+37eb7c195 -           skip     does not change both product and test code | Attempt to fix docs build
+16b5334de -           skip     does not change both product and test code | Add clarification on supported versions to index page
+78421663e -           skip     does not change both product and test code | Update .NET SDK to 10.0 and update tests to additionally run
+a712e36fd -           skip     does not change both product and test code | Three comparison validators in the built-in validators    do
+71b3c60cb -           skip     does not change both product and test code | Update changelog and version
+73cba1e7a -           skip     does not change both product and test code | fix: incorrect casing of Microsoft.Extensions.DependencyInje
+ce67635f7 -           skip     does not change both product and test code | Docs: Add a section for the OverrideIndexer extension method
+ef930119a -           skip     does not change both product and test code | Use CDATA toe improve readabllity of code examples
+b960f42b6 -           skip     does not change both product and test code | Update changelog and bump version
+db10946b4 -           skip     does not change both product and test code | Merge branch '11.x'
+f5ccb17ae -           skip     does not change both product and test code | Fix typo in Japanese translation (#2340)
+298069b4e -           skip     does not change both product and test code | docs: Document how RuleSets and SetValidator (child validato
+4c3791228 -           skip     does not change both product and test code | Fix typo in comment
+5bd6b4619 -           skip     does not change both product and test code | remove Microsoft.SourceLink.GitHub
+1726f06f6 test-side   excluded broken state does not build for a non-code reason | add tamil language
+5c36e71f6 test-side   excluded broken state does not build for a non-code reason | Init: Add Telugu Language
+79687a5f9 -           skip     does not change both product and test code | Temporarily disable issue tracker
+26ce760d4 -           skip     does not change both product and test code | Fixed typo in "Update upgrading-to-9.md" (#2330)
+198817367 -           skip     does not change both product and test code | Removed deprecated reference to `WithLocalizedMessage` in "U
+e90dc5cb4 -           skip     does not change both product and test code | Update CI runner
+0b31bfa22 -           skip     does not change both product and test code | Update inheritance validation docs
+fa2b23abf -           skip     does not change both product and test code | Re-enable package validation
+ff4808bd1 -           skip     does not change both product and test code | Update docs/changelog
+604011347 -           skip     does not change both product and test code | Update CI
+5365d9294 -           skip     does not change both product and test code | Prepare for 12.0 release
+52c75319a -           skip     does not change both product and test code | Update docs
+469a5b780 -           skip     does not change both product and test code | Update docs for auto-registration recommendation
+fd4028ca6 -           skip     does not change both product and test code | Use discard for unused lambda arguments (#2302)
+49c0da4dc -           skip     does not change both product and test code | Update copyright
+53b565eb3 -           skip     does not change both product and test code | Update docs
+e88796a3c -           skip     does not change both product and test code | Rename ScalePrecisionValidatorTests -> PrecisionScaleValidat
+c715c0327 -           skip     does not change both product and test code | Revert change to ScalePrecisionValidatorTests
+f0d51d210 test-side   skip     also changes build files: src/FluentValidation.Tests.Benchmarks/Fluent | Use decimal scale to simplify PrecisionScaleValidator (#2295
+52e214762 -           skip     does not change both product and test code | Align Func arguments of comparable rules (#2297)
+f07241c2c -           skip     does not change both product and test code | Ordered and grouped overloads in DefaultValidatorExtensions.
+d82adcd3c -           skip     does not change both product and test code | Allow tests to run on .net 9
+c3e5f4a44 -           skip     does not change both product and test code | Update changelog and upgrade guide
+6eac0afe0 -           skip     does not change both product and test code | Improve performance by removing sync-over-async by generatin
+ef50516de test-side   no-failure no test fails in the broken state | Add Serbian Cyrillic language
+792ce7323 test-side   no-failure no test fails in the broken state | Merge branch 'main' into 12.x-dev
+303c6adb1 -           skip     does not change both product and test code | Switch compiled regexes to use source generators
+6c6af27db -           skip     does not change both product and test code | Merge remote-tracking branch 'origin/main' into 12.x-dev
+9a953f393 -           skip     does not change both product and test code | Update references
+9d32ae982 test-side   skip     also changes build files: FluentValidation.sln, global.json, src/Direc | Merge branch 'main' into 12.x-dev
+b81bb537e -           skip     does not change both product and test code | Drop support for .NET 6 & .NET 7
+330f63546 -           skip     does not change both product and test code | Merge branch 'main' into 12.x-dev
+daceb391a test-side   excluded broken state does not build for a non-code reason | Merge branch 'main' into 12.x-dev
+c2b9c5bd3 -           skip     does not change both product and test code | Add tests for TryGetPropertyValue (#2216)
+5bcab9055 -           skip     does not change both product and test code | Add TryGetPropertyValue to IValidationRule (#2124)
+23d7682bb -           skip     does not change both product and test code | Move the IValidationRule<T, TProperty>.SetDisplayName(string
+14cef8c70 test-side   excluded broken state does not build for a non-code reason | Merge branch 'main' into 12.x-dev
+4054037bb -           skip     does not change both product and test code | Improved AccessorCache<T> (#2200)
+24805a2b2 -           skip     does not change both product and test code | Update changelog
+a6199dc98 test-side   excluded broken state does not build for a non-code reason | Add support for dependent rules for custom rules #2170
+2dbf0e585 test-side   skip     also changes build files: src/FluentValidation.Tests/FluentValidation. | Merge branch 'main' into 12.x-dev
+kept {'test-side': 0, 'product-bug': 4} examined {'test-side': 9, 'product-bug': 5}

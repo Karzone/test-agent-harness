@@ -1,0 +1,26 @@
+{
+ "id": "MD-B-a973d0e",
+ "project": "Markdig",
+ "sha": "a973d0e43097c2e7a035f9773c642b761d4abfcb",
+ "title": "Fix renderers writing HTML when HTML output is disabled (#972)",
+ "date": "2026-10-28",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Markdig.Tests.TestImageAltText.TestImageHtmlAltTextWithExtensions",
+  "Markdig.Tests.TestPlainText.TestPlainWithExtensions"
+ ],
+ "filter": "FullyQualifiedName~Markdig.Tests.TestImageAltText.TestImageHtmlAltTextWithExtensions|FullyQualifiedName~Markdig.Tests.TestPlainText.TestPlainWithExtensions",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect, so I changed nothing.\n\nThe change removed the `EnableHtmlForInline` and `EnableHtmlForBlock` guards from three renderers:\n- `HtmlFootnoteLinkRenderer`\n- `HtmlFootnoteGroupRenderer`\n- `HtmlCustomContainerInlineRenderer`\n\nThose guards are what keep HTML tags out of plain-text output and out of image alt text.\n- **Plain text:** `Markdown.ToPlainText` sets `EnableHtmlForInline = false` (`Markdown.cs:252`).\n- **Image alt text:** `LinkInlineRenderer` turns `EnableHtmlForInline` off while it renders the alt text (lines 38\u201341).\n\nWith the guards gone, the footnote renderers write tags regardless of those settings. That matches both failures:\n- `TestPlainWithExtensions` expected `foo\\nbar` but got `foo<a id=\"fnref:1\" ... class=\"footnote-ref\"><sup>1</sup></a><div class=\"footnotes\">...`.\n- `TestImageHtmlAltTextWithExtensions` expected `foo` but got `foo<a id=...`.\n\nThe test expectations are correct. The fix belongs in the product: restore the `EnableHtmlForInline` and `EnableHtmlForBlock` checks in those three renderers. Editing the tests would only hide the regression.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 29,
+ "modelCalls": 2,
+ "promptTokens": 11341,
+ "completionTokens": 734,
+ "httpErrors": 0
+}

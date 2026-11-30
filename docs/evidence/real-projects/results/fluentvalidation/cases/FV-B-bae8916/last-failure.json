@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~FluentValidation.Tests.ValidatorTesterTester.Does_not_throw_when_a_failure_has_a_null_property_name",
+  "ExactKey": "69523c34ca32f112",
+  "Shape": "system.argumentnullexception : value cannot be null. (parameter *)",
+  "Headline": "System.ArgumentNullException : Value cannot be null. (Parameter \u0027input\u0027)"
+}

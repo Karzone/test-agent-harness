@@ -1,3 +1,25 @@
-{"name":"Humanizer","url":"https://github.com/Humanizr/Humanizer","repo":"/home/user/rp/Humanizer","work":"/home/user/rp/work-humanizer","branch":"origin/main",
- "since":"2024-01-01","until":"2026-11-30","productRoots":["src/Humanizer"],"testRoots":["src/Humanizer.Tests","tests/Humanizer.Tests"],
- "testProjects":["tests/Humanizer.Tests/Humanizer.Tests.csproj","src/Humanizer.Tests/Humanizer.Tests.csproj"],"tfm":"net8.0","maxCasesPerCategory":4,"maxCandidatesPerCategory":20}
+{
+ "name": "Humanizer",
+ "url": "https://github.com/Humanizr/Humanizer",
+ "repo": "/home/user/rp/Humanizer",
+ "work": "/home/user/rp/work-humanizer",
+ "branch": "origin/main",
+ "since": "2024-01-01",
+ "until": "2026-11-30",
+ "productRoots": [
+  "src/Humanizer"
+ ],
+ "testRoots": [
+  "src/Humanizer.Tests",
+  "tests/Humanizer.Tests"
+ ],
+ "testProjects": [
+  "tests/Humanizer.Tests/Humanizer.Tests.csproj",
+  "src/Humanizer.Tests/Humanizer.Tests.csproj"
+ ],
+ "tfm": "net10.0",
+ "maxCasesPerCategory": 4,
+ "maxCandidatesPerCategory": 20,
+ "short": "HZ",
+ "neighbourNamespace": "Humanizer.Tests"
+}

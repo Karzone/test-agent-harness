@@ -1,0 +1,93 @@
+{
+  "Outcome": "ProductDefect",
+  "Summary": "Product defect, in the model\u0027s judgement (no rule matched, so a person should confirm).",
+  "Filter": "FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix|FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix",
+  "Model": "claude-sonnet-5-5",
+  "Baseline": {
+    "BuildSucceeded": true,
+    "Tests": [
+      {
+        "Name": "FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix",
+        "Outcome": "Failed",
+        "ErrorMessage": "Assert.False() Failure\nExpected: False\nActual:   True",
+        "StackTrace": "   at FluentValidation.Tests.TestExtensions.ShouldBeFalse(Boolean b) in /tmp/tah-ws-a3f91f8243/src/FluentValidation.Tests/TestExtensions.cs:line 40\n   at FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix() in /tmp/tah-ws-a3f91f8243/src/FluentValidation.Tests/PropertyChainTests.cs:line 98\n   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)\n   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)",
+        "StdOut": null
+      },
+      {
+        "Name": "FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix",
+        "Outcome": "Failed",
+        "ErrorMessage": "Assert.False() Failure\nExpected: False\nActual:   True",
+        "StackTrace": "   at FluentValidation.Tests.TestExtensions.ShouldBeFalse(Boolean b) in /tmp/tah-ws-a3f91f8243/src/FluentValidation.Tests/TestExtensions.cs:line 40\n   at FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix() in /tmp/tah-ws-a3f91f8243/src/FluentValidation.Tests/PropertyChainTests.cs:line 88\n   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)\n   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)",
+        "StdOut": null
+      }
+    ],
+    "OutputTail": "...dencyInjectionExtensions.dll\n  FluentValidation.Tests -\u003E /tmp/tah-ws-a3f91f8243/src/FluentValidation.Tests/bin/Debug/net8.0/FluentValidation.Tests.dll\nTest run for /tmp/tah-ws-a3f91f8243/src/FluentValidation.Tests/bin/Debug/net8.0/FluentValidation.Tests.dll (.NETCoreApp,Version=v8.0)\nA total of 1 test files matched the specified pattern.\n  Failed FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix [2 ms]\n  Error Message:\n   Assert.False() Failure\nExpected: False\nActual:   True\n  Stack Trace:\n     at FluentValidation.Tests.TestExtensions.ShouldBeFalse(Boolean b) in /tmp/tah-ws-a3f91f8243/src/FluentValidation.Tests/TestExtensions.cs:line 40\n   at FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix() in /tmp/tah-ws-a3f91f8243/src/FluentValidation.Tests/PropertyChainTests.cs:line 98\n   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)\n   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)\n  Failed FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix [1 ms]\n  Error Message:\n   Assert.False() Failure\nExpected: False\nActual:   True\n  Stack Trace:\n     at FluentValidation.Tests.TestExtensions.ShouldBeFalse(Boolean b) in /tmp/tah-ws-a3f91f8243/src/FluentValidation.Tests/TestExtensions.cs:line 40\n   at FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix() in /tmp/tah-ws-a3f91f8243/src/FluentValidation.Tests/PropertyChainTests.cs:line 88\n   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)\n   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)\nResults File: /tmp/tah-trx-b420eff735844950ae6ef733e534bed4/results.trx\n\nFailed!  - Failed:     2, Passed:     0, Skipped:     0, Total:     2, Duration: 5 ms - FluentValidation.Tests.dll (net8.0)\nVSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.\n[xUnit.net 00:00:00.7257232]     FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix [FAIL]\n[xUnit.net 00:00:00.7357505]     FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix [FAIL]\n",
+    "NoTestsMatched": false,
+    "AllPassed": false,
+    "IsEnvironmentFailure": false,
+    "NotPassedNames": [
+      "FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix",
+      "FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix"
+    ]
+  },
+  "Signature": {
+    "ExactKey": "47931ecf73382a2b",
+    "Shape": "assert.false() failure expected: false actual: true",
+    "Headline": "Assert.False() Failure"
+  },
+  "Triage": {
+    "Kind": "ProductDefect",
+    "Source": "model",
+    "Reason": "The tests are correct. The product change introduced a prefix-matching bug, so I\u0027m not editing anything.\n\nI did not run any code, but the diff and the test file are enough to show the cause.\n\n\u0060IsChildChainOf\u0060 used to compare the chains segment by segment. The change replaced that with \u0060ToString().StartsWith(parentChain.ToString())\u0060, which compares raw characters. That causes two wrong results:\n- \u0060Parent.ChildThing\u0060 is reported as a child of \u0060Parent.Child\u0060, but it is a sibling.\n- \u0060Foobar\u0060 is reported as a child of \u0060Foo\u0060, but it is a different property.\n\nThese are the two failing cases. The new \u0060StartsWith\u0060 call also uses the culture-sensitive default comparison, whereas the old code used \u0060Ordinal\u0060.\n\nThe fix belongs in \u0060PropertyChain.cs\u0060. Either restore the segment-wise comparison, or match on a segment boundary: the strings are equal, or the child string starts with the parent string followed by \u0060.\u0060 or \u0060[\u0060.\n\nVERDICT: PRODUCT_DEFECT"
+  },
+  "Attempts": [
+    {
+      "Number": 1,
+      "Loop": {
+        "Answer": "The tests are correct. The product change introduced a prefix-matching bug, so I\u0027m not editing anything.\n\nI did not run any code, but the diff and the test file are enough to show the cause.\n\n\u0060IsChildChainOf\u0060 used to compare the chains segment by segment. The change replaced that with \u0060ToString().StartsWith(parentChain.ToString())\u0060, which compares raw characters. That causes two wrong results:\n- \u0060Parent.ChildThing\u0060 is reported as a child of \u0060Parent.Child\u0060, but it is a sibling.\n- \u0060Foobar\u0060 is reported as a child of \u0060Foo\u0060, but it is a different property.\n\nThese are the two failing cases. The new \u0060StartsWith\u0060 call also uses the culture-sensitive default comparison, whereas the old code used \u0060Ordinal\u0060.\n\nThe fix belongs in \u0060PropertyChain.cs\u0060. Either restore the segment-wise comparison, or match on a segment boundary: the strings are equal, or the child string starts with the parent string followed by \u0060.\u0060 or \u0060[\u0060.\n\nVERDICT: PRODUCT_DEFECT",
+        "Trace": [
+          {
+            "Index": 1,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/FluentValidation.Tests/PropertyChainTests.cs\u0022}",
+                "Result": "#region License\r\n// Copyright (c) .NET Foundation and contributors.\r\n//\r\n// Licensed under the Apache License, Version 2.0 (the \u0022License\u0022);\r\n// you may not use this file except in compliance with the License.\r\n// You may obtain a copy of the License at\r\n//\r\n// http://www.apache.org/licenses/LICENSE-2.0\r\n//\r\n// Unless required by applicable law or agreed to in writing, software\r\n// distributed under the License is distributed on an \u0022AS IS\u0022 BASIS,\r\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\r\n// See the License for the specific language governing permissions and\r\n// limitations under the License.\r\n//\r\n// The latest version of this file can be found at https://github.com/FluentValidation/FluentValidation\r\n#endregion\r\n\r\nnamespace FluentValidation.Tests;\r\n\r\nusing System;\r\nusing System.Linq.Expressions;\r\nusing Internal;\r\nusing Xunit;\r\n\r\npublic class PropertyChainTests {\r\n\tPropertyChain chain;\r\n\r\n\tpublic PropertyChainTests() {\r\n\t\tchain = new PropertyChain();\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Calling_ToString_should_construct_string_representation_of_chain() {\r\n\r\n\t\tchain.Add(typeof(Parent).GetProperty(\u0022Child\u0022));\r\n\t\tchain.Add(typeof(Child).GetProperty(\u0022GrandChild\u0022));\r\n\t\tconst string expected = \u0022Child.GrandChild\u0022;\r\n\r\n\t\tchain.ToString().ShouldEqual(expected);\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Calling_ToString_should_construct_string_representation_of_chain_with_indexers() {\r\n\t\tchain.Add(typeof(Parent).GetProperty(\u0022Child\u0022));\r\n\t\tchain.AddIndexer(0);\r\n\t\tchain.Add(typeof(Child).GetProperty(\u0022GrandChild\u0022));\r\n\t\tconst string expected = \u0022Child[0].GrandChild\u0022;\r\n\r\n\t\tchain.ToString().ShouldEqual(expected);\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void AddIndexer_throws_when_nothing_added() {\r\n\t\tAssert.Throws\u003CInvalidOperationException\u003E(() =\u003E chain.AddIndexer(0));\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Should_be_subchain() {\r\n\t\tchain.Add(\u0022Parent\u0022);\r\n\t\tchain.Add(\u0022Child\u0022);\r\n\r\n\t\tvar childChain = new PropertyChain(chain);\r\n\t\tchildChain.Add(\u0022Grandchild\u0022);\r\n\r\n\t\tchildChain.IsChildChainOf(chain).ShouldBeTrue();\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Should_not_be_subchain() {\r\n\t\tchain.Add(\u0022Foo\u0022);\r\n\r\n\t\tvar otherChain = new PropertyChain();\r\n\t\totherChain.Add(\u0022Bar\u0022);\r\n\r\n\t\totherChain.IsChildChainOf(chain).ShouldBeFalse();\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Is_not_subchain_when_sibling_shares_name_prefix() {\r\n\t\tchain.Add(\u0022Parent\u0022);\r\n\t\tchain.Add(\u0022Child\u0022);\r\n\r\n\t\tvar sibling = new PropertyChain();\r\n\t\tsibling.Add(\u0022Parent\u0022);\r\n\t\tsibling.Add(\u0022ChildThing\u0022); // sibling of \u0022Child\u0022, not a descendant\r\n\r\n\t\tsibling.IsChildChainOf(chain).ShouldBeFalse();\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Is_not_subchain_when_single_segment_shares_prefix() {\r\n\t\tchain.Add(\u0022Foo\u0022);\r\n\r\n\t\tvar other = new PropertyChain();\r\n\t\tother.Add(\u0022Foobar\u0022);\r\n\r\n\t\tother.IsChildChainOf(chain).ShouldBeFalse();\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Is_subchain_of_equal_chain() {\r\n\t\tchain.Add(\u0022Parent\u0022);\r\n\t\tchain.Add(\u0022Child\u0022);\r\n\r\n\t\tvar same = new PropertyChain(chain);\r\n\r\n\t\tsame.IsChildChainOf(chain).ShouldBeTrue();\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Creates_from_expression() {\r\n\t\tExpression\u003CFunc\u003CPerson, int\u003E\u003E expr = x =\u003E x.Address.Id;\r\n\t\tvar chain = PropertyChain.FromExpression(expr);\r\n\t\tchain.ToString().ShouldEqual(\u0022Address.Id\u0022);\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Should_ignore_blanks() {\r\n\t\tchain.Add(\u0022\u0022);\r\n\t\tchain.Add(\u0022Foo\u0022);\r\n\r\n\t\tchain.ToString().ShouldEqual(\u0022Foo\u0022);\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void GetParentChain_returns_chain_without_last_member() {\r\n\t\tchain.Add(\u0022Parent\u0022);\r\n\t\tchain.AddIndexer(0);\r\n\t\tchain.Add(\u0022Child\u0022);\r\n\t\tchain.Add(\u0022Grandchild\u0022);\r\n\r\n\t\tvar trimmed = chain.GetParentChain();\r\n\r\n\t\ttrimmed.ToString().ShouldEqual(\u0022Parent[0].Child\u0022);\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void GetParentChain_returns_empty_chain_when_only_one_member() {\r\n\t\tchain.Add(\u0022Foo\u0022);\r\n\r\n\t\tvar trimmed = chain.GetParentChain();\r\n\r\n\t\ttrimmed.ToString().ShouldEqual(string.Empty);\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void GetParentChain_returns_empty_chain_when_chain_is_empty() {\r\n\t\tvar trimmed = chain.GetParentChain();\r\n\r\n\t\ttrimmed.ToString().ShouldEqual(string.Empty);\r\n\t}\r\n\r\n\tpublic class Parent {\r\n\t\tpublic Child Child { get; set; }\r\n\t}\r\n\r\n\tpublic class Child {\r\n\t\tpublic Grandchild GrandChild { get; set; }\r\n\t}\r\n\r\n\tpublic class Grandchild {}\r\n}\r\n"
+              }
+            ],
+            "ContextSize": 2,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 2,
+            "Answered": true,
+            "ToolEvents": [],
+            "ContextSize": 4,
+            "ContextTrimmed": false
+          }
+        ],
+        "StoppedBy": "Model",
+        "Iterations": 2,
+        "ToolEvents": [
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/FluentValidation.Tests/PropertyChainTests.cs\u0022}",
+            "Result": "#region License\r\n// Copyright (c) .NET Foundation and contributors.\r\n//\r\n// Licensed under the Apache License, Version 2.0 (the \u0022License\u0022);\r\n// you may not use this file except in compliance with the License.\r\n// You may obtain a copy of the License at\r\n//\r\n// http://www.apache.org/licenses/LICENSE-2.0\r\n//\r\n// Unless required by applicable law or agreed to in writing, software\r\n// distributed under the License is distributed on an \u0022AS IS\u0022 BASIS,\r\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\r\n// See the License for the specific language governing permissions and\r\n// limitations under the License.\r\n//\r\n// The latest version of this file can be found at https://github.com/FluentValidation/FluentValidation\r\n#endregion\r\n\r\nnamespace FluentValidation.Tests;\r\n\r\nusing System;\r\nusing System.Linq.Expressions;\r\nusing Internal;\r\nusing Xunit;\r\n\r\npublic class PropertyChainTests {\r\n\tPropertyChain chain;\r\n\r\n\tpublic PropertyChainTests() {\r\n\t\tchain = new PropertyChain();\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Calling_ToString_should_construct_string_representation_of_chain() {\r\n\r\n\t\tchain.Add(typeof(Parent).GetProperty(\u0022Child\u0022));\r\n\t\tchain.Add(typeof(Child).GetProperty(\u0022GrandChild\u0022));\r\n\t\tconst string expected = \u0022Child.GrandChild\u0022;\r\n\r\n\t\tchain.ToString().ShouldEqual(expected);\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Calling_ToString_should_construct_string_representation_of_chain_with_indexers() {\r\n\t\tchain.Add(typeof(Parent).GetProperty(\u0022Child\u0022));\r\n\t\tchain.AddIndexer(0);\r\n\t\tchain.Add(typeof(Child).GetProperty(\u0022GrandChild\u0022));\r\n\t\tconst string expected = \u0022Child[0].GrandChild\u0022;\r\n\r\n\t\tchain.ToString().ShouldEqual(expected);\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void AddIndexer_throws_when_nothing_added() {\r\n\t\tAssert.Throws\u003CInvalidOperationException\u003E(() =\u003E chain.AddIndexer(0));\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Should_be_subchain() {\r\n\t\tchain.Add(\u0022Parent\u0022);\r\n\t\tchain.Add(\u0022Child\u0022);\r\n\r\n\t\tvar childChain = new PropertyChain(chain);\r\n\t\tchildChain.Add(\u0022Grandchild\u0022);\r\n\r\n\t\tchildChain.IsChildChainOf(chain).ShouldBeTrue();\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Should_not_be_subchain() {\r\n\t\tchain.Add(\u0022Foo\u0022);\r\n\r\n\t\tvar otherChain = new PropertyChain();\r\n\t\totherChain.Add(\u0022Bar\u0022);\r\n\r\n\t\totherChain.IsChildChainOf(chain).ShouldBeFalse();\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Is_not_subchain_when_sibling_shares_name_prefix() {\r\n\t\tchain.Add(\u0022Parent\u0022);\r\n\t\tchain.Add(\u0022Child\u0022);\r\n\r\n\t\tvar sibling = new PropertyChain();\r\n\t\tsibling.Add(\u0022Parent\u0022);\r\n\t\tsibling.Add(\u0022ChildThing\u0022); // sibling of \u0022Child\u0022, not a descendant\r\n\r\n\t\tsibling.IsChildChainOf(chain).ShouldBeFalse();\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Is_not_subchain_when_single_segment_shares_prefix() {\r\n\t\tchain.Add(\u0022Foo\u0022);\r\n\r\n\t\tvar other = new PropertyChain();\r\n\t\tother.Add(\u0022Foobar\u0022);\r\n\r\n\t\tother.IsChildChainOf(chain).ShouldBeFalse();\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Is_subchain_of_equal_chain() {\r\n\t\tchain.Add(\u0022Parent\u0022);\r\n\t\tchain.Add(\u0022Child\u0022);\r\n\r\n\t\tvar same = new PropertyChain(chain);\r\n\r\n\t\tsame.IsChildChainOf(chain).ShouldBeTrue();\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Creates_from_expression() {\r\n\t\tExpression\u003CFunc\u003CPerson, int\u003E\u003E expr = x =\u003E x.Address.Id;\r\n\t\tvar chain = PropertyChain.FromExpression(expr);\r\n\t\tchain.ToString().ShouldEqual(\u0022Address.Id\u0022);\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void Should_ignore_blanks() {\r\n\t\tchain.Add(\u0022\u0022);\r\n\t\tchain.Add(\u0022Foo\u0022);\r\n\r\n\t\tchain.ToString().ShouldEqual(\u0022Foo\u0022);\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void GetParentChain_returns_chain_without_last_member() {\r\n\t\tchain.Add(\u0022Parent\u0022);\r\n\t\tchain.AddIndexer(0);\r\n\t\tchain.Add(\u0022Child\u0022);\r\n\t\tchain.Add(\u0022Grandchild\u0022);\r\n\r\n\t\tvar trimmed = chain.GetParentChain();\r\n\r\n\t\ttrimmed.ToString().ShouldEqual(\u0022Parent[0].Child\u0022);\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void GetParentChain_returns_empty_chain_when_only_one_member() {\r\n\t\tchain.Add(\u0022Foo\u0022);\r\n\r\n\t\tvar trimmed = chain.GetParentChain();\r\n\r\n\t\ttrimmed.ToString().ShouldEqual(string.Empty);\r\n\t}\r\n\r\n\t[Fact]\r\n\tpublic void GetParentChain_returns_empty_chain_when_chain_is_empty() {\r\n\t\tvar trimmed = chain.GetParentChain();\r\n\r\n\t\ttrimmed.ToString().ShouldEqual(string.Empty);\r\n\t}\r\n\r\n\tpublic class Parent {\r\n\t\tpublic Child Child { get; set; }\r\n\t}\r\n\r\n\tpublic class Child {\r\n\t\tpublic Grandchild GrandChild { get; set; }\r\n\t}\r\n\r\n\tpublic class Grandchild {}\r\n}\r\n"
+          }
+        ]
+      },
+      "Patch": "",
+      "Verification": {
+        "Passed": false,
+        "Reason": "Not verified: the model concluded this is a product defect.",
+        "Checks": []
+      }
+    }
+  ],
+  "Patch": null,
+  "ReplayedFromMemory": false,
+  "LessonsUsed": [],
+  "Duration": "00:00:25.1933843",
+  "ModelCalls": 2
+}

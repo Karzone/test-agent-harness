@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_nullable|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_ignoring_trailing_zeroes|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_they_are_equal",
+  "ExactKey": "2fc80f350c3604c4",
+  "Shape": "assert.equal() failure expected: * must not be more than # digits in total, with allowance for # decimals. # digits and # decimals were found. actual: * must not be more than # digits in total, with allowance for # decimals. # digits and # decimals were found.",
+  "Headline": "Assert.Equal() Failure"
+}

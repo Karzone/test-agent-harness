@@ -30,6 +30,13 @@ FIX_RE = re.compile(r"\b(fix(e[sd])?|bug|bugfix|regression|crash(es)?|incorrect(
 BUILD_RE = re.compile(r"(\.props|\.targets|\.csproj|\.sln|\.slnx|global\.json|packages\.lock\.json|nuget\.config)$", re.I)
 
 
+# Old SourceLink packages cannot read the git metadata of a partial clone or a
+# worktree, which fails the build before compiling anything; it only stamps
+# commit ids into the assembly, so it is switched off (MSBuild reads env vars as properties).
+BUILD_ENV = {"MSBUILDDISABLENODEREUSE": "1", "DOTNET_CLI_USE_MSBUILD_SERVER": "0", "DOTNET_NOLOGO": "1",
+             "EnableSourceControlManagerQueries": "false", "EnableSourceLink": "false"}
+
+
 def sh(args, cwd, check=True, timeout=None, env=None):
     p = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=timeout, env=env)
     if check and p.returncode != 0:
@@ -39,6 +46,17 @@ def sh(args, cwd, check=True, timeout=None, env=None):
 
 def git(cwd, *args, check=True):
     return sh(["git", *args], cwd, check=check).stdout
+
+
+def gitb(cwd, *args):
+    """Raw bytes: diffs must keep CRLF line endings or they will not apply."""
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, check=True).stdout
+
+
+def apply_bytes(cwd, diff):
+    p = subprocess.run(["git", "apply", "--whitespace=nowarn", "-"], cwd=cwd, input=diff, capture_output=True)
+    if p.returncode != 0:
+        raise RuntimeError("diff does not apply: " + p.stderr.decode(errors="replace")[-500:])
 
 
 def title_of(repo, sha):
@@ -72,10 +90,13 @@ def apply_fixup(work, cfg):
         text = open(path, encoding="utf-8-sig").read()
         new = re.sub(r"<TreatWarningsAsErrors>\s*true\s*</TreatWarningsAsErrors>",
                      "<TreatWarningsAsErrors>false</TreatWarningsAsErrors>", text, flags=re.I)
-        if os.path.relpath(path, work) == test_project(work, cfg):
+        # Target frameworks newer than the newest installed SDK (10) cannot be built here.
+        new = re.sub(r"(<TargetFrameworks[^>]*>)([^<]*)(</TargetFrameworks>)",
+                     lambda m: m.group(1) + ";".join(t for t in m.group(2).split(";") if not re.fullmatch(r"\s*net1[1-9]\.\d+\s*", t)) + m.group(3), new)
+        if os.path.relpath(path, work) == test_project(work, cfg) and "<!-- single target framework on this machine -->" not in new:
             new = re.sub(r"<TargetFrameworks?(\s+Condition=\"[^\"]*\")?>[^<]*</TargetFrameworks?>",
                          "", new)
-            new = new.replace("<PropertyGroup>", f"<PropertyGroup>\n    <TargetFramework>{cfg['tfm']}</TargetFramework>", 1)
+            new = new.replace("<PropertyGroup>", f"<PropertyGroup>\n    <!-- single target framework on this machine -->\n    <TargetFramework>{cfg['tfm']}</TargetFramework>", 1)
         if new != text:
             open(path, "w", encoding="utf-8").write(new)
 
@@ -93,7 +114,8 @@ def parse_trx(path):
     names = {}
     for ut in root.iterfind(".//t:UnitTest", ns):
         m = ut.find("t:TestMethod", ns)
-        names[ut.get("id")] = f"{m.get('className')}.{m.get('name')}"
+        # Parameterised cases (NUnit TestCase, xUnit Theory) are folded into their method.
+        names[ut.get("id")] = f"{m.get('className')}.{m.get('name').split('(')[0]}"
     results = {}
     for r in root.iterfind(".//t:UnitTestResult", ns):
         key = names.get(r.get("testId"), r.get("testName"))
@@ -110,7 +132,7 @@ def run_tests(work, cfg, filt=None):
     args = ["dotnet", "test", proj, "--logger", "trx;LogFileName=r.trx", "--results-directory", rd, "--nologo"]
     if filt:
         args += ["--filter", filt]
-    env = dict(os.environ, MSBUILDDISABLENODEREUSE="1", DOTNET_CLI_USE_MSBUILD_SERVER="0", DOTNET_NOLOGO="1")
+    env = dict(os.environ, **BUILD_ENV)
     try:
         p = sh(args, work, check=False, timeout=1500, env=env)
     except subprocess.TimeoutExpired:
@@ -128,9 +150,7 @@ def checkout_state(work, sha, apply_diff=None):
     git(work, "checkout", "-q", "-f", "--detach", sha)
     git(work, "clean", "-q", "-fdx", "-e", "bin", "-e", "obj")
     if apply_diff:
-        p = subprocess.run(["git", "apply", "--whitespace=nowarn", "-"], cwd=work, input=apply_diff, text=True, capture_output=True)
-        if p.returncode != 0:
-            raise RuntimeError("diff does not apply: " + p.stderr[-500:])
+        apply_bytes(work, apply_diff)
 
 
 def classes_in(work, paths):
@@ -210,12 +230,12 @@ def main():
 
 def replay(repo, work, cfg, sha, cat, product, testfiles):
     parent = f"{sha}^1"
-    product_diff = git(repo, "diff", "--binary", "--no-renames", parent, sha, "--", *product)
+    product_diff = gitb(repo, "diff", "--binary", "--no-renames", parent, sha, "--", *product)
     if cat == "test-side":
         good, bad_base, bad_diff = sha, parent, product_diff
     else:
         good, bad_base = sha, sha
-        bad_diff = git(repo, "diff", "--binary", "--no-renames", sha, parent, "--", *product)
+        bad_diff = gitb(repo, "diff", "--binary", "--no-renames", sha, parent, "--", *product)
 
     # Broken state S
     checkout_state(work, bad_base, bad_diff)
@@ -237,7 +257,7 @@ def replay(repo, work, cfg, sha, cat, product, testfiles):
         if not failing:
             return {**res, "decision": "no-failure", "reason": "no test fails in the broken state"}
         filt_names = failing[:10]
-        filt = "|".join(f"FullyQualifiedName={n}" for n in filt_names)
+        filt = "|".join(f"FullyQualifiedName~{n}" for n in filt_names)
         mode = "tests-fail"
     else:
         if cat == "product-bug":

@@ -1,0 +1,32 @@
+Model: claude-sonnet-5-5
+Test:  FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix|FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix
+
+[harness] workspace: /tmp/tah-ws-a3f91f8243
+[harness] running the test to capture the failure...
+[harness] triage: Unknown (none) - No triage rule matched; the model will investigate.
+[harness] recording which neighbouring tests already fail...
+[harness] attempt 1 of 3
+[iter 1] read_file({"path": "src/FluentValidation.Tests/PropertyChainTests.cs"}) -> #region License // Copyright (c) .NET Foundation and contributors. // // Licensed under the Apache License, Ve...
+[iter 2] answered
+
+--- Attempt 1: agent trace ---
+
+[iter 1] 1 tool call(s) [ctx: 2]
+  -> read_file({"path": "src/FluentValidation.Tests/PropertyChainTests.cs"})
+     #region License // Copyright (c) .NET Foundation and contributors. // // Licensed under the Apache License, Version 2.0 (the "Lice...
+[iter 2] answered [ctx: 4]
+Stopped by: Model after 2 iteration(s)
+Agent said: The tests are correct. The product change introduced a prefix-matching bug, so I'm not editing anything.  I did not run any code, but the diff and the test file are enough to show the cause.  `IsChild...
+Verify:     FAIL - Not verified: the model concluded this is a product defect.
+
+--- Result ---
+
+Outcome:     ProductDefect
+Triage:      ProductDefect (model)
+Attempts:    1
+Model calls: 2
+Time:        25.2 s
+Product defect, in the model's judgement (no rule matched, so a person should confirm).
+
+Output written to /home/user/evidence/results/fluentvalidation/cases/FV-B-ef4933f
+

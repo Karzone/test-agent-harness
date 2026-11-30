@@ -1,0 +1,25 @@
+{
+ "id": "MD-T-3fb74a0",
+ "project": "Markdig",
+ "sha": "3fb74a0f2b31a3c2fe4c5f50c07cc1f6c39bf667",
+ "title": "Remove obsolete APIs (#926)",
+ "date": "2026-02-22",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "compile-break",
+ "failingTests": [
+  "Markdig.Tests.TestReferralLinks"
+ ],
+ "filter": "FullyQualifiedName~Markdig.Tests.TestReferralLinks.",
+ "exitCode": 1,
+ "outcome": "NotFixed",
+ "triageSource": "none",
+ "triageReason": "No triage rule matched; the model will investigate.",
+ "attempts": 3,
+ "summary": "No verified fix after 3 attempt(s). Last rejection: The fix broke tests that were passing before: ListUnorderedLooseTop",
+ "seconds": 119,
+ "modelCalls": 10,
+ "promptTokens": 56043,
+ "completionTokens": 2246,
+ "httpErrors": 0
+}

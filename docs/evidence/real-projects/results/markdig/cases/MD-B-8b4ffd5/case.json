@@ -1,0 +1,28 @@
+{
+ "id": "MD-B-8b4ffd5",
+ "project": "Markdig",
+ "sha": "8b4ffd59be3c5d7e80b5c097ec384e7c583ceb0f",
+ "title": "Fix Markdown.Normalize for custom containers and footnotes",
+ "date": "2026-11-04",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Markdig.Tests.TestNormalize.AdvancedExtensionsKeepHtml",
+  "Markdig.Tests.TestNormalize.AutoIdentifiersDoNotEmitGeneratedLinkReferenceDefinitionsBesideParsedOnes",
+  "Markdig.Tests.TestNormalize.CustomContainer",
+  "Markdig.Tests.TestNormalize.Footnotes"
+ ],
+ "filter": "FullyQualifiedName~Markdig.Tests.TestNormalize.AdvancedExtensionsKeepHtml|FullyQualifiedName~Markdig.Tests.TestNormalize.AutoIdentifiersDoNotEmitGeneratedLinkReferenceDefinitionsBesideParsedOnes|FullyQualifiedName~Markdig.Tests.TestNormalize.CustomContainer|FullyQualifiedName~Markdig.Tests.TestNormalize.Footnotes",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The product is at fault here, not the test, so I changed nothing.\n\n**What the diff shows.** The change deleted Normalize support for two extensions:\n- It removed `NormalizeCustomContainerRenderer` and the `NormalizeRenderer` registration in `CustomContainerExtension.Setup`.\n- It removed `NormalizeFootnoteGroupRenderer` and `NormalizeFootnoteLinkRenderer`, and their registration in `FootnoteExtension.Setup`.\n\nThe rest of the diff is truncated, so I can't see whether it touched anything else.\n\n**Evidence from the failures.**\n- **Footnotes:** `Footnotes(...)` now renders `A B A again\\n\\n[^b]: \\n[^a]: \\n[^unused]: \\nFirst\u2026`. The `[^a]` references are gone, and the definitions come out as empty stubs with their content after them. The tests expect `[^a]: First\\n    \\n    ```\u2026`, so the output no longer round-trips.\n- **Custom containers:** `CustomContainer(\":::: outer arg1 arg2\\n::: inner\\nText ::inline::\\n:::\\n::::\", \u2026)` now yields just `Text ::inline::`. The `:::` fences and their info and arguments are lost.\n- **Link reference definitions:** `AutoIdentifiersDoNotEmitGeneratedLinkReferenceDefinitionsBesideParsedOnes` drops the blank line after a definition: it gives `[foo]: /url\\n# Foo`, but the test expects `[foo]: /url\\n\\n# Foo`. The visible diff doesn't explain this one. I only read `LinkReferenceDefinitionGroupRenderer`, which calls `FinishBlock(false)`, and I can't confirm from the visible diff that this is the cause.\n- **HTML test:** `AdvancedExtensionsKeepHtml` also fails, because the footnote and container output is wrong.\n\n**Why it's not a test problem.** These expectations describe sensible, lossless Markdown normalization, and they pass or fail purely on the removed renderers. Editing the expected strings to match the broken output would just hide the regression.\n\nThe fix belongs in product code: restore the Normalize renderers and their registrations for footnotes and custom containers, and check the blank-line handling after link reference definitions.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 48,
+ "modelCalls": 8,
+ "promptTokens": 121978,
+ "completionTokens": 2659,
+ "httpErrors": 0
+}
