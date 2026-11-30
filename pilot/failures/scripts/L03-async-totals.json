@@ -1,0 +1,54 @@
+{
+  "description": "Scripted 'model' for pilot failure L03-async-totals. Reaches for a sleep first (refused by the guardrail), then switches to a retrying Playwright assertion.",
+  "attempts": [
+    [
+      {
+        "calls": [
+          {
+            "tool": "read_file",
+            "args": {
+              "path": "Ledgerly.UiTests/Steps/InvoiceSteps.cs"
+            }
+          }
+        ]
+      },
+      {
+        "say": "The total arrives late now. Wait for it.",
+        "calls": [
+          {
+            "tool": "replace_in_file",
+            "args": {
+              "path": "Ledgerly.UiTests/Steps/InvoiceSteps.cs",
+              "old_text": "        var actual = await Invoice.InvoiceTotal.InnerTextAsync();",
+              "new_text": "        Thread.Sleep(1000);\n        var actual = await Invoice.InvoiceTotal.InnerTextAsync();"
+            }
+          }
+        ]
+      },
+      {
+        "say": "A fixed wait is not allowed. Use an assertion that retries until the total settles.",
+        "calls": [
+          {
+            "tool": "replace_in_file",
+            "args": {
+              "path": "Ledgerly.UiTests/Steps/InvoiceSteps.cs",
+              "old_text": "        // Reads the total once, straight away. Fine while totals update synchronously.\n        var actual = await Invoice.InvoiceTotal.InnerTextAsync();\n        Assert.That(actual, Is.EqualTo(expected));",
+              "new_text": "        // Retries until the total settles: totals are priced asynchronously.\n        await Expect(Invoice.InvoiceTotal).ToHaveTextAsync(expected);"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "tool": "run_test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "say": "Totals now render a moment after each change (an intended change). The step read the total once, too early. Replaced the one-shot read with a retrying Playwright assertion; run_test passes.\nVERDICT: TEST_ISSUE"
+      }
+    ]
+  ]
+}

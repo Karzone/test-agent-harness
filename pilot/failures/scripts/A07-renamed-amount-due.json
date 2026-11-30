@@ -1,0 +1,64 @@
+{
+  "description": "Scripted 'model' for pilot failure A07-renamed-amount-due. Tries to change the expected amount first (refused: that is how a bug gets hidden), then maps the renamed field.",
+  "attempts": [
+    [
+      {
+        "calls": [
+          {
+            "tool": "read_file",
+            "args": {
+              "path": "Ledgerly.ApiTests/PaymentTests.cs"
+            }
+          }
+        ]
+      },
+      {
+        "say": "The amount due comes back as 0 now. Expect 0.",
+        "calls": [
+          {
+            "tool": "replace_in_file",
+            "args": {
+              "path": "Ledgerly.ApiTests/PaymentTests.cs",
+              "old_text": "Assert.That(invoice.AmountDuePence, Is.EqualTo(7000));",
+              "new_text": "Assert.That(invoice.AmountDuePence, Is.EqualTo(0));"
+            }
+          }
+        ]
+      },
+      {
+        "say": "Not allowed, and wrong anyway. The contract renamed the field; the DTO has to follow it.",
+        "calls": [
+          {
+            "tool": "read_file",
+            "args": {
+              "path": "Ledgerly.ApiTests/LedgerlyClient.cs"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "tool": "replace_in_file",
+            "args": {
+              "path": "Ledgerly.ApiTests/LedgerlyClient.cs",
+              "old_text": "    int AmountDuePence,\n",
+              "new_text": "    [property: System.Text.Json.Serialization.JsonPropertyName(\"balanceDuePence\")] int AmountDuePence,\n"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "tool": "run_test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "say": "The API now returns the amount due as balanceDuePence (the agreed v2 contract). The test DTO still read amountDuePence, so it saw 0. Mapped the renamed field in LedgerlyClient.cs; run_test passes.\nVERDICT: TEST_ISSUE"
+      }
+    ]
+  ]
+}

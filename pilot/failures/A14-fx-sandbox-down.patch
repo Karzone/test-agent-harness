@@ -1,0 +1,11 @@
+diff --git a/env/fx-sandbox.json b/env/fx-sandbox.json
+index 42de7e4..09cb27a 100644
+--- a/env/fx-sandbox.json
++++ b/env/fx-sandbox.json
+@@ -1,5 +1,5 @@
+ {
+   "provider": "fx-sandbox",
+-  "status": "up",
++  "status": "down",
+   "note": "State of the FX provider's sandbox in the test environment. Owned by the platform team."
+ }

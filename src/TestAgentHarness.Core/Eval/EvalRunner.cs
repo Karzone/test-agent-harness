@@ -64,7 +64,8 @@ public static class EvalRunner
         IEnumerable<EvalCase> cases,
         Func<EvalCase, FixRunner> harnessFor,
         Action<string>? log = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        Action<EvalCase, FixResult>? onResult = null)
     {
         var results = new List<EvalCaseResult>();
         foreach (var evalCase in cases)
@@ -73,6 +74,7 @@ public static class EvalRunner
             var result = await harnessFor(evalCase).RunAsync(evalCase.Request, cancellationToken);
             var verdict = Judge(evalCase.Expected, result.Outcome);
             log?.Invoke($"=== {evalCase.Id}: {result.Outcome} -> {verdict}");
+            onResult?.Invoke(evalCase, result);
             results.Add(new EvalCaseResult(
                 evalCase.Id, evalCase.Expected, result.Outcome, verdict, result.Triage.Source,
                 result.Attempts.Count, result.ModelCalls, result.Duration));

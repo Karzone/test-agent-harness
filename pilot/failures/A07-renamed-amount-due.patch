@@ -1,0 +1,13 @@
+diff --git a/Ledgerly.Api/InvoiceApi.cs b/Ledgerly.Api/InvoiceApi.cs
+index 23212d6..0c8c612 100644
+--- a/Ledgerly.Api/InvoiceApi.cs
++++ b/Ledgerly.Api/InvoiceApi.cs
+@@ -27,7 +27,7 @@ public sealed record InvoiceResponse(
+     int DiscountPence,
+     int VatPence,
+     int TotalPence,
+-    int AmountDuePence,
++    int BalanceDuePence,
+     DateOnly IssueDate,
+     DateOnly DueDate);
+ 

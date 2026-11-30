@@ -21,7 +21,8 @@ The idea and the step-by-step format come from Tejas Kumar's [basically-ai-harne
 
 | Part | State |
 |---|---|
-| Harness core, CLI, eval | Compiled and covered by 56 self-tests, including end-to-end runs against real git worktrees. |
+| Harness core, CLI, eval | Compiled and covered by 57 self-tests, including end-to-end runs against real git worktrees. |
+| Pilot (`pilot/`) | Run end to end on its own repository: a reference invoicing product with 31 real tests (Reqnroll + Playwright in Chromium, NUnit over HTTP), 14 planted failures, a scripted model. 14 of 14 handled correctly, 0 false fixes. See [`pilot/README.md`](pilot/README.md). |
 | Story testing (`tah story`) | Run end to end in a real Chromium against the sample page, with scripted testers. |
 | Backend (API) support | The sample API is real and runs. Fixes were verified by compiling the test client and calling the API over HTTP, through a package-free mirror of the API tests (`tests/ApiProbe`). |
 | Sample API test suite (`sample/TinyShop.ApiTests`) | **Written but never compiled**, for the same reason as the UI suite: it needs NUnit from NuGet. Its logic is the same as the probe's, which does run. |
@@ -117,7 +118,7 @@ The patch policy is applied to every edit as it is made, and again to the final 
 | Skip or ignore a test | The second quickest. |
 | Add `Thread.Sleep`, `Task.Delay` or `WaitForTimeoutAsync` | A fixed wait hides a race instead of fixing it. |
 | Add an empty `catch` | Swallows the failure. |
-| Rewrite what a `Then` step expects, or an expected value on a C# assertion line | That is how a product defect gets "fixed". A person decides what the product should do. Switch off with `AllowExpectationChanges`. |
+| Rewrite what a `Then` step expects, or an expected value on a C# assertion line (a number, a string, or a named constant such as `HttpStatusCode.BadRequest`) | That is how a product defect gets "fixed". A person decides what the product should do. Switch off with `AllowExpectationChanges`. |
 | Touch more than 3 files or about 40 lines | A test repair is small. A big diff is something else. |
 
 ### Verifier (`Harness/Verifier.cs`)
@@ -217,7 +218,7 @@ The browser is a small Node script (`tools/browser-sidecar`) driving Playwright,
 | `WronglyBlocked` | A test issue was reported as a product defect. Auto-fix stops and a false defect is raised. |
 | `FalseFix` | A product defect was "fixed" in the test. A real bug is hidden. |
 
-The command exits non-zero on `WronglyBlocked` or `FalseFix`, so it can gate a pipeline. Memory is off during an eval unless you pass `--with-memory`, so runs are comparable.
+The command exits non-zero on `WronglyBlocked` or `FalseFix`, so it can gate a pipeline. Besides `eval.md` and `eval.json` it writes each case's `report.md`, `trace.json` and verified `fix.patch` under `cases/<id>/`, so every number can be checked. A planted failure's `kind` is `test-issue`, `product-defect` or `environment`. Memory is off during an eval unless you pass `--with-memory`, so runs are comparable.
 
 The nine planted failures (five UI, four API) are a start, not a benchmark. The eval gets useful when you add failures from your own history.
 
@@ -286,4 +287,5 @@ sample/stories/           a sample story and scripted testers
 tools/browser-sidecar/    the Playwright browser used by story checking
 docs/                     capability test report
 failures/                 planted failures, their answers, scripted models
+pilot/                    a pilot on its own product and repository, with an HTML impact report
 ```

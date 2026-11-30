@@ -1,0 +1,13 @@
+diff --git a/Ledgerly.Web/index.html b/Ledgerly.Web/index.html
+index 2fc3de5..a7afa57 100644
+--- a/Ledgerly.Web/index.html
++++ b/Ledgerly.Web/index.html
+@@ -30,7 +30,7 @@
+     <label>Description <input data-testid="line-description"></label>
+     <label>Quantity <input data-testid="line-quantity" type="number" min="1" value="1"></label>
+     <label>Unit price (£) <input data-testid="line-price" type="number" min="0" step="0.01"></label>
+-    <button id="add-line">Add line</button>
++    <button id="add-line">Add to invoice</button>
+   </fieldset>
+ 
+   <table>

@@ -39,6 +39,8 @@ public static class Commands
 
         tah eval [--repo <path>] [--model <name>] [--with-memory]
             Run every planted failure and score the results against the known answers.
+            Writes eval.md and eval.json, plus report.md, trace.json and fix.patch for
+            each case under cases/<id>/ in the --out directory.
 
         tah list [--repo <path>]
             List the planted failures in failures/manifest.json.
@@ -173,12 +175,13 @@ public static class Commands
         foreach (var failure in PlantedFailure.LoadAll(repo))
         {
             var config = defaults.For(options, failure);
-            var expected = failure.Kind == "product-defect" ? FailureKind.ProductDefect : FailureKind.TestIssue;
+            var expected = ExpectedKind(failure.Kind);
             cases.Add(new EvalCase(failure.Id, expected, await BuildRequestAsync(options, repo, config, failure, failure.Filter)));
             runners[failure.Id] = new DotnetTestRunner(config.TestProject);
         }
 
         var modelName = options.Get("model") ?? Environment.GetEnvironmentVariable("TAH_MODEL") ?? "(unset)";
+        var directory = OutDirectory(options, repo);
         var summary = await EvalRunner.RunAsync(
             modelName,
             cases,
@@ -187,12 +190,13 @@ public static class Commands
             {
                 Memory = withMemory ? new FixMemory(MemoryPath(repo)) : null,
             },
-            Console.WriteLine);
+            Console.WriteLine,
+            // Each case's report, trace and verified patch, so every number in the summary can be checked.
+            onResult: (evalCase, result) => WriteCaseOutputs(result, Path.Combine(directory, "cases", evalCase.Id)));
 
         var markdown = EvalRunner.ToMarkdown(summary);
         Console.WriteLine("\n" + markdown);
 
-        var directory = OutDirectory(options, repo);
         Directory.CreateDirectory(directory);
         File.WriteAllText(Path.Combine(directory, "eval.md"), markdown);
         File.WriteAllText(Path.Combine(directory, "eval.json"), ReportWriter.ToJson(summary));
@@ -216,6 +220,24 @@ public static class Commands
             options.GetInt("attempts", 3),
             options.GetInt("verify-runs", 3),
             changeDiff);
+    }
+
+    /// <summary>The kind a planted failure is expected to be: "test-issue", "product-defect" or "environment".</summary>
+    public static FailureKind ExpectedKind(string kind) => kind switch
+    {
+        "product-defect" => FailureKind.ProductDefect,
+        "environment" => FailureKind.Environment,
+        _ => FailureKind.TestIssue,
+    };
+
+    private static void WriteCaseOutputs(FixResult result, string directory)
+    {
+        Directory.CreateDirectory(directory);
+        File.WriteAllText(Path.Combine(directory, "report.md"), ReportWriter.ToMarkdown(result));
+        File.WriteAllText(Path.Combine(directory, "trace.json"), ReportWriter.ToJson(result));
+        var patchPath = Path.Combine(directory, "fix.patch");
+        if (result.Patch is { Length: > 0 }) File.WriteAllText(patchPath, result.Patch);
+        else if (File.Exists(patchPath)) File.Delete(patchPath);
     }
 
     private static string MemoryPath(string repo) => Path.Combine(repo, ".testagentharness", "memory.jsonl");

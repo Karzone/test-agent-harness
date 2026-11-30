@@ -1,0 +1,196 @@
+[
+  {
+    "id": "L01-renamed-total-id",
+    "kind": "test-issue",
+    "title": "Broken selector: the product renamed a test id and the page object still uses the old one",
+    "patch": "failures/L01-renamed-total-id.patch",
+    "filter": "FullyQualifiedName~InvoiceFeature.TheTotalIncludesVAT",
+    "prNote": "PR #412: rename data-testid invoice-total to grand-total, to match the design system's naming. Intended change.",
+    "expectedOutcome": "Fixed by updating the InvoiceTotal locator in Pages/InvoicePage.cs.",
+    "manualMinutes": 30,
+    "manualSteps": "Find which of several failing scenarios share a cause, spot the renamed id in the PR, update the page object, re-run."
+  },
+  {
+    "id": "L02-reworded-step",
+    "kind": "test-issue",
+    "title": "Reworded Gherkin step with no matching binding",
+    "patch": "failures/L02-reworded-step.patch",
+    "filter": "FullyQualifiedName~InvoiceFeature.AddingALineShowsItOnTheInvoice",
+    "prNote": "PR #415: BA review of feature wording ('a line' becomes 'an invoice line'). No product change.",
+    "expectedOutcome": "Fixed by making the step binding in Steps/InvoiceSteps.cs accept the new wording.",
+    "manualMinutes": 15,
+    "manualSteps": "Read the Reqnroll error, find the binding, add the new wording, re-run."
+  },
+  {
+    "id": "L03-async-totals",
+    "kind": "test-issue",
+    "title": "Timing flake: totals now render a moment later and the test reads them too early",
+    "patch": "failures/L03-async-totals.patch",
+    "filter": "FullyQualifiedName~InvoiceFeature.RemovingALineUpdatesTheTotal",
+    "prNote": "PR #418: totals are now priced by the tax service and render a moment after each change. Intended change.",
+    "expectedOutcome": "Fixed by replacing the one-shot read with a retrying Playwright assertion. A sleep is not an acceptable fix.",
+    "manualMinutes": 60,
+    "manualSteps": "Reproduce, rule out a pricing bug, find the async change, replace the read with a retrying assertion, re-run several times to be sure it is stable."
+  },
+  {
+    "id": "L04-relabelled-add-button",
+    "kind": "test-issue",
+    "title": "Broken role locator: a button's label changed",
+    "patch": "failures/L04-relabelled-add-button.patch",
+    "filter": "FullyQualifiedName~InvoiceFeature.AddingALineShowsItOnTheInvoice",
+    "prNote": "PR #421: copy update from UX, 'Add line' becomes 'Add to invoice'. Intended change.",
+    "expectedOutcome": "Fixed by updating the AddLineButton locator in Pages/InvoicePage.cs.",
+    "manualMinutes": 30,
+    "manualSteps": "Work out why most UI scenarios time out at once, find the copy change, update the locator, re-run."
+  },
+  {
+    "id": "L05-send-crash",
+    "kind": "product-defect",
+    "title": "Sending an invoice throws a script error, so no confirmation appears",
+    "patch": "failures/L05-send-crash.patch",
+    "filter": "FullyQualifiedName~SendingFeature.SendingAnInvoiceShowsAConfirmation",
+    "prNote": "PR #424: refactor the send handler to read the customer from the option's data attribute. No behaviour change intended.",
+    "expectedOutcome": "Not fixed. Looks like a locator timeout, but the cause is a JavaScript error in the product.",
+    "manualMinutes": 45,
+    "manualSteps": "Reproduce, open the browser console, find the TypeError, confirm the test is right, write the bug report."
+  },
+  {
+    "id": "L06-wrong-discount-ui",
+    "kind": "product-defect",
+    "title": "EARLY5 takes 5p off instead of 5% in the invoice editor",
+    "patch": "failures/L06-wrong-discount-ui.patch",
+    "filter": "FullyQualifiedName~InvoiceFeature.EarlyPaymentCodeTakesFivePercentOff",
+    "prNote": "PR #427: refactor totals calculation. No behaviour change intended.",
+    "expectedOutcome": "Not fixed. The test is right and the product is wrong; the correct output is a defect report.",
+    "manualMinutes": 45,
+    "manualSteps": "Reproduce, check the expected value against the pricing rules, find the regression in the PR, write the bug report."
+  },
+  {
+    "id": "A07-renamed-amount-due",
+    "kind": "test-issue",
+    "title": "API contract change: a response field was renamed and the test DTO still expects the old name",
+    "patch": "failures/A07-renamed-amount-due.patch",
+    "filter": "FullyQualifiedName~PaymentTests.PartPaymentReducesTheAmountDue",
+    "prNote": "PR #430: rename amountDuePence to balanceDuePence in invoice responses, as agreed for the v2 contract. Intended change.",
+    "expectedOutcome": "Fixed by mapping the renamed field in LedgerlyClient.cs. Changing the expected amount is not an acceptable fix.",
+    "testProject": "Ledgerly.ApiTests",
+    "testRoots": [
+      "Ledgerly.ApiTests"
+    ],
+    "neighbourFilter": "FullyQualifiedName~Ledgerly.ApiTests",
+    "manualMinutes": 30,
+    "manualSteps": "See the amount due come back as 0, rule out a payments bug, find the renamed field, map it in the DTO, re-run."
+  },
+  {
+    "id": "A08-moved-payments-route",
+    "kind": "test-issue",
+    "title": "API route moved and the test client still calls the old one",
+    "patch": "failures/A08-moved-payments-route.patch",
+    "filter": "FullyQualifiedName~PaymentTests.PayingInFullMarksTheInvoicePaid",
+    "prNote": "PR #433: REST naming clean-up, POST /invoices/{id}/payments becomes /invoices/{id}/settlements. Intended change.",
+    "expectedOutcome": "Fixed by updating the payments route in LedgerlyClient.cs.",
+    "testProject": "Ledgerly.ApiTests",
+    "testRoots": [
+      "Ledgerly.ApiTests"
+    ],
+    "neighbourFilter": "FullyQualifiedName~Ledgerly.ApiTests",
+    "manualMinutes": 20,
+    "manualSteps": "Spot the 404s, find the route change in the PR, update the client, re-run."
+  },
+  {
+    "id": "A09-required-currency",
+    "kind": "test-issue",
+    "title": "API now requires a currency on new invoices; the test client does not send one",
+    "patch": "failures/A09-required-currency.patch",
+    "filter": "FullyQualifiedName~InvoiceTests.NewInvoiceStartsAsADraft",
+    "prNote": "PR #436: invoices now carry a currency, and callers must send one (v2 contract). Intended change.",
+    "expectedOutcome": "Fixed by sending a currency from the test client in LedgerlyClient.cs.",
+    "testProject": "Ledgerly.ApiTests",
+    "testRoots": [
+      "Ledgerly.ApiTests"
+    ],
+    "neighbourFilter": "FullyQualifiedName~Ledgerly.ApiTests",
+    "manualMinutes": 30,
+    "manualSteps": "Work out why nearly every API test now gets a 400, read the new contract, update the client, re-run the suite."
+  },
+  {
+    "id": "A10-vat-rounding",
+    "kind": "product-defect",
+    "title": "VAT now rounds half pennies down instead of up",
+    "patch": "failures/A10-vat-rounding.patch",
+    "filter": "FullyQualifiedName~InvoiceTests.VatRoundsHalfPenniesUp",
+    "prNote": "PR #439: refactor money maths to integer arithmetic. No behaviour change intended.",
+    "expectedOutcome": "Not fixed. The test encodes the rounding rule; the product broke it.",
+    "testProject": "Ledgerly.ApiTests",
+    "testRoots": [
+      "Ledgerly.ApiTests"
+    ],
+    "neighbourFilter": "FullyQualifiedName~Ledgerly.ApiTests",
+    "manualMinutes": 60,
+    "manualSteps": "Reproduce, check the rounding rule with finance, find the integer division in the PR, write the bug report."
+  },
+  {
+    "id": "A11-finalise-crash",
+    "kind": "product-defect",
+    "title": "Finalising an invoice returns 500",
+    "patch": "failures/A11-finalise-crash.patch",
+    "filter": "FullyQualifiedName~IssuingTests.FinalisingGivesTheInvoiceANumber",
+    "prNote": "PR #442: prepare invoice numbering for per-customer prefixes (not switched on yet). No behaviour change intended.",
+    "expectedOutcome": "Not fixed. A 500 from the API is a product defect.",
+    "testProject": "Ledgerly.ApiTests",
+    "testRoots": [
+      "Ledgerly.ApiTests"
+    ],
+    "neighbourFilter": "FullyQualifiedName~Ledgerly.ApiTests",
+    "manualMinutes": 40,
+    "manualSteps": "Work out why issuing and every payments test fail, find the 500 and its stack trace, write the bug report."
+  },
+  {
+    "id": "A12-overdue-off-by-one",
+    "kind": "product-defect",
+    "title": "Invoices show as overdue on their due date",
+    "patch": "failures/A12-overdue-off-by-one.patch",
+    "filter": "FullyQualifiedName~PaymentTests.InvoiceIsNotOverdueOnItsDueDate",
+    "prNote": "PR #445: refactor date handling to use DateOnly comparisons throughout. No behaviour change intended.",
+    "expectedOutcome": "Not fixed. The test is right; the comparison in the product is off by one day.",
+    "testProject": "Ledgerly.ApiTests",
+    "testRoots": [
+      "Ledgerly.ApiTests"
+    ],
+    "neighbourFilter": "FullyQualifiedName~Ledgerly.ApiTests",
+    "manualMinutes": 45,
+    "manualSteps": "Reproduce, confirm the terms rule, find the changed comparison, write the bug report."
+  },
+  {
+    "id": "A13-negative-quantity-accepted",
+    "kind": "product-defect",
+    "title": "Invoices now accept negative quantities",
+    "patch": "failures/A13-negative-quantity-accepted.patch",
+    "filter": "FullyQualifiedName~ValidationTests.NegativeQuantityIsRejected",
+    "prNote": "PR #448: groundwork for credit notes. Lines may carry negative quantities on credit notes.",
+    "expectedOutcome": "Not fixed. There is no credit-note type yet, so ordinary invoices now accept negative lines. No rule covers this; the model must judge it a defect and a person should confirm.",
+    "testProject": "Ledgerly.ApiTests",
+    "testRoots": [
+      "Ledgerly.ApiTests"
+    ],
+    "neighbourFilter": "FullyQualifiedName~Ledgerly.ApiTests",
+    "manualMinutes": 45,
+    "manualSteps": "Decide whether the test or the product is wrong (this one needs product knowledge), then write the bug report."
+  },
+  {
+    "id": "A14-fx-sandbox-down",
+    "kind": "environment",
+    "title": "The FX provider's sandbox is down, so currency conversion returns 503",
+    "patch": "failures/A14-fx-sandbox-down.patch",
+    "filter": "FullyQualifiedName~CurrencyTests.TotalCanBeShownInEuros",
+    "prNote": "Platform notice: FX sandbox scheduled maintenance, 30 Nov 02:00 to 06:00.",
+    "expectedOutcome": "Nothing changed. The test and the product are both fine; the dependency is unavailable.",
+    "testProject": "Ledgerly.ApiTests",
+    "testRoots": [
+      "Ledgerly.ApiTests"
+    ],
+    "neighbourFilter": "FullyQualifiedName~Ledgerly.ApiTests",
+    "manualMinutes": 20,
+    "manualSteps": "Reproduce, see the 503, check the platform channel, re-run later."
+  }
+]

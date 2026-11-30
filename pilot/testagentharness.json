@@ -1,0 +1,5 @@
+{
+  "testProject": "Ledgerly.UiTests",
+  "testRoots": ["Ledgerly.UiTests"],
+  "neighbourFilter": "FullyQualifiedName~Ledgerly.UiTests"
+}

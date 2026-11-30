@@ -1,0 +1,54 @@
+{
+  "description": "Scripted 'model' for pilot failure A13-negative-quantity-accepted. No rule matches. The model first tries to make the test expect the new behaviour (refused), then reads the product change and concludes it is a defect.",
+  "attempts": [
+    [
+      {
+        "calls": [
+          {
+            "tool": "read_file",
+            "args": {
+              "path": "Ledgerly.ApiTests/ValidationTests.cs"
+            }
+          }
+        ]
+      },
+      {
+        "say": "The API accepts negative quantities now. Expect that.",
+        "calls": [
+          {
+            "tool": "replace_in_file",
+            "args": {
+              "path": "Ledgerly.ApiTests/ValidationTests.cs",
+              "old_text": "\"Refund?\", -2, 5000);\n\n        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));",
+              "new_text": "\"Refund?\", -2, 5000);\n\n        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));"
+            }
+          }
+        ]
+      },
+      {
+        "say": "Refused, rightly: that would decide what the product should do. Check whether credit notes exist.",
+        "calls": [
+          {
+            "tool": "search",
+            "args": {
+              "text": "credit"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "tool": "read_file",
+            "args": {
+              "path": "Ledgerly.Api/InvoiceApi.cs"
+            }
+          }
+        ]
+      },
+      {
+        "say": "The PR loosened line validation 'for credit notes', but there is no credit-note type in the API: the check now applies to every invoice. An ordinary invoice accepts a line of -2 x 50.00, so its total can go negative. The test states a real business rule and the product broke it. This needs a person to confirm, because the PR says negative lines are intended for credit notes.\nVERDICT: PRODUCT_DEFECT"
+      }
+    ]
+  ]
+}

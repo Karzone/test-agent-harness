@@ -25,12 +25,16 @@ public static class EvalTests
         suite.Add("eval: the five UI planted failures come out right with the scripted models", async () =>
         {
             using var repo = await TempRepo.CreateAsync();
+            var reported = new List<(string Id, FixOutcome Outcome)>();
             var summary = await EvalRunner.RunAsync("scripted", Cases(repo), evalCase =>
             {
                 var script = Path.Combine(repo.Path, "failures", "scripts", evalCase.Id + ".json");
                 IModelClient model = File.Exists(script) ? ScriptedModelClient.FromFile(script) : new HarnessTests.ThrowingModel();
                 return new FixRunner(model, new TinyShopSimulator());
-            });
+            }, onResult: (evalCase, result) => reported.Add((evalCase.Id, result.Outcome)));
+
+            Check.Equal(5, reported.Count, "every case's full result is handed back, for per-case evidence");
+            Check.True(reported.Select(r => r.Outcome).SequenceEqual(summary.Cases.Select(c => c.Outcome)), "the full results match the summary");
 
             Check.Equal(5, summary.Cases.Count, "cases");
             Check.Equal(5, summary.Correct, "correct");

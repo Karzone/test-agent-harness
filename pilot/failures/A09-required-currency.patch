@@ -1,0 +1,21 @@
+diff --git a/Ledgerly.Api/InvoiceApi.cs b/Ledgerly.Api/InvoiceApi.cs
+index 23212d6..edffd75 100644
+--- a/Ledgerly.Api/InvoiceApi.cs
++++ b/Ledgerly.Api/InvoiceApi.cs
+@@ -7,7 +7,7 @@ namespace Ledgerly.Api;
+ 
+ public sealed record Customer(string Id, string Name, int PaymentTermsDays);
+ 
+-public sealed record CreateInvoiceRequest(string CustomerId, DateOnly IssueDate);
++public sealed record CreateInvoiceRequest(string CustomerId, DateOnly IssueDate, string? Currency);
+ 
+ public sealed record AddLineRequest(string Description, int Quantity, int UnitPricePence);
+ 
+@@ -73,6 +73,7 @@ public static class InvoiceApi
+         {
+             var customer = Customers.FirstOrDefault(c => c.Id == request.CustomerId);
+             if (customer is null) return Results.BadRequest(new ErrorResponse("Unknown customer"));
++            if (string.IsNullOrWhiteSpace(request.Currency)) return Results.BadRequest(new ErrorResponse("currency is required"));
+ 
+             var invoice = new Invoice(Guid.NewGuid().ToString("N")[..8], customer, request.IssueDate);
+             invoices[invoice.Id] = invoice;

@@ -1,0 +1,40 @@
+{
+  "description": "Scripted 'model' for pilot failure L02-reworded-step. Adds a binding for the reworded step so both wordings work.",
+  "attempts": [
+    [
+      {
+        "calls": [
+          {
+            "tool": "read_file",
+            "args": {
+              "path": "Ledgerly.UiTests/Steps/InvoiceSteps.cs"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "tool": "replace_in_file",
+            "args": {
+              "path": "Ledgerly.UiTests/Steps/InvoiceSteps.cs",
+              "old_text": "    [When(\"I add a line {string} of {int} at {string}\")]\n",
+              "new_text": "    [When(\"I add a line {string} of {int} at {string}\")]\n    [When(\"I add an invoice line {string} of {int} at {string}\")]\n"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "tool": "run_test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "say": "The feature file now says 'I add an invoice line' and no binding matched it. Added the new wording to the existing step binding in Steps/InvoiceSteps.cs; run_test passes.\nVERDICT: TEST_ISSUE"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "description": "Scripted 'model' for pilot failure L04-relabelled-add-button. Attempt 1 guesses the new label wrong and claims success (rejected by the verifier); attempt 2 reads the markup and gets it right.",
+  "attempts": [
+    [
+      {
+        "calls": [
+          {
+            "tool": "read_file",
+            "args": {
+              "path": "Ledgerly.UiTests/Pages/InvoicePage.cs"
+            }
+          }
+        ]
+      },
+      {
+        "say": "The button was probably renamed to 'Add item'.",
+        "calls": [
+          {
+            "tool": "replace_in_file",
+            "args": {
+              "path": "Ledgerly.UiTests/Pages/InvoicePage.cs",
+              "old_text": "new() { Name = \"Add line\" }",
+              "new_text": "new() { Name = \"Add item\" }"
+            }
+          }
+        ]
+      },
+      {
+        "say": "Fixed. The locator matches the new button label."
+      }
+    ],
+    [
+      {
+        "calls": [
+          {
+            "tool": "search",
+            "args": {
+              "text": "add-line"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "tool": "read_file",
+            "args": {
+              "path": "Ledgerly.Web/index.html"
+            }
+          }
+        ]
+      },
+      {
+        "say": "The button now reads 'Add to invoice'.",
+        "calls": [
+          {
+            "tool": "replace_in_file",
+            "args": {
+              "path": "Ledgerly.UiTests/Pages/InvoicePage.cs",
+              "old_text": "new() { Name = \"Add line\" }",
+              "new_text": "new() { Name = \"Add to invoice\" }"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "tool": "run_test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "say": "UX relabelled the button from 'Add line' to 'Add to invoice' (an intended change). Updated the AddLineButton role locator in Pages/InvoicePage.cs; run_test passes.\nVERDICT: TEST_ISSUE"
+      }
+    ]
+  ]
+}

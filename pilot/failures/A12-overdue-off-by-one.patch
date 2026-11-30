@@ -1,0 +1,13 @@
+diff --git a/Ledgerly.Api/InvoiceApi.cs b/Ledgerly.Api/InvoiceApi.cs
+index 23212d6..503d613 100644
+--- a/Ledgerly.Api/InvoiceApi.cs
++++ b/Ledgerly.Api/InvoiceApi.cs
+@@ -162,7 +162,7 @@ public static class InvoiceApi
+     {
+         if (invoice.Number is null) return "Draft";
+         if (Totals(invoice).Total - invoice.PaidPence == 0) return "Paid";
+-        return asOf > DueDate(invoice) ? "Overdue" : "Due";
++        return asOf >= DueDate(invoice) ? "Overdue" : "Due";
+     }
+ 
+     private static (int Subtotal, int Discount, int Vat, int Total) Totals(Invoice invoice)

@@ -1,0 +1,15 @@
+diff --git a/Ledgerly.Api/InvoiceApi.cs b/Ledgerly.Api/InvoiceApi.cs
+index 23212d6..43721c3 100644
+--- a/Ledgerly.Api/InvoiceApi.cs
++++ b/Ledgerly.Api/InvoiceApi.cs
+@@ -87,8 +87,8 @@ public static class InvoiceApi
+             if (!invoices.TryGetValue(id, out var invoice)) return NoSuchInvoice();
+             if (invoice.Number is not null) return Results.Conflict(new ErrorResponse("Invoice already issued"));
+ 
+-            // A line must be for at least one unit, at a price that is not negative.
+-            if (request.Quantity <= 0) return Results.BadRequest(new ErrorResponse("Quantity must be at least 1"));
++            // A line needs a quantity (negative quantities are for credit notes), at a price that is not negative.
++            if (request.Quantity == 0) return Results.BadRequest(new ErrorResponse("Quantity cannot be zero"));
+             if (request.UnitPricePence < 0) return Results.BadRequest(new ErrorResponse("Unit price cannot be negative"));
+ 
+             var net = request.Quantity * request.UnitPricePence;

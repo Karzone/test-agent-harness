@@ -1,0 +1,14 @@
+diff --git a/Ledgerly.Web/app.js b/Ledgerly.Web/app.js
+index 0a85d3f..e66a22f 100644
+--- a/Ledgerly.Web/app.js
++++ b/Ledgerly.Web/app.js
+@@ -67,7 +67,8 @@ function renderDueDate() {
+ 
+ function render() {
+   renderLines();
+-  renderTotals();
++  // Totals are now priced by the tax service and arrive a moment later.
++  setTimeout(renderTotals, 400);
+   renderDueDate();
+   el("send-invoice").disabled = invoice.sent || invoice.lines.length === 0;
+   document.getElementById("add-line").disabled = invoice.sent;
