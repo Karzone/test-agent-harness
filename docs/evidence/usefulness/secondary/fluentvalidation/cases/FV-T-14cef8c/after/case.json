@@ -1,0 +1,26 @@
+{
+ "id": "FV-T-14cef8c",
+ "arm": "after",
+ "project": "FluentValidation",
+ "sha": "14cef8c70a4ce8584a1842405467b39d43dc5e2c",
+ "title": "Merge branch 'main' into 12.x-dev",
+ "date": "2024-04-23",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws"
+ ],
+ "filter": "FullyQualifiedName~FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws",
+ "exitCode": 5,
+ "outcome": "ChangeProposed",
+ "triageSource": "model",
+ "triageReason": "The test failed because of a formatting difference that the failure output doesn't show. I changed the test, and it now passes.\n\n- **Cause:** The expected and actual messages looked identical in the output. The test hard-coded `'1/1/1900 12:00:00 AM'`. The product formats the `DateTime` with the current culture (en-US, set by `CultureScope.SetDefaultCulture()`). Newer .NET and ICU versions format en-US times with a narrow no-break space (U+202F) before \"AM\" instead of a normal space. That would explain two strings that look the same but aren't equal.\n- **Not the diff:** The visible changes to `AbstractValidator`, the language files and `LanguageManager` don't touch `Only()` or the message formatting. The `Only()` logic in `ValidatorTestExtensions.cs` also behaves as intended. The product isn't at fault.\n- **Fix:** In `ValidatorTesterTester.cs`, I replaced the hard-coded date literal with `new DateTime(1900, 1, 1)` concatenated into the expected string. That formats it the same way the product does under the current culture. The assertion is still there and still checks the full message.\n\nI couldn't see the end of the diff, which was truncated. I also didn't confirm the U+202F explanation by inspecting the actual characters.\n\nVERDICT: TEST_ISSUE",
+ "attempts": 1,
+ "summary": "Change proposed on attempt 1, not applied: the fix updates an expected value, which a person must confirm. Otherwise verified: 1 file(s) changed, about 2 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 855 neighbouring test(s) checked, none newly broken.",
+ "seconds": 111,
+ "modelCalls": 8,
+ "promptTokens": 67552,
+ "completionTokens": 2429,
+ "httpErrors": 0
+}

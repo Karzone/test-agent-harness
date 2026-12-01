@@ -1,0 +1,209 @@
+[
+ {
+  "sha": "797ae6637eb85a3a6cf94c285344e41760a076fc",
+  "title": "Fix empty paragraph before pipe tables with trailing pipes (#978)",
+  "date": "2026-11-14",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestPipeTable.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph"
+  ],
+  "filter": "FullyQualifiedName~Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph",
+  "badBase": "797ae6637eb85a3a6cf94c285344e41760a076fc",
+  "goodSha": "797ae6637eb85a3a6cf94c285344e41760a076fc",
+  "mineSeconds": 34
+ },
+ {
+  "sha": "8b4ffd59be3c5d7e80b5c097ec384e7c583ceb0f",
+  "title": "Fix Markdown.Normalize for custom containers and footnotes",
+  "date": "2026-11-04",
+  "productFiles": [
+   "src/Markdig/Extensions/CustomContainers/CustomContainerExtension.cs",
+   "src/Markdig/Extensions/CustomContainers/NormalizeCustomContainerRenderer.cs",
+   "src/Markdig/Extensions/Footnotes/FootnoteExtension.cs",
+   "src/Markdig/Extensions/Footnotes/NormalizeFootnoteGroupRenderer.cs",
+   "src/Markdig/Extensions/Footnotes/NormalizeFootnoteLinkRenderer.cs",
+   "src/Markdig/Renderers/Normalize/LinkReferenceDefinitionGroupRenderer.cs",
+   "src/Markdig/Renderers/RendererBase.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestNormalize.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 4,
+  "allFailing": [
+   "Markdig.Tests.TestNormalize.AdvancedExtensionsKeepHtml",
+   "Markdig.Tests.TestNormalize.AutoIdentifiersDoNotEmitGeneratedLinkReferenceDefinitionsBesideParsedOnes",
+   "Markdig.Tests.TestNormalize.CustomContainer",
+   "Markdig.Tests.TestNormalize.Footnotes"
+  ],
+  "filter": "FullyQualifiedName~Markdig.Tests.TestNormalize.AdvancedExtensionsKeepHtml|FullyQualifiedName~Markdig.Tests.TestNormalize.AutoIdentifiersDoNotEmitGeneratedLinkReferenceDefinitionsBesideParsedOnes|FullyQualifiedName~Markdig.Tests.TestNormalize.CustomContainer|FullyQualifiedName~Markdig.Tests.TestNormalize.Footnotes",
+  "badBase": "8b4ffd59be3c5d7e80b5c097ec384e7c583ceb0f",
+  "goodSha": "8b4ffd59be3c5d7e80b5c097ec384e7c583ceb0f",
+  "mineSeconds": 40
+ },
+ {
+  "sha": "8946b42492efc99307bc5d21d3e0eb19b540e6c5",
+  "title": "Fix autolink scheme length check to allow 2 to 32 characters (#971)",
+  "date": "2026-10-28",
+  "productFiles": [
+   "src/Markdig/Helpers/LinkHelper.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestLinkHelper.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "Markdig.Tests.TestLinkHelper.TestAutoLinkUrlSchemeLength"
+  ],
+  "filter": "FullyQualifiedName~Markdig.Tests.TestLinkHelper.TestAutoLinkUrlSchemeLength",
+  "badBase": "8946b42492efc99307bc5d21d3e0eb19b540e6c5",
+  "goodSha": "8946b42492efc99307bc5d21d3e0eb19b540e6c5",
+  "mineSeconds": 34
+ },
+ {
+  "sha": "a973d0e43097c2e7a035f9773c642b761d4abfcb",
+  "title": "Fix renderers writing HTML when HTML output is disabled (#972)",
+  "date": "2026-10-28",
+  "productFiles": [
+   "src/Markdig/Extensions/CustomContainers/HtmlCustomContainerInlineRenderer.cs",
+   "src/Markdig/Extensions/Footnotes/HtmlFootnoteGroupRenderer.cs",
+   "src/Markdig/Extensions/Footnotes/HtmlFootnoteLinkRenderer.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestImageAltText.cs",
+   "src/Markdig.Tests/TestPlainText.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "Markdig.Tests.TestImageAltText.TestImageHtmlAltTextWithExtensions",
+   "Markdig.Tests.TestPlainText.TestPlainWithExtensions"
+  ],
+  "filter": "FullyQualifiedName~Markdig.Tests.TestImageAltText.TestImageHtmlAltTextWithExtensions|FullyQualifiedName~Markdig.Tests.TestPlainText.TestPlainWithExtensions",
+  "badBase": "a973d0e43097c2e7a035f9773c642b761d4abfcb",
+  "goodSha": "a973d0e43097c2e7a035f9773c642b761d4abfcb",
+  "mineSeconds": 33
+ },
+ {
+  "sha": "14cd25c744d282b89f3d72b1780d083d4208b8b8",
+  "title": "Add strict GFM pipe table parsing mode",
+  "date": "2026-09-19",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/GfmPipeTableParser.cs",
+   "src/Markdig/Extensions/Tables/NormalizeTableRenderer.cs",
+   "src/Markdig/Extensions/Tables/PipeTableExtension.cs",
+   "src/Markdig/Extensions/Tables/PipeTableOptions.cs",
+   "src/Markdig/MarkdownExtensions.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/CodeInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/NormalizeHtmlInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/NormalizeRenderer.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/GfmTableSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/GfmTableSpecs.md",
+   "src/Markdig.Tests/Specs/PipeTableGfmSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/PipeTableGfmSpecs.md",
+   "src/Markdig.Tests/TestGfmPipeTables.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "Markdig.Tests.Specs.GFMPipeTables.TestExtensionsGfmPipeTable.ExtensionsGfmPipeTable_Example020",
+   "Markdig.Tests.Specs.GFMPipeTables.TestExtensionsGfmPipeTable.ExtensionsGfmPipeTable_Example021"
+  ],
+  "filter": "FullyQualifiedName~Markdig.Tests.Specs.GFMPipeTables.TestExtensionsGfmPipeTable.ExtensionsGfmPipeTable_Example020|FullyQualifiedName~Markdig.Tests.Specs.GFMPipeTables.TestExtensionsGfmPipeTable.ExtensionsGfmPipeTable_Example021",
+  "badBase": "ad7cc00ac35254eac4164291ee5b53d3f2f5c1eb",
+  "goodSha": "14cd25c744d282b89f3d72b1780d083d4208b8b8",
+  "mineSeconds": 32
+ },
+ {
+  "sha": "3fb74a0f2b31a3c2fe4c5f50c07cc1f6c39bf667",
+  "title": "Remove obsolete APIs (#926)",
+  "date": "2026-02-22",
+  "productFiles": [
+   "src/Markdig/Extensions/NoRefLinks/NoFollowLinksExtension.cs",
+   "src/Markdig/MarkdownExtensions.cs",
+   "src/Markdig/Parsers/Inlines/EmphasisInlineParser.cs",
+   "src/Markdig/Renderers/Html/Inlines/AutolinkInlineRenderer.cs",
+   "src/Markdig/Renderers/Html/Inlines/LinkInlineRenderer.cs",
+   "src/Markdig/Syntax/Inlines/EmphasisInline.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestReferralLinks.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "case",
+  "reason": "compile-break",
+  "mode": "compile-break",
+  "failingCount": null,
+  "allFailing": [
+   "Markdig.Tests.TestReferralLinks"
+  ],
+  "filter": "FullyQualifiedName~Markdig.Tests.TestReferralLinks.",
+  "badBase": "b370c5cca0397f454c6d3a02c2eef9c74ea862da",
+  "goodSha": "3fb74a0f2b31a3c2fe4c5f50c07cc1f6c39bf667",
+  "mineSeconds": 23
+ },
+ {
+  "sha": "148fd08b1d5604177637307d82e6b83079642d63",
+  "title": "Add span validation/update APIs and tests",
+  "date": "2026-02-21",
+  "productFiles": [
+   "src/Markdig/Extensions/DefinitionLists/DefinitionListParser.cs",
+   "src/Markdig/Extensions/JiraLinks/JiraLinkInlineParser.cs",
+   "src/Markdig/Parsers/InlineProcessor.cs",
+   "src/Markdig/Syntax/Block.cs",
+   "src/Markdig/Syntax/ContainerBlock.cs",
+   "src/Markdig/Syntax/Inlines/ContainerInline.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestExtensionSpanCoverage.cs",
+   "src/Markdig.Tests/TestParserAuthoringHelpers.cs",
+   "src/Markdig.Tests/TestSourcePosition.cs",
+   "src/Markdig.Tests/TestSpanConsistency.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "Markdig.Tests.TestSourcePosition.TestDefinitionList",
+   "Markdig.Tests.TestSourcePosition.TestDefinitionList2"
+  ],
+  "filter": "FullyQualifiedName~Markdig.Tests.TestSourcePosition.TestDefinitionList|FullyQualifiedName~Markdig.Tests.TestSourcePosition.TestDefinitionList2",
+  "badBase": "c488a27497199aa520df540ffecf1e159fbc06a1",
+  "goodSha": "148fd08b1d5604177637307d82e6b83079642d63",
+  "mineSeconds": 28
+ }
+]

@@ -1,0 +1,26 @@
+{
+ "id": "YD-T-7923dd8",
+ "arm": "before",
+ "project": "YamlDotNet",
+ "sha": "7923dd8e600f7fea7710f3b45f3fadcfa1aa589c",
+ "title": "Removes sealed from a number of classes and respects empty strings in enummember",
+ "date": "2024-09-26",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "YamlDotNet.Test.Serialization.SerializationTests.EnumSerializationUsesEnumMemberAttributeWithEmptyValue"
+ ],
+ "filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.EnumSerializationUsesEnumMemberAttributeWithEmptyValue",
+ "exitCode": 2,
+ "outcome": "HarnessError",
+ "triageSource": null,
+ "triageReason": null,
+ "attempts": 0,
+ "summary": null,
+ "seconds": 43,
+ "modelCalls": 5,
+ "promptTokens": 46447,
+ "completionTokens": 781,
+ "httpErrors": 0
+}

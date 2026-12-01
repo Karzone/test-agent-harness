@@ -49,6 +49,17 @@ public sealed partial class PatchPolicy(PatchPolicyOptions options)
                 continue;
             }
 
+            // Snapshot (approval) files such as Foo.verified.txt are expectations in their
+            // own right: editing one rewrites what the test expects.
+            if (IsSnapshot(path))
+            {
+                if (!options.AllowExpectationChanges && change.Original != change.Current)
+                {
+                    violations.Add($"{path}: the change rewrites a snapshot (an approved expected output). What the product should do is not the harness's decision; if the expectation really is out of date, a person must change it.");
+                }
+                continue;
+            }
+
             var before = StripComments(path, change.Original);
             var after = StripComments(path, change.Current);
 
@@ -92,6 +103,13 @@ public sealed partial class PatchPolicy(PatchPolicyOptions options)
         }
 
         return violations;
+    }
+
+    /// <summary>Verify (*.verified.*) and ApprovalTests (*.approved.*) snapshot files.</summary>
+    public static bool IsSnapshot(string relativePath)
+    {
+        var name = Path.GetFileName(relativePath);
+        return name.Contains(".verified.", StringComparison.OrdinalIgnoreCase) || name.Contains(".approved.", StringComparison.OrdinalIgnoreCase);
     }
 
     public bool IsUnderAllowedRoot(string relativePath)

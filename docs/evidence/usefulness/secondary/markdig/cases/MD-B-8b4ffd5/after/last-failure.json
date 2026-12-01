@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~Markdig.Tests.TestNormalize.AdvancedExtensionsKeepHtml|FullyQualifiedName~Markdig.Tests.TestNormalize.AutoIdentifiersDoNotEmitGeneratedLinkReferenceDefinitionsBesideParsedOnes|FullyQualifiedName~Markdig.Tests.TestNormalize.CustomContainer|FullyQualifiedName~Markdig.Tests.TestNormalize.Footnotes",
+  "ExactKey": "38a9d3be72af9f97",
+  "Shape": "assert.that(actual, is.equalto(expected)) expected string length # but was #. strings differ at index #. expected: * but was: * ---------------^",
+  "Headline": "Assert.That(actual, Is.EqualTo(expected))"
+}

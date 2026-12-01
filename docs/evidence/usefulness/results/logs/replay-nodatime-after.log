@@ -1,0 +1,5 @@
+NT-B-6e024dd [after]: ProductDefect (model) 69s calls=2
+NT-B-fa91eef [after]: ProductDefect (model) 71s calls=3
+NT-B-340e08e [after]: ProductDefect (model) 70s calls=2
+NT-T-926f6d7 [after]: ChangeProposed (model) 156s calls=6
+replay nodatime finished

@@ -1,0 +1,27 @@
+{
+ "id": "SC-B-9bf8be3",
+ "arm": "before",
+ "project": "Scriban",
+ "sha": "9bf8be3d9e02fcd643ca5bb8e1be0da721705572",
+ "title": "Fix string.slice1 throwing when a negative start is before the string (#695)",
+ "date": "2026-11-22",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Scriban.Tests.TestParser.A400_builtins",
+  "Scriban.Tests.TestParser.A500_liquid"
+ ],
+ "filter": "FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins|FullyQualifiedName~Scriban.Tests.TestParser.A500_liquid",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The product code changed, and the test is correct. I changed nothing.\n\n**What the test checks:** `430-string.txt` runs `string.slice1` with out-of-range negative starts. The cases are `(-5) 3`, `(-10) 3` and `(-6) 3`.\n\n**What changed in the product:** The diff removes this guard from `StringFunctions.Slice1`:\n\n```csharp\nif (start + length <= 0) { return string.Empty; }\n```\n\nThat guard sat inside the `if (start < 0)` branch.\n\n**Why that breaks things:**\n- Without the guard, a start far enough before the beginning of the string leaves `length = length + start` negative. For example, `\"test\" | string.slice1 (-10) 3` gives start = -6 and length = -3.\n- That negative length then reaches `text.Substring(start, length)`, which throws.\n- The rendered output starts with a `length ('-5') must be a non-negative va\u2026` error instead of the expected `4\\n0\\nTest\u2026`. That is why the actual string is 1587 characters against 2206 expected, and why the strings differ at index 0.\n\n**Corroboration:** The sibling `Slice` method, at about line 786, still has the same `start + length <= 0` guard and returns an empty string. So the guard is intended behavior, and removing it from `Slice1` is a regression. The expected output is unchanged and describes sensible behavior: an out-of-range slice gives an empty string rather than an exception.\n\nThe fix is to restore the `if (start + length <= 0) return string.Empty;` check in `Slice1`.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 108,
+ "modelCalls": 12,
+ "promptTokens": 183125,
+ "completionTokens": 2143,
+ "httpErrors": 0
+}

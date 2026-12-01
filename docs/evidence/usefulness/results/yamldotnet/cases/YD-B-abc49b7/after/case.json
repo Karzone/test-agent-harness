@@ -1,0 +1,27 @@
+{
+ "id": "YD-B-abc49b7",
+ "arm": "after",
+ "project": "YamlDotNet",
+ "sha": "abc49b7ca9611f91cfa8b780d157d810a36bd2fa",
+ "title": "Fix NullReferenceException when serializing null System.Type properties",
+ "date": "2026-04-09",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "YamlDotNet.Test.Serialization.SerializationTests.CanSerializeNullType",
+  "YamlDotNet.Test.Serialization.SerializationTests.NullTypeRoundTrips"
+ ],
+ "filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.CanSerializeNullType|FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.NullTypeRoundTrips",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect. I changed nothing.\n\n`SystemTypeConverter` lost its null handling in the diff:\n\n- **`WriteYaml`:** The `if (value == null)` branch, which emitted an empty scalar, was removed. It now runs `(Type)value!` and then `systemType.AssemblyQualifiedName!`, so a null `Type` property throws a `NullReferenceException` at `SystemTypeConverter.cs:50`. That is the exception in both failing tests.\n- **`ReadYaml`:** The `string.IsNullOrEmpty(value)` check that returned `null` was also removed. Even once serialization works, an empty scalar would reach `Type.GetType(\"\", throwOnError: true)` and throw. `NullTypeRoundTrips` would hit this next.\n\nThe tests are valid:\n\n- **`CanSerializeNullType`:** It serializes `new { MyType = (Type)null }` and expects `MyType:` in the output.\n- **`NullTypeRoundTrips`:** It round-trips a null `Type` property and expects null back.\n- **Passing neighbours:** The non-null variants still work because the guard only matters for null.\n\nNothing in the diff shows an intent to make null types unsupported. The change reads as a lost guard that happened alongside the nullable-annotation cleanup (`object?` to `object`, plus `!`). The fix belongs in the product: restore the null checks in `WriteYaml` and `ReadYaml`, with `ReadYaml` returning `object?`.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 40,
+ "modelCalls": 3,
+ "promptTokens": 12807,
+ "completionTokens": 752,
+ "httpErrors": 0
+}

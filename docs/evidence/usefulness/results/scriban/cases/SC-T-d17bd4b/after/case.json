@@ -1,0 +1,26 @@
+{
+ "id": "SC-T-d17bd4b",
+ "arm": "after",
+ "project": "Scriban",
+ "sha": "d17bd4bf6e9a4cfef56ba4096115d8eee1e2345c",
+ "title": "Share LoopLimit across nested iteration",
+ "date": "2026-07-29",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Scriban.Tests.TestRuntime.LazyArrayMultiplyShouldAllowWorkWithinLoopLimit"
+ ],
+ "filter": "FullyQualifiedName~Scriban.Tests.TestRuntime.LazyArrayMultiplyShouldAllowWorkWithinLoopLimit",
+ "exitCode": 0,
+ "outcome": "Fixed",
+ "triageSource": "none",
+ "triageReason": "No triage rule matched; the model will investigate.",
+ "attempts": 1,
+ "summary": "Verified fix on attempt 1: 1 file(s) changed, about 2 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 1161 neighbouring test(s) checked, none newly broken.",
+ "seconds": 205,
+ "modelCalls": 16,
+ "promptTokens": 288808,
+ "completionTokens": 12395,
+ "httpErrors": 0
+}

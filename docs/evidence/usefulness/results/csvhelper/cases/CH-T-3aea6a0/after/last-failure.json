@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~CsvHelper.Tests.AttributeMapping.AllowCommentsTests.|FullyQualifiedName~CsvHelper.Tests.Mappings.Attribute.BufferSizeTests.|FullyQualifiedName~CsvHelper.Tests.Mappings.Attribute.CacheFieldsTests.|FullyQualifiedName~CsvHelper.Tests.AttributeMapping.CommentTests.|FullyQualifiedName~CsvHelper.Tests.Mappings.Attribute.CountBytesTest.",
+  "ExactKey": "544e88a51cc8d956",
+  "Shape": "build failed: ...#): error cs#: * does not contain a definition for * [#path] #path(#,#): error cs#: * does not contain a definition for * [#path] #path(#,#): error cs#: * does not contain a definition for * [#path] #path(#,#): error cs#: * does not contain a definition for * [#path] #path(#,#): error cs#: * does not contain a definition for * [#path] #path(#,#): error cs#: * does not contain a de",
+  "Headline": "build failed: ...34): error CS0117: \u0027CsvConfiguration\u0027 does not contain a definition for \u0027FromType\u0027 [/tmp/tah-ws-da41e9c730/tests/CsvHelper.Tests/CsvHelper.Test"
+}

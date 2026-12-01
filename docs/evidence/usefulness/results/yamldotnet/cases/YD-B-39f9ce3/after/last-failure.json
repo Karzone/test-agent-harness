@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString",
+  "ExactKey": "cb1ee79628552898",
+  "Shape": "system.indexoutofrangeexception : index was outside the bounds of the array.",
+  "Headline": "System.IndexOutOfRangeException : Index was outside the bounds of the array."
+}

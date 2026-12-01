@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~CsvHelper.Tests.TypeConversion.TypeConverter1Tests.ConvertToString_NullableBoolean_Converts",
+  "ExactKey": "2886b6df6d619444",
+  "Shape": "system.invalidcastexception : specified cast is not valid.",
+  "Headline": "System.InvalidCastException : Specified cast is not valid."
+}

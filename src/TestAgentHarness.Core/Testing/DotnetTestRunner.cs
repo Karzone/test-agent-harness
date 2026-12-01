@@ -25,15 +25,10 @@ public sealed class DotnetTestRunner(string testProjectRelativePath, TimeSpan? t
 
         try
         {
+            var mtp = TestPlatform.Detect(workingDirectory, testProjectRelativePath);
             var process = await ProcessRunner.RunAsync(
                 "dotnet",
-                [
-                    "test", testProjectRelativePath,
-                    "--filter", filter,
-                    "--logger", "trx;LogFileName=results.trx",
-                    "--results-directory", resultsDirectory,
-                    "--nologo",
-                ],
+                mtp is null ? VsTestArguments(filter, resultsDirectory) : mtp.Arguments(testProjectRelativePath, filter, resultsDirectory),
                 workingDirectory,
                 _timeout,
                 cancellationToken,
@@ -45,21 +40,32 @@ public sealed class DotnetTestRunner(string testProjectRelativePath, TimeSpan? t
                 return new TestRunResult(false, [], $"Timed out after {_timeout.TotalMinutes:0} minute(s).\n{tail}");
             }
 
-            var trxPath = Path.Combine(resultsDirectory, "results.trx");
-            if (File.Exists(trxPath))
+            var trxPath = Directory.EnumerateFiles(resultsDirectory, "*.trx", SearchOption.AllDirectories).FirstOrDefault();
+            if (trxPath is not null)
             {
                 return new TestRunResult(true, TrxParser.Parse(await File.ReadAllTextAsync(trxPath, cancellationToken)), tail);
             }
 
-            // No results file: either the filter matched nothing (exit code 0),
-            // or the build or the test host failed before any test ran.
-            return new TestRunResult(BuildSucceeded: process.ExitCode == 0, [], tail);
+            // No results file: either the filter matched nothing (exit code 0, or 8
+            // "zero tests ran" on Microsoft.Testing.Platform), or the build or the
+            // test host failed before any test ran.
+            var nothingRan = process.ExitCode == 0 || (mtp is not null && process.ExitCode == TestPlatform.ZeroTestsExitCode);
+            return new TestRunResult(BuildSucceeded: nothingRan, [], tail);
         }
         finally
         {
             try { Directory.Delete(resultsDirectory, recursive: true); } catch { /* best effort */ }
         }
     }
+
+    private string[] VsTestArguments(string filter, string resultsDirectory) =>
+    [
+        "test", testProjectRelativePath,
+        "--filter", filter,
+        "--logger", "trx;LogFileName=results.trx",
+        "--results-directory", resultsDirectory,
+        "--nologo",
+    ];
 
     private static string Tail(string text, int max) => text.Length <= max ? text : "..." + text[^max..];
 }

@@ -1,0 +1,27 @@
+{
+ "id": "FV-B-ef4933f",
+ "arm": "after",
+ "project": "FluentValidation",
+ "sha": "ef4933f197829f8b6689e83ac82159400cd88901",
+ "title": "Fix PropertyChain.IsChildChainOf for sibling chains that share a name prefix",
+ "date": "2026-09-27",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix",
+  "FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix"
+ ],
+ "filter": "FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix|FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect. The tests are correct and the product is wrong, so I changed nothing.\n\n`PropertyChain.IsChildChainOf` used to compare the two chains segment by segment with an ordinal match. The diff replaced that with `ToString().StartsWith(parentChain.ToString())`, which compares raw text instead of segments. That causes two problems:\n\n- **Wrong results for sibling names:** `Parent.ChildThing` is not a descendant of `Parent.Child`, but its text starts with `Parent.Child`, so the method returns true. The same happens with `Foobar` against `Foo`. These are the two cases the failing tests check, and both now return `True` where `False` is expected.\n- **Lost length guard and culture-sensitive match:** The old check that rejected a parent chain longer than the child is gone. `StartsWith(string)` also compares using the current culture, where the old code used an ordinal comparison.\n\nThe failing tests describe the behaviour the XML doc comment promises. Changing the tests to expect `True` would hide a regression, not reflect an intended change. The fix belongs in `IsChildChainOf`: restore the segment-wise ordinal comparison, or at least require a separator or end-of-string boundary after the prefix.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 46,
+ "modelCalls": 2,
+ "promptTokens": 7913,
+ "completionTokens": 691,
+ "httpErrors": 0
+}

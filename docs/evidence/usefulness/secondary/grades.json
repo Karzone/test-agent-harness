@@ -1,0 +1,18 @@
+{
+ "MD-T-148fd08:after": {
+  "grade": "same",
+  "reason": "Identical to the maintainers' change in TestSourcePosition.cs (definition item span 3-10 to 0-10, in two tests). But it was applied as a verified fix, not a proposal: the expected spans live in a string passed to a Check helper, which the expectation guardrail does not recognise."
+ },
+ "MD-T-14cd25c:after": {
+  "grade": "same",
+  "reason": "Identical expected HTML to the maintainers' change for spec examples 20 and 21. Applied as a verified fix, not a proposal: the expected value is an argument of TestParser.TestSpec, which the expectation guardrail does not recognise."
+ },
+ "MD-T-3fb74a0:after": {
+  "grade": "acceptable",
+  "reason": "Migrates the test from the removed UseNoFollowLinks() to UseReferralLinks(\"nofollow\") and keeps the assertion; the maintainers deleted the test. Rejected in the earlier study only because of the compile-break baseline gap."
+ },
+ "FV-T-14cef8c:after": {
+  "grade": "acceptable",
+  "reason": "Proposal. Makes the expected message use the current culture's date format; the maintainers pinned the test to the invariant culture instead. Both make the test pass in any culture; the maintainers' fix is the cleaner one."
+ }
+}

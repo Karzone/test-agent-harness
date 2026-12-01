@@ -1,0 +1,26 @@
+{
+ "id": "CH-B-9a7f093",
+ "arm": "after",
+ "project": "CsvHelper",
+ "sha": "9a7f0934633687f8ec58b58b5d81cb69633c541c",
+ "title": "Fixed issue with `TypeConverter<T>` where `T` is `Nullable` did not work.",
+ "date": "2024-04-03",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "CsvHelper.Tests.TypeConversion.TypeConverter1Tests.ConvertToString_NullableBoolean_Converts"
+ ],
+ "filter": "FullyQualifiedName~CsvHelper.Tests.TypeConversion.TypeConverter1Tests.ConvertToString_NullableBoolean_Converts",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The product has a regression, so I changed nothing.\n\nThe test calls `ITypeConverter.ConvertToString(null, ...)` on a `TypeConverter<bool?>`. It expects an empty string, because the converter's own `ConvertToString` returns `\"\"` for a null `bool?`.\n\nThe diff changed the explicit interface implementation from `ConvertToString((T)value, ...)` to `value is T v ? ... : throw new InvalidCastException()`. The pattern `null is T` is always false, even when `T` is `bool?` or a reference type. A null value now throws instead of reaching the converter. The old cast `(T)null` was valid for nullable and reference types.\n\nNull values are routine when writing, for example a null nullable member, so this breaks real behaviour. Nothing in the diff suggests it was intended: it adds no new feature and no documented change. The check was just written too strictly. The test expectation is correct.\n\nA fix in the product would be to accept null when `default(T) == null`, for example `value is T v ? ... : value == null && default(T) == null ? ConvertToString(default, ...) : throw ...`. Or restore the plain `(T)value` cast.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 32,
+ "modelCalls": 2,
+ "promptTokens": 6429,
+ "completionTokens": 619,
+ "httpErrors": 0
+}

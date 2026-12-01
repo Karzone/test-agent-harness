@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.EnumSerializationUsesEnumMemberAttributeWithEmptyValue",
+  "ExactKey": "14125c66d33f4400",
+  "Shape": "assert.equal() failure: strings differ \u2193 (pos #) expected: * actual: * \u2191 (pos #)",
+  "Headline": "Assert.Equal() Failure: Strings differ"
+}

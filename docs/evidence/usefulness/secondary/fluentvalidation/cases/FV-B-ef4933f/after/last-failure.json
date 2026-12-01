@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix|FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix",
+  "ExactKey": "47931ecf73382a2b",
+  "Shape": "assert.false() failure expected: false actual: true",
+  "Headline": "Assert.False() Failure"
+}

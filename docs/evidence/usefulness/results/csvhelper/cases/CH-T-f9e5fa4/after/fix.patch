@@ -1,0 +1,84 @@
+diff --git a/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs b/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs
+index c5e8283..8d0509e 100644
+--- a/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs
++++ b/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using System.Collections.Generic;
+ using Xunit;
+ 
+@@ -23,8 +23,8 @@ namespace CsvHelper.Tests.Dynamic
+ 		[Fact]
+ 		public void CopyTo_NegativeIndex_Throws()
+ 		{
+-			IDictionary<string, object> d = new FastDynamicObject();
+-			var a = new KeyValuePair<string, object>[1];
++			IDictionary<string, object?> d = new FastDynamicObject();
++			var a = new KeyValuePair<string, object?>[1];
+ 
+ 			Assert.Throws<ArgumentOutOfRangeException>(() => d.CopyTo(a, -1));
+ 		}
+@@ -32,8 +32,8 @@ namespace CsvHelper.Tests.Dynamic
+ 		[Fact]
+ 		public void CopyTo_IndexLargerThanArrayLength_Throws()
+ 		{
+-			IDictionary<string, object> d = new FastDynamicObject();
+-			var a = new KeyValuePair<string, object>[1];
++			IDictionary<string, object?> d = new FastDynamicObject();
++			var a = new KeyValuePair<string, object?>[1];
+ 
+ 			Assert.Throws<ArgumentOutOfRangeException>(() => d.CopyTo(a, a.Length));
+ 		}
+@@ -41,10 +41,10 @@ namespace CsvHelper.Tests.Dynamic
+ 		[Fact]
+ 		public void CopyTo_SourceIsLargerThanDestination_Throws()
+ 		{
+-			IDictionary<string, object> d = new FastDynamicObject();
++			IDictionary<string, object?> d = new FastDynamicObject();
+ 			d["a"] = 1;
+ 			d["b"] = 2;
+-			var a = new KeyValuePair<string, object>[1];
++			var a = new KeyValuePair<string, object?>[1];
+ 
+ 			Assert.Throws<ArgumentException>(() => d.CopyTo(a, 0));
+ 		}
+@@ -52,10 +52,10 @@ namespace CsvHelper.Tests.Dynamic
+ 		[Fact]
+ 		public void CopyTo_IndexGreaterThanZeroAndSourceIsLargerThanDestination_Throws()
+ 		{
+-			IDictionary<string, object> d = new FastDynamicObject();
++			IDictionary<string, object?> d = new FastDynamicObject();
+ 			d["a"] = 1;
+ 			d["b"] = 2;
+-			var a = new KeyValuePair<string, object>[2];
++			var a = new KeyValuePair<string, object?>[2];
+ 
+ 			Assert.Throws<ArgumentException>(() => d.CopyTo(a, 1));
+ 		}
+@@ -63,10 +63,10 @@ namespace CsvHelper.Tests.Dynamic
+ 		[Fact]
+ 		public void CopyTo_StartAtZero_Copies()
+ 		{
+-			IDictionary<string, object> d = new FastDynamicObject();
++			IDictionary<string, object?> d = new FastDynamicObject();
+ 			d["a"] = 1;
+ 			d["b"] = 2;
+-			var a = new KeyValuePair<string, object>[2];
++			var a = new KeyValuePair<string, object?>[2];
+ 
+ 			d.CopyTo(a, 0);
+ 
+@@ -79,10 +79,10 @@ namespace CsvHelper.Tests.Dynamic
+ 		[Fact]
+ 		public void CopyTo_StartGreaterThanZero_Copies()
+ 		{
+-			IDictionary<string, object> d = new FastDynamicObject();
++			IDictionary<string, object?> d = new FastDynamicObject();
+ 			d["a"] = 1;
+ 			d["b"] = 2;
+-			var a = new KeyValuePair<string, object>[4];
++			var a = new KeyValuePair<string, object?>[4];
+ 
+ 			d.CopyTo(a, 1);
+ 

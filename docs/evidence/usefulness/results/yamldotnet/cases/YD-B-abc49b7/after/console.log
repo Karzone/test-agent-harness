@@ -1,0 +1,36 @@
+Model: claude-sonnet-5-5
+Test:  FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.CanSerializeNullType|FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.NullTypeRoundTrips
+
+[harness] workspace: /tmp/tah-ws-b15d2ec8b0
+[harness] running the test to capture the failure...
+[harness] triage: Unknown (none) - No triage rule matched; the model will investigate.
+[harness] recording which neighbouring tests already fail...
+[harness] attempt 1 of 3
+[iter 1] search({"text": "NullType"}) -> YamlDotNet.Test/Serialization/SerializationTests.cs:954: public void CanSerializeNullType() YamlDotNet.Test/Se...
+[iter 2] read_file({"path": "YamlDotNet.Test/Serialization/SerializationTests.cs", "start_line": 945, "end_line": 1000}) -> 945:             var obj = new Example { MyString = null }; 946:  947:             SerializerBuilder.EnsureRou...
+[iter 3] answered
+
+--- Attempt 1: agent trace ---
+
+[iter 1] 1 tool call(s) [ctx: 2]
+  -> search({"text": "NullType"})
+     YamlDotNet.Test/Serialization/SerializationTests.cs:954: public void CanSerializeNullType() YamlDotNet.Test/Serialization/Serializ...
+[iter 2] 1 tool call(s) [ctx: 4]
+  -> read_file({"path": "YamlDotNet.Test/Serialization/SerializationTests.cs", "start_line": 945, "end_line": 1000})
+     945:             var obj = new Example { MyString = null }; 946:  947:             SerializerBuilder.EnsureRoundtrip().Build().Ser...
+[iter 3] answered [ctx: 6]
+Stopped by: Model after 3 iteration(s)
+Agent said: This is a product defect. I changed nothing.  `SystemTypeConverter` lost its null handling in the diff:  - **`WriteYaml`:** The `if (value == null)` branch, which emitted an empty scalar, was removed....
+Verify:     FAIL - Not verified: the model concluded this is a product defect.
+
+--- Result ---
+
+Outcome:     ProductDefect
+Triage:      ProductDefect (model)
+Attempts:    1
+Model calls: 3
+Time:        38.7 s
+Product defect, in the model's judgement (no rule matched, so a person should confirm).
+
+Output written to /home/user/test-agent-harness/docs/evidence/usefulness/results/yamldotnet/cases/YD-B-abc49b7/after
+

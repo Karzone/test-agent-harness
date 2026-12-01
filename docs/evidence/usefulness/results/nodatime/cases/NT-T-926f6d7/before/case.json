@@ -1,0 +1,26 @@
+{
+ "id": "NT-T-926f6d7",
+ "arm": "before",
+ "project": "NodaTime",
+ "sha": "926f6d7c99bd99a571bdff0d5e0f31a35bf49f1a",
+ "title": "Update TZDB to 2025b",
+ "date": "2025-03-23",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "NodaTime.Test.Xml.XmlSchemaTest.XmlSchema"
+ ],
+ "filter": "FullyQualifiedName~NodaTime.Test.Xml.XmlSchemaTest.XmlSchema",
+ "exitCode": 0,
+ "outcome": "Fixed",
+ "triageSource": "none",
+ "triageReason": "No triage rule matched; the model will investigate.",
+ "attempts": 1,
+ "summary": "Verified fix on attempt 1: 1 file(s) changed, about 1 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 22503 neighbouring test(s) checked, none newly broken.",
+ "seconds": 174,
+ "modelCalls": 13,
+ "promptTokens": 314499,
+ "completionTokens": 3372,
+ "httpErrors": 0
+}

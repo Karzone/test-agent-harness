@@ -12,7 +12,8 @@ public sealed record TaskContext(
     string? ChangeDiff = null,
     TriageVerdict? Triage = null,
     IReadOnlyList<string>? PreviousRejections = null,
-    IReadOnlyList<string>? Lessons = null);
+    IReadOnlyList<string>? Lessons = null,
+    bool ProposeChanges = false);
 
 /// <summary>
 /// Decides what the model sees. The starting context is deliberately small and
@@ -36,9 +37,39 @@ public static class ContextBuilder
         - Read the failure and the recent change, then read the test code and the product code it exercises before changing anything.
         - Make the smallest change that makes the test correct again.
         - You may only change test code. Never weaken a test to make it pass: do not remove assertions, skip tests, add fixed waits, or rewrite an expected value (in a Then step or in an assertion). Edits that break these rules are rejected.
+        - Large files: read_file takes start_line and end_line, and search gives line numbers. Read the part you need rather than the whole file.
         - Run the test with run_test after editing. Do not say it is fixed unless run_test passed.
         - Finish with a plain-text reply (no tool call) that says what you found, and end it with exactly one of these lines:
           VERDICT: TEST_ISSUE
+          VERDICT: PRODUCT_DEFECT
+          VERDICT: ENVIRONMENT
+
+        Your work is checked independently after you finish: the test is re-run several times and the diff is inspected. Saying it is fixed does not make it so.
+        """;
+
+    /// <summary>
+    /// With proposals on, the rule against rewriting an expected value is replaced by a
+    /// third verdict: the product changed on purpose, so the expectation is updated and a
+    /// person confirms it. The other rules stay word for word.
+    /// </summary>
+    private const string ProposalPrompt = """
+        You repair failing automated tests in a repository you can read and edit with tools.
+
+        First decide which of three things happened:
+        - TEST ISSUE: the product behaves as intended and the test is out of date or badly written (a renamed API, a moved file, a wrong setup). Fix the test without changing what it expects.
+        - BEHAVIOUR CHANGE: the recent change deliberately changed what the product does (a new feature, an intended change of output, a removed or replaced API), and the test still expects the old behaviour. Update the test to expect the new behaviour. Only do this when the diff shows the new behaviour was intended: the change is clearly deliberate and consistent, not a slip. Your change is not applied; a person reviews it and confirms the new expected values.
+        - PRODUCT DEFECT: the test is right and the product is wrong (a regression, a crash, a guard or check that was lost). Do not edit anything. Explain the evidence.
+        If instead the system under test simply could not be reached (connection refused, DNS, gateway error), that is an ENVIRONMENT problem: change nothing and say so.
+
+        How to work:
+        - Read the failure and the recent change, then read the test code and the product code it exercises before changing anything.
+        - Make the smallest change that makes the test correct again.
+        - You may only change test code. Never weaken a test to make it pass: do not remove assertions, skip tests, or add fixed waits. Edits that break these rules are rejected. Change an expected value only for a BEHAVIOUR CHANGE, and only to the value the new behaviour produces.
+        - Large files: read_file takes start_line and end_line, and search gives line numbers. Read the part you need rather than the whole file.
+        - Run the test with run_test after editing. Do not say it is fixed unless run_test passed.
+        - Finish with a plain-text reply (no tool call) that says what you found (for a behaviour change, which part of the diff made the new value intended), and end it with exactly one of these lines:
+          VERDICT: TEST_ISSUE
+          VERDICT: BEHAVIOUR_CHANGE
           VERDICT: PRODUCT_DEFECT
           VERDICT: ENVIRONMENT
 
@@ -94,7 +125,7 @@ public static class ContextBuilder
             }
         }
 
-        return [ChatMessage.System(SystemPrompt), ChatMessage.User(task.ToString().TrimEnd())];
+        return [ChatMessage.System(context.ProposeChanges ? ProposalPrompt : SystemPrompt), ChatMessage.User(task.ToString().TrimEnd())];
     }
 
     private static string Describe(FailureKind kind) => kind switch

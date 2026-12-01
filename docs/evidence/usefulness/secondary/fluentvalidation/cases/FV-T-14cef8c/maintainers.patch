@@ -1,0 +1,81 @@
+diff --git a/src/FluentValidation.Tests/CascadingFailuresTester.cs b/src/FluentValidation.Tests/CascadingFailuresTester.cs
+index 9c70468..de3ebf9 100644
+--- a/src/FluentValidation.Tests/CascadingFailuresTester.cs
++++ b/src/FluentValidation.Tests/CascadingFailuresTester.cs
+@@ -21,6 +21,7 @@
+ namespace FluentValidation.Tests;
+ 
+ using System;
++using System.Collections.Generic;
+ using System.Threading.Tasks;
+ using Xunit;
+ 
+@@ -447,6 +448,34 @@ public class CascadingFailuresTester : IDisposable {
+ 		results.Errors.Count.ShouldEqual(1);
+ 	}
+ 
++	[Fact]
++	public async void Cascade_set_to_stop_in_child_validator_with_RuleForEach_in_parent() {
++		// See https://github.com/FluentValidation/FluentValidation/issues/2207
++
++		var childValidator = new InlineValidator<Order>();
++		childValidator.ClassLevelCascadeMode = CascadeMode.Stop;
++		childValidator.RuleFor(x => x.ProductName).NotNull();
++		childValidator.RuleFor(x => x.Amount).GreaterThan(0);
++
++		var parentValidator = new InlineValidator<Person>();
++		parentValidator.RuleForEach(x => x.Orders).SetValidator(childValidator);
++
++		var testData = new List<Order> {
++			// Would cause both rules to fail, but only first rule will be executed because of CascadeMode.Stop
++			new Order { ProductName = null, Amount = 0 },
++
++			// First rule succeeds, second rule fails.
++			new Order { ProductName = "foo", Amount = 0 }
++		};
++
++		// Bug in #2207 meant that the rule for Orders[1].Amount would never execute
++		// as the cascade mode logic was stopping if totalFailures > 0 rather than totalFailures > (count of failures before rule executed)
++		var result = parentValidator.Validate(new Person {Orders = testData});
++		result.Errors.Count.ShouldEqual(2);
++		result.Errors[0].PropertyName.ShouldEqual("Orders[0].ProductName");
++		result.Errors[1].PropertyName.ShouldEqual("Orders[1].Amount");
++	}
++
+ 	[Fact]
+ 	public void CascadeMode_values_should_correspond_to_correct_integers() {
+ 		// 12.0 removed the "StopOnFirstFailure" option which was value 1.
+diff --git a/src/FluentValidation.Tests/ValidatorTesterTester.cs b/src/FluentValidation.Tests/ValidatorTesterTester.cs
+index 543cf1b..ea6c15a 100644
+--- a/src/FluentValidation.Tests/ValidatorTesterTester.cs
++++ b/src/FluentValidation.Tests/ValidatorTesterTester.cs
+@@ -30,6 +30,7 @@ public class ValidatorTesterTester {
+ 	private TestValidator validator;
+ 
+ 	public ValidatorTesterTester() {
++		CultureScope.SetDefaultCulture();
+ 		validator = new TestValidator();
+ 		validator.RuleFor(x => x.Forename).NotNull();
+ 		validator.RuleForEach(person => person.NickNames).MinimumLength(5);
+@@ -954,15 +955,15 @@ public class ValidatorTesterTester {
+ 	[Fact]
+ 	public void ShouldHaveValidationErrorFor_WithPropertyName_Only_throws() {
+ 		var validator = new InlineValidator<Person>();
+-		validator.RuleFor(x => DateTime.Now)
++		validator.RuleFor(x => x.Age)
+ 			.Must((x, ct) => false)
+-			.LessThan(new DateTime(1900, 1, 1));
++			.LessThan(50);
+ 		Assert.Throws<ValidationTestException>(() =>
+-			validator.TestValidate(new Person())
+-				.ShouldHaveValidationErrorFor("Now")
+-				.WithErrorMessage("The specified condition was not met for 'Now'.")
++			validator.TestValidate(new Person { Age = 100 })
++				.ShouldHaveValidationErrorFor("Age")
++				.WithErrorMessage("The specified condition was not met for 'Age'.")
+ 				.Only()
+-		).Message.ShouldEqual("Expected to have errors only matching specified conditions\n----\nUnexpected Errors:\n[0]: 'Now' must be less than '1/1/1900 12:00:00 AM'.\n");
++		).Message.ShouldEqual("Expected to have errors only matching specified conditions\n----\nUnexpected Errors:\n[0]: 'Age' must be less than '50'.\n");
+ 	}
+ 
+ 	[Fact]

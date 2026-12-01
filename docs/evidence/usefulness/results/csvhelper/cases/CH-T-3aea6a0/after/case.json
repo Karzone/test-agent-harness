@@ -1,0 +1,30 @@
+{
+ "id": "CH-T-3aea6a0",
+ "arm": "after",
+ "project": "CsvHelper",
+ "sha": "3aea6a06ed9bcee8c4b869dc6ce74ce80f9edc2b",
+ "title": "Changed name of CsvConfiguration.FromType to FromAttributes.",
+ "date": "2024-01-26",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "compile-break",
+ "failingTests": [
+  "CsvHelper.Tests.AttributeMapping.AllowCommentsTests",
+  "CsvHelper.Tests.Mappings.Attribute.BufferSizeTests",
+  "CsvHelper.Tests.Mappings.Attribute.CacheFieldsTests",
+  "CsvHelper.Tests.AttributeMapping.CommentTests",
+  "CsvHelper.Tests.Mappings.Attribute.CountBytesTest"
+ ],
+ "filter": "FullyQualifiedName~CsvHelper.Tests.AttributeMapping.AllowCommentsTests.|FullyQualifiedName~CsvHelper.Tests.Mappings.Attribute.BufferSizeTests.|FullyQualifiedName~CsvHelper.Tests.Mappings.Attribute.CacheFieldsTests.|FullyQualifiedName~CsvHelper.Tests.AttributeMapping.CommentTests.|FullyQualifiedName~CsvHelper.Tests.Mappings.Attribute.CountBytesTest.",
+ "exitCode": 1,
+ "outcome": "NotFixed",
+ "triageSource": "none",
+ "triageReason": "No triage rule matched; the model will investigate.",
+ "attempts": 3,
+ "summary": "No verified fix after 3 attempt(s). Last rejection: The target test still fails (run 1 of 3).\nBUILD FAILED. The tests did not run. Output:\n...sts.cs(24,34): error CS0117: 'CsvConfiguration' does not contain a definition for 'FromType' [/tmp/tah-ws-da41e9c730/tests/CsvHelper.Tests/CsvHelper.Tests.csproj]\n/tmp/tah-ws-da41e9c730/tests/CsvHelper.Tests/Mappings/Attribute/DetectDelimiterValuesTests.cs(22,34): error CS0117: 'CsvConfiguration' does not contain a definition for 'FromType' [/tmp/tah-ws-da41e9c730/tests/CsvHelper.Tests/CsvHelper.Tests.csproj]\n/tmp/tah-ws-da41e9c730/tests/CsvHelper.Tests/Mappings/ConstructorParameter/CultureInfoAttributeTests.cs(38,34): error CS0117: 'CsvConfiguration' does not contain a definition for 'FromType' [/tmp/tah-ws-da41e9c730/tests/CsvHelper.Tests/CsvHelper.Tests.csproj]\n/tmp/tah-ws-da41e9c730/tests/CsvHelper.Tests/Mappings/ConstructorParameter/CultureInfoAttributeTests.cs(105,60): error CS0117: 'CsvConfiguration' does not contain a definition for 'FromType' [/tmp/tah-ws-da41e9c730/tests/CsvHelper.Tests/CsvHelper.Tests.csproj]\n/tmp/tah-ws-da41e9c730/tests/CsvHelper.Tests/Mappings/ConstructorParameter/CultureInfoAttributeTests.cs(157,60): error CS0117: 'CsvConfiguration' does not contain a definition for 'FromType' [/tmp/tah-ws-da41e9c730/tes\n...(truncated)",
+ "seconds": 223,
+ "modelCalls": 24,
+ "promptTokens": 360525,
+ "completionTokens": 17090,
+ "httpErrors": 0
+}

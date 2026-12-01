@@ -1,0 +1,27 @@
+{
+ "id": "MD-B-a973d0e",
+ "arm": "after",
+ "project": "Markdig",
+ "sha": "a973d0e43097c2e7a035f9773c642b761d4abfcb",
+ "title": "Fix renderers writing HTML when HTML output is disabled (#972)",
+ "date": "2026-10-28",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Markdig.Tests.TestImageAltText.TestImageHtmlAltTextWithExtensions",
+  "Markdig.Tests.TestPlainText.TestPlainWithExtensions"
+ ],
+ "filter": "FullyQualifiedName~Markdig.Tests.TestImageAltText.TestImageHtmlAltTextWithExtensions|FullyQualifiedName~Markdig.Tests.TestPlainText.TestPlainWithExtensions",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect. The tests are correct and I changed nothing.\n\n- **What the tests expect:** `TestPlainWithExtensions` renders in plain-text mode, where `EnableHtmlForInline` and `EnableHtmlForBlock` are false. Markdown such as `::foo::` should then produce `foo`, and `foo[^1]` plus its footnote should produce `foo` and `bar`.\n- **What the diff did:** it removed the `EnableHtmlForInline` and `EnableHtmlForBlock` checks from three renderers:\n  - `HtmlCustomContainerInlineRenderer` now always writes `<span>\u2026</span>`.\n  - `HtmlFootnoteGroupRenderer` now always writes the `<div>`, `<hr />`, `<ol>` and `<li>` tags.\n  - `HtmlFootnoteLinkRenderer` lost its early `return` when inline HTML is off, so footnote links are always emitted as `<a>\u2026<sup>` markup.\n- **Why it isn't deliberate:** the other renderers (abbreviations, math, task lists, emphasis, links, code and others) still honour these flags. The plain-text mode in `Markdown.cs` and `AutoIdentifierExtension.cs` sets `EnableHtmlForInline = false` and relies on this. Nothing in the diff adds a replacement mechanism or changes the documented flag behaviour. It reads as a lost guard.\n- **Failures match the diff:** the output `<span>foo</span>` for `::foo::` and `foo<a id=\"fnref:1\" \u2026>` for the footnote case both come from those removed checks.\n\nThe fix belongs in the product: restore the flag checks in those three renderers. I did not run `run_test` because I made no edits.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 34,
+ "modelCalls": 2,
+ "promptTokens": 11290,
+ "completionTokens": 849,
+ "httpErrors": 0
+}

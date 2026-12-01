@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticLeapYearsRepeatEvery2820Years|FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearEndBefore474|FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearsBefore474",
+  "ExactKey": "1dfd298ec99fa521",
+  "Shape": "assert.that(actual, is.equalto(expected)) expected: false but was: true",
+  "Headline": "Assert.That(actual, Is.EqualTo(expected))"
+}

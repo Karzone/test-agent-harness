@@ -41,8 +41,10 @@ public static class LoopGuardrails
         return null;
     };
 
+    public const int DefaultMaxIterations = 20;
+
     public static LoopGuardrail Default { get; } = Combine(
-        MaxIterations(20),
+        MaxIterations(DefaultMaxIterations),
         TimeBudget(TimeSpan.FromMinutes(15)),
         NotStuck());
 }

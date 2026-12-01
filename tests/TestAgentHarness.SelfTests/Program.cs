@@ -17,5 +17,6 @@ MemoryTests.Register(suite);
 EvalTests.Register(suite);
 StoryTests.Register(suite);
 BackendTests.Register(suite);
+GapFixTests.Register(suite);
 
 return await suite.RunAsync(args.FirstOrDefault());

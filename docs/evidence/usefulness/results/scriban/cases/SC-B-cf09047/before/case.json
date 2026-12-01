@@ -1,0 +1,27 @@
+{
+ "id": "SC-B-cf09047",
+ "arm": "before",
+ "project": "Scriban",
+ "sha": "cf09047a407451f6a9dbfa0a824c9a7379d711c4",
+ "title": "Fix date.parse with %x and %X combined with other specifiers (#690)",
+ "date": "2026-09-20",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Scriban.Tests.TestDateParseCulturePatterns.ParseCombinedStandardPatterns",
+  "Scriban.Tests.TestParser.A400_builtins"
+ ],
+ "filter": "FullyQualifiedName~Scriban.Tests.TestDateParseCulturePatterns.ParseCombinedStandardPatterns|FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The product code is wrong and the tests are right, so I changed nothing.\n\nThe recent change to `src/Scriban/Functions/DateTimeFunctions.cs` removed two behaviours from `ParseCustomFormat`:\n- **Culture-dependent standard formats:** `ExpandStandardFormat` is gone. `%x` and `%X` now go into the pattern as the bare strings `\"d\"` and `\"T\"`. Those are .NET standard format specifiers, and they only work when they are the whole format string. In a combined pattern like `%x %X` they become `\"d T\"`. That is a custom pattern meaning day-of-month, space, and a literal `T`. The parse fails and returns `DateTime.MinValue`.\n- **Position-independent `%g`:** The pre-scan that made `%g` (invariant culture) apply to the whole pattern is gone. It now only takes effect from the point where it appears, so `%x %X%g` expands `%x` and `%X` using the wrong culture.\n\nEvidence from the failures:\n- `ParseCombinedStandardPatterns(\"%x %X%g\", \"01/05/2016 21:22:23\", \"fr-FR\")` returns `0001-01-01 00:00:00` instead of `2016-01-05 21:22:23`.\n- `A400_builtins` line 54, `date.parse '01/05/2016 21:22:23' '%x %X'`, gives year `1` instead of `2016`. The next line, which parses the output of `to_string '%x %X'` back with `'%x %X'`, gives `01 Jan 0001` instead of `05 Jan 2016`.\n\nThe test expectations are reasonable. A format that was documented and worked, combining `%x` and `%X` and applying `%g` to the whole pattern, now fails to parse. The change also deleted the doc comments that described this behaviour. Nothing in the tests is out of date or badly written. The fix belongs in the product: restore `ExpandStandardFormat` and the `%g` pre-scan.\n\nThe other 8 cases in the run passed.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 105,
+ "modelCalls": 10,
+ "promptTokens": 137727,
+ "completionTokens": 2278,
+ "httpErrors": 0
+}

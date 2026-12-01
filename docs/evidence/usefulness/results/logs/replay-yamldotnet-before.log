@@ -1,0 +1,5 @@
+YD-B-39f9ce3 [before]: ProductDefect (model) 55s calls=2
+YD-B-b759707 [before]: ProductDefect (model) 79s calls=19
+YD-B-abc49b7 [before]: ProductDefect (model) 51s calls=7
+YD-T-7923dd8 [before]: HarnessError (None) 43s calls=5
+YD-T-7923dd8 [before]: NotFixed (none) 177s calls=60

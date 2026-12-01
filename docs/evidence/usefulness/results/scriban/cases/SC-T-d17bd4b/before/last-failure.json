@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~Scriban.Tests.TestRuntime.LazyArrayMultiplyShouldAllowWorkWithinLoopLimit",
+  "ExactKey": "fe802be8df484a76",
+  "Shape": "scriban.syntax.scriptruntimeexception : \u003Cinput\u003E(#,#) : error : exceeding number of iteration limit \u0060#\u0060 for internal iteration. span: \u003Cinput\u003E((#:#,#))-((#:#,#)) originalmessage: exceeding number of iteration limit \u0060#\u0060 for internal iteration.",
+  "Headline": "Scriban.Syntax.ScriptRuntimeException : \u003Cinput\u003E(1,12) : error : Exceeding number of iteration limit \u006010\u0060 for internal iteration."
+}

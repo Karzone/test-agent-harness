@@ -1,0 +1,26 @@
+{
+ "id": "YD-T-7923dd8",
+ "arm": "before",
+ "project": "YamlDotNet",
+ "sha": "7923dd8e600f7fea7710f3b45f3fadcfa1aa589c",
+ "title": "Removes sealed from a number of classes and respects empty strings in enummember",
+ "date": "2024-09-26",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "YamlDotNet.Test.Serialization.SerializationTests.EnumSerializationUsesEnumMemberAttributeWithEmptyValue"
+ ],
+ "filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.EnumSerializationUsesEnumMemberAttributeWithEmptyValue",
+ "exitCode": 1,
+ "outcome": "NotFixed",
+ "triageSource": "none",
+ "triageReason": "No triage rule matched; the model will investigate.",
+ "attempts": 3,
+ "summary": "No verified fix after 3 attempt(s). Last rejection: No changes were made, so nothing can have been fixed.",
+ "seconds": 177,
+ "modelCalls": 60,
+ "promptTokens": 1372123,
+ "completionTokens": 18998,
+ "httpErrors": 0
+}

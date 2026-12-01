@@ -1,0 +1,27 @@
+{
+ "id": "SC-B-9bf8be3",
+ "arm": "after",
+ "project": "Scriban",
+ "sha": "9bf8be3d9e02fcd643ca5bb8e1be0da721705572",
+ "title": "Fix string.slice1 throwing when a negative start is before the string (#695)",
+ "date": "2026-11-22",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Scriban.Tests.TestParser.A400_builtins",
+  "Scriban.Tests.TestParser.A500_liquid"
+ ],
+ "filter": "FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins|FullyQualifiedName~Scriban.Tests.TestParser.A500_liquid",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect, so I changed nothing.\n\nThe failing template, `430-string.txt`, runs `{{ \"test\" | string.slice1 (-10) }}` on line 39. In `Slice1`, `start` becomes -6 after adding the text length of 4. The code then sets `length = 1 + (-6) = -5` and calls `text.Substring(start, length)` with it. That throws the error `length ('-5') must be a non-negative value`, which is what the test output shows.\n\nThe diff removed this guard from `Slice1` in `StringFunctions.cs`:\n\n```csharp\nif (start + length <= 0) { return string.Empty; }\n```\n\nThe `Slice` function, a few lines above, still has the same guard. Nothing in the diff suggests the new behaviour was intended. It replaces a template that rendered an empty string with an exception, and the test file still expects the empty string. The test is correct. The fix is to restore the guard in `Slice1`, which is product code.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 55,
+ "modelCalls": 5,
+ "promptTokens": 34061,
+ "completionTokens": 1137,
+ "httpErrors": 0
+}

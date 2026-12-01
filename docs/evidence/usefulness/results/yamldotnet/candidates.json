@@ -1,0 +1,1682 @@
+[
+ {
+  "sha": "4f7e6e346649ec2a402607a3c1ea352c6fb5ecd3",
+  "title": "Use commit sha and dependabot",
+  "date": "2026-09-15",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ea74e82292c54544d25d59a7be31103a4998c598",
+  "title": "Improve benchmark suite for performance work",
+  "date": "2026-09-15",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "8b5bc2bbdac817d0271106e3cc3ff70cb2974640",
+  "title": "Cache custom attribute lookups per property descriptor",
+  "date": "2026-09-15",
+  "productFiles": [
+   "YamlDotNet/Serialization/TypeInspectors/ReadableFieldsTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/ReadablePropertiesTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/WritablePropertiesTypeInspector.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "96bfe8b6a1c43c0386608108b55b2579e0291d2a",
+  "title": "Avoid per-key allocations in GetProperty",
+  "date": "2026-09-15",
+  "productFiles": [
+   "YamlDotNet/Serialization/TypeInspectors/TypeInspectorSkeleton.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "be656c0e1fb28602123d32d4b89b0cce6af96583",
+  "title": "Add GitHub Actions CI for pull request builds",
+  "date": "2026-09-15",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "c2d9f740a6e693ed3610cba6a879aaa1a3880274",
+  "title": "Cache the per-property key node when serializing",
+  "date": "2026-09-15",
+  "productFiles": [
+   "YamlDotNet/Serialization/ObjectGraphTraversalStrategies/FullObjectGraphTraversalStrategy.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ae71462fb9a22e713ae860aa90c1c25f4c480f2a",
+  "title": "Quote scalars with a leading or trailing tab",
+  "date": "2026-09-15",
+  "productFiles": [
+   "YamlDotNet/Core/Emitter.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/SerializationTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 48
+ },
+ {
+  "sha": "a2cab12a7da2edb85cc5cdab435103181ce325e7",
+  "title": "Quote string scalars that resolve to null (#493)",
+  "date": "2026-09-15",
+  "productFiles": [
+   "YamlDotNet/Serialization/EventEmitters/TypeAssigningEventEmitter.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/SerializationTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 39
+ },
+ {
+  "sha": "39f9ce3aa2ff3ee06ac571bc18c9801580c1e516",
+  "title": "Fix IndexOutOfRangeException when applying a naming convention to an empty string",
+  "date": "2026-09-15",
+  "productFiles": [
+   "YamlDotNet/Serialization/Utilities/StringExtensions.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/NamingConventionTests.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString"
+  ],
+  "filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString",
+  "badBase": "39f9ce3aa2ff3ee06ac571bc18c9801580c1e516",
+  "goodSha": "39f9ce3aa2ff3ee06ac571bc18c9801580c1e516",
+  "mineSeconds": 45
+ },
+ {
+  "sha": "62aa79e48f540296b87e9b672459e652d5d33aec",
+  "title": "Preserve literal scalars during type inference",
+  "date": "2026-09-15",
+  "productFiles": [
+   "YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 37
+ },
+ {
+  "sha": "f11c5c54174c7ac481130fd7721d5c78032a4ea3",
+  "title": "More unbounded recursion",
+  "date": "2026-09-15",
+  "productFiles": [
+   "YamlDotNet/RepresentationModel/DocumentLoadingState.cs",
+   "YamlDotNet/RepresentationModel/YamlDocument.cs",
+   "YamlDotNet/RepresentationModel/YamlMappingNode.cs",
+   "YamlDotNet/RepresentationModel/YamlNode.cs",
+   "YamlDotNet/RepresentationModel/YamlScalarNode.cs",
+   "YamlDotNet/RepresentationModel/YamlSequenceNode.cs",
+   "YamlDotNet/RepresentationModel/YamlStream.cs",
+   "YamlDotNet/Serialization/DeserializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticDeserializerBuilder.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/RepresentationModel/YamlStreamTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 40
+ },
+ {
+  "sha": "748334a8fa7c227740018b284b71ad95cc6b7fc7",
+  "title": "Static deserializer builder needed the default maximum recursion",
+  "date": "2026-06-22",
+  "productFiles": [
+   "YamlDotNet/Serialization/StaticDeserializerBuilder.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "7de88b2964eb4d82052cfffd3f59f60b746995c0",
+  "title": "Added default maximum recursion level of 130 (max when using defaults on Windows/.net8)",
+  "date": "2026-06-21",
+  "productFiles": [
+   "YamlDotNet/Serialization/DeserializerBuilder.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 42
+ },
+ {
+  "sha": "5e9db71c30e96b9688cb04e1feb04571175eb1d6",
+  "title": "Revert package upgrades",
+  "date": "2026-05-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "944739780c09d5316fdeaaf863708b0a3811f892",
+  "title": "Use NET 10 with benchmarks",
+  "date": "2026-05-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "6fc4590001f201adc1cfed7a821adc104ee309ec",
+  "title": "Add a parse method wrapper and caching to fix AoT compilation",
+  "date": "2026-05-21",
+  "productFiles": [
+   "YamlDotNet/Serialization/ITypeInspector.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs",
+   "YamlDotNet/Serialization/TypeInspectors/CachedTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/CompositeTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/NamingConventionTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/ReadableAndWritablePropertiesTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/ReflectionTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/TypeInspectorSkeleton.cs",
+   "YamlDotNet/Serialization/Utilities/ReflectionTypeConverter.cs",
+   "YamlDotNet/Serialization/YamlAttributesTypeInspector.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/MergingParserTests.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 43
+ },
+ {
+  "sha": "ba6dd7d1ff135ef4fc1db1ba1053564b33d0b100",
+  "title": "Security improvements",
+  "date": "2026-04-28",
+  "productFiles": [
+   "YamlDotNet/Core/AnchorName.cs",
+   "YamlDotNet/Core/Events/Scalar.cs",
+   "YamlDotNet/Core/MergingParser.cs",
+   "YamlDotNet/Core/TagName.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Core/StringInterningTests.cs",
+   "YamlDotNet.Test/Serialization/MergingParserTests.cs",
+   "YamlDotNet.Test/YamlDotNet.Test.csproj"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: YamlDotNet.Core7AoTCompileTest/YamlDotNet.Core7AoTCompileTest.csproj, YamlDotNet.Samples/YamlDotNet.Samples.csproj, YamlDotNet.Test/YamlDotNet.Test.csproj"
+ },
+ {
+  "sha": "941fe12bcb654cd57932cbe3631111d11653387e",
+  "title": "Remove secrets from appveyor.yml",
+  "date": "2026-04-10",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "88231d5538a370fa3f48915450c68588fdd8d593",
+  "title": "Update the GitHub token in the build definition",
+  "date": "2026-04-10",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "f0ccfd89fe4927025cbcdba4b09c6c6374e2af4e",
+  "title": "Improve Native AOT Support (Closes #1085)",
+  "date": "2026-04-09",
+  "productFiles": [
+   "YamlDotNet/RepresentationModel/YamlMappingNode.cs",
+   "YamlDotNet/Serialization/BuilderSkeleton.cs",
+   "YamlDotNet/Serialization/Converters/DateOnlyConverter.cs",
+   "YamlDotNet/Serialization/Converters/DateTime8601Converter.cs",
+   "YamlDotNet/Serialization/Converters/DateTimeConverter.cs",
+   "YamlDotNet/Serialization/Converters/DateTimeOffsetConverter.cs",
+   "YamlDotNet/Serialization/Converters/GuidConverter.cs",
+   "YamlDotNet/Serialization/Converters/ScalarConverterBase.cs",
+   "YamlDotNet/Serialization/Converters/TimeOnlyConverter.cs",
+   "YamlDotNet/Serialization/Converters/TimeSpanConverter.cs",
+   "YamlDotNet/Serialization/Converters/UriConverter.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs",
+   "YamlDotNet/Serialization/SerializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticBuilderSkeleton.cs",
+   "YamlDotNet/Serialization/StaticSerializerBuilder.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Analyzers/StaticGenerator/ObjectTests.cs",
+   "YamlDotNet.Test/Helpers/OrderedDictionaryTests.cs",
+   "YamlDotNet.Test/Serialization/IParsableDeserializationTests.cs",
+   "YamlDotNet.Test/Serialization/NullableTypeConverterTests.cs",
+   "YamlDotNet.Test/Serialization/TimeSpanConverterTests.cs",
+   "YamlDotNet.Test/Serialization/UriConverterTests.cs",
+   "YamlDotNet.Test/YamlDotNet.Test.csproj"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: YamlDotNet.Test/YamlDotNet.Test.csproj, YamlDotNet/YamlDotNet.csproj"
+ },
+ {
+  "sha": "2867ff540af63f1e2d3d60f86d7acc79f1576b52",
+  "title": "fix #1031",
+  "date": "2026-04-09",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "4dcd477ac3d4c9e9f73b1cbe8a17d537514490d8",
+  "title": "Fix grammar in comments in DefaultValuesHandling.cs",
+  "date": "2026-04-09",
+  "productFiles": [
+   "YamlDotNet/Serialization/DefaultValuesHandling.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ad266a284bd3782307c74ef5b72b09b47ab9dd5d",
+  "title": "Use string interning",
+  "date": "2026-04-09",
+  "productFiles": [
+   "YamlDotNet/Core/AnchorName.cs",
+   "YamlDotNet/Core/Events/Scalar.cs",
+   "YamlDotNet/Core/TagName.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "35b9d66ed2b57b5bf27ae1bc6407b6d2fa85345a",
+  "title": "Nullable fixes in non-public code",
+  "date": "2026-04-09",
+  "productFiles": [
+   "YamlDotNet/Helpers/DefaultFsharpHelper.cs",
+   "YamlDotNet/ReflectionExtensions.cs",
+   "YamlDotNet/Serialization/DeserializerBuilder.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ObjectNodeDeserializer.cs",
+   "YamlDotNet/Serialization/ObjectGraphTraversalStrategies/FullObjectGraphTraversalStrategy.cs",
+   "YamlDotNet/Serialization/StaticDeserializerBuilder.cs",
+   "YamlDotNet/Serialization/TypeInspectors/ReflectionTypeInspector.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "1854a0b7491cb630b14e9975c0a794793805f00e",
+  "title": "CodeQL Advanced Workflow",
+  "date": "2026-04-09",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "4fae1f06a0bfc0ec7889798e1ef9a517c2db50aa",
+  "title": "Improve type fidelity in UnquotedStringTypeDeserialization test",
+  "date": "2026-04-09",
+  "productFiles": [],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "8383b307af55a816ddc67a2fcfff529583f82d76",
+  "title": "Fix infinite loop in source generator exception handler",
+  "date": "2026-04-09",
+  "productFiles": [],
+  "testFiles": [
+   "YamlDotNet.Test/Analyzers/StaticGenerator/TypeFactoryGeneratorTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "53ef0151bef83f1369f3714fb668096b9b59833e",
+  "title": "Use pre-compiled static Regex instances in ScalarNodeDeserializer",
+  "date": "2026-04-09",
+  "productFiles": [
+   "YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "389900163948dd25c80048f68523e36e13dfb5b4",
+  "title": "Reduce code duplication in converters and event emitters",
+  "date": "2026-04-09",
+  "productFiles": [
+   "YamlDotNet/Serialization/Converters/DateOnlyConverter.cs",
+   "YamlDotNet/Serialization/Converters/DateTime8601Converter.cs",
+   "YamlDotNet/Serialization/Converters/DateTimeConverter.cs",
+   "YamlDotNet/Serialization/Converters/DateTimeOffsetConverter.cs",
+   "YamlDotNet/Serialization/Converters/ScalarConverterBase.cs",
+   "YamlDotNet/Serialization/Converters/TimeOnlyConverter.cs",
+   "YamlDotNet/Serialization/EventEmitters/JsonEventEmitter.cs",
+   "YamlDotNet/Serialization/EventEmitters/TypeAssigningEventEmitter.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "95e6f0863cf2a0805237ae07d18633170ef744cb",
+  "title": "Allow specifying a maximum recursion for the deserializer",
+  "date": "2026-04-09",
+  "productFiles": [
+   "YamlDotNet/Core/RecursionLevel.cs",
+   "YamlDotNet/RepresentationModel/YamlMappingNode.cs",
+   "YamlDotNet/RepresentationModel/YamlSequenceNode.cs",
+   "YamlDotNet/Serialization/DeserializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticDeserializerBuilder.cs",
+   "YamlDotNet/Serialization/Utilities/SerializerState.cs",
+   "YamlDotNet/Serialization/ValueDeserializers/MaximumRecursionValueDeserializer.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/MaximumRecursionTests.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "only adds tests; no existing test was modified"
+ },
+ {
+  "sha": "8d1a5cb7f1422da7f915c8ca6fcd3a9511e5af9a",
+  "title": "Update the NuGet API key",
+  "date": "2026-01-16",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d563aabcc6a2c1fdba75ff3bfe74b9f720470725",
+  "title": "Fix for gitversion and pinning it so it doesnt break...again.",
+  "date": "2026-01-08",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "b8ac2a98ffcc12434eff6c6abb75b38ad1b1ab04",
+  "title": "Update NuGet API key",
+  "date": "2025-01-13",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ae480660f4fb26f3eb0b41c1d1fcf21c0e9d9e73",
+  "title": "Use .net8 for create release",
+  "date": "2024-12-23",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "4f93e42fcdf7c51bd07f05e273436396e60bf415",
+  "title": "Support struct aot",
+  "date": "2024-12-23",
+  "productFiles": [
+   "YamlDotNet/Serialization/DeserializerBuilder.cs",
+   "YamlDotNet/Serialization/SerializerBuilder.cs",
+   "YamlDotNet/Serialization/YamlSerializable.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Analyzers/StaticGenerator/StructTests.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "only adds tests; no existing test was modified"
+ },
+ {
+  "sha": "7bed5cf0750c7ca58ba69ad8c07f6eb136080540",
+  "title": "Disable fsharp on AOT/Trimming",
+  "date": "2024-11-30",
+  "productFiles": [
+   "YamlDotNet/Helpers/DefaultFsharpHelper.cs",
+   "YamlDotNet/Helpers/FsharpHelper.cs",
+   "YamlDotNet/Helpers/IFsharpHelper.cs",
+   "YamlDotNet/Helpers/NullFsharpHelper.cs",
+   "YamlDotNet/Serialization/DeserializerBuilder.cs",
+   "YamlDotNet/Serialization/SerializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticDeserializerBuilder.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "caf23818dd95b5aec18a1f62510295be9ffae665",
+  "title": "Fix remaining spec cases during parsing: L383, C2SP",
+  "date": "2026-04-09",
+  "productFiles": [
+   "YamlDotNet/Core/Parser.cs",
+   "YamlDotNet/Core/Scanner.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs",
+   "YamlDotNet.Test/Spec/ParserSpecTests.cs",
+   "YamlDotNet.Test/Spec/SerializerSpecTests.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 41
+ },
+ {
+  "sha": "a868b9558dea7e36fd3faa4a7fef0ab3fe903ee7",
+  "title": "Fix YamlException.ToString() to include stack trace",
+  "date": "2026-04-09",
+  "productFiles": [
+   "YamlDotNet/Core/YamlException.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Core/YamlExceptionTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "undoing the product fix stops the tests compiling (new API), so it is not a behaviour replay",
+  "mineSeconds": 41
+ },
+ {
+  "sha": "b75970731bd59b516629aaf75fc6fc7f7aa74c30",
+  "title": "Fix TODOs, typos, and add missing tests",
+  "date": "2026-04-09",
+  "productFiles": [
+   "YamlDotNet/Serialization/Converters/DateTime8601Converter.cs",
+   "YamlDotNet/Serialization/Converters/DateTimeConverter.cs",
+   "YamlDotNet/Serialization/Converters/DateTimeOffsetConverter.cs",
+   "YamlDotNet/Serialization/Converters/TimeOnlyConverter.cs",
+   "YamlDotNet/Serialization/DeserializerBuilder.cs",
+   "YamlDotNet/Serialization/IObjectDescriptor.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ObjectNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs",
+   "YamlDotNet/Serialization/SerializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticDeserializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticSerializerBuilder.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs",
+   "YamlDotNet.Test/Serialization/ScalarNodeDeserializerTests.cs",
+   "YamlDotNet.Test/Serialization/SerializationTests.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "YamlDotNet.Test.Serialization.ScalarNodeDeserializerTests.Base60Integer_RejectsInvalidSexagesimalDigit",
+   "YamlDotNet.Test.Serialization.ScalarNodeDeserializerTests.Base60Integer_RejectsSecondChunkOf60"
+  ],
+  "filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.ScalarNodeDeserializerTests.Base60Integer_RejectsInvalidSexagesimalDigit|FullyQualifiedName~YamlDotNet.Test.Serialization.ScalarNodeDeserializerTests.Base60Integer_RejectsSecondChunkOf60",
+  "badBase": "b75970731bd59b516629aaf75fc6fc7f7aa74c30",
+  "goodSha": "b75970731bd59b516629aaf75fc6fc7f7aa74c30",
+  "mineSeconds": 40
+ },
+ {
+  "sha": "abc49b7ca9611f91cfa8b780d157d810a36bd2fa",
+  "title": "Fix NullReferenceException when serializing null System.Type properties",
+  "date": "2026-04-09",
+  "productFiles": [
+   "YamlDotNet/Serialization/Converters/SystemTypeConverter.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/SerializationTestHelper.cs",
+   "YamlDotNet.Test/Serialization/SerializationTests.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "YamlDotNet.Test.Serialization.SerializationTests.CanSerializeNullType",
+   "YamlDotNet.Test.Serialization.SerializationTests.NullTypeRoundTrips"
+  ],
+  "filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.CanSerializeNullType|FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.NullTypeRoundTrips",
+  "badBase": "abc49b7ca9611f91cfa8b780d157d810a36bd2fa",
+  "goodSha": "abc49b7ca9611f91cfa8b780d157d810a36bd2fa",
+  "mineSeconds": 47
+ },
+ {
+  "sha": "4cadc0fe991808c42ccd6663723ecb4c5a84b1a0",
+  "title": "Clean-up the \"IsKey\" logic",
+  "date": "2026-01-06",
+  "productFiles": [
+   "YamlDotNet/Core/Parser.cs",
+   "YamlDotNet/Core/Scanner.cs",
+   "YamlDotNet/Core/Tokens/Scalar.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Core/EventsHelper.cs",
+   "YamlDotNet.Test/Core/ParserTests.cs",
+   "YamlDotNet.Test/Core/ScannerTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 33
+ },
+ {
+  "sha": "380e2c453c0894c79247a57aecca97ec88c2a630",
+  "title": "Fix nullable field types due to compiler optimizations",
+  "date": "2024-12-23",
+  "productFiles": [
+   "YamlDotNet/ReflectionExtensions.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "d6a3c1f462e54bb434aeff3b6cb61bf0a8cf5d40",
+  "title": "fix: serialization using IndentedTextWriter causes missing indentation",
+  "date": "2024-12-23",
+  "productFiles": [
+   "YamlDotNet/Core/Emitter.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/SerializationTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "63721ee849fda038dcfcc180ef3a9422608ab3f8",
+  "title": "perf: Optimize number parse logics",
+  "date": "2024-12-23",
+  "productFiles": [
+   "YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 35
+ },
+ {
+  "sha": "9a977ef47e70498a69e4bf8ea712a6345f8557c8",
+  "title": "perf: Optimize regular numbers parse logics",
+  "date": "2024-11-09",
+  "productFiles": [
+   "YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 44
+ },
+ {
+  "sha": "9495afa1f0b13e09944efd17f74d2ef4b90ffe76",
+  "title": "fix: floating-point number serialization issue for non-normal values",
+  "date": "2024-11-09",
+  "productFiles": [
+   "YamlDotNet/Serialization/EventEmitters/JsonEventEmitter.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/SerializationTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "d2128b2862f0aca24401bcc4fc9885ce2ea634bf",
+  "title": "Fix JSON serialization for UTF-32 characters.",
+  "date": "2024-11-09",
+  "productFiles": [
+   "YamlDotNet/Core/Emitter.cs",
+   "YamlDotNet/Core/EmitterSettings.cs",
+   "YamlDotNet/Serialization/SerializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticSerializerBuilder.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/SerializationTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "1055eb783640cba397b045bfef895daefeb1e855",
+  "title": "Support YamlConverterAttribute in attribute overrides",
+  "date": "2024-11-09",
+  "productFiles": [
+   "YamlDotNet/Serialization/YamlAttributeOverridesInspector.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/TypeConverterAttributeTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 34
+ },
+ {
+  "sha": "7923dd8e600f7fea7710f3b45f3fadcfa1aa589c",
+  "title": "Removes sealed from a number of classes and respects empty strings in enummember",
+  "date": "2024-09-26",
+  "productFiles": [
+   "YamlDotNet/Serialization/ObjectFactories/DefaultObjectFactory.cs",
+   "YamlDotNet/Serialization/TypeInspectors/CachedTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/CompositeTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/NamingConventionTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/ReadableAndWritablePropertiesTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/ReadableFieldsTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/ReadablePropertiesTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/ReflectionTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/WritablePropertiesTypeInspector.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Analyzers/StaticGenerator/ObjectTests.cs",
+   "YamlDotNet.Test/Serialization/SerializationTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "YamlDotNet.Test.Serialization.SerializationTests.EnumSerializationUsesEnumMemberAttributeWithEmptyValue"
+  ],
+  "filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.EnumSerializationUsesEnumMemberAttributeWithEmptyValue",
+  "badBase": "c664e430d95370b1c3506052831241c88024bd03",
+  "goodSha": "7923dd8e600f7fea7710f3b45f3fadcfa1aa589c",
+  "mineSeconds": 44
+ },
+ {
+  "sha": "c664e430d95370b1c3506052831241c88024bd03",
+  "title": "Update testing libraries and migrate FluentAssertions syntax",
+  "date": "2024-09-26",
+  "productFiles": [],
+  "testFiles": [
+   "YamlDotNet.Test/Core/EmitterTests.cs",
+   "YamlDotNet.Test/Core/InsertionQueueTests.cs",
+   "YamlDotNet.Test/Core/LookAheadBufferTests.cs",
+   "YamlDotNet.Test/RepresentationModel/YamlStreamTests.cs",
+   "YamlDotNet.Test/Serialization/BufferedDeserialization/KeyValueTypeDiscriminatorTests.cs",
+   "YamlDotNet.Test/Serialization/BufferedDeserialization/TypeDiscriminatingNodeDeserializerTests.cs",
+   "YamlDotNet.Test/Serialization/BufferedDeserialization/UniqueKeyTypeDiscriminatorTests.cs",
+   "YamlDotNet.Test/Serialization/DateOnlyConverterTests.cs",
+   "YamlDotNet.Test/Serialization/DateTime8601ConverterTests.cs",
+   "YamlDotNet.Test/Serialization/DateTimeConverterTests.cs",
+   "YamlDotNet.Test/Serialization/DateTimeOffsetConverterTests.cs",
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs",
+   "YamlDotNet.Test/Serialization/HiddenPropertyTests.cs",
+   "YamlDotNet.Test/Serialization/SerializationTests.cs",
+   "YamlDotNet.Test/Serialization/TimeOnlyConverterTests.cs",
+   "YamlDotNet.Test/Serialization/TypeConverterAttributeTests.cs",
+   "YamlDotNet.Test/Serialization/YamlCommentTests.cs",
+   "YamlDotNet.Test/YamlTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "875a4cdc6fd9a2bfc5ee19482e5b182a0580de2d",
+  "title": "Use collection expressions",
+  "date": "2024-09-26",
+  "productFiles": [
+   "YamlDotNet/Core/Constants.cs",
+   "YamlDotNet/Core/Emitter.cs",
+   "YamlDotNet/Core/MergingParser.cs",
+   "YamlDotNet/Core/Parser.cs",
+   "YamlDotNet/Helpers/FsharpHelper.cs",
+   "YamlDotNet/Helpers/OrderedDictionary.cs",
+   "YamlDotNet/RepresentationModel/DocumentLoadingState.cs",
+   "YamlDotNet/RepresentationModel/EmitterState.cs",
+   "YamlDotNet/RepresentationModel/YamlDocument.cs",
+   "YamlDotNet/RepresentationModel/YamlMappingNode.cs",
+   "YamlDotNet/RepresentationModel/YamlSequenceNode.cs",
+   "YamlDotNet/Serialization/BufferedDeserialization/TypeDiscriminatingNodeDeserializerOptions.cs",
+   "YamlDotNet/Serialization/BuilderSkeleton.cs",
+   "YamlDotNet/Serialization/DeserializerBuilder.cs",
+   "YamlDotNet/Serialization/LazyComponentRegistrationList.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/AnchorAssigner.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/AnchorAssigningObjectGraphVisitor.cs",
+   "YamlDotNet/Serialization/SerializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticBuilderSkeleton.cs",
+   "YamlDotNet/Serialization/StaticDeserializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticSerializerBuilder.cs",
+   "YamlDotNet/Serialization/StreamFragment.cs",
+   "YamlDotNet/Serialization/TagMappings.cs",
+   "YamlDotNet/Serialization/Utilities/ObjectAnchorCollection.cs",
+   "YamlDotNet/Serialization/Utilities/SerializerState.cs",
+   "YamlDotNet/Serialization/Utilities/TypeConverter.cs",
+   "YamlDotNet/Serialization/YamlAttributeOverrides.cs",
+   "YamlDotNet/Serialization/YamlFormatter.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "485daaa7fa2a9fdc5863294ef580b880aac6a4df",
+  "title": "Fix warnings when building in linux due to IDE0055 bugs",
+  "date": "2024-09-13",
+  "productFiles": [
+   "YamlDotNet/Serialization/YamlSerializable.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Yaml.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "006090bf9f538a6d9b3e4dde46b01869d4cf524f",
+  "title": "Warnings as errors and compiler error cleanup",
+  "date": "2024-09-13",
+  "productFiles": [],
+  "testFiles": [
+   "YamlDotNet.Test/Analyzers/StaticGenerator/RootCollectionTests.cs",
+   "YamlDotNet.Test/Core/ScannerTests.cs",
+   "YamlDotNet.Test/RepresentationModel/YamlStreamTests.cs",
+   "YamlDotNet.Test/Serialization/BufferedDeserialization/KeyValueTypeDiscriminatorTests.cs",
+   "YamlDotNet.Test/Serialization/BufferedDeserialization/TypeDiscriminatingNodeDeserializerTests.cs",
+   "YamlDotNet.Test/Serialization/BufferedDeserialization/UniqueKeyTypeDiscriminatorTests.cs",
+   "YamlDotNet.Test/Serialization/HiddenPropertyTests.cs",
+   "YamlDotNet.Test/Serialization/SerializationTests.cs",
+   "YamlDotNet.Test/Serialization/YamlCommentTests.cs",
+   "YamlDotNet.Test/YamlDotNet.Test.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "f323881857a1da6294c557b09680c9a6db7df7be",
+  "title": "Convert to use Central Package Management",
+  "date": "2024-09-13",
+  "productFiles": [],
+  "testFiles": [
+   "YamlDotNet.Test/YamlDotNet.Test.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "3d2e5775fac59664d96e282b68841b3c9bfc9ee3",
+  "title": "Fix analyzer warnings on NET 9 SDK",
+  "date": "2024-09-11",
+  "productFiles": [
+   "YamlDotNet/Core/AnchorName.cs",
+   "YamlDotNet/Core/Emitter.cs",
+   "YamlDotNet/Core/InsertionQueue.cs",
+   "YamlDotNet/Core/MergingParser.cs",
+   "YamlDotNet/Core/ParserExtensions.cs",
+   "YamlDotNet/Core/Scanner.cs",
+   "YamlDotNet/GlobalSuppressions.cs",
+   "YamlDotNet/Helpers/ExpressionExtensions.cs",
+   "YamlDotNet/Helpers/Polyfills.cs",
+   "YamlDotNet/ReflectionExtensions.cs",
+   "YamlDotNet/RepresentationModel/YamlMappingNode.cs",
+   "YamlDotNet/RepresentationModel/YamlScalarNode.cs",
+   "YamlDotNet/RepresentationModel/YamlStream.cs",
+   "YamlDotNet/Serialization/Converters/DateTime8601Converter.cs",
+   "YamlDotNet/Serialization/Deserializer.cs",
+   "YamlDotNet/Serialization/EventEmitters/JsonEventEmitter.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/DictionaryNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/StaticDictionaryNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeTypeResolvers/MappingNodeTypeResolver.cs",
+   "YamlDotNet/Serialization/ObjectFactories/DefaultObjectFactory.cs",
+   "YamlDotNet/Serialization/ObjectGraphTraversalStrategies/FullObjectGraphTraversalStrategy.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/PreProcessingPhaseObjectGraphVisitorSkeleton.cs",
+   "YamlDotNet/Serialization/SerializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticSerializerBuilder.cs",
+   "YamlDotNet/Serialization/Utilities/TypeConverterCache.cs",
+   "YamlDotNet/Serialization/YamlAttributeOverrides.cs",
+   "YamlDotNet/Serialization/YamlSerializable.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "00026fb05519f5c42db4ae77a80f86bc329b1d81",
+  "title": "Switch from .nuspec files to project properties",
+  "date": "2024-09-11",
+  "productFiles": [
+   "YamlDotNet/YamlDotNet.nuspec"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "1127009c5d3757a8d7a5994e410452b8d0b69efb",
+  "title": "Prevent forced quoting of strings with leading backslash",
+  "date": "2024-09-11",
+  "productFiles": [
+   "YamlDotNet/Core/Emitter.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Core/EmitterTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "broken state does not build for a non-code reason",
+  "tail": "xt, IFrameworkHandle frameworkHandle, LoggerHelper logger, TestPlatformContext testPlatformContext, RunSettings runSettings, Func`1 getRunInfos)\n   at Xunit.Runner.VisualStudio.VsTestRunner.Microsoft.VisualStudio.TestPlatform.ObjectModel.Adapter.ITestExecutor.RunTests(IEnumerable`1 sources, IRunContext runContext, IFrameworkHandle frameworkHandle) in /_/src/xunit.runner.visualstudio/VsTestRunner.cs:line 170\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Execution.RunTestsWithSources.InvokeExecutor(LazyExtension`2 executor, Tuple`2 executorUriExtensionTuple, RunContext runContext, IFrameworkHandle frameworkHandle)\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Execution.BaseRunTests.RunTestInternalWithExecutors(IEnumerable`1 executorUriExtensionMap, Int64 totalTests)\n\n",
+  "mineSeconds": 41
+ },
+ {
+  "sha": "aa9be23fd3d6f90aa414e89efec67b619b1cd7b2",
+  "title": "Fix build warnings in linux",
+  "date": "2024-09-04",
+  "productFiles": [
+   "YamlDotNet/Helpers/FsharpHelper.cs",
+   "YamlDotNet/Properties/AssemblyInfo.template",
+   "YamlDotNet/Serialization/BuilderSkeleton.cs",
+   "YamlDotNet/Serialization/SerializerBuilder.cs",
+   "YamlDotNet/Serialization/Utilities/TypeConverter.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/TypeConverterAttributeTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "32ecda72b75a3c13677251582cee0207b5aac8cc",
+  "title": "Eliminate allocs in TypeConverterCache lookup path",
+  "date": "2024-09-04",
+  "productFiles": [
+   "YamlDotNet/Helpers/DictionaryExtensions.cs",
+   "YamlDotNet/Serialization/Utilities/TypeConverterCache.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "440d607625febc63f8fddd377d9fc37bbfd312fb",
+  "title": "Dont use enummember attribute when it's null or empty",
+  "date": "2024-09-03",
+  "productFiles": [
+   "YamlDotNet/Serialization/TypeInspectors/ReflectionTypeInspector.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Analyzers/StaticGenerator/ObjectTests.cs",
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs",
+   "YamlDotNet.Test/Serialization/SerializationTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "broken state does not build for a non-code reason",
+  "tail": "xt, IFrameworkHandle frameworkHandle, LoggerHelper logger, TestPlatformContext testPlatformContext, RunSettings runSettings, Func`1 getRunInfos)\n   at Xunit.Runner.VisualStudio.VsTestRunner.Microsoft.VisualStudio.TestPlatform.ObjectModel.Adapter.ITestExecutor.RunTests(IEnumerable`1 sources, IRunContext runContext, IFrameworkHandle frameworkHandle) in /_/src/xunit.runner.visualstudio/VsTestRunner.cs:line 170\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Execution.RunTestsWithSources.InvokeExecutor(LazyExtension`2 executor, Tuple`2 executorUriExtensionTuple, RunContext runContext, IFrameworkHandle frameworkHandle)\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Execution.BaseRunTests.RunTestInternalWithExecutors(IEnumerable`1 executorUriExtensionMap, Int64 totalTests)\n\n",
+  "mineSeconds": 13
+ },
+ {
+  "sha": "06b67d958279b632a2e68859c2eab00473963cc0",
+  "title": "Enable .NET analyzers",
+  "date": "2024-09-02",
+  "productFiles": [
+   "YamlDotNet/Core/AnchorName.cs",
+   "YamlDotNet/Core/CharacterAnalyzer.cs",
+   "YamlDotNet/Core/Emitter.cs",
+   "YamlDotNet/Core/EmitterSettings.cs",
+   "YamlDotNet/Core/InsertionQueue.cs",
+   "YamlDotNet/Core/Mark.cs",
+   "YamlDotNet/Core/MergingParser.cs",
+   "YamlDotNet/Core/Parser.cs",
+   "YamlDotNet/Core/Scanner.cs",
+   "YamlDotNet/Core/TagName.cs",
+   "YamlDotNet/Helpers/DictionaryExtensions.cs",
+   "YamlDotNet/Helpers/OrderedDictionary.cs",
+   "YamlDotNet/Helpers/Polyfills.cs",
+   "YamlDotNet/RepresentationModel/DocumentLoadingState.cs",
+   "YamlDotNet/RepresentationModel/LibYamlEventStream.cs",
+   "YamlDotNet/RepresentationModel/YamlMappingNode.cs",
+   "YamlDotNet/RepresentationModel/YamlScalarNode.cs",
+   "YamlDotNet/RepresentationModel/YamlSequenceNode.cs",
+   "YamlDotNet/Serialization/BuilderSkeleton.cs",
+   "YamlDotNet/Serialization/DeserializerBuilder.cs",
+   "YamlDotNet/Serialization/NamingConventions/LowerCaseNamingConvention.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/DictionaryDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/NullNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ObjectNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs",
+   "YamlDotNet/Serialization/ObjectFactories/DefaultObjectFactory.cs",
+   "YamlDotNet/Serialization/ObjectGraphTraversalStrategies/FullObjectGraphTraversalStrategy.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/AnchorAssigner.cs",
+   "YamlDotNet/Serialization/Schemas/FailsafeSchema.cs",
+   "YamlDotNet/Serialization/SerializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticBuilderSkeleton.cs",
+   "YamlDotNet/Serialization/StaticDeserializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticSerializerBuilder.cs",
+   "YamlDotNet/Serialization/TagMappings.cs",
+   "YamlDotNet/Serialization/Utilities/ObjectAnchorCollection.cs",
+   "YamlDotNet/Serialization/Utilities/SerializerState.cs",
+   "YamlDotNet/Serialization/Utilities/StringExtensions.cs",
+   "YamlDotNet/Serialization/Utilities/TypeConverter.cs",
+   "YamlDotNet/Serialization/YamlFormatter.cs",
+   "YamlDotNet/Serialization/YamlStaticContextAttribute.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "03f0e59ed71d2c1daec0e9bb615a4bc01f432f91",
+  "title": "Support keys larger > 1024 characters",
+  "date": "2024-09-01",
+  "productFiles": [
+   "YamlDotNet/Core/Scanner.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Core/ScannerTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "broken state does not build for a non-code reason",
+  "tail": "xt, IFrameworkHandle frameworkHandle, LoggerHelper logger, TestPlatformContext testPlatformContext, RunSettings runSettings, Func`1 getRunInfos)\n   at Xunit.Runner.VisualStudio.VsTestRunner.Microsoft.VisualStudio.TestPlatform.ObjectModel.Adapter.ITestExecutor.RunTests(IEnumerable`1 sources, IRunContext runContext, IFrameworkHandle frameworkHandle) in /_/src/xunit.runner.visualstudio/VsTestRunner.cs:line 170\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Execution.RunTestsWithSources.InvokeExecutor(LazyExtension`2 executor, Tuple`2 executorUriExtensionTuple, RunContext runContext, IFrameworkHandle frameworkHandle)\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Execution.BaseRunTests.RunTestInternalWithExecutors(IEnumerable`1 executorUriExtensionMap, Int64 totalTests)\n\n",
+  "mineSeconds": 9
+ },
+ {
+  "sha": "62b7f59ce99035cfc69eb5d49f8b3a7f46f9601c",
+  "title": "Fix single element with anchor inline mapping",
+  "date": "2024-09-01",
+  "productFiles": [
+   "YamlDotNet/Core/Parser.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Core/EventsHelper.cs",
+   "YamlDotNet.Test/Core/ParserTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "5240bf77f795d86dcb289cf0dd3600fe582af36e",
+  "title": "Added private member yaml member attrribute regression test",
+  "date": "2024-08-31",
+  "productFiles": [],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "c3b5bd0413bcd9c221457cadda4f6c516d1d7cec",
+  "title": "Made the typeconvertercache a concurrent dictionary",
+  "date": "2024-08-31",
+  "productFiles": [
+   "YamlDotNet/Serialization/Utilities/TypeConverterCache.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "fc773983410b396ed459a1100b20d79645b7c347",
+  "title": "Eliminate allocations from CharacterAnalyzer<StringLookAheadBuffer>",
+  "date": "2024-08-31",
+  "productFiles": [
+   "YamlDotNet/Core/CharacterAnalyzer.cs",
+   "YamlDotNet/Core/Emitter.cs",
+   "YamlDotNet/Core/ObjectPool/DefaultObjectPool.cs",
+   "YamlDotNet/Core/ObjectPool/DefaultPooledObjectPolicy.cs",
+   "YamlDotNet/Core/ObjectPool/IPooledObjectPolicy.cs",
+   "YamlDotNet/Core/ObjectPool/IResettable.cs",
+   "YamlDotNet/Core/ObjectPool/ObjectPool.cs",
+   "YamlDotNet/Core/ObjectPool/StringBuilderPool.cs",
+   "YamlDotNet/Core/ObjectPool/StringBuilderPooledObjectPolicy.cs",
+   "YamlDotNet/Core/ObjectPool/StringLookAheadBufferPool.cs",
+   "YamlDotNet/Core/Scanner.cs",
+   "YamlDotNet/Core/StringLookAheadBuffer.cs",
+   "YamlDotNet/Helpers/ConcurrentObjectPool.cs",
+   "YamlDotNet/Helpers/StringBuilderPool.cs",
+   "YamlDotNet/RepresentationModel/YamlMappingNode.cs",
+   "YamlDotNet/RepresentationModel/YamlSequenceNode.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "3e15cee9a4ecceb72679b0d41ef41fc395256144",
+  "title": "Cache lookups to IEnumerable<IYamlTypeConverter>",
+  "date": "2024-08-31",
+  "productFiles": [
+   "YamlDotNet/Serialization/NodeDeserializers/ObjectNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/TypeConverterNodeDeserializer.cs",
+   "YamlDotNet/Serialization/ObjectGraphTraversalStrategies/RoundtripObjectGraphTraversalStrategy.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/CustomSerializationObjectGraphVisitor.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/PreProcessingPhaseObjectGraphVisitorSkeleton.cs",
+   "YamlDotNet/Serialization/Utilities/TypeConverterCache.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "de005eb0778508419935b6e58d8e1a2a9fae4e8f",
+  "title": "Eliminate allocations from ReflectionUtility.GetImplementedInterfaces",
+  "date": "2024-08-31",
+  "productFiles": [
+   "YamlDotNet/ReflectionExtensions.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/CollectionNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/DictionaryNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/EnumerableNodeDeserializer.cs",
+   "YamlDotNet/Serialization/ObjectFactories/ObjectFactoryBase.cs",
+   "YamlDotNet/Serialization/Utilities/ReflectionUtility.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "462c5a0872f6e3de2182fad9f0d4c62190257952",
+  "title": "Avoid closures in CachedTypeInspector",
+  "date": "2024-08-31",
+  "productFiles": [
+   "YamlDotNet/Helpers/DictionaryExtensions.cs",
+   "YamlDotNet/Serialization/TypeInspectors/CachedTypeInspector.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "6d89d8d098f6556cd1848de5ab2b2e8310c57bd2",
+  "title": "Use Attribute.GetCustomAttributes to reduce allocations / improve performance",
+  "date": "2024-08-31",
+  "productFiles": [
+   "YamlDotNet/ReflectionExtensions.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "2e317a52ef004ded7f6469609fd8e187d70bf773",
+  "title": "Fix property handling when there are hidden properties",
+  "date": "2024-08-31",
+  "productFiles": [
+   "YamlDotNet/ReflectionExtensions.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/HiddenPropertyTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "ae070f18ce355a58c622c37d05ad925c44584494",
+  "title": "Force a plain value",
+  "date": "2024-08-31",
+  "productFiles": [
+   "YamlDotNet/Core/Emitter.cs",
+   "YamlDotNet/Core/ScalarStyle.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/ForcedPlainStyleTests.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "only adds tests; no existing test was modified"
+ },
+ {
+  "sha": "63283fd4f8363fb9cb7be07d4e32f087e94088f4",
+  "title": "Set Langversion to 12.0 and use global Directory.Build.props",
+  "date": "2024-08-31",
+  "productFiles": [],
+  "testFiles": [
+   "YamlDotNet.Test/YamlDotNet.Test.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "efcd9c61bfef265beb6ce35adace3e36580a37df",
+  "title": "Make DefaultObjectFactory thread safe",
+  "date": "2024-08-31",
+  "productFiles": [
+   "YamlDotNet/Serialization/ObjectFactories/DefaultObjectFactory.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs",
+   "YamlDotNet.Test/Serialization/SerializationTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "broken state does not build for a non-code reason",
+  "tail": "xt, IFrameworkHandle frameworkHandle, LoggerHelper logger, TestPlatformContext testPlatformContext, RunSettings runSettings, Func`1 getRunInfos)\n   at Xunit.Runner.VisualStudio.VsTestRunner.Microsoft.VisualStudio.TestPlatform.ObjectModel.Adapter.ITestExecutor.RunTests(IEnumerable`1 sources, IRunContext runContext, IFrameworkHandle frameworkHandle) in /_/src/xunit.runner.visualstudio/VsTestRunner.cs:line 170\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Execution.RunTestsWithSources.InvokeExecutor(LazyExtension`2 executor, Tuple`2 executorUriExtensionTuple, RunContext runContext, IFrameworkHandle frameworkHandle)\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Execution.BaseRunTests.RunTestInternalWithExecutors(IEnumerable`1 executorUriExtensionMap, Int64 totalTests)\n\n",
+  "mineSeconds": 14
+ },
+ {
+  "sha": "9fe961091f19713ee718ee2e4af7902b4d088391",
+  "title": "Use ContinuousDelivery for gitversion to fix the builds",
+  "date": "2024-08-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "8808c6f7272a4416ce3de2aa6076f59d465ab501",
+  "title": "Fix bugs and add features",
+  "date": "2024-07-14",
+  "productFiles": [
+   "YamlDotNet/Core/Cursor.cs",
+   "YamlDotNet/Core/Mark.cs",
+   "YamlDotNet/Core/Scanner.cs",
+   "YamlDotNet/Core/SimpleKey.cs",
+   "YamlDotNet/Helpers/DictionaryExtensions.cs",
+   "YamlDotNet/ReflectionExtensions.cs",
+   "YamlDotNet/Serialization/BufferedDeserialization/TypeDiscriminatingNodeDeserializer.cs",
+   "YamlDotNet/Serialization/Converters/DateOnlyConverter.cs",
+   "YamlDotNet/Serialization/Converters/DateTime8601Converter.cs",
+   "YamlDotNet/Serialization/Converters/DateTimeConverter.cs",
+   "YamlDotNet/Serialization/Converters/DateTimeOffsetConverter.cs",
+   "YamlDotNet/Serialization/Converters/GuidConverter.cs",
+   "YamlDotNet/Serialization/Converters/SystemTypeConverter.cs",
+   "YamlDotNet/Serialization/Converters/TimeOnlyConverter.cs",
+   "YamlDotNet/Serialization/DeserializerBuilder.cs",
+   "YamlDotNet/Serialization/EventEmitters/JsonEventEmitter.cs",
+   "YamlDotNet/Serialization/EventEmitters/TypeAssigningEventEmitter.cs",
+   "YamlDotNet/Serialization/INodeDeserializer.cs",
+   "YamlDotNet/Serialization/IObjectGraphTraversalStrategy.cs",
+   "YamlDotNet/Serialization/IObjectGraphVisitor.cs",
+   "YamlDotNet/Serialization/IPropertyDescriptor.cs",
+   "YamlDotNet/Serialization/ITypeInspector.cs",
+   "YamlDotNet/Serialization/IYamlTypeConverter.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ArrayNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/CollectionNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/DictionaryDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/DictionaryNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/EnumerableNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/FsharpListNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/NullNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ObjectNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/StaticArrayNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/StaticCollectionNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/StaticDictionaryNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/TypeConverterNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/YamlConvertibleNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/YamlSerializableNodeDeserializer.cs",
+   "YamlDotNet/Serialization/ObjectGraphTraversalStrategies/FullObjectGraphTraversalStrategy.cs",
+   "YamlDotNet/Serialization/ObjectGraphTraversalStrategies/RoundtripObjectGraphTraversalStrategy.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/AnchorAssigner.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/AnchorAssigningObjectGraphVisitor.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/ChainedObjectGraphVisitor.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/CommentsObjectGraphVisitor.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/CustomSerializationObjectGraphVisitor.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/DefaultExclusiveObjectGraphVisitor.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/DefaultValuesObjectGraphVisitor.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/EmittingObjectGraphVisitor.cs",
+   "YamlDotNet/Serialization/ObjectGraphVisitors/PreProcessingPhaseObjectGraphVisitorSkeleton.cs",
+   "YamlDotNet/Serialization/PropertyDescriptor.cs",
+   "YamlDotNet/Serialization/SerializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticDeserializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticSerializerBuilder.cs",
+   "YamlDotNet/Serialization/TypeInspectors/CachedTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/CompositeTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/NamingConventionTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/ReadableAndWritablePropertiesTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/ReadableFieldsTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/ReadablePropertiesTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/ReflectionTypeInspector.cs",
+   "YamlDotNet/Serialization/TypeInspectors/TypeInspectorSkeleton.cs",
+   "YamlDotNet/Serialization/TypeInspectors/WritablePropertiesTypeInspector.cs",
+   "YamlDotNet/Serialization/Utilities/ITypeConverter.cs",
+   "YamlDotNet/Serialization/Utilities/NullTypeConverter.cs",
+   "YamlDotNet/Serialization/Utilities/ReflectionTypeConverter.cs",
+   "YamlDotNet/Serialization/Utilities/TypeConverter.cs",
+   "YamlDotNet/Serialization/ValueDeserializers/NodeValueDeserializer.cs",
+   "YamlDotNet/Serialization/YamlAttributeOverridesInspector.cs",
+   "YamlDotNet/Serialization/YamlAttributesTypeInspector.cs",
+   "YamlDotNet/Serialization/YamlConverterAttribute.cs",
+   "YamlDotNet/Serialization/YamlFormatter.cs",
+   "YamlDotNet/Serialization/YamlSerializable.cs",
+   "YamlDotNet/YamlDotNet.nuspec"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Analyzers/StaticGenerator/ObjectTests.cs",
+   "YamlDotNet.Test/Serialization/ComplexYamlTypeConverterTests.cs",
+   "YamlDotNet.Test/Serialization/DateOnlyConverterTests.cs",
+   "YamlDotNet.Test/Serialization/DateTime8601ConverterTests.cs",
+   "YamlDotNet.Test/Serialization/DateTimeConverterTests.cs",
+   "YamlDotNet.Test/Serialization/DateTimeOffsetConverterTests.cs",
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs",
+   "YamlDotNet.Test/Serialization/RepresentationModelSerializationTests.cs",
+   "YamlDotNet.Test/Serialization/SerializationTestHelper.cs",
+   "YamlDotNet.Test/Serialization/SerializationTests.cs",
+   "YamlDotNet.Test/Serialization/TimeOnlyConverterTests.cs",
+   "YamlDotNet.Test/Serialization/TypeConverterAttributeTests.cs",
+   "YamlDotNet.Test/Serialization/TypeConverterTests.cs",
+   "YamlDotNet.Test/YamlDotNet.Test.csproj"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "also changes build files: YamlDotNet.Core7AoTCompileTest.Model/YamlDotNet.Core7AoTCompileTest.Model.csproj, YamlDotNet.Core7AoTCompileTest/YamlDotNet.Core7AoTCompileTest.csproj, YamlDotNet.Test/YamlDotNet.Test.csproj"
+ },
+ {
+  "sha": "760472fd76aaa7c359336e7dc17b268fe010f4bd",
+  "title": "Optimize YamlScalarNode.Load and YamlMappingNode.Load",
+  "date": "2024-07-14",
+  "productFiles": [
+   "YamlDotNet/Helpers/DictionaryExtensions.cs",
+   "YamlDotNet/Helpers/OrderedDictionary.cs",
+   "YamlDotNet/RepresentationModel/YamlMappingNode.cs",
+   "YamlDotNet/RepresentationModel/YamlScalarNode.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "66cf6d98712b11902e36600cc4c45bf032bb9dfd",
+  "title": "feat: properly handle FSharp List deserialization",
+  "date": "2024-07-14",
+  "productFiles": [
+   "YamlDotNet/Helpers/FsharpHelper.cs",
+   "YamlDotNet/Serialization/DeserializerBuilder.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/FsharpListNodeDeserializer.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "95e6b41115aadb92e440224012b910078cf1d116",
+  "title": "ArrayNodeDeserializer can now deserialize circular references.",
+  "date": "2024-07-14",
+  "productFiles": [
+   "YamlDotNet/Serialization/NodeDeserializers/ArrayNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/CollectionNodeDeserializer.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "broken state does not build for a non-code reason",
+  "tail": "xt, IFrameworkHandle frameworkHandle, LoggerHelper logger, TestPlatformContext testPlatformContext, RunSettings runSettings, Func`1 getRunInfos)\n   at Xunit.Runner.VisualStudio.VsTestRunner.Microsoft.VisualStudio.TestPlatform.ObjectModel.Adapter.ITestExecutor.RunTests(IEnumerable`1 sources, IRunContext runContext, IFrameworkHandle frameworkHandle) in /_/src/xunit.runner.visualstudio/VsTestRunner.cs:line 170\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Execution.RunTestsWithSources.InvokeExecutor(LazyExtension`2 executor, Tuple`2 executorUriExtensionTuple, RunContext runContext, IFrameworkHandle frameworkHandle)\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Execution.BaseRunTests.RunTestInternalWithExecutors(IEnumerable`1 executorUriExtensionMap, Int64 totalTests)\n\n",
+  "mineSeconds": 14
+ },
+ {
+  "sha": "23991bd3d22009f7478e9e5c3ac71b106a8da3b7",
+  "title": "Add FSharpOption support",
+  "date": "2024-06-16",
+  "productFiles": [
+   "YamlDotNet/Helpers/FsharpHelper.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ObjectNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs",
+   "YamlDotNet/Serialization/ObjectGraphTraversalStrategies/FullObjectGraphTraversalStrategy.cs",
+   "YamlDotNet/Serialization/Utilities/TypeConverter.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "191087f45b0a58e1f7cce98df0d699bed7b5465b",
+  "title": "Include symbols and deterministic build",
+  "date": "2024-06-16",
+  "productFiles": [
+   "YamlDotNet/YamlDotNet.nuspec"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "846ebf752b6397d4a057eb6d7798cedc1c672101",
+  "title": "use correct framework",
+  "date": "2024-05-29",
+  "productFiles": [
+   "YamlDotNet/Helpers/OrderedDictionary.cs",
+   "YamlDotNet/YamlDotNet.nuspec"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/DeserializerTest.cs",
+   "YamlDotNet.Test/Serialization/SerializationTests.cs",
+   "YamlDotNet.Test/YamlDotNet.Test.csproj"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: YamlDotNet.Benchmark/YamlDotNet.Benchmark.csproj, YamlDotNet.Core7AoTCompileTest.Model/YamlDotNet.Core7AoTCompileTest.Model.csproj, YamlDotNet.Core7AoTCompileTest/YamlDotNet.Core7AoTCompileTest.csproj"
+ },
+ {
+  "sha": "53cfe3e71c2cac8051f41c2ab08061ea6abf50ed",
+  "title": "Fix infinite recursion of the hash code function of YamlMappingNode",
+  "date": "2024-05-29",
+  "productFiles": [
+   "YamlDotNet/RepresentationModel/YamlMappingNode.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/RepresentationModel/YamlStreamTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "22070fd40d0fbfb148d3bf100bcb4a5583597506",
+  "title": "Add a regression test for #656",
+  "date": "2024-05-11",
+  "productFiles": [],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/SerializationTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "4da74f4cd51a88f36cea3fb8a3c868df19e8ce5e",
+  "title": "Switch to using PackageLicenseExpression",
+  "date": "2024-05-11",
+  "productFiles": [
+   "YamlDotNet/YamlDotNet.nuspec"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "7ae209baead7eb3d6f997b66732807103fc80518",
+  "title": "Quoted test changes to not log to stdout",
+  "date": "2024-02-26",
+  "productFiles": [],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/SerializationTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "33ed33b9785c18b91c3f6f866e04f666e056e245",
+  "title": "Fixed #732, quote strings starting with whitespace characters",
+  "date": "2024-02-26",
+  "productFiles": [
+   "YamlDotNet/Serialization/EventEmitters/TypeAssigningEventEmitter.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/SerializationTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "19d7875b240c28516ef24c40485e29eaca9b9418",
+  "title": "Fixed #901 - private constructor and tag issue",
+  "date": "2024-02-04",
+  "productFiles": [
+   "YamlDotNet/ReflectionExtensions.cs",
+   "YamlDotNet/Serialization/EventEmitters/TypeAssigningEventEmitter.cs",
+   "YamlDotNet/Serialization/SerializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticSerializerBuilder.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/PrivateConstructorTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "fa65881fd127617e1133240bc197b0cb1294138b",
+  "title": "Handle blank lines in `Yaml.Text()`",
+  "date": "2024-01-22",
+  "productFiles": [],
+  "testFiles": [
+   "YamlDotNet.Test/Serialization/SerializationTests.cs",
+   "YamlDotNet.Test/Yaml.cs",
+   "YamlDotNet.Test/YamlTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "7daf14c9f77f24bb54d77012fbd955325cdceeed",
+  "title": "Added .net8 libraries to appveyor",
+  "date": "2024-01-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "0ca7b090af1db6697f41688852260378c4da278a",
+  "title": "Make the type converters available to custom pre-processing phase visitors.",
+  "date": "2024-01-22",
+  "productFiles": [
+   "YamlDotNet/Serialization/SerializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticSerializerBuilder.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "04a9dbbb4b3c3546a2562d3ae1a0f91d60e5517e",
+  "title": "Breaking: Removes old frameworks, .net35, .net45",
+  "date": "2024-01-22",
+  "productFiles": [
+   "YamlDotNet/CultureInfoAdapter.cs",
+   "YamlDotNet/Helpers/ReadOnlyCollectionExtensions.cs",
+   "YamlDotNet/Portability/net35+unitysubset3.5+net45+net47/include/DeconstructionExtensions.cs",
+   "YamlDotNet/Portability/net35+unitysubset3.5/exclude/ReadOnlyCollectionExtensions.cs",
+   "YamlDotNet/Portability/net35+unitysubset3.5/include/ConcurrentDictionary.cs",
+   "YamlDotNet/Portability/net35+unitysubset3.5/include/IReadOnlyCollection.cs",
+   "YamlDotNet/Portability/net35+unitysubset3.5/include/IReadOnlyDictionary.cs",
+   "YamlDotNet/Portability/net35+unitysubset3.5/include/IReadOnlyList.cs",
+   "YamlDotNet/Portability/net35+unitysubset3.5/include/Lazy.cs",
+   "YamlDotNet/Portability/net35+unitysubset3.5/include/Linq.cs",
+   "YamlDotNet/Portability/net35+unitysubset3.5/include/ReadOnlyCollectionExtensions.cs",
+   "YamlDotNet/Portability/net35+unitysubset3.5/include/ValueTuple.cs",
+   "YamlDotNet/Portability/net45+net47/include/LazyBuilder.cs",
+   "YamlDotNet/Portability/netstandard2.0+netstandard2.1/exclude/CultureInfoAdapter.cs",
+   "YamlDotNet/Portability/netstandard2.0+netstandard2.1/exclude/ReflectionExtensions.cs",
+   "YamlDotNet/Portability/netstandard2.0+netstandard2.1/include/CultureInfoAdapter.cs",
+   "YamlDotNet/Portability/netstandard2.0+netstandard2.1/include/ReflectionExtensions.cs",
+   "YamlDotNet/Portability/unitysubset3.5/exclude/PropertyInfoExtensions.cs",
+   "YamlDotNet/Portability/unitysubset3.5/exclude/StandardRegexOptions.cs",
+   "YamlDotNet/Portability/unitysubset3.5/include/ExcludeFromCodeCoverageAttribute.cs",
+   "YamlDotNet/Portability/unitysubset3.5/include/PropertyInfoExtensions.cs",
+   "YamlDotNet/Portability/unitysubset3.5/include/StandardRegexOptions.cs",
+   "YamlDotNet/Portability/unitysubset3.5/include/TargetFrameworkAttribute.cs",
+   "YamlDotNet/PropertyInfoExtensions.cs",
+   "YamlDotNet/ReflectionExtensions.cs",
+   "YamlDotNet/Serialization/EventEmitters/TypeAssigningEventEmitter.cs",
+   "YamlDotNet/Serialization/Utilities/TypeConverter.cs",
+   "YamlDotNet/StandardRegexOptions.cs",
+   "YamlDotNet/YamlDotNet.nuspec"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/YamlDotNet.Test.csproj"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: YamlDotNet.AotTest/YamlDotNet.AotTest.csproj, YamlDotNet.Core7AoTCompileTest.Model/YamlDotNet.Core7AoTCompileTest.Model.csproj, YamlDotNet.Core7AoTCompileTest/YamlDotNet.Core7AoTCompileTest.csproj"
+ },
+ {
+  "sha": "88a9189474609f4c8fea2e6fdd9370974ad71120",
+  "title": "Enables #773",
+  "date": "2024-01-22",
+  "productFiles": [
+   "YamlDotNet/Serialization/BufferedDeserialization/TypeDiscriminatingNodeDeserializer.cs",
+   "YamlDotNet/Serialization/BuilderSkeleton.cs",
+   "YamlDotNet/Serialization/DeserializerBuilder.cs",
+   "YamlDotNet/Serialization/EventEmitters/JsonEventEmitter.cs",
+   "YamlDotNet/Serialization/EventEmitters/TypeAssigningEventEmitter.cs",
+   "YamlDotNet/Serialization/INamingConvention.cs",
+   "YamlDotNet/Serialization/NamingConventions/CamelCaseNamingConvention.cs",
+   "YamlDotNet/Serialization/NamingConventions/HyphenatedNamingConvention.cs",
+   "YamlDotNet/Serialization/NamingConventions/LowerCaseNamingConvention.cs",
+   "YamlDotNet/Serialization/NamingConventions/NullNamingConvention.cs",
+   "YamlDotNet/Serialization/NamingConventions/PascalCaseNamingConvention.cs",
+   "YamlDotNet/Serialization/NamingConventions/UnderscoredNamingConvention.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ArrayNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/CollectionNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ObjectNodeDeserializer.cs",
+   "YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs",
+   "YamlDotNet/Serialization/SerializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticBuilderSkeleton.cs",
+   "YamlDotNet/Serialization/StaticDeserializerBuilder.cs",
+   "YamlDotNet/Serialization/StaticSerializerBuilder.cs",
+   "YamlDotNet/Serialization/Utilities/ITypeConverter.cs",
+   "YamlDotNet/Serialization/Utilities/NullTypeConverter.cs",
+   "YamlDotNet/Serialization/Utilities/ReflectionTypeConverter.cs",
+   "YamlDotNet/Serialization/Utilities/TypeConverter.cs",
+   "YamlDotNet/Serialization/ValueDeserializers/NodeValueDeserializer.cs",
+   "YamlDotNet/Serialization/YamlFormatter.cs"
+  ],
+  "testFiles": [
+   "YamlDotNet.Test/Analyzers/StaticGenerator/ObjectTests.cs",
+   "YamlDotNet.Test/Serialization/SerializationTests.cs",
+   "YamlDotNet.Test/Serialization/TypeConverterTests.cs",
+   "YamlDotNet.Test/YamlDotNet.Test.csproj"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: YamlDotNet.Benchmark/YamlDotNet.Benchmark.csproj, YamlDotNet.Samples/YamlDotNet.Samples.csproj, YamlDotNet.Test/YamlDotNet.Test.csproj"
+ },
+ {
+  "sha": "6f8323edacc11db10a449a8b8991da9039f47420",
+  "title": "Update the NuGet API key",
+  "date": "2024-01-16",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ }
+]

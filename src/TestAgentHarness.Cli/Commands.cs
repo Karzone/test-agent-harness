@@ -19,6 +19,8 @@ public static class Commands
               --neighbours <f>    filter for neighbouring tests that must not break
               --base <ref>        the change that preceded the failure is the diff from <ref> to HEAD
               --note <text>       pull-request description, used as evidence
+              --propose-changes   when the product changed on purpose, propose (never apply) a test
+                                  patch that updates the expected values, for a person to confirm
               --model <name>      model name, or scripted:<file-or-directory> to replay a script
               --attempts <n>      attempts before giving up (default 3)
               --verify-runs <n>   times the fixed test must pass (default 3)
@@ -49,7 +51,7 @@ public static class Commands
         (any OpenAI-compatible endpoint: OpenAI, Azure OpenAI, OpenRouter).
 
         Exit codes for fix: 0 fixed, 1 not fixed, 3 product defect, 4 environment problem,
-                            2 could not run, nothing to do, or bad usage.
+                            5 change proposed (needs a person), 2 could not run, nothing to do, or bad usage.
         Exit codes for story: 0 all criteria passed, 1 a criterion failed, 2 a criterion could not be verified.
         Exit codes for eval: 0 no harmful result, 1 a false fix or a wrongly blocked test issue.
         """;
@@ -86,6 +88,7 @@ public static class Commands
             FixOutcome.NotFixed => 1,
             FixOutcome.ProductDefect => 3,
             FixOutcome.EnvironmentIssue => 4,
+            FixOutcome.ChangeProposed => 5,
             _ => 2,
         };
     }
@@ -207,8 +210,13 @@ public static class Commands
     {
         // What changed before the test broke: the planted patch, or the diff from --base to HEAD.
         string? changeDiff = null;
+        string? baseRef = null;
         if (failure is not null) changeDiff = await File.ReadAllTextAsync(Path.Combine(repo, failure.Patch));
-        else if (options.Get("base") is { } baseRef) changeDiff = await GitChanges.DiffSinceAsync(repo, baseRef);
+        else if (options.Get("base") is { } given)
+        {
+            baseRef = given;
+            changeDiff = await GitChanges.DiffSinceAsync(repo, given);
+        }
 
         return new FixRequest(
             repo,
@@ -219,7 +227,9 @@ public static class Commands
             config.NeighbourFilter,
             options.GetInt("attempts", 3),
             options.GetInt("verify-runs", 3),
-            changeDiff);
+            changeDiff,
+            baseRef,
+            options.Get("propose-changes") is not null);
     }
 
     /// <summary>The kind a planted failure is expected to be: "test-issue", "product-defect" or "environment".</summary>
@@ -235,9 +245,21 @@ public static class Commands
         Directory.CreateDirectory(directory);
         File.WriteAllText(Path.Combine(directory, "report.md"), ReportWriter.ToMarkdown(result));
         File.WriteAllText(Path.Combine(directory, "trace.json"), ReportWriter.ToJson(result));
-        var patchPath = Path.Combine(directory, "fix.patch");
-        if (result.Patch is { Length: > 0 }) File.WriteAllText(patchPath, result.Patch);
-        else if (File.Exists(patchPath)) File.Delete(patchPath);
+        WritePatches(result, directory);
+    }
+
+    /// <summary>
+    /// fix.patch only ever holds a verified fix; a proposal goes to proposed.patch, so a
+    /// pipeline that applies fix.patch never applies a change of expectation by accident.
+    /// A stale patch is never left next to a later run.
+    /// </summary>
+    private static void WritePatches(FixResult result, string directory)
+    {
+        var fixPath = Path.Combine(directory, "fix.patch");
+        var proposedPath = Path.Combine(directory, "proposed.patch");
+        foreach (var stale in new[] { fixPath, proposedPath }) if (File.Exists(stale)) File.Delete(stale);
+        if (result.Patch is not { Length: > 0 }) return;
+        File.WriteAllText(result.Outcome == FixOutcome.ChangeProposed ? proposedPath : fixPath, result.Patch);
     }
 
     private static string MemoryPath(string repo) => Path.Combine(repo, ".testagentharness", "memory.jsonl");
@@ -256,9 +278,7 @@ public static class Commands
         File.WriteAllText(Path.Combine(directory, "report.md"), ReportWriter.ToMarkdown(result));
         File.WriteAllText(Path.Combine(directory, "trace.json"), ReportWriter.ToJson(result));
 
-        var patchPath = Path.Combine(directory, "fix.patch");
-        if (result.Patch is { Length: > 0 }) File.WriteAllText(patchPath, result.Patch);
-        else if (File.Exists(patchPath)) File.Delete(patchPath); // never leave a stale patch next to a failed run
+        WritePatches(result, directory);
 
         // Lets "tah feedback" label this failure afterwards.
         if (result.Signature is { } signature)

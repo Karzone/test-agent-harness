@@ -1,0 +1,13 @@
+diff --git a/src/Scriban.Tests/TestRuntime.cs b/src/Scriban.Tests/TestRuntime.cs
+index 031772d..b743501 100644
+--- a/src/Scriban.Tests/TestRuntime.cs
++++ b/src/Scriban.Tests/TestRuntime.cs
+@@ -418,7 +418,7 @@ namespace Scriban.Tests
+         {
+             var context = new TemplateContext
+             {
+-                LoopLimit = 10
++                LoopLimit = 30
+             };
+             var template = Template.Parse("{{ (([1] | array.reverse) * 10) | array.size }}");
+ 

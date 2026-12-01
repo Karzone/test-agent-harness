@@ -1,0 +1,190 @@
+diff --git a/YamlDotNet/Serialization/Converters/DateTime8601Converter.cs b/YamlDotNet/Serialization/Converters/DateTime8601Converter.cs
+index af30283..17f5761 100644
+--- a/YamlDotNet/Serialization/Converters/DateTime8601Converter.cs
++++ b/YamlDotNet/Serialization/Converters/DateTime8601Converter.cs
+@@ -71,7 +71,7 @@ namespace YamlDotNet.Serialization.Converters
+         /// <param name="emitter"><see cref="IEmitter"/> instance.</param>
+         /// <param name="value">Value to write.</param>
+         /// <param name="type"><see cref="Type"/> to convert.</param>
+-        /// <param name="serializer">A serializer to serializer complext objects.</param>
++        /// <param name="serializer">A serializer to serialize complex objects.</param>
+         /// <remarks>On serializing, the first format in the list is used.</remarks>
+         public override void WriteYaml(IEmitter emitter, object? value, Type type, ObjectSerializer serializer)
+         {
+diff --git a/YamlDotNet/Serialization/Converters/DateTimeConverter.cs b/YamlDotNet/Serialization/Converters/DateTimeConverter.cs
+index 1c71cbf..ea04f38 100644
+--- a/YamlDotNet/Serialization/Converters/DateTimeConverter.cs
++++ b/YamlDotNet/Serialization/Converters/DateTimeConverter.cs
+@@ -78,7 +78,7 @@ namespace YamlDotNet.Serialization.Converters
+         /// <param name="emitter"><see cref="IEmitter"/> instance.</param>
+         /// <param name="value">Value to write.</param>
+         /// <param name="type"><see cref="Type"/> to convert.</param>
+-        /// <param name="serializer">A serializer to serializer complext objects.</param>
++        /// <param name="serializer">A serializer to serialize complex objects.</param>
+         /// <remarks>On serializing, the first format in the list is used.</remarks>
+         public override void WriteYaml(IEmitter emitter, object? value, Type type, ObjectSerializer serializer)
+         {
+diff --git a/YamlDotNet/Serialization/Converters/DateTimeOffsetConverter.cs b/YamlDotNet/Serialization/Converters/DateTimeOffsetConverter.cs
+index 0927885..5709068 100644
+--- a/YamlDotNet/Serialization/Converters/DateTimeOffsetConverter.cs
++++ b/YamlDotNet/Serialization/Converters/DateTimeOffsetConverter.cs
+@@ -81,7 +81,7 @@ namespace YamlDotNet.Serialization.Converters
+         /// <param name="emitter"><see cref="IEmitter"/> instance.</param>
+         /// <param name="value">Value to write.</param>
+         /// <param name="type"><see cref="Type"/> to convert.</param>
+-        /// <param name="serializer">A serializer to serializer complext objects.</param>
++        /// <param name="serializer">A serializer to serialize complex objects.</param>
+         /// <remarks>On serializing, the first format in the list is used.</remarks>
+         public override void WriteYaml(IEmitter emitter, object? value, Type type, ObjectSerializer serializer)
+         {
+diff --git a/YamlDotNet/Serialization/Converters/TimeOnlyConverter.cs b/YamlDotNet/Serialization/Converters/TimeOnlyConverter.cs
+index 6efeebf..dd8bbc3 100644
+--- a/YamlDotNet/Serialization/Converters/TimeOnlyConverter.cs
++++ b/YamlDotNet/Serialization/Converters/TimeOnlyConverter.cs
+@@ -74,7 +74,7 @@ namespace YamlDotNet.Serialization.Converters
+         /// <param name="emitter"><see cref="IEmitter"/> instance.</param>
+         /// <param name="value">Value to write.</param>
+         /// <param name="type"><see cref="Type"/> to convert.</param>
+-        /// <param name="serializer">A serializer to serializer complext objects.</param>
++        /// <param name="serializer">A serializer to serialize complex objects.</param>
+         /// <remarks>On serializing, the first format in the list is used.</remarks>
+         public override void WriteYaml(IEmitter emitter, object? value, Type type, ObjectSerializer serializer)
+         {
+diff --git a/YamlDotNet/Serialization/DeserializerBuilder.cs b/YamlDotNet/Serialization/DeserializerBuilder.cs
+index ff12892..665acfa 100755
+--- a/YamlDotNet/Serialization/DeserializerBuilder.cs
++++ b/YamlDotNet/Serialization/DeserializerBuilder.cs
+@@ -406,7 +406,7 @@ namespace YamlDotNet.Serialization
+         {
+             if (tag.IsEmpty)
+             {
+-                throw new ArgumentException("Non-specific tags cannot be maped");
++                throw new ArgumentException("Non-specific tags cannot be mapped");
+             }
+ 
+             if (type == null)
+@@ -452,7 +452,7 @@ namespace YamlDotNet.Serialization
+         {
+             if (tag.IsEmpty)
+             {
+-                throw new ArgumentException("Non-specific tags cannot be maped");
++                throw new ArgumentException("Non-specific tags cannot be mapped");
+             }
+ 
+             if (!tagMappings.Remove(tag))
+diff --git a/YamlDotNet/Serialization/IObjectDescriptor.cs b/YamlDotNet/Serialization/IObjectDescriptor.cs
+index 9864fe2..874ff5c 100644
+--- a/YamlDotNet/Serialization/IObjectDescriptor.cs
++++ b/YamlDotNet/Serialization/IObjectDescriptor.cs
+@@ -61,7 +61,7 @@ namespace YamlDotNet.Serialization
+         /// <returns></returns>
+         public static object NonNullValue(this IObjectDescriptor objectDescriptor)
+         {
+-            return objectDescriptor.Value ?? throw new InvalidOperationException($"Attempted to use a IObjectDescriptor of type '{objectDescriptor.Type.FullName}' whose Value is null at a point whete it is invalid to do so. This may indicate a bug in YamlDotNet.");
++            return objectDescriptor.Value ?? throw new InvalidOperationException($"Attempted to use a IObjectDescriptor of type '{objectDescriptor.Type.FullName}' whose Value is null at a point where it is invalid to do so. This may indicate a bug in YamlDotNet.");
+         }
+     }
+ }
+diff --git a/YamlDotNet/Serialization/NodeDeserializers/ObjectNodeDeserializer.cs b/YamlDotNet/Serialization/NodeDeserializers/ObjectNodeDeserializer.cs
+index bc3c691..573327f 100644
+--- a/YamlDotNet/Serialization/NodeDeserializers/ObjectNodeDeserializer.cs
++++ b/YamlDotNet/Serialization/NodeDeserializers/ObjectNodeDeserializer.cs
+@@ -153,8 +153,6 @@ namespace YamlDotNet.Serialization.NodeDeserializers
+ 
+             if (enforceRequiredProperties)
+             {
+-                //TODO: Get properties marked as required on the object
+-                //TODO: Compare those properties agains the consumedObjectProperties, throw if any are missing.
+                 var properties = typeInspector.GetProperties(implementationType, value);
+                 var missingPropertyNames = new List<string>();
+                 foreach (var property in properties)
+diff --git a/YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs b/YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs
+index db9d32d..2abcae9 100644
+--- a/YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs
++++ b/YamlDotNet/Serialization/NodeDeserializers/ScalarNodeDeserializer.cs
+@@ -122,7 +122,8 @@ namespace YamlDotNet.Serialization.NodeDeserializers
+                     break;
+ 
+                 case TypeCode.DateTime:
+-                    // TODO: This is probably incorrect. Use the correct regular expression.
++                    // DateTime.Parse with InvariantCulture handles standard YAML datetime values
++                    // when the target type is explicitly DateTime.
+                     value = DateTime.Parse(scalar.Value, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
+                     break;
+ 
+@@ -242,7 +243,8 @@ namespace YamlDotNet.Serialization.NodeDeserializers
+                 {
+                     case 2:
+                     case 8:
+-                        // TODO: how to incorporate the numberFormat?
++                        // Binary and octal parsing is inherently locale-independent;
++                        // Convert.ToUInt64 does not accept an IFormatProvider for these bases.
+                         result = Convert.ToUInt64(numberBuilder.ToString(), numberBase);
+                         break;
+ 
+@@ -266,8 +268,15 @@ namespace YamlDotNet.Serialization.NodeDeserializers
+                 {
+                     result *= 60;
+ 
+-                    // TODO: verify that chunks after the first are non-negative and less than 60
+-                    result += ulong.Parse(chunks[chunkIndex].Replace("_", ""), CultureInfo.InvariantCulture);
++                    var chunkValue = ulong.Parse(chunks[chunkIndex].Replace("_", ""), CultureInfo.InvariantCulture);
++
++                    // Sexagesimal digits after the first must be in the range [0, 59]
++                    if (chunkIndex > 0 && chunkValue >= 60)
++                    {
++                        throw new FormatException($"Invalid sexagesimal (base-60) digit: '{chunks[chunkIndex]}'. Digits after the first must be less than 60.");
++                    }
++
++                    result += chunkValue;
+                 }
+             }
+ 
+diff --git a/YamlDotNet/Serialization/SerializerBuilder.cs b/YamlDotNet/Serialization/SerializerBuilder.cs
+index f9def38..85c6265 100755
+--- a/YamlDotNet/Serialization/SerializerBuilder.cs
++++ b/YamlDotNet/Serialization/SerializerBuilder.cs
+@@ -259,7 +259,7 @@ namespace YamlDotNet.Serialization
+         {
+             if (tag.IsEmpty)
+             {
+-                throw new ArgumentException("Non-specific tags cannot be maped");
++                throw new ArgumentException("Non-specific tags cannot be mapped");
+             }
+ 
+             if (type == null)
+diff --git a/YamlDotNet/Serialization/StaticDeserializerBuilder.cs b/YamlDotNet/Serialization/StaticDeserializerBuilder.cs
+index 5f38175..7f4571f 100644
+--- a/YamlDotNet/Serialization/StaticDeserializerBuilder.cs
++++ b/YamlDotNet/Serialization/StaticDeserializerBuilder.cs
+@@ -355,7 +355,7 @@ namespace YamlDotNet.Serialization
+         {
+             if (tag.IsEmpty)
+             {
+-                throw new ArgumentException("Non-specific tags cannot be maped");
++                throw new ArgumentException("Non-specific tags cannot be mapped");
+             }
+ 
+             if (type == null)
+@@ -398,7 +398,7 @@ namespace YamlDotNet.Serialization
+         {
+             if (tag.IsEmpty)
+             {
+-                throw new ArgumentException("Non-specific tags cannot be maped");
++                throw new ArgumentException("Non-specific tags cannot be mapped");
+             }
+ 
+             if (!tagMappings.Remove(tag))
+diff --git a/YamlDotNet/Serialization/StaticSerializerBuilder.cs b/YamlDotNet/Serialization/StaticSerializerBuilder.cs
+index 7672670..c30e219 100644
+--- a/YamlDotNet/Serialization/StaticSerializerBuilder.cs
++++ b/YamlDotNet/Serialization/StaticSerializerBuilder.cs
+@@ -265,7 +265,7 @@ namespace YamlDotNet.Serialization
+         {
+             if (tag.IsEmpty)
+             {
+-                throw new ArgumentException("Non-specific tags cannot be maped");
++                throw new ArgumentException("Non-specific tags cannot be mapped");
+             }
+ 
+             if (type == null)

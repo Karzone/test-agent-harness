@@ -1,0 +1,35 @@
+Model: claude-sonnet-5-5
+Test:  FullyQualifiedName~Markdig.Tests.TestImageAltText.TestImageHtmlAltTextWithExtensions|FullyQualifiedName~Markdig.Tests.TestPlainText.TestPlainWithExtensions
+
+[harness] workspace: /tmp/tah-ws-5863482740
+[harness] running the test to capture the failure...
+[harness] triage: Unknown (none) - No triage rule matched; the model will investigate.
+[harness] recording which neighbouring tests already fail...
+[harness] attempt 1 of 3
+[iter 1] search({"text": "EnableHtmlForInline"}) -> src/mdtoc/Program.cs:79: var htmlWriter = new HtmlRenderer(writer) {EnableHtmlForInline = true}; src/Markdig/M...
+[iter 1] search({"text": "customcontainers|advanced"}) -> src/Markdig.Tests/TestPlainText.cs:38: [TestCase(/* markdownText: */ ":::\nfoo\n:::", /* expected: */ "foo\n",...
+[iter 2] answered
+
+--- Attempt 1: agent trace ---
+
+[iter 1] 2 tool call(s) [ctx: 2]
+  -> search({"text": "EnableHtmlForInline"})
+     src/mdtoc/Program.cs:79: var htmlWriter = new HtmlRenderer(writer) {EnableHtmlForInline = true}; src/Markdig/Markdown.cs:252: Enab...
+  -> search({"text": "customcontainers|advanced"})
+     src/Markdig.Tests/TestPlainText.cs:38: [TestCase(/* markdownText: */ ":::\nfoo\n:::", /* expected: */ "foo\n", /*extensions*/ "cus...
+[iter 2] answered [ctx: 5]
+Stopped by: Model after 2 iteration(s)
+Agent said: This is a product defect. The tests are correct and I changed nothing.  - **What the tests expect:** `TestPlainWithExtensions` renders in plain-text mode, where `EnableHtmlForInline` and `EnableHtmlFo...
+Verify:     FAIL - Not verified: the model concluded this is a product defect.
+
+--- Result ---
+
+Outcome:     ProductDefect
+Triage:      ProductDefect (model)
+Attempts:    1
+Model calls: 2
+Time:        32.3 s
+Product defect, in the model's judgement (no rule matched, so a person should confirm).
+
+Output written to /home/user/test-agent-harness/docs/evidence/usefulness/secondary/markdig/cases/MD-B-a973d0e/after
+

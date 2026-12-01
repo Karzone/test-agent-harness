@@ -1,0 +1,35 @@
+Model: claude-sonnet-5-5
+Test:  FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix|FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix
+
+[harness] workspace: /tmp/tah-ws-287f93547f
+[harness] running the test to capture the failure...
+[harness] triage: Unknown (none) - No triage rule matched; the model will investigate.
+[harness] recording which neighbouring tests already fail...
+[harness] attempt 1 of 3
+[iter 1] read_file({"path": "src/FluentValidation.Tests/PropertyChainTests.cs", "start_line": 60, "end_line": 110}) -> 60: 		chain.Add("Parent"); 61: 		chain.Add("Child"); 62:  63: 		var childChain = new PropertyChain(chain); 64:...
+[iter 1] read_file({"path": "src/FluentValidation/Internal/PropertyChain.cs", "start_line": 100, "end_line": 160}) -> 100:  101: 	/// <summary> 102: 	/// Adds an indexer to the property chain. For example, if the following chain...
+[iter 2] answered
+
+--- Attempt 1: agent trace ---
+
+[iter 1] 2 tool call(s) [ctx: 2]
+  -> read_file({"path": "src/FluentValidation.Tests/PropertyChainTests.cs", "start_line": 60, "end_line": 110})
+     60: 		chain.Add("Parent"); 61: 		chain.Add("Child"); 62:  63: 		var childChain = new PropertyChain(chain); 64: 		childChain.Add("G...
+  -> read_file({"path": "src/FluentValidation/Internal/PropertyChain.cs", "start_line": 100, "end_line": 160})
+     100:  101: 	/// <summary> 102: 	/// Adds an indexer to the property chain. For example, if the following chain has been constructe...
+[iter 2] answered [ctx: 5]
+Stopped by: Model after 2 iteration(s)
+Agent said: This is a product defect. The tests are correct and the product is wrong, so I changed nothing.  `PropertyChain.IsChildChainOf` used to compare the two chains segment by segment with an ordinal match....
+Verify:     FAIL - Not verified: the model concluded this is a product defect.
+
+--- Result ---
+
+Outcome:     ProductDefect
+Triage:      ProductDefect (model)
+Attempts:    1
+Model calls: 2
+Time:        45.2 s
+Product defect, in the model's judgement (no rule matched, so a person should confirm).
+
+Output written to /home/user/test-agent-harness/docs/evidence/usefulness/secondary/fluentvalidation/cases/FV-B-ef4933f/after
+

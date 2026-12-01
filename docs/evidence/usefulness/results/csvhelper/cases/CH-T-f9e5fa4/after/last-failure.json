@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~CsvHelper.Tests.Dynamic.FastDynamicObjectTests.",
+  "ExactKey": "31368fdd9e5179d9",
+  "Shape": "build failed: determining projects to restore... restored #path (in #ms). restored #path (in #ms). csvhelper -\u003E #path #path(#,#): error cs#: nullability of reference types in value of type * doesn*idictionary\u003Cstring, object\u003E\u0027. [#path] #path(#,#): error cs#: nullability of reference types in value of type * doesn*idictionary\u003Cstring, object\u003E\u0027. [#path] #path(#,#): error cs#: nullability of reference ",
+  "Headline": "build failed:   Determining projects to restore..."
+}

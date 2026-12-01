@@ -45,6 +45,7 @@ public static class ReportWriter
         {
             FixOutcome.ProductDefect => "## test-agent-harness: product defect (test not changed)",
             FixOutcome.EnvironmentIssue => "## test-agent-harness: environment problem (nothing changed)",
+            FixOutcome.ChangeProposed => "## test-agent-harness: behaviour changed, new expectation proposed (not applied)",
             _ => $"## test-agent-harness: {result.Outcome}",
         });
         text.AppendLine();
@@ -94,7 +95,22 @@ public static class ReportWriter
             text.AppendLine(attempt.Verification.Reason);
         }
 
-        if (result.Patch is { Length: > 0 })
+        if (result.Outcome == FixOutcome.ChangeProposed && result.Patch is { Length: > 0 })
+        {
+            text.AppendLine();
+            text.AppendLine("### Why the expectation changed, in the model's words");
+            text.AppendLine();
+            text.AppendLine(result.Triage.Reason);
+            text.AppendLine();
+            text.AppendLine("> This patch changes what the test expects. It passed every other guardrail and the verifier (the test passes repeatedly and nothing nearby broke), but whether the product *should* now behave this way is a person's decision. If the new behaviour is a mistake, this is a product defect: do not apply the patch.");
+            text.AppendLine();
+            text.AppendLine("### Proposed patch (not applied)");
+            text.AppendLine();
+            text.AppendLine("```diff");
+            text.AppendLine(result.Patch.TrimEnd());
+            text.AppendLine("```");
+        }
+        else if (result.Patch is { Length: > 0 })
         {
             text.AppendLine();
             text.AppendLine("### Verified patch");

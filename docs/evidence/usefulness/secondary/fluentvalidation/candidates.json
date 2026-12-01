@@ -1,0 +1,169 @@
+[
+ {
+  "sha": "a8ca6ac3e7f35da9448a28e0ab84ae914cca4fb1",
+  "title": "Fix OverflowException in IsInEnum for ulong flags enums",
+  "date": "2026-11-03",
+  "productFiles": [
+   "src/FluentValidation/Validators/EnumValidator.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/EnumValidatorTests.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "FluentValidation.Tests.EnumValidatorTests.Flags_enum_with_high_bit_set_in_ulong_is_invalid_when_using_undefined_value",
+   "FluentValidation.Tests.EnumValidatorTests.Flags_enum_with_high_bit_set_in_ulong_is_valid"
+  ],
+  "filter": "FullyQualifiedName~FluentValidation.Tests.EnumValidatorTests.Flags_enum_with_high_bit_set_in_ulong_is_invalid_when_using_undefined_value|FullyQualifiedName~FluentValidation.Tests.EnumValidatorTests.Flags_enum_with_high_bit_set_in_ulong_is_valid",
+  "badBase": "a8ca6ac3e7f35da9448a28e0ab84ae914cca4fb1",
+  "goodSha": "a8ca6ac3e7f35da9448a28e0ab84ae914cca4fb1",
+  "mineSeconds": 45
+ },
+ {
+  "sha": "ef4933f197829f8b6689e83ac82159400cd88901",
+  "title": "Fix PropertyChain.IsChildChainOf for sibling chains that share a name prefix",
+  "date": "2026-09-27",
+  "productFiles": [
+   "src/FluentValidation/Internal/PropertyChain.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/PropertyChainTests.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix",
+   "FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix"
+  ],
+  "filter": "FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix|FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix",
+  "badBase": "ef4933f197829f8b6689e83ac82159400cd88901",
+  "goodSha": "ef4933f197829f8b6689e83ac82159400cd88901",
+  "mineSeconds": 30
+ },
+ {
+  "sha": "fa9787a0d4fd0c0b99f9682292d76d5ad97ba6cb",
+  "title": "fix: reject inverted range when comparer returns negative other than -1",
+  "date": "2026-09-09",
+  "productFiles": [
+   "src/FluentValidation/Validators/RangeValidator.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/ExclusiveBetweenValidatorTests.cs",
+   "src/FluentValidation.Tests/InclusiveBetweenValidatorTests.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "FluentValidation.Tests.ExclusiveBetweenValidatorTests.When_the_to_is_smaller_than_the_from_then_the_validator_should_throw_for_chars",
+   "FluentValidation.Tests.InclusiveBetweenValidatorTests.When_the_to_is_smaller_than_the_from_then_the_validator_should_throw_for_chars"
+  ],
+  "filter": "FullyQualifiedName~FluentValidation.Tests.ExclusiveBetweenValidatorTests.When_the_to_is_smaller_than_the_from_then_the_validator_should_throw_for_chars|FullyQualifiedName~FluentValidation.Tests.InclusiveBetweenValidatorTests.When_the_to_is_smaller_than_the_from_then_the_validator_should_throw_for_chars",
+  "badBase": "fa9787a0d4fd0c0b99f9682292d76d5ad97ba6cb",
+  "goodSha": "fa9787a0d4fd0c0b99f9682292d76d5ad97ba6cb",
+  "mineSeconds": 26
+ },
+ {
+  "sha": "bae8916523805170e5dee6ee3e23c2937d2e2ec3",
+  "title": "Fix ArgumentNullException in TestValidationResult when a failure has a null PropertyName",
+  "date": "2026-07-06",
+  "productFiles": [
+   "src/FluentValidation/TestHelper/TestValidationResult.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/ValidatorTesterTester.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "FluentValidation.Tests.ValidatorTesterTester.Does_not_throw_when_a_failure_has_a_null_property_name"
+  ],
+  "filter": "FullyQualifiedName~FluentValidation.Tests.ValidatorTesterTester.Does_not_throw_when_a_failure_has_a_null_property_name",
+  "badBase": "bae8916523805170e5dee6ee3e23c2937d2e2ec3",
+  "goodSha": "bae8916523805170e5dee6ee3e23c2937d2e2ec3",
+  "mineSeconds": 30
+ },
+ {
+  "sha": "daceb391a3841185bbccbd865339ca77a6c20a3b",
+  "title": "Merge branch 'main' into 12.x-dev",
+  "date": "2024-09-14",
+  "productFiles": [
+   "src/FluentValidation/DefaultValidatorOptions.cs",
+   "src/FluentValidation/ICollectionRule.cs",
+   "src/FluentValidation/Internal/CollectionPropertyRule.cs",
+   "src/FluentValidation/Resources/LanguageManager.cs",
+   "src/FluentValidation/Resources/Languages/LatvianLanguage.cs",
+   "src/FluentValidation/Resources/Languages/RussianLanguage.cs",
+   "src/FluentValidation/Results/ValidationResult.cs",
+   "src/FluentValidation/Syntax.cs",
+   "src/FluentValidation/Validators/EnumValidator.cs",
+   "src/FluentValidation/Validators/PrecisionScaleValidator.cs",
+   "src/FluentValidation/Validators/StringEnumValidator.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/ForEachRuleTests.cs",
+   "src/FluentValidation.Tests/ScalePrecisionValidatorTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 4,
+  "allFailing": [
+   "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid",
+   "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_nullable",
+   "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_ignoring_trailing_zeroes",
+   "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_they_are_equal"
+  ],
+  "filter": "FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_nullable|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_ignoring_trailing_zeroes|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_they_are_equal",
+  "badBase": "c2b9c5bd33932be2d349529dab7fa808ea4f8781",
+  "goodSha": "daceb391a3841185bbccbd865339ca77a6c20a3b",
+  "mineSeconds": 31
+ },
+ {
+  "sha": "14cef8c70a4ce8584a1842405467b39d43dc5e2c",
+  "title": "Merge branch 'main' into 12.x-dev",
+  "date": "2024-04-23",
+  "productFiles": [
+   "src/FluentValidation/AbstractValidator.cs",
+   "src/FluentValidation/Resources/LanguageManager.cs",
+   "src/FluentValidation/Resources/Languages/GermanLanguage.cs",
+   "src/FluentValidation/Resources/Languages/NorwegianNynorskLanguage.cs",
+   "src/FluentValidation/Resources/Languages/PolishLanguage.cs"
+  ],
+  "testFiles": [
+   "src/FluentValidation.Tests/CascadingFailuresTester.cs",
+   "src/FluentValidation.Tests/ValidatorTesterTester.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws"
+  ],
+  "filter": "FullyQualifiedName~FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws",
+  "badBase": "4054037bbf6fc38d0fa22e22384f15ba133e516d",
+  "goodSha": "14cef8c70a4ce8584a1842405467b39d43dc5e2c",
+  "mineSeconds": 29
+ }
+]

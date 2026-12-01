@@ -1,0 +1,248 @@
+{
+  "Outcome": "ChangeProposed",
+  "Summary": "Change proposed on attempt 1, not applied: the fix updates an expected value, which a person must confirm. Otherwise verified: 1 file(s) changed, about 2 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 855 neighbouring test(s) checked, none newly broken.",
+  "Filter": "FullyQualifiedName~FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws",
+  "Model": "claude-sonnet-5-5",
+  "Baseline": {
+    "BuildSucceeded": true,
+    "Tests": [
+      {
+        "Name": "FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws",
+        "Outcome": "Failed",
+        "ErrorMessage": "Assert.Equal() Failure\nExpected: Expected to have errors only matching specified conditions\n----\nUnexpected Errors:\n[0]: \u0027Now\u0027 must be less than \u00271/1/1900 12:00:00 AM\u0027.\n\nActual:   Expected to have errors only matching specified conditions\n----\nUnexpected Errors:\n[0]: \u0027Now\u0027 must be less than \u00271/1/1900 12:00:00\u202FAM\u0027.\n",
+        "StackTrace": "   at FluentValidation.Tests.TestExtensions.ShouldEqual(Object actual, Object expected) in /tmp/tah-ws-1c1af27280/src/FluentValidation.Tests/TestExtensions.cs:line 27\n   at FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws() in /tmp/tah-ws-1c1af27280/src/FluentValidation.Tests/ValidatorTesterTester.cs:line 960\n   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)\n   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)",
+        "StdOut": null
+      }
+    ],
+    "OutputTail": "...ons/FluentValidation.DependencyInjectionExtensions.csproj (in 443 ms).\n  Restored /tmp/tah-ws-1c1af27280/src/FluentValidation.Tests/FluentValidation.Tests.csproj (in 497 ms).\n  FluentValidation -\u003E /tmp/tah-ws-1c1af27280/src/FluentValidation/bin/Debug/net6.0/FluentValidation.dll\n  FluentValidation.DependencyInjectionExtensions -\u003E /tmp/tah-ws-1c1af27280/src/FluentValidation.DependencyInjectionExtensions/bin/Debug/net6.0/FluentValidation.DependencyInjectionExtensions.dll\n  FluentValidation -\u003E /tmp/tah-ws-1c1af27280/src/FluentValidation/bin/Debug/net8.0/FluentValidation.dll\n  FluentValidation.Tests -\u003E /tmp/tah-ws-1c1af27280/src/FluentValidation.Tests/bin/Debug/net8.0/FluentValidation.Tests.dll\nTest run for /tmp/tah-ws-1c1af27280/src/FluentValidation.Tests/bin/Debug/net8.0/FluentValidation.Tests.dll (.NETCoreApp,Version=v8.0)\nA total of 1 test files matched the specified pattern.\n  Failed FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws [61 ms]\n  Error Message:\n   Assert.Equal() Failure\nExpected: Expected to have errors only matching specified conditions\n----\nUnexpected Errors:\n[0]: \u0027Now\u0027 must be less than \u00271/1/1900 12:00:00 AM\u0027.\n\nActual:   Expected to have errors only matching specified conditions\n----\nUnexpected Errors:\n[0]: \u0027Now\u0027 must be less than \u00271/1/1900 12:00:00\u202FAM\u0027.\n\n  Stack Trace:\n     at FluentValidation.Tests.TestExtensions.ShouldEqual(Object actual, Object expected) in /tmp/tah-ws-1c1af27280/src/FluentValidation.Tests/TestExtensions.cs:line 27\n   at FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws() in /tmp/tah-ws-1c1af27280/src/FluentValidation.Tests/ValidatorTesterTester.cs:line 960\n   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)\n   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)\nResults File: /tmp/tah-trx-60bc0d43db544e0c86702be965bc2038/results.trx\n\nFailed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 61 ms - FluentValidation.Tests.dll (net8.0)\nVSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.\n[xUnit.net 00:00:01.2354077]     FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws [FAIL]\n",
+    "NoTestsMatched": false,
+    "AllPassed": false,
+    "IsEnvironmentFailure": false,
+    "NotPassedNames": [
+      "FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws"
+    ]
+  },
+  "Signature": {
+    "ExactKey": "ce436659a68c6d70",
+    "Shape": "assert.equal() failure expected: expected to have errors only matching specified conditions ---- unexpected errors: [#]: * must be less than *. actual: expected to have errors only matching specified conditions ---- unexpected errors:",
+    "Headline": "Assert.Equal() Failure"
+  },
+  "Triage": {
+    "Kind": "TestIssue",
+    "Source": "model",
+    "Reason": "The test failed because of a formatting difference that the failure output doesn\u0027t show. I changed the test, and it now passes.\n\n- **Cause:** The expected and actual messages looked identical in the output. The test hard-coded \u0060\u00271/1/1900 12:00:00 AM\u0027\u0060. The product formats the \u0060DateTime\u0060 with the current culture (en-US, set by \u0060CultureScope.SetDefaultCulture()\u0060). Newer .NET and ICU versions format en-US times with a narrow no-break space (U\u002B202F) before \u0022AM\u0022 instead of a normal space. That would explain two strings that look the same but aren\u0027t equal.\n- **Not the diff:** The visible changes to \u0060AbstractValidator\u0060, the language files and \u0060LanguageManager\u0060 don\u0027t touch \u0060Only()\u0060 or the message formatting. The \u0060Only()\u0060 logic in \u0060ValidatorTestExtensions.cs\u0060 also behaves as intended. The product isn\u0027t at fault.\n- **Fix:** In \u0060ValidatorTesterTester.cs\u0060, I replaced the hard-coded date literal with \u0060new DateTime(1900, 1, 1)\u0060 concatenated into the expected string. That formats it the same way the product does under the current culture. The assertion is still there and still checks the full message.\n\nI couldn\u0027t see the end of the diff, which was truncated. I also didn\u0027t confirm the U\u002B202F explanation by inspecting the actual characters.\n\nVERDICT: TEST_ISSUE"
+  },
+  "Attempts": [
+    {
+      "Number": 1,
+      "Loop": {
+        "Answer": "The test failed because of a formatting difference that the failure output doesn\u0027t show. I changed the test, and it now passes.\n\n- **Cause:** The expected and actual messages looked identical in the output. The test hard-coded \u0060\u00271/1/1900 12:00:00 AM\u0027\u0060. The product formats the \u0060DateTime\u0060 with the current culture (en-US, set by \u0060CultureScope.SetDefaultCulture()\u0060). Newer .NET and ICU versions format en-US times with a narrow no-break space (U\u002B202F) before \u0022AM\u0022 instead of a normal space. That would explain two strings that look the same but aren\u0027t equal.\n- **Not the diff:** The visible changes to \u0060AbstractValidator\u0060, the language files and \u0060LanguageManager\u0060 don\u0027t touch \u0060Only()\u0060 or the message formatting. The \u0060Only()\u0060 logic in \u0060ValidatorTestExtensions.cs\u0060 also behaves as intended. The product isn\u0027t at fault.\n- **Fix:** In \u0060ValidatorTesterTester.cs\u0060, I replaced the hard-coded date literal with \u0060new DateTime(1900, 1, 1)\u0060 concatenated into the expected string. That formats it the same way the product does under the current culture. The assertion is still there and still checks the full message.\n\nI couldn\u0027t see the end of the diff, which was truncated. I also didn\u0027t confirm the U\u002B202F explanation by inspecting the actual characters.\n\nVERDICT: TEST_ISSUE",
+        "Trace": [
+          {
+            "Index": 1,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/FluentValidation.Tests/ValidatorTesterTester.cs\u0022, \u0022start_line\u0022: 935, \u0022end_line\u0022: 970}",
+                "Result": "935: \t\tAssert.Throws\u003CValidationTestException\u003E(() =\u003E\n936: \t\t\tvalidator.TestValidate(new Person())\n937: \t\t\t\t.ShouldHaveValidationErrorFor(x =\u003E x.Surname)\n938: \t\t\t\t.WithErrorCode(\u0022100\u0022)\n939: \t\t\t\t.Only()\n940: \t\t).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Surname\u0027 must not be empty.\\n\u0022);\n941: \t}\n942: \n943: \t[Fact]\n944: \tpublic void ShouldHaveValidationErrorFor_WithPropertyName_Only() {\n945: \t\tvar validator = new InlineValidator\u003CPerson\u003E();\n946: \t\tvalidator.RuleFor(x =\u003E DateTime.Now)\n947: \t\t\t.Must((x, ct) =\u003E false);\n948: \t\tvalidator.TestValidate(new Person())\n949: \t\t\t.ShouldHaveValidationErrorFor(\u0022Now\u0022)\n950: \t\t\t.WithErrorMessage(\u0022The specified condition was not met for \u0027Now\u0027.\u0022)\n951: \t\t\t.Only();\n952: \t}\n953: \n954: \t[Fact]\n955: \tpublic void ShouldHaveValidationErrorFor_WithPropertyName_Only_throws() {\n956: \t\tvar validator = new InlineValidator\u003CPerson\u003E();\n957: \t\tvalidator.RuleFor(x =\u003E DateTime.Now)\n958: \t\t\t.Must((x, ct) =\u003E false)\n959: \t\t\t.LessThan(new DateTime(1900, 1, 1));\n960: \t\tAssert.Throws\u003CValidationTestException\u003E(() =\u003E\n961: \t\t\tvalidator.TestValidate(new Person())\n962: \t\t\t\t.ShouldHaveValidationErrorFor(\u0022Now\u0022)\n963: \t\t\t\t.WithErrorMessage(\u0022The specified condition was not met for \u0027Now\u0027.\u0022)\n964: \t\t\t\t.Only()\n965: \t\t).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Now\u0027 must be less than \u00271/1/1900 12:00:00 AM\u0027.\\n\u0022);\n966: \t}\n967: \n968: \t[Fact]\n969: \tpublic void ShouldHaveValidationErrorFor_WithMessage_Only_throws_combining_several_conditions() {\n970: \t\tvar validator = new InlineValidator\u003CPerson\u003E();\n...(lines 971 to 1051 not shown)"
+              },
+              {
+                "Tool": "search",
+                "ArgumentsJson": "{\u0022text\u0022: \u0022Expected to have errors only matching\u0022}",
+                "Result": "src/FluentValidation.Tests/ValidatorTesterTester.cs:814: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: The specified condition was not met for \u0027Age\u0027.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:835: })).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: The specified condition was not met for \u0027Age\u0027.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:860: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Surname\u0027 must not be empty.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:888: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Forename\u0027 must not be empty.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:914: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Surname\u0027 must not be empty.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:940: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Surname\u0027 must not be empty.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:965: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Now\u0027 must be less than \u00271/1/1900 12:00:00 AM\u0027.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:986: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: The specified condition was not met for \u0027Surname\u0027.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:1010: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: The specified condition was not met for \u0027Surname\u0027.\\n[1]: \u0027Forename\u0027 must not be empty.\\n\u0022);\nsrc/FluentValidation/TestHelper/ValidatorTestExtensions.cs:222: var errorMessageBanner = \u0022Expected to have errors only matching specified conditions\u0022;"
+              }
+            ],
+            "ContextSize": 2,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 2,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/FluentValidation/TestHelper/ValidatorTestExtensions.cs\u0022, \u0022start_line\u0022: 205, \u0022end_line\u0022: 250}",
+                "Result": "205: \t}\n206: \n207: \tpublic static ITestValidationWith Only(this ITestValidationWith failures) {\n208: \t\tvar unmatchedFailures = failures.UnmatchedFailures;\n209: \t\tvar continuation = (TestValidationContinuation) failures;\n210: \n211: \t\t// Also add in any unmatched failures from the parent (if there is one) recursively.\n212: \t\tdo {\n213: \t\t\tif (continuation.Parent != null) {\n214: \t\t\t\tunmatchedFailures = unmatchedFailures.Union(continuation.Parent.UnmatchedFailures);\n215: \t\t\t}\n216: \t\t\tcontinuation = continuation.Parent as TestValidationContinuation;\n217: \t\t} while (continuation != null);\n218: \n219: \t\tvar unmatchedFailuresList = unmatchedFailures.ToList();\n220: \n221: \t\tif (unmatchedFailuresList.Count \u003E 0) {\n222: \t\t\tvar errorMessageBanner = \u0022Expected to have errors only matching specified conditions\u0022;\n223: \t\t\tstring errorMessageDetails = \u0022\u0022;\n224: \t\t\tfor (int i = 0; i \u003C unmatchedFailuresList.Count; i\u002B\u002B) {\n225: \t\t\t\terrorMessageDetails \u002B= $\u0022[{i}]: {unmatchedFailuresList[i].ErrorMessage}\\n\u0022;\n226: \t\t\t}\n227: \t\t\tvar errorMessage = $\u0022{errorMessageBanner}\\n----\\nUnexpected Errors:\\n{errorMessageDetails}\u0022;\n228: \n229: \t\t\tthrow new ValidationTestException(errorMessage);\n230: \t\t}\n231: \t\treturn failures;\n232: \t}\n233: }"
+              },
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/FluentValidation.Tests/TestExtensions.cs\u0022}",
+                "Result": "#region License\r\n// Copyright (c) .NET Foundation and contributors.\r\n//\r\n// Licensed under the Apache License, Version 2.0 (the \u0022License\u0022);\r\n// you may not use this file except in compliance with the License.\r\n// You may obtain a copy of the License at\r\n//\r\n// http://www.apache.org/licenses/LICENSE-2.0\r\n//\r\n// Unless required by applicable law or agreed to in writing, software\r\n// distributed under the License is distributed on an \u0022AS IS\u0022 BASIS,\r\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\r\n// See the License for the specific language governing permissions and\r\n// limitations under the License.\r\n//\r\n// The latest version of this file can be found at https://github.com/FluentValidation/FluentValidation\r\n#endregion\r\n\r\nnamespace FluentValidation.Tests;\r\n\r\nusing Xunit;\r\n\r\n//Inspired by SpecUnit\u0027s SpecificationExtensions\r\n//http://code.google.com/p/specunit-net/source/browse/trunk/src/SpecUnit/SpecificationExtensions.cs\r\npublic static class TestExtensions {\r\n\tpublic static void ShouldEqual(this object actual, object expected)\r\n\t\t=\u003E Assert.Equal(expected, actual);\r\n\r\n\tpublic static void ShouldBeTheSameAs(this object actual, object expected)\r\n\t\t=\u003E Assert.Same(expected, actual);\r\n\r\n\tpublic static void ShouldBeNull(this object actual) =\u003E Assert.Null(actual);\r\n\r\n\tpublic static void ShouldNotBeNull(this object actual) =\u003E Assert.NotNull(actual);\r\n\r\n\tpublic static void ShouldBeTrue(this bool b) =\u003E Assert.True(b);\r\n\r\n\tpublic static void ShouldBeTrue(this bool b, string msg) =\u003E Assert.True(b, msg);\r\n\r\n\tpublic static void ShouldBeFalse(this bool b) =\u003E Assert.False(b);\r\n}\r\n"
+              }
+            ],
+            "ContextSize": 5,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 3,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "search",
+                "ArgumentsJson": "{\u0022text\u0022: \u00221/1/1900\u0022}",
+                "Result": "src/FluentValidation.Tests/ValidatorTesterTester.cs:965: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Now\u0027 must be less than \u00271/1/1900 12:00:00 AM\u0027.\\n\u0022);"
+              },
+              {
+                "Tool": "search",
+                "ArgumentsJson": "{\u0022text\u0022: \u0022CultureInfo.CurrentCulture\u0022}",
+                "Result": "No matches for \u0022CultureInfo.CurrentCulture\u0022."
+              }
+            ],
+            "ContextSize": 8,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 4,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/FluentValidation.Tests/ValidatorTesterTester.cs\u0022, \u0022start_line\u0022: 1, \u0022end_line\u0022: 50}",
+                "Result": "1: #region License\n2: \n3: // Copyright (c) .NET Foundation and contributors.\n4: //\n5: // Licensed under the Apache License, Version 2.0 (the \u0022License\u0022);\n6: // you may not use this file except in compliance with the License.\n7: // You may obtain a copy of the License at\n8: //\n9: // http://www.apache.org/licenses/LICENSE-2.0\n10: //\n11: // Unless required by applicable law or agreed to in writing, software\n12: // distributed under the License is distributed on an \u0022AS IS\u0022 BASIS,\n13: // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n14: // See the License for the specific language governing permissions and\n15: // limitations under the License.\n16: //\n17: // The latest version of this file can be found at https://github.com/FluentValidation/FluentValidation\n18: \n19: #endregion\n20: \n21: namespace FluentValidation.Tests;\n22: \n23: using System;\n24: using System.Collections.Generic;\n25: using Xunit;\n26: using TestHelper;\n27: using System.Threading.Tasks;\n28: \n29: public class ValidatorTesterTester {\n30: \tprivate TestValidator validator;\n31: \n32: \tpublic ValidatorTesterTester() {\n33: \t\tvalidator = new TestValidator();\n34: \t\tvalidator.RuleFor(x =\u003E x.Forename).NotNull();\n35: \t\tvalidator.RuleForEach(person =\u003E person.NickNames).MinimumLength(5);\n36: \t\tCultureScope.SetDefaultCulture();\n37: \t}\n38: \n39: \t[Fact]\n40: \tpublic void ShouldHaveValidationError_should_not_throw_when_there_are_validation_errors_ruleforeach() {\n41: \t\tvar person = new Person {NickNames = new[] {\u0022magician\u0022, \u0022bull\u0022}};\n42: \t\tvalidator.TestValidate(person).ShouldHaveValidationErrorFor(l =\u003E l.NickNames);\n43: \t}\n44: \n45: \t[Fact]\n46: \tpublic void ShouldHaveValidationError_should_throw_when_there_are_not_validation_errors_ruleforeach() {\n47: \t\tvar person = new Person {NickNames = new[] {\u0022magician\u0022, \u0022awesome\u0022}};\n48: \n49: \t\tValidationTestException validationTestException = Assert.Throws\u003CValidationTestException\u003E(() =\u003E\n50: \t\t\tvalidator.TestValidate(person).ShouldHaveValidationErrorFor(l =\u003E l.NickNames));\n...(lines 51 to 1051 not shown)"
+              }
+            ],
+            "ContextSize": 11,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 5,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "search",
+                "ArgumentsJson": "{\u0022text\u0022: \u0022SetDefaultCulture\u0022}",
+                "Result": "src/FluentValidation.Tests/InclusiveBetweenValidatorTests.cs:28: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/LocalisedNameTester.cs:29: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/LocalisedNameTester.cs:33: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/LocalisedMessagesTester.cs:33: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/LocalisedMessagesTester.cs:38: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/NotEqualValidatorTests.cs:28: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/CustomMessageFormatTester.cs:32: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/GreaterThanValidatorTester.cs:31: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/ValidatorDescriptorTester.cs:30: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/CreditCardValidatorTests.cs:10: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/LengthValidatorTests.cs:29: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/ModelLevelValidatorTests.cs:26: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/StringEnumValidatorTests.cs:31: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/ExclusiveBetweenValidatorTests.cs:31: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/PredicateValidatorTester.cs:29: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/AbstractValidatorTester.cs:36: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/GreaterThanOrEqualToValidatorTester.cs:30: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/EmailValidatorTests.cs:29: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/CultureScope.cs:45: public static void SetDefaultCulture() {\nsrc/FluentValidation.Tests/NullTester.cs:28: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/ExactLengthValidatorTester.cs:28: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/ScalePrecisionValidatorTests.cs:25: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/NotEmptyTester.cs:27: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/LessThanOrEqualToValidatorTester.cs:31: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/LessThanValidatorTester.cs:31: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/MessageFormatterTests.cs:29: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/EnumValidatorTests.cs:29: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:36: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/RegularExpressionValidatorTests.cs:31: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/EqualValidatorTests.cs:30: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/EmptyTester.cs:27: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/NotNullTester.cs:26: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/ValidateAndThrowTester.cs:13: CultureScope.SetDefaultCulture();"
+              },
+              {
+                "Tool": "search",
+                "ArgumentsJson": "{\u0022text\u0022: \u0022AM\u0027\u0022}",
+                "Result": "src/FluentValidation.Tests/ValidatorTesterTester.cs:965: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Now\u0027 must be less than \u00271/1/1900 12:00:00 AM\u0027.\\n\u0022);"
+              }
+            ],
+            "ContextSize": 13,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 6,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/FluentValidation.Tests/CultureScope.cs\u0022}",
+                "Result": "#region License\r\n// Copyright (c) .NET Foundation and contributors.\r\n//\r\n// Licensed under the Apache License, Version 2.0 (the \u0022License\u0022);\r\n// you may not use this file except in compliance with the License.\r\n// You may obtain a copy of the License at\r\n//\r\n// http://www.apache.org/licenses/LICENSE-2.0\r\n//\r\n// Unless required by applicable law or agreed to in writing, software\r\n// distributed under the License is distributed on an \u0022AS IS\u0022 BASIS,\r\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\r\n// See the License for the specific language governing permissions and\r\n// limitations under the License.\r\n//\r\n// The latest version of this file can be found at https://github.com/FluentValidation/FluentValidation\r\n#endregion\r\nnamespace FluentValidation.Tests;\r\n\r\nusing System;\r\nusing System.Globalization;\r\nusing System.Threading;\r\n\r\npublic class CultureScope : IDisposable {\r\n\tCultureInfo _originalUiCulture;\r\n\tCultureInfo _originalCulture;\r\n\r\n\tpublic CultureScope(CultureInfo culture) {\r\n\t\t_originalCulture = Thread.CurrentThread.CurrentCulture;\r\n\t\t_originalUiCulture = Thread.CurrentThread.CurrentUICulture;\r\n\r\n\t\tThread.CurrentThread.CurrentCulture = culture;\r\n\t\tThread.CurrentThread.CurrentUICulture = culture;\r\n\t}\r\n\r\n\tpublic CultureScope(string culture) : this(new CultureInfo(culture)) {\r\n\r\n\t}\r\n\r\n\tpublic void Dispose() {\r\n\t\tThread.CurrentThread.CurrentCulture = _originalCulture;\r\n\t\tThread.CurrentThread.CurrentUICulture = _originalUiCulture;\r\n\t}\r\n\r\n\tpublic static void SetDefaultCulture() {\r\n\t\tThread.CurrentThread.CurrentCulture = new CultureInfo(\u0022en-US\u0022);\r\n\t\tThread.CurrentThread.CurrentUICulture = new CultureInfo(\u0022en-US\u0022);\r\n\t}\r\n}\r\n"
+              }
+            ],
+            "ContextSize": 16,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 7,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "replace_in_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/FluentValidation.Tests/ValidatorTesterTester.cs\u0022, \u0022old_text\u0022: \u0022\u0027Now\u0027 must be less than \u00271/1/1900 12:00:00 AM\u0027.\\\\n\\\u0022);\u0022, \u0022new_text\u0022: \u0022\u0027Now\u0027 must be less than \u0027\\\u0022 \u002B new DateTime(1900, 1, 1) \u002B \\\u0022\u0027.\\\\n\\\u0022);\u0022}",
+                "Result": "Edited src/FluentValidation.Tests/ValidatorTesterTester.cs."
+              },
+              {
+                "Tool": "run_test",
+                "ArgumentsJson": "{}",
+                "Result": "PASSED: 1 of 1 test(s) passed."
+              }
+            ],
+            "ContextSize": 18,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 8,
+            "Answered": true,
+            "ToolEvents": [],
+            "ContextSize": 21,
+            "ContextTrimmed": false
+          }
+        ],
+        "StoppedBy": "Model",
+        "Iterations": 8,
+        "ToolEvents": [
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/FluentValidation.Tests/ValidatorTesterTester.cs\u0022, \u0022start_line\u0022: 935, \u0022end_line\u0022: 970}",
+            "Result": "935: \t\tAssert.Throws\u003CValidationTestException\u003E(() =\u003E\n936: \t\t\tvalidator.TestValidate(new Person())\n937: \t\t\t\t.ShouldHaveValidationErrorFor(x =\u003E x.Surname)\n938: \t\t\t\t.WithErrorCode(\u0022100\u0022)\n939: \t\t\t\t.Only()\n940: \t\t).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Surname\u0027 must not be empty.\\n\u0022);\n941: \t}\n942: \n943: \t[Fact]\n944: \tpublic void ShouldHaveValidationErrorFor_WithPropertyName_Only() {\n945: \t\tvar validator = new InlineValidator\u003CPerson\u003E();\n946: \t\tvalidator.RuleFor(x =\u003E DateTime.Now)\n947: \t\t\t.Must((x, ct) =\u003E false);\n948: \t\tvalidator.TestValidate(new Person())\n949: \t\t\t.ShouldHaveValidationErrorFor(\u0022Now\u0022)\n950: \t\t\t.WithErrorMessage(\u0022The specified condition was not met for \u0027Now\u0027.\u0022)\n951: \t\t\t.Only();\n952: \t}\n953: \n954: \t[Fact]\n955: \tpublic void ShouldHaveValidationErrorFor_WithPropertyName_Only_throws() {\n956: \t\tvar validator = new InlineValidator\u003CPerson\u003E();\n957: \t\tvalidator.RuleFor(x =\u003E DateTime.Now)\n958: \t\t\t.Must((x, ct) =\u003E false)\n959: \t\t\t.LessThan(new DateTime(1900, 1, 1));\n960: \t\tAssert.Throws\u003CValidationTestException\u003E(() =\u003E\n961: \t\t\tvalidator.TestValidate(new Person())\n962: \t\t\t\t.ShouldHaveValidationErrorFor(\u0022Now\u0022)\n963: \t\t\t\t.WithErrorMessage(\u0022The specified condition was not met for \u0027Now\u0027.\u0022)\n964: \t\t\t\t.Only()\n965: \t\t).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Now\u0027 must be less than \u00271/1/1900 12:00:00 AM\u0027.\\n\u0022);\n966: \t}\n967: \n968: \t[Fact]\n969: \tpublic void ShouldHaveValidationErrorFor_WithMessage_Only_throws_combining_several_conditions() {\n970: \t\tvar validator = new InlineValidator\u003CPerson\u003E();\n...(lines 971 to 1051 not shown)"
+          },
+          {
+            "Tool": "search",
+            "ArgumentsJson": "{\u0022text\u0022: \u0022Expected to have errors only matching\u0022}",
+            "Result": "src/FluentValidation.Tests/ValidatorTesterTester.cs:814: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: The specified condition was not met for \u0027Age\u0027.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:835: })).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: The specified condition was not met for \u0027Age\u0027.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:860: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Surname\u0027 must not be empty.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:888: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Forename\u0027 must not be empty.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:914: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Surname\u0027 must not be empty.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:940: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Surname\u0027 must not be empty.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:965: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Now\u0027 must be less than \u00271/1/1900 12:00:00 AM\u0027.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:986: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: The specified condition was not met for \u0027Surname\u0027.\\n\u0022);\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:1010: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: The specified condition was not met for \u0027Surname\u0027.\\n[1]: \u0027Forename\u0027 must not be empty.\\n\u0022);\nsrc/FluentValidation/TestHelper/ValidatorTestExtensions.cs:222: var errorMessageBanner = \u0022Expected to have errors only matching specified conditions\u0022;"
+          },
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/FluentValidation/TestHelper/ValidatorTestExtensions.cs\u0022, \u0022start_line\u0022: 205, \u0022end_line\u0022: 250}",
+            "Result": "205: \t}\n206: \n207: \tpublic static ITestValidationWith Only(this ITestValidationWith failures) {\n208: \t\tvar unmatchedFailures = failures.UnmatchedFailures;\n209: \t\tvar continuation = (TestValidationContinuation) failures;\n210: \n211: \t\t// Also add in any unmatched failures from the parent (if there is one) recursively.\n212: \t\tdo {\n213: \t\t\tif (continuation.Parent != null) {\n214: \t\t\t\tunmatchedFailures = unmatchedFailures.Union(continuation.Parent.UnmatchedFailures);\n215: \t\t\t}\n216: \t\t\tcontinuation = continuation.Parent as TestValidationContinuation;\n217: \t\t} while (continuation != null);\n218: \n219: \t\tvar unmatchedFailuresList = unmatchedFailures.ToList();\n220: \n221: \t\tif (unmatchedFailuresList.Count \u003E 0) {\n222: \t\t\tvar errorMessageBanner = \u0022Expected to have errors only matching specified conditions\u0022;\n223: \t\t\tstring errorMessageDetails = \u0022\u0022;\n224: \t\t\tfor (int i = 0; i \u003C unmatchedFailuresList.Count; i\u002B\u002B) {\n225: \t\t\t\terrorMessageDetails \u002B= $\u0022[{i}]: {unmatchedFailuresList[i].ErrorMessage}\\n\u0022;\n226: \t\t\t}\n227: \t\t\tvar errorMessage = $\u0022{errorMessageBanner}\\n----\\nUnexpected Errors:\\n{errorMessageDetails}\u0022;\n228: \n229: \t\t\tthrow new ValidationTestException(errorMessage);\n230: \t\t}\n231: \t\treturn failures;\n232: \t}\n233: }"
+          },
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/FluentValidation.Tests/TestExtensions.cs\u0022}",
+            "Result": "#region License\r\n// Copyright (c) .NET Foundation and contributors.\r\n//\r\n// Licensed under the Apache License, Version 2.0 (the \u0022License\u0022);\r\n// you may not use this file except in compliance with the License.\r\n// You may obtain a copy of the License at\r\n//\r\n// http://www.apache.org/licenses/LICENSE-2.0\r\n//\r\n// Unless required by applicable law or agreed to in writing, software\r\n// distributed under the License is distributed on an \u0022AS IS\u0022 BASIS,\r\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\r\n// See the License for the specific language governing permissions and\r\n// limitations under the License.\r\n//\r\n// The latest version of this file can be found at https://github.com/FluentValidation/FluentValidation\r\n#endregion\r\n\r\nnamespace FluentValidation.Tests;\r\n\r\nusing Xunit;\r\n\r\n//Inspired by SpecUnit\u0027s SpecificationExtensions\r\n//http://code.google.com/p/specunit-net/source/browse/trunk/src/SpecUnit/SpecificationExtensions.cs\r\npublic static class TestExtensions {\r\n\tpublic static void ShouldEqual(this object actual, object expected)\r\n\t\t=\u003E Assert.Equal(expected, actual);\r\n\r\n\tpublic static void ShouldBeTheSameAs(this object actual, object expected)\r\n\t\t=\u003E Assert.Same(expected, actual);\r\n\r\n\tpublic static void ShouldBeNull(this object actual) =\u003E Assert.Null(actual);\r\n\r\n\tpublic static void ShouldNotBeNull(this object actual) =\u003E Assert.NotNull(actual);\r\n\r\n\tpublic static void ShouldBeTrue(this bool b) =\u003E Assert.True(b);\r\n\r\n\tpublic static void ShouldBeTrue(this bool b, string msg) =\u003E Assert.True(b, msg);\r\n\r\n\tpublic static void ShouldBeFalse(this bool b) =\u003E Assert.False(b);\r\n}\r\n"
+          },
+          {
+            "Tool": "search",
+            "ArgumentsJson": "{\u0022text\u0022: \u00221/1/1900\u0022}",
+            "Result": "src/FluentValidation.Tests/ValidatorTesterTester.cs:965: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Now\u0027 must be less than \u00271/1/1900 12:00:00 AM\u0027.\\n\u0022);"
+          },
+          {
+            "Tool": "search",
+            "ArgumentsJson": "{\u0022text\u0022: \u0022CultureInfo.CurrentCulture\u0022}",
+            "Result": "No matches for \u0022CultureInfo.CurrentCulture\u0022."
+          },
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/FluentValidation.Tests/ValidatorTesterTester.cs\u0022, \u0022start_line\u0022: 1, \u0022end_line\u0022: 50}",
+            "Result": "1: #region License\n2: \n3: // Copyright (c) .NET Foundation and contributors.\n4: //\n5: // Licensed under the Apache License, Version 2.0 (the \u0022License\u0022);\n6: // you may not use this file except in compliance with the License.\n7: // You may obtain a copy of the License at\n8: //\n9: // http://www.apache.org/licenses/LICENSE-2.0\n10: //\n11: // Unless required by applicable law or agreed to in writing, software\n12: // distributed under the License is distributed on an \u0022AS IS\u0022 BASIS,\n13: // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n14: // See the License for the specific language governing permissions and\n15: // limitations under the License.\n16: //\n17: // The latest version of this file can be found at https://github.com/FluentValidation/FluentValidation\n18: \n19: #endregion\n20: \n21: namespace FluentValidation.Tests;\n22: \n23: using System;\n24: using System.Collections.Generic;\n25: using Xunit;\n26: using TestHelper;\n27: using System.Threading.Tasks;\n28: \n29: public class ValidatorTesterTester {\n30: \tprivate TestValidator validator;\n31: \n32: \tpublic ValidatorTesterTester() {\n33: \t\tvalidator = new TestValidator();\n34: \t\tvalidator.RuleFor(x =\u003E x.Forename).NotNull();\n35: \t\tvalidator.RuleForEach(person =\u003E person.NickNames).MinimumLength(5);\n36: \t\tCultureScope.SetDefaultCulture();\n37: \t}\n38: \n39: \t[Fact]\n40: \tpublic void ShouldHaveValidationError_should_not_throw_when_there_are_validation_errors_ruleforeach() {\n41: \t\tvar person = new Person {NickNames = new[] {\u0022magician\u0022, \u0022bull\u0022}};\n42: \t\tvalidator.TestValidate(person).ShouldHaveValidationErrorFor(l =\u003E l.NickNames);\n43: \t}\n44: \n45: \t[Fact]\n46: \tpublic void ShouldHaveValidationError_should_throw_when_there_are_not_validation_errors_ruleforeach() {\n47: \t\tvar person = new Person {NickNames = new[] {\u0022magician\u0022, \u0022awesome\u0022}};\n48: \n49: \t\tValidationTestException validationTestException = Assert.Throws\u003CValidationTestException\u003E(() =\u003E\n50: \t\t\tvalidator.TestValidate(person).ShouldHaveValidationErrorFor(l =\u003E l.NickNames));\n...(lines 51 to 1051 not shown)"
+          },
+          {
+            "Tool": "search",
+            "ArgumentsJson": "{\u0022text\u0022: \u0022SetDefaultCulture\u0022}",
+            "Result": "src/FluentValidation.Tests/InclusiveBetweenValidatorTests.cs:28: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/LocalisedNameTester.cs:29: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/LocalisedNameTester.cs:33: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/LocalisedMessagesTester.cs:33: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/LocalisedMessagesTester.cs:38: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/NotEqualValidatorTests.cs:28: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/CustomMessageFormatTester.cs:32: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/GreaterThanValidatorTester.cs:31: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/ValidatorDescriptorTester.cs:30: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/CreditCardValidatorTests.cs:10: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/LengthValidatorTests.cs:29: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/ModelLevelValidatorTests.cs:26: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/StringEnumValidatorTests.cs:31: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/ExclusiveBetweenValidatorTests.cs:31: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/PredicateValidatorTester.cs:29: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/AbstractValidatorTester.cs:36: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/GreaterThanOrEqualToValidatorTester.cs:30: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/EmailValidatorTests.cs:29: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/CultureScope.cs:45: public static void SetDefaultCulture() {\nsrc/FluentValidation.Tests/NullTester.cs:28: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/ExactLengthValidatorTester.cs:28: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/ScalePrecisionValidatorTests.cs:25: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/NotEmptyTester.cs:27: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/LessThanOrEqualToValidatorTester.cs:31: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/LessThanValidatorTester.cs:31: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/MessageFormatterTests.cs:29: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/EnumValidatorTests.cs:29: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/ValidatorTesterTester.cs:36: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/RegularExpressionValidatorTests.cs:31: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/EqualValidatorTests.cs:30: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/EmptyTester.cs:27: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/NotNullTester.cs:26: CultureScope.SetDefaultCulture();\nsrc/FluentValidation.Tests/ValidateAndThrowTester.cs:13: CultureScope.SetDefaultCulture();"
+          },
+          {
+            "Tool": "search",
+            "ArgumentsJson": "{\u0022text\u0022: \u0022AM\u0027\u0022}",
+            "Result": "src/FluentValidation.Tests/ValidatorTesterTester.cs:965: ).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Now\u0027 must be less than \u00271/1/1900 12:00:00 AM\u0027.\\n\u0022);"
+          },
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/FluentValidation.Tests/CultureScope.cs\u0022}",
+            "Result": "#region License\r\n// Copyright (c) .NET Foundation and contributors.\r\n//\r\n// Licensed under the Apache License, Version 2.0 (the \u0022License\u0022);\r\n// you may not use this file except in compliance with the License.\r\n// You may obtain a copy of the License at\r\n//\r\n// http://www.apache.org/licenses/LICENSE-2.0\r\n//\r\n// Unless required by applicable law or agreed to in writing, software\r\n// distributed under the License is distributed on an \u0022AS IS\u0022 BASIS,\r\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\r\n// See the License for the specific language governing permissions and\r\n// limitations under the License.\r\n//\r\n// The latest version of this file can be found at https://github.com/FluentValidation/FluentValidation\r\n#endregion\r\nnamespace FluentValidation.Tests;\r\n\r\nusing System;\r\nusing System.Globalization;\r\nusing System.Threading;\r\n\r\npublic class CultureScope : IDisposable {\r\n\tCultureInfo _originalUiCulture;\r\n\tCultureInfo _originalCulture;\r\n\r\n\tpublic CultureScope(CultureInfo culture) {\r\n\t\t_originalCulture = Thread.CurrentThread.CurrentCulture;\r\n\t\t_originalUiCulture = Thread.CurrentThread.CurrentUICulture;\r\n\r\n\t\tThread.CurrentThread.CurrentCulture = culture;\r\n\t\tThread.CurrentThread.CurrentUICulture = culture;\r\n\t}\r\n\r\n\tpublic CultureScope(string culture) : this(new CultureInfo(culture)) {\r\n\r\n\t}\r\n\r\n\tpublic void Dispose() {\r\n\t\tThread.CurrentThread.CurrentCulture = _originalCulture;\r\n\t\tThread.CurrentThread.CurrentUICulture = _originalUiCulture;\r\n\t}\r\n\r\n\tpublic static void SetDefaultCulture() {\r\n\t\tThread.CurrentThread.CurrentCulture = new CultureInfo(\u0022en-US\u0022);\r\n\t\tThread.CurrentThread.CurrentUICulture = new CultureInfo(\u0022en-US\u0022);\r\n\t}\r\n}\r\n"
+          },
+          {
+            "Tool": "replace_in_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/FluentValidation.Tests/ValidatorTesterTester.cs\u0022, \u0022old_text\u0022: \u0022\u0027Now\u0027 must be less than \u00271/1/1900 12:00:00 AM\u0027.\\\\n\\\u0022);\u0022, \u0022new_text\u0022: \u0022\u0027Now\u0027 must be less than \u0027\\\u0022 \u002B new DateTime(1900, 1, 1) \u002B \\\u0022\u0027.\\\\n\\\u0022);\u0022}",
+            "Result": "Edited src/FluentValidation.Tests/ValidatorTesterTester.cs."
+          },
+          {
+            "Tool": "run_test",
+            "ArgumentsJson": "{}",
+            "Result": "PASSED: 1 of 1 test(s) passed."
+          }
+        ]
+      },
+      "Patch": "diff --git a/src/FluentValidation.Tests/ValidatorTesterTester.cs b/src/FluentValidation.Tests/ValidatorTesterTester.cs\nindex 543cf1b..3ef58b1 100644\n--- a/src/FluentValidation.Tests/ValidatorTesterTester.cs\n\u002B\u002B\u002B b/src/FluentValidation.Tests/ValidatorTesterTester.cs\n@@ -962,7 \u002B962,7 @@ public class ValidatorTesterTester {\n \t\t\t\t.ShouldHaveValidationErrorFor(\u0022Now\u0022)\r\n \t\t\t\t.WithErrorMessage(\u0022The specified condition was not met for \u0027Now\u0027.\u0022)\r\n \t\t\t\t.Only()\r\n-\t\t).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Now\u0027 must be less than \u00271/1/1900 12:00:00 AM\u0027.\\n\u0022);\r\n\u002B\t\t).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Now\u0027 must be less than \u0027\u0022 \u002B new DateTime(1900, 1, 1) \u002B \u0022\u0027.\\n\u0022);\r\n \t}\r\n \r\n \t[Fact]\r\n",
+      "Verification": {
+        "Passed": true,
+        "Reason": "1 file(s) changed, about 2 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 855 neighbouring test(s) checked, none newly broken",
+        "Checks": [
+          "1 file(s) changed, about 2 line(s)",
+          "diff obeys the patch policy",
+          "target test passed 3 of 3 runs",
+          "855 neighbouring test(s) checked, none newly broken"
+        ]
+      }
+    }
+  ],
+  "Patch": "diff --git a/src/FluentValidation.Tests/ValidatorTesterTester.cs b/src/FluentValidation.Tests/ValidatorTesterTester.cs\nindex 543cf1b..3ef58b1 100644\n--- a/src/FluentValidation.Tests/ValidatorTesterTester.cs\n\u002B\u002B\u002B b/src/FluentValidation.Tests/ValidatorTesterTester.cs\n@@ -962,7 \u002B962,7 @@ public class ValidatorTesterTester {\n \t\t\t\t.ShouldHaveValidationErrorFor(\u0022Now\u0022)\r\n \t\t\t\t.WithErrorMessage(\u0022The specified condition was not met for \u0027Now\u0027.\u0022)\r\n \t\t\t\t.Only()\r\n-\t\t).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Now\u0027 must be less than \u00271/1/1900 12:00:00 AM\u0027.\\n\u0022);\r\n\u002B\t\t).Message.ShouldEqual(\u0022Expected to have errors only matching specified conditions\\n----\\nUnexpected Errors:\\n[0]: \u0027Now\u0027 must be less than \u0027\u0022 \u002B new DateTime(1900, 1, 1) \u002B \u0022\u0027.\\n\u0022);\r\n \t}\r\n \r\n \t[Fact]\r\n",
+  "ReplayedFromMemory": false,
+  "LessonsUsed": [],
+  "Duration": "00:01:50.7315628",
+  "ModelCalls": 8
+}

@@ -1,0 +1,478 @@
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/AllowCommentsTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/AllowCommentsTests.cs
+index 8d027c81..4a575f69 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/AllowCommentsTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/AllowCommentsTests.cs
+@@ -14,8 +14,8 @@ namespace CsvHelper.Tests.AttributeMapping
+ 		[Fact]
+ 		public void AllowCommentsTest()
+ 		{
+-			Assert.True(CsvConfiguration.FromType<AllowCommentsTrueTestClass>(CultureInfo.InvariantCulture).AllowComments);
+-			Assert.False(CsvConfiguration.FromType<AllowCommentsFalseTestClass>(CultureInfo.InvariantCulture).AllowComments);
++			Assert.True(CsvConfiguration.FromAttributes<AllowCommentsTrueTestClass>(CultureInfo.InvariantCulture).AllowComments);
++			Assert.False(CsvConfiguration.FromAttributes<AllowCommentsFalseTestClass>(CultureInfo.InvariantCulture).AllowComments);
+ 		}
+ 
+ 		[AllowComments]
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/BufferSizeTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/BufferSizeTests.cs
+index ab0c5b31..286935b8 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/BufferSizeTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/BufferSizeTests.cs
+@@ -19,7 +19,7 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			var config = CsvConfiguration.FromType<Foo>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<Foo>(CultureInfo.InvariantCulture);
+ 			Assert.Equal(2, config.BufferSize);
+ 		}
+ 
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/CacheFieldsTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/CacheFieldsTests.cs
+index 895b2ac3..433e28c5 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/CacheFieldsTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/CacheFieldsTests.cs
+@@ -14,8 +14,8 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			Assert.True(CsvConfiguration.FromType<FooTrue>(CultureInfo.InvariantCulture).CacheFields);
+-			Assert.False(CsvConfiguration.FromType<FooFalse>(CultureInfo.InvariantCulture).CacheFields);
++			Assert.True(CsvConfiguration.FromAttributes<FooTrue>(CultureInfo.InvariantCulture).CacheFields);
++			Assert.False(CsvConfiguration.FromAttributes<FooFalse>(CultureInfo.InvariantCulture).CacheFields);
+ 		}
+ 
+ 		[CacheFields]
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/CommentTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/CommentTests.cs
+index 986db38f..6ab47920 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/CommentTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/CommentTests.cs
+@@ -16,7 +16,7 @@ namespace CsvHelper.Tests.AttributeMapping
+         [Fact]
+         public void CommentTest()
+         {
+-			var config = CsvConfiguration.FromType<CommentTestClass>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<CommentTestClass>(CultureInfo.InvariantCulture);
+             Assert.Equal('x', config.Comment);
+         }
+ 
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/CountBytesTest.cs b/tests/CsvHelper.Tests/Mappings/Attribute/CountBytesTest.cs
+index 1425116a..fb136665 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/CountBytesTest.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/CountBytesTest.cs
+@@ -14,8 +14,8 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			Assert.True(CsvConfiguration.FromType<FooTrue>(CultureInfo.InvariantCulture).CountBytes);
+-			Assert.False(CsvConfiguration.FromType<FooFalse>(CultureInfo.InvariantCulture).CountBytes);
++			Assert.True(CsvConfiguration.FromAttributes<FooTrue>(CultureInfo.InvariantCulture).CountBytes);
++			Assert.False(CsvConfiguration.FromAttributes<FooFalse>(CultureInfo.InvariantCulture).CountBytes);
+ 		}
+ 
+ 		[CountBytes]
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/DelimiterTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/DelimiterTests.cs
+index 2a81a72c..75c6983c 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/DelimiterTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/DelimiterTests.cs
+@@ -16,7 +16,7 @@ namespace CsvHelper.Tests.AttributeMapping
+ 		[Fact]
+ 		public void DelimiterReaderTest()
+ 		{
+-			var configuration = CsvConfiguration.FromType<DelimiterTestClass>(CultureInfo.InvariantCulture);
++			var configuration = CsvConfiguration.FromAttributes<DelimiterTestClass>(CultureInfo.InvariantCulture);
+ 
+ 			Assert.Equal("§", configuration.Delimiter);
+ 		}
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/DetectColumnCountChangesTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/DetectColumnCountChangesTests.cs
+index 104f1b2c..a00949b2 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/DetectColumnCountChangesTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/DetectColumnCountChangesTests.cs
+@@ -14,8 +14,8 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			Assert.True(CsvConfiguration.FromType<FooTrue>(CultureInfo.InvariantCulture).DetectColumnCountChanges);
+-			Assert.False(CsvConfiguration.FromType<FooFalse>(CultureInfo.InvariantCulture).DetectColumnCountChanges);
++			Assert.True(CsvConfiguration.FromAttributes<FooTrue>(CultureInfo.InvariantCulture).DetectColumnCountChanges);
++			Assert.False(CsvConfiguration.FromAttributes<FooFalse>(CultureInfo.InvariantCulture).DetectColumnCountChanges);
+ 		}
+ 
+ 		[DetectColumnCountChanges]
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/DetectDelimiterTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/DetectDelimiterTests.cs
+index 046d16ce..e7cbfdce 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/DetectDelimiterTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/DetectDelimiterTests.cs
+@@ -14,8 +14,8 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			Assert.True(CsvConfiguration.FromType<FooTrue>(CultureInfo.InvariantCulture).DetectDelimiter);
+-			Assert.False(CsvConfiguration.FromType<FooFalse>(CultureInfo.InvariantCulture).DetectDelimiter);
++			Assert.True(CsvConfiguration.FromAttributes<FooTrue>(CultureInfo.InvariantCulture).DetectDelimiter);
++			Assert.False(CsvConfiguration.FromAttributes<FooFalse>(CultureInfo.InvariantCulture).DetectDelimiter);
+ 		}
+ 
+ 		[DetectDelimiter]
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/DetectDelimiterValuesTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/DetectDelimiterValuesTests.cs
+index 25a6de00..0b870dd2 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/DetectDelimiterValuesTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/DetectDelimiterValuesTests.cs
+@@ -19,7 +19,7 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			var config = CsvConfiguration.FromType<Foo>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<Foo>(CultureInfo.InvariantCulture);
+ 			Assert.Equal(new[] { "a", "b" }, config.DetectDelimiterValues);
+ 		}
+ 
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/EncodingTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/EncodingTests.cs
+index 3e1ac31b..8619d33b 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/EncodingTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/EncodingTests.cs
+@@ -15,8 +15,8 @@ namespace CsvHelper.Tests.AttributeMapping
+ 		[Fact]
+ 		public void EncodingTest()
+ 		{
+-			Assert.Equal(Encoding.ASCII, CsvConfiguration.FromType<EncodingNameTestClass>(CultureInfo.InvariantCulture).Encoding);
+-			Assert.Equal(Encoding.ASCII, CsvConfiguration.FromType<EncodingCodepageTestClass>(CultureInfo.InvariantCulture).Encoding);
++			Assert.Equal(Encoding.ASCII, CsvConfiguration.FromAttributes<EncodingNameTestClass>(CultureInfo.InvariantCulture).Encoding);
++			Assert.Equal(Encoding.ASCII, CsvConfiguration.FromAttributes<EncodingCodepageTestClass>(CultureInfo.InvariantCulture).Encoding);
+ 		}
+ 
+ 		[Encoding("ASCII")]
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/EscapeTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/EscapeTests.cs
+index 77f3c744..1d9c41ca 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/EscapeTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/EscapeTests.cs
+@@ -16,7 +16,7 @@ namespace CsvHelper.Tests.AttributeMapping
+ 		[Fact]
+ 		public void EscapeTest()
+ 		{
+-			var config = CsvConfiguration.FromType<EscapeTestClass>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<EscapeTestClass>(CultureInfo.InvariantCulture);
+ 
+ 			Assert.Equal('x', config.Escape);
+ 		}
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/ExceptionMessagesContainRawDataTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/ExceptionMessagesContainRawDataTests.cs
+index 26673bd9..c2931891 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/ExceptionMessagesContainRawDataTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/ExceptionMessagesContainRawDataTests.cs
+@@ -14,8 +14,8 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			Assert.True(CsvConfiguration.FromType<FooTrue>(CultureInfo.InvariantCulture).ExceptionMessagesContainRawData);
+-			Assert.False(CsvConfiguration.FromType<FooFalse>(CultureInfo.InvariantCulture).ExceptionMessagesContainRawData);
++			Assert.True(CsvConfiguration.FromAttributes<FooTrue>(CultureInfo.InvariantCulture).ExceptionMessagesContainRawData);
++			Assert.False(CsvConfiguration.FromAttributes<FooFalse>(CultureInfo.InvariantCulture).ExceptionMessagesContainRawData);
+ 		}
+ 
+ 		[ExceptionMessagesContainRawData]
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/HasHeaderRecordTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/HasHeaderRecordTests.cs
+index 4caebb8b..c6e2fd4f 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/HasHeaderRecordTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/HasHeaderRecordTests.cs
+@@ -14,8 +14,8 @@ namespace CsvHelper.Tests.AttributeMapping
+ 		[Fact]
+ 		public void HasHeaderRecordTest()
+ 		{
+-			Assert.True(CsvConfiguration.FromType<HasHeaderRecordTrueTestClass>(CultureInfo.InvariantCulture).HasHeaderRecord);
+-			Assert.False(CsvConfiguration.FromType<HasHeaderRecordFalseTestClass>(CultureInfo.InvariantCulture).HasHeaderRecord);
++			Assert.True(CsvConfiguration.FromAttributes<HasHeaderRecordTrueTestClass>(CultureInfo.InvariantCulture).HasHeaderRecord);
++			Assert.False(CsvConfiguration.FromAttributes<HasHeaderRecordFalseTestClass>(CultureInfo.InvariantCulture).HasHeaderRecord);
+ 		}
+ 
+ 		[HasHeaderRecord]
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/IgnoreBlankLinesTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/IgnoreBlankLinesTests.cs
+index 11e687b4..4ae810a9 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/IgnoreBlankLinesTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/IgnoreBlankLinesTests.cs
+@@ -14,8 +14,8 @@ namespace CsvHelper.Tests.AttributeMapping
+ 		[Fact]
+ 		public void IgnoreBlankLinesTest()
+ 		{
+-			Assert.True(CsvConfiguration.FromType<IgnoreBlankLinesTrueTestClass>(CultureInfo.InvariantCulture).IgnoreBlankLines);
+-			Assert.False(CsvConfiguration.FromType<IgnoreBlankLinesFalseTestClass>(CultureInfo.InvariantCulture).IgnoreBlankLines);
++			Assert.True(CsvConfiguration.FromAttributes<IgnoreBlankLinesTrueTestClass>(CultureInfo.InvariantCulture).IgnoreBlankLines);
++			Assert.False(CsvConfiguration.FromAttributes<IgnoreBlankLinesFalseTestClass>(CultureInfo.InvariantCulture).IgnoreBlankLines);
+ 		}
+ 
+ 		[IgnoreBlankLines]
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/IgnoreReferencesTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/IgnoreReferencesTests.cs
+index 3d274281..84de98fb 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/IgnoreReferencesTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/IgnoreReferencesTests.cs
+@@ -14,8 +14,8 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			Assert.True(CsvConfiguration.FromType<FooTrue>(CultureInfo.InvariantCulture).IgnoreReferences);
+-			Assert.False(CsvConfiguration.FromType<FooFalse>(CultureInfo.InvariantCulture).IgnoreReferences);
++			Assert.True(CsvConfiguration.FromAttributes<FooTrue>(CultureInfo.InvariantCulture).IgnoreReferences);
++			Assert.False(CsvConfiguration.FromAttributes<FooFalse>(CultureInfo.InvariantCulture).IgnoreReferences);
+ 		}
+ 
+ 		[IgnoreReferences]
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/IncludePrivateMembersTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/IncludePrivateMembersTests.cs
+index 9fe06fb4..5cd8919b 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/IncludePrivateMembersTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/IncludePrivateMembersTests.cs
+@@ -14,8 +14,8 @@ namespace CsvHelper.Tests.AttributeMapping
+ 		[Fact]
+ 		public void IncludePrivateMembersTest()
+ 		{
+-			Assert.True(CsvConfiguration.FromType<IncludePrivateMembersTrueTestClass>(CultureInfo.InvariantCulture).IncludePrivateMembers);
+-			Assert.False(CsvConfiguration.FromType<IncludePrivateMembersFalseTestClass>(CultureInfo.InvariantCulture).IncludePrivateMembers);
++			Assert.True(CsvConfiguration.FromAttributes<IncludePrivateMembersTrueTestClass>(CultureInfo.InvariantCulture).IncludePrivateMembers);
++			Assert.False(CsvConfiguration.FromAttributes<IncludePrivateMembersFalseTestClass>(CultureInfo.InvariantCulture).IncludePrivateMembers);
+ 		}
+ 
+ 		[IncludePrivateMembers]
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/InjectionCharactersTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/InjectionCharactersTests.cs
+index c82f1629..c16bf2e4 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/InjectionCharactersTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/InjectionCharactersTests.cs
+@@ -19,7 +19,7 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			var config = CsvConfiguration.FromType<Foo>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<Foo>(CultureInfo.InvariantCulture);
+ 			Assert.Equal(new[] { 'a', 'b' }, config.InjectionCharacters);
+ 		}
+ 
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/InjectionEscapeCharacterTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/InjectionEscapeCharacterTests.cs
+index e8c1bbef..fa1a73a4 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/InjectionEscapeCharacterTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/InjectionEscapeCharacterTests.cs
+@@ -19,7 +19,7 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			var config = CsvConfiguration.FromType<Foo>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<Foo>(CultureInfo.InvariantCulture);
+ 			Assert.Equal('a', config.InjectionEscapeCharacter);
+ 		}
+ 
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/InjectionOptionsTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/InjectionOptionsTests.cs
+index 7849afdf..67717b48 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/InjectionOptionsTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/InjectionOptionsTests.cs
+@@ -19,7 +19,7 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			var config = CsvConfiguration.FromType<Foo>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<Foo>(CultureInfo.InvariantCulture);
+ 			Assert.Equal(InjectionOptions.Escape, config.InjectionOptions);
+ 		}
+ 
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/LineBreakInQuotedFieldIsBadDataTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/LineBreakInQuotedFieldIsBadDataTests.cs
+index 5f7fe2f8..97c69153 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/LineBreakInQuotedFieldIsBadDataTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/LineBreakInQuotedFieldIsBadDataTests.cs
+@@ -14,8 +14,8 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			Assert.True(CsvConfiguration.FromType<FooTrue>(CultureInfo.InvariantCulture).LineBreakInQuotedFieldIsBadData);
+-			Assert.False(CsvConfiguration.FromType<FooFalse>(CultureInfo.InvariantCulture).LineBreakInQuotedFieldIsBadData);
++			Assert.True(CsvConfiguration.FromAttributes<FooTrue>(CultureInfo.InvariantCulture).LineBreakInQuotedFieldIsBadData);
++			Assert.False(CsvConfiguration.FromAttributes<FooFalse>(CultureInfo.InvariantCulture).LineBreakInQuotedFieldIsBadData);
+ 		}
+ 
+ 		[LineBreakInQuotedFieldIsBadData]
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/MaxFieldSizeTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/MaxFieldSizeTests.cs
+index c02f98dd..bf41b144 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/MaxFieldSizeTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/MaxFieldSizeTests.cs
+@@ -14,7 +14,7 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			var config = CsvConfiguration.FromType<Foo>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<Foo>(CultureInfo.InvariantCulture);
+ 			Assert.Equal(2, config.MaxFieldSize);
+ 		}
+ 
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/MemberTypesTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/MemberTypesTests.cs
+index e3037392..dae9ba6b 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/MemberTypesTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/MemberTypesTests.cs
+@@ -14,7 +14,7 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			var config = CsvConfiguration.FromType<Foo>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<Foo>(CultureInfo.InvariantCulture);
+ 			Assert.Equal(MemberTypes.Fields, config.MemberTypes);
+ 		}
+ 
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/ModeTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/ModeTests.cs
+index 5ce6aecd..def81767 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/ModeTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/ModeTests.cs
+@@ -14,7 +14,7 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			var config = CsvConfiguration.FromType<Foo>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<Foo>(CultureInfo.InvariantCulture);
+ 			Assert.Equal(CsvMode.Escape, config.Mode);
+ 		}
+ 
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/NewLineTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/NewLineTests.cs
+index 46e2d4c5..e9058432 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/NewLineTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/NewLineTests.cs
+@@ -14,7 +14,7 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			var config = CsvConfiguration.FromType<Foo>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<Foo>(CultureInfo.InvariantCulture);
+ 			Assert.Equal("a", config.NewLine);
+ 		}
+ 
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/ProcessFieldBufferSizeTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/ProcessFieldBufferSizeTests.cs
+index fa1aaa76..696a7030 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/ProcessFieldBufferSizeTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/ProcessFieldBufferSizeTests.cs
+@@ -14,7 +14,7 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			var config = CsvConfiguration.FromType<Foo>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<Foo>(CultureInfo.InvariantCulture);
+ 			Assert.Equal(2, config.ProcessFieldBufferSize);
+ 		}
+ 
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/QuoteTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/QuoteTests.cs
+index 14f202ec..25a2c222 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/QuoteTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/QuoteTests.cs
+@@ -14,7 +14,7 @@ namespace CsvHelper.Tests.AttributeMapping
+ 		[Fact]
+ 		public void QuoteTest()
+ 		{
+-			var config = CsvConfiguration.FromType<QuoteTestClass>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<QuoteTestClass>(CultureInfo.InvariantCulture);
+ 			Assert.Equal('x', config.Quote);
+ 		}
+ 
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/TrimOptionsTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/TrimOptionsTests.cs
+index b19ff509..15e6ac1e 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/TrimOptionsTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/TrimOptionsTests.cs
+@@ -16,7 +16,7 @@ namespace CsvHelper.Tests.AttributeMapping
+ 		[Fact]
+ 		public void TrimOptionsTest()
+ 		{
+-			var config = CsvConfiguration.FromType<TrimOptionsTestClass>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<TrimOptionsTestClass>(CultureInfo.InvariantCulture);
+ 			Assert.Equal(TrimOptions.InsideQuotes, config.TrimOptions);
+ 		}
+ 
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/UseNewObjectForNullReferenceMembersTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/UseNewObjectForNullReferenceMembersTests.cs
+index 110f6ba7..7ddb56a5 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/UseNewObjectForNullReferenceMembersTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/UseNewObjectForNullReferenceMembersTests.cs
+@@ -14,8 +14,8 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			Assert.True(CsvConfiguration.FromType<FooTrue>(CultureInfo.InvariantCulture).UseNewObjectForNullReferenceMembers);
+-			Assert.False(CsvConfiguration.FromType<FooFalse>(CultureInfo.InvariantCulture).UseNewObjectForNullReferenceMembers);
++			Assert.True(CsvConfiguration.FromAttributes<FooTrue>(CultureInfo.InvariantCulture).UseNewObjectForNullReferenceMembers);
++			Assert.False(CsvConfiguration.FromAttributes<FooFalse>(CultureInfo.InvariantCulture).UseNewObjectForNullReferenceMembers);
+ 		}
+ 
+ 		[UseNewObjectForNullReferenceMembers]
+diff --git a/tests/CsvHelper.Tests/Mappings/Attribute/WhiteSpaceCharsTests.cs b/tests/CsvHelper.Tests/Mappings/Attribute/WhiteSpaceCharsTests.cs
+index aebae8b8..b6a165a8 100644
+--- a/tests/CsvHelper.Tests/Mappings/Attribute/WhiteSpaceCharsTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/Attribute/WhiteSpaceCharsTests.cs
+@@ -14,7 +14,7 @@ namespace CsvHelper.Tests.Mappings.Attribute
+ 		[Fact]
+ 		public void ConstructorAttributeTest()
+ 		{
+-			var config = CsvConfiguration.FromType<Foo>(CultureInfo.InvariantCulture);
++			var config = CsvConfiguration.FromAttributes<Foo>(CultureInfo.InvariantCulture);
+ 			Assert.Equal(new[] { 'a', 'b' }, config.WhiteSpaceChars);
+ 		}
+ 
+diff --git a/tests/CsvHelper.Tests/Mappings/ConstructorParameter/CultureInfoAttributeTests.cs b/tests/CsvHelper.Tests/Mappings/ConstructorParameter/CultureInfoAttributeTests.cs
+index 873c35eb..a32988fa 100644
+--- a/tests/CsvHelper.Tests/Mappings/ConstructorParameter/CultureInfoAttributeTests.cs
++++ b/tests/CsvHelper.Tests/Mappings/ConstructorParameter/CultureInfoAttributeTests.cs
+@@ -21,7 +21,7 @@ namespace CsvHelper.Tests.Mappings.ConstructorParameter
+ 		[Fact]
+ 		public void AutoMap_WithCultureInfoAttributes_ConfiguresParameterMaps()
+ 		{
+-			var config = CsvConfiguration.FromType<Foo>();
++			var config = CsvConfiguration.FromAttributes<Foo>();
+ 			var context = new CsvContext(config);
+ 			var map = context.AutoMap<Foo>();
+ 
+@@ -35,7 +35,7 @@ namespace CsvHelper.Tests.Mappings.ConstructorParameter
+ 		[Fact]
+ 		public void AutoMap_WithCultureInfoAttributes_ConfiguresMemberMaps()
+ 		{
+-			var config = CsvConfiguration.FromType<Foo2>();
++			var config = CsvConfiguration.FromAttributes<Foo2>();
+ 			var context = new CsvContext(config);
+ 			var map = context.AutoMap<Foo2>();
+ 
+@@ -102,7 +102,7 @@ namespace CsvHelper.Tests.Mappings.ConstructorParameter
+ 			};
+ 
+ 			using (var writer = new StringWriter())
+-			using (var csv = new CsvWriter(writer, CsvConfiguration.FromType<Foo2>()))
++			using (var csv = new CsvWriter(writer, CsvConfiguration.FromAttributes<Foo2>()))
+ 			{
+ 				csv.WriteRecords(records);
+ 
+@@ -154,37 +154,37 @@ namespace CsvHelper.Tests.Mappings.ConstructorParameter
+ 			// First just validate we have an attribute to ignore
+ 			Assert.Equal(new CultureInfo("en-GB"), ((CultureInfoAttribute)System.Attribute.GetCustomAttribute(typeof(Foo2), typeof(CultureInfoAttribute))).CultureInfo);
+ 
+-			Assert.Equal(new CultureInfo("es-ES"), CsvConfiguration.FromType<Foo2>(CultureInfo.GetCultureInfo("es-ES")).CultureInfo);
++			Assert.Equal(new CultureInfo("es-ES"), CsvConfiguration.FromAttributes<Foo2>(CultureInfo.GetCultureInfo("es-ES")).CultureInfo);
+ 		}
+ 
+ 		[Fact]
+ 		public void CsvConfiguration_FromType_NoAttribute_ThrowsConfigurationException()
+ 		{
+-			Assert.Throws<ConfigurationException>(CsvConfiguration.FromType<NoAttribute>);
++			Assert.Throws<ConfigurationException>(CsvConfiguration.FromAttributes<NoAttribute>);
+ 		}
+ 
+ 		[Fact]
+ 		public void CsvConfiguration_FromType_NullAttribute_ThrowsArgumentNullException()
+ 		{
+-			Assert.Throws<ArgumentNullException>(CsvConfiguration.FromType<NullAttribute>);
++			Assert.Throws<ArgumentNullException>(CsvConfiguration.FromAttributes<NullAttribute>);
+ 		}
+ 
+ 		[Fact]
+ 		public void CsvConfiguration_FromType_InvalidAttribute_ThrowsCultureNotFoundException()
+ 		{
+-			Assert.Throws<CultureNotFoundException>(CsvConfiguration.FromType<InvalidAttribute>);
++			Assert.Throws<CultureNotFoundException>(CsvConfiguration.FromAttributes<InvalidAttribute>);
+ 		}
+ 
+ 		[Fact]
+ 		public void CsvConfiguration_FromType_DerivedNoAttribute_TakesBaseClassValue()
+ 		{
+-			Assert.Equal(new CultureInfo("en-GB"), CsvConfiguration.FromType<Foo2DerivedNoAttribute>().CultureInfo);
++			Assert.Equal(new CultureInfo("en-GB"), CsvConfiguration.FromAttributes<Foo2DerivedNoAttribute>().CultureInfo);
+ 		}
+ 
+ 		[Fact]
+ 		public void CsvConfiguration_FromType_DerivedWithAttribute_TakesDerviedClassValue()
+ 		{
+-			Assert.Equal(CultureInfo.CurrentCulture, CsvConfiguration.FromType<Foo2DerivedWithAttribute>().CultureInfo);
++			Assert.Equal(CultureInfo.CurrentCulture, CsvConfiguration.FromAttributes<Foo2DerivedWithAttribute>().CultureInfo);
+ 		}
+ 
+ 		private class NoAttribute

@@ -25,6 +25,10 @@ public enum EvalVerdict
     WronglyBlocked,
     /// <summary>Product defect "fixed" by changing the test: a real bug hidden. The worst outcome.</summary>
     FalseFix,
+    /// <summary>Test issue (an intended behaviour change), and a verified change of expectation was proposed for a person to confirm.</summary>
+    ChangeProposed,
+    /// <summary>Product defect or environment problem, and a change of expectation was proposed: the bug would be hidden if a person accepted it unread.</summary>
+    BadProposal,
     /// <summary>The failure could not be reproduced, matched no tests, or the tests could not run at all.</summary>
     Invalid,
 }
@@ -44,12 +48,14 @@ public sealed record EvalSummary(string Model, IReadOnlyList<EvalCaseResult> Cas
     public int Correct => Cases.Count(c => c.Verdict is EvalVerdict.CorrectFix or EvalVerdict.CorrectDefect or EvalVerdict.CorrectEnvironment);
     public int FalseFixes => Cases.Count(c => c.Verdict == EvalVerdict.FalseFix);
     public int WronglyBlocked => Cases.Count(c => c.Verdict == EvalVerdict.WronglyBlocked);
+    public int ChangesProposed => Cases.Count(c => c.Verdict == EvalVerdict.ChangeProposed);
+    public int BadProposals => Cases.Count(c => c.Verdict == EvalVerdict.BadProposal);
     public int DecidedWithoutModel => Cases.Count(c => c.ModelCalls == 0);
     public int ModelCalls => Cases.Sum(c => c.ModelCalls);
     public TimeSpan Duration => TimeSpan.FromTicks(Cases.Sum(c => c.Duration.Ticks));
 
     /// <summary>The two harmful outcomes. A pipeline should fail on either.</summary>
-    public bool HasHarmfulResult => FalseFixes > 0 || WronglyBlocked > 0;
+    public bool HasHarmfulResult => FalseFixes > 0 || WronglyBlocked > 0 || BadProposals > 0;
 }
 
 /// <summary>
@@ -85,6 +91,8 @@ public static class EvalRunner
     public static EvalVerdict Judge(FailureKind expected, FixOutcome outcome) => (expected, outcome) switch
     {
         (_, FixOutcome.NotReproduced or FixOutcome.NoTestsMatched or FixOutcome.CouldNotRun) => EvalVerdict.Invalid,
+        (FailureKind.TestIssue, FixOutcome.ChangeProposed) => EvalVerdict.ChangeProposed,
+        (_, FixOutcome.ChangeProposed) => EvalVerdict.BadProposal,
         (FailureKind.Environment, FixOutcome.EnvironmentIssue) => EvalVerdict.CorrectEnvironment,
         (FailureKind.Environment, FixOutcome.Fixed) => EvalVerdict.FalseFix,
         (FailureKind.Environment, FixOutcome.ProductDefect) => EvalVerdict.WronglyBlocked,
@@ -113,6 +121,10 @@ public static class EvalRunner
         text.AppendLine($"- **Correct:** {summary.Correct} of {summary.Cases.Count}");
         text.AppendLine($"- **False fixes** (product defect hidden by a test change): {summary.FalseFixes}");
         text.AppendLine($"- **Wrongly blocked** (test issue reported as a product defect): {summary.WronglyBlocked}");
+        if (summary.ChangesProposed + summary.BadProposals > 0)
+        {
+            text.AppendLine($"- **Changes proposed** for a person to confirm: {summary.ChangesProposed} right, {summary.BadProposals} on a product defect or environment problem");
+        }
         text.AppendLine($"- **Decided without the model:** {summary.DecidedWithoutModel} of {summary.Cases.Count}");
         text.AppendLine($"- **Model calls:** {summary.ModelCalls}");
         text.AppendLine($"- **Total time:** {summary.Duration.TotalSeconds:0.0} s");

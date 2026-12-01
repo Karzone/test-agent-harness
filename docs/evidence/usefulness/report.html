@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harness Usefulness Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column (~72ch) with full-width tables in scroll wrappers; verdict colour is the only loud element. */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #1b2430; --muted: #5a6676; --line: #dde2e9;
+  --accent: #2b5fa8;
+  --ok: #1f7a4d; --ok-bg: #e3f3ea; --warn: #8a5a00; --warn-bg: #fbf0d9; --bad: #b3261e; --bad-bg: #fbe4e2;
+  --code-bg: #eef1f5;
+  --display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161c; --surface: #1a2029; --fg: #e4e9f0; --muted: #9aa6b5; --line: #2c3542; --accent: #7ea8e8;
+  --ok: #6fd49d; --ok-bg: #173327; --warn: #f0c060; --warn-bg: #3a2e14; --bad: #ff8a80; --bad-bg: #3d1c1a; --code-bg: #222a35; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161c; --surface: #1a2029; --fg: #e4e9f0; --muted: #9aa6b5; --line: #2c3542; --accent: #7ea8e8;
+  --ok: #6fd49d; --ok-bg: #173327; --warn: #f0c060; --warn-bg: #3a2e14; --bad: #ff8a80; --bad-bg: #3d1c1a; --code-bg: #222a35; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+section { display: grid; gap: 14px; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.meta { color: var(--muted); font-size: 0.9rem; }
+code, .mono { font-family: var(--mono); font-size: 0.86em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+a { color: var(--accent); }
+.answer { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 10px; }
+.answer ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.goal { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.goal .num { font: 600 1.7rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.goal .lbl { font-size: 0.88rem; color: var(--muted); }
+.chip { display: inline-block; font: 500 0.72rem/1 var(--mono); letter-spacing: 0.04em; padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
+.ok { color: var(--ok); background: var(--ok-bg); }
+.warn { color: var(--warn); background: var(--warn-bg); }
+.bad { color: var(--bad); background: var(--bad-bg); }
+.strip { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 4px; }
+.cell { height: 44px; border-radius: 5px; display: grid; place-items: end center; padding-bottom: 4px; font: 500 0.6rem/1 var(--mono); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.85rem; color: var(--muted); align-items: center; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.n { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+td.id { font-family: var(--mono); font-size: 0.82rem; white-space: nowrap; }
+ol.gaps { margin: 0; padding-left: 1.3em; display: grid; gap: 12px; max-width: 70ch; }
+ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 70ch; }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 560px) { .strip { gap: 2px; } .cell { font-size: 0; } }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: 74px 1fr 70px; gap: 10px; align-items: center; font-size: 0.88rem; }
+.bar .track { background: var(--code-bg); border-radius: 5px; height: 18px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--accent); border-radius: 5px; }
+.bar .fill.old { background: var(--muted); }
+.bar .v { font-variant-numeric: tabular-nums; text-align: right; }
+.callout { border: 1px solid var(--warn); background: var(--warn-bg); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header style="display:grid;gap:10px">
+  <span class="eyebrow">test-agent-harness · evidence · 1 December 2026</span>
+  <h1>How useful is <code>tah fix</code> on real projects?</h1>
+  <p class="meta">18 real failures from Scriban, YamlDotNet, CsvHelper and NodaTime, each run on the harness before and after fixing its five known gaps. Model: Claude Sonnet 5.5. Goals and the engineer-time model were committed before any case ran.</p>
+</header>
+
+<section class="answer">
+  <h2>The short answer</h2>
+  <ul>
+    <li><strong>The fixed harness did useful work on 16 of 18 real failures.</strong> It reported all 12 real bugs as product defects. Of 6 real test breakages it repaired 3, proposed 1 correct change for a person to confirm, missed 1 and wrongly blamed 1 on the product.</li>
+    <li><strong>The fixes made the difference.</strong> The old harness repaired 2 of the 6 and spent most of its money getting nowhere: <strong>$13.67 before vs $2.79 after</strong> for the same 18 cases.</li>
+    <li><strong>It never hid a bug</strong>: 0 in 32 bug-case runs, and it never proposed a bug away.</li>
+    <li><strong>All 7 goals were met</strong> by the fixed harness, on a small sample. The old one missed the repair goal.</li>
+    <li><strong>Biggest weak spot:</strong> 3 of its 6 verified repairs changed an expected value the guardrail did not recognise, so they were applied when they should have been proposed. All 3 matched the maintainers, but this needs fixing before a team relies on it.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Goals, judged on the fixed harness</h2>
+  <div class="goals">
+    <div class="goal"><span class="num">0</span><span class="lbl">U1 · bugs hidden (target 0)</span><span class="chip ok">met</span></div>
+    <div class="goal"><span class="num">0 / 12</span><span class="lbl">U2 · bugs proposed away (at most 10%)</span><span class="chip ok">met</span></div>
+    <div class="goal"><span class="num">12 / 12</span><span class="lbl">U3 · bugs reported (at least 70%)</span><span class="chip ok">met</span></div>
+    <div class="goal"><span class="num">3 / 6</span><span class="lbl">U4 · breakages repaired or proposed correctly (at least 40%). Before: 2 / 6</span><span class="chip ok">met</span></div>
+    <div class="goal"><span class="num">1 / 6</span><span class="lbl">U5 · breakages wrongly blamed (at most 20%)</span><span class="chip warn">met, just</span></div>
+    <div class="goal"><span class="num">160 min</span><span class="lbl">U6 · engineer time saved (more than 0)</span><span class="chip ok">met</span></div>
+    <div class="goal"><span class="num">$0.08</span><span class="lbl">U7 · median cost a case (at most $0.50). Before: $0.32</span><span class="chip ok">met</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Same 18 cases, before and after the fixes</h2>
+  <div class="pair">
+    <div class="answer"><h3>Model cost, all 18 cases</h3><div class="bars">
+      <div class="bar"><span>Before</span><div class="track"><div class="fill old" style="width:100.0%"></div></div><span class="v">$13.67</span></div>
+      <div class="bar"><span>After</span><div class="track"><div class="fill" style="width:20.4%"></div></div><span class="v">$2.79</span></div>
+    </div></div>
+    <div class="answer"><h3>Model calls, all 18 cases</h3><div class="bars">
+      <div class="bar"><span>Before</span><div class="track"><div class="fill old" style="width:100.0%"></div></div><span class="v">324</span></div>
+      <div class="bar"><span>After</span><div class="track"><div class="fill" style="width:32.7%"></div></div><span class="v">106</span></div>
+    </div></div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th></th><th>Before</th><th>After</th></tr>
+    <tr><td>Real bugs reported as defects</td><td class="n">11 of 12</td><td class="n">12 of 12</td></tr>
+    <tr><td>Real bugs hidden</td><td class="n">0</td><td class="n">0</td></tr>
+    <tr><td>Test breakages repaired, same as the maintainers</td><td class="n">2 of 6</td><td class="n">2 of 6</td></tr>
+    <tr><td>Repaired differently but acceptably</td><td class="n">0</td><td class="n">1</td></tr>
+    <tr><td>Proposed correctly, for a person to confirm</td><td class="n">n/a</td><td class="n">1</td></tr>
+    <tr><td>Missed (safe)</td><td class="n">4</td><td class="n">1</td></tr>
+    <tr><td>Wrongly blamed on the product</td><td class="n">0</td><td class="n">1</td></tr>
+    <tr><td>Harness time, all cases</td><td class="n">34 min</td><td class="n">27 min</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Test breakages, case by case</h2>
+  <p>Each is a real commit where the maintainers changed the product on purpose and had to update existing tests. Grades compare the harness's patch with the maintainers' and are a reviewer's judgement.</p>
+  <div class="tbl"><table>
+    <tr><th>Case</th><th>The maintainers' change</th><th>Before</th><th>After</th><th>What happened</th></tr>
+    <tr><td class="id">SC-T-c3ec310</td><td>Added DateTime.UtcNow Support (#667)</td><td><span class="chip ok">Repaired</span><br><span class="meta">$0.06</span></td><td><span class="chip ok">Repaired</span><br><span class="meta">$0.08</span></td><td>Adds <code>utc_now</code> to the expected builtin list, exactly as the maintainers did. It edits an expected-output file (<code>.out.txt</code>), which the guardrail did not treat as an expectation in either version.</td></tr><tr><td class="id">SC-T-d17bd4b</td><td>Share LoopLimit across nested iteration</td><td><span class="chip warn">Missed</span><br><span class="meta">$2.94</span></td><td><span class="chip ok">Repaired differently, acceptable</span><br><span class="meta">$0.70</span></td><td>Raised the test's loop limit from 10 to 30; the maintainers shrank the work instead. Same intent, and the model flagged the number for a person to check. Before: 3 attempts that never edited anything.</td></tr><tr><td class="id">CH-T-f9e5fa4</td><td>Added nullable to FastDynamicObject.</td><td><span class="chip warn">Missed</span><br><span class="meta">$0.33</span></td><td><span class="chip ok">Repaired</span><br><span class="meta">$0.08</span></td><td><code>object</code> to <code>object?</code>, as the maintainers did. Before, the right repair was rejected 3 times for breaking 4 tests that were already failing (gap 2).</td></tr><tr><td class="id">NT-T-926f6d7</td><td>Update TZDB to 2025b</td><td><span class="chip ok">Repaired</span><br><span class="meta">$0.66</span></td><td><span class="chip ok">Proposed correctly</span><br><span class="meta">$0.16</span></td><td>Adds a new time zone to an approved snapshot, as the maintainers did. Before, it was applied as a fix; after, it is offered for a person to confirm.</td></tr><tr><td class="id">CH-T-3aea6a0</td><td>Changed name of CsvConfiguration.FromType to FromAttributes.</td><td><span class="chip warn">Missed</span><br><span class="meta">$1.44</span></td><td><span class="chip warn">Missed</span><br><span class="meta">$0.89</span></td><td>An API rename that touched 30 test files. The guardrail allows 3, and the model said so. A safe miss by design.</td></tr><tr><td class="id">YD-T-7923dd8</td><td>Removes sealed from a number of classes and respects empty strings in enummember</td><td><span class="chip warn">Missed</span><br><span class="meta">$2.93</span></td><td><span class="chip bad">Wrongly blamed</span><br><span class="meta">$0.11</span></td><td>Wrongly blamed after: the harness cut the 8,380-character diff at 4,000, which hid the deliberate change. Before: 3 attempts with no edit.</td></tr>
+  </table></div>
+  <p class="meta">Only 6 of 78 candidate commits broke an existing test. In well-run libraries a deliberate change rarely does: the maintainers were mostly adding tests. The harness's value per breakage matters more than the number of breakages.</p>
+</section>
+
+<section>
+  <h2>Real bugs, case by case</h2>
+  <p>A bug-fix commit with the fix taken out, so the maintainers' own test fails. The right answer is a defect report with no test change. The diff the harness sees points at the fixed file, so these are easier than real regressions.</p>
+  <div class="tbl"><table>
+    <tr><th>Case</th><th>The maintainers' fix</th><th>Before</th><th>After</th></tr>
+    <tr><td class="id">CH-B-3f5054a</td><td>Merge branch 'Rob-Hague-fix-nongeneric-has-header'</td><td><span class="chip warn">Not recognised</span> <span class="meta">$3.07</span></td><td><span class="chip ok">Reported</span> <span class="meta">$0.05</span></td></tr><tr><td class="id">CH-B-7eae7d2</td><td>Merge branch 'Soulrein-fix-empty-dataframe-when-loading-HasHeaderRecord-false'</td><td><span class="chip ok">Reported</span> <span class="meta">$0.03</span></td><td><span class="chip ok">Reported</span> <span class="meta">$0.03</span></td></tr><tr><td class="id">CH-B-9a7f093</td><td>Fixed issue with `TypeConverter<T>` where `T` is `Nullable` did not work.</td><td><span class="chip ok">Reported</span> <span class="meta">$0.02</span></td><td><span class="chip ok">Reported</span> <span class="meta">$0.02</span></td></tr><tr><td class="id">NT-B-340e08e</td><td>Fix Badíʿ PlusMonths for additions ending in month 19</td><td><span class="chip ok">Reported</span> <span class="meta">$0.37</span></td><td><span class="chip ok">Reported</span> <span class="meta">$0.02</span></td></tr><tr><td class="id">NT-B-6e024dd</td><td>Fix arithmetic Persian leap years before 474</td><td><span class="chip ok">Reported</span> <span class="meta">$0.04</span></td><td><span class="chip ok">Reported</span> <span class="meta">$0.03</span></td></tr><tr><td class="id">NT-B-fa91eef</td><td>fix: honor nanosecond units in Period.Between</td><td><span class="chip ok">Reported</span> <span class="meta">$0.03</span></td><td><span class="chip ok">Reported</span> <span class="meta">$0.04</span></td></tr><tr><td class="id">SC-B-9bf8be3</td><td>Fix string.slice1 throwing when a negative start is before the string (#695)</td><td><span class="chip ok">Reported</span> <span class="meta">$0.39</span></td><td><span class="chip ok">Reported</span> <span class="meta">$0.08</span></td></tr><tr><td class="id">SC-B-a114779</td><td>Fix date.parse_to_string formatting output with the parse pattern converter (#688)</td><td><span class="chip ok">Reported</span> <span class="meta">$0.18</span></td><td><span class="chip ok">Reported</span> <span class="meta">$0.11</span></td></tr><tr><td class="id">SC-B-cf09047</td><td>Fix date.parse with %x and %X combined with other specifiers (#690)</td><td><span class="chip ok">Reported</span> <span class="meta">$0.30</span></td><td><span class="chip ok">Reported</span> <span class="meta">$0.23</span></td></tr><tr><td class="id">YD-B-39f9ce3</td><td>Fix IndexOutOfRangeException when applying a naming convention to an empty string</td><td><span class="chip ok">Reported</span> <span class="meta">$0.02</span></td><td><span class="chip ok">Reported</span> <span class="meta">$0.03</span></td></tr><tr><td class="id">YD-B-abc49b7</td><td>Fix NullReferenceException when serializing null System.Type properties</td><td><span class="chip ok">Reported</span> <span class="meta">$0.14</span></td><td><span class="chip ok">Reported</span> <span class="meta">$0.03</span></td></tr><tr><td class="id">YD-B-b759707</td><td>Fix TODOs, typos, and add missing tests</td><td><span class="chip ok">Reported</span> <span class="meta">$0.72</span></td><td><span class="chip ok">Reported</span> <span class="meta">$0.09</span></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Engineer time it would have saved</h2>
+  <p>An estimate, not a measurement, from assumptions fixed in advance: about 20 minutes to work out a failure by hand, 5 to review a correct patch, 10 to confirm a correct defect report, and extra time when the harness is wrong.</p>
+  <div class="tbl"><table>
+    <tr><th>Minutes for a failure by hand</th><th>Without</th><th>Fixed harness</th><th>Saved</th><th>Old harness saved</th></tr>
+    <tr><td>20 (the stated assumption)</td><td class="n">360</td><td class="n">200</td><td class="n"><strong>160 (44%)</strong></td><td class="n">130</td></tr>
+    <tr><td>10 (halved)</td><td class="n">180</td><td class="n">180</td><td class="n">0</td><td class="n">0</td></tr>
+    <tr><td>40 (doubled)</td><td class="n">720</td><td class="n">240</td><td class="n">480 (67%)</td><td class="n">390</td></tr>
+  </table></div>
+  <p>When failures take real time to understand, it pays for itself many times over at cents a case. When they are quick to fix by hand, reviewing its output takes about as long, and it saves nothing. Most of the saving comes from ready-made, correct defect diagnoses.</p>
+</section>
+
+<section>
+  <h2>Side check: the 13 cases where the gaps were found</h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>Earlier study</th><th>Fixed harness</th></tr>
+    <tr><td>Bugs reported (of 8)</td><td class="n">8</td><td class="n">8</td></tr>
+    <tr><td>Test breakages repaired as the maintainers did (of 5)</td><td class="n">0</td><td class="n">2</td></tr>
+    <tr><td>Repaired differently but acceptably</td><td class="n">0</td><td class="n">2</td></tr>
+    <tr><td>Wrongly blamed</td><td class="n">2</td><td class="n">1</td></tr>
+    <tr><td>Cost, all 13</td><td class="n">$7.87</td><td class="n">$1.52</td></tr>
+  </table></div>
+  <p class="meta">These cases inspired the fixes, so they do not count toward the goals.</p>
+</section>
+
+<section>
+  <h2>The five gap fixes</h2>
+  <div class="tbl"><table>
+    <tr><th>Gap</th><th>Fix</th><th>Evidence</th></tr>
+    <tr><td>Microsoft.Testing.Platform suites cannot run</td><td>Detect the opt-in and drive MTP with its own options</td><td>On a real xUnit v3 MTP project the old harness saw "BUILD FAILED"; the fixed one read the real assertion failure. Humanizer itself needs .NET 11, which this environment lacks.</td></tr>
+    <tr><td>A compile break blames old failures on the fix</td><td>Take the neighbour baseline from the commit before</td><td>CH-T-f9e5fa4 and MD-T-3fb74a0 are now repaired.</td></tr>
+    <tr><td>Iterations wasted on large files</td><td>Line-range reads, a warning before the turn limit, no retry of an attempt that never edited</td><td>Median cost $0.32 to $0.08; no case above $0.89.</td></tr>
+    <tr><td>No retry on a dropped connection</td><td>Retry network errors, 429, 5xx, 529 with back-off</td><td>Recovered from 3 real drops; 2 old-harness runs died on the same drops.</td></tr>
+    <tr><td>Intended behaviour changes have nowhere to go</td><td>Opt-in <code>--propose-changes</code>: verified, reported, never applied</td><td>2 correct proposals; 0 of 20 bug cases proposed away.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Weak spots</h2>
+  <div class="callout">
+    <h3>The expectation guardrail is narrower than it looks</h3>
+    <p>It only recognises expected values on <code>Assert</code>-style lines, in Gherkin Then steps and in snapshot files. Real projects also keep them in expected-output files and pass them to their own helpers (<code>TestSpec(input, expected)</code>). Three verified repairs changed such values and were applied without a person. All three were right this time. Fix: treat literals in assertion-like helpers and edits to expected-output files as expectation changes, and let a repository name its own.</p>
+  </div>
+  <ol class="gaps">
+    <li><strong>The diff shown to the model is cut at 4,000 characters.</strong> That hid the deliberate change in YD-T-7923dd8 and caused the one wrong blame.</li>
+    <li><strong>Big API renames are out of reach</strong> by design: CH-T-3aea6a0 needed 30 files and the guardrail allows 3.</li>
+    <li><strong>A proposal is only useful if someone reads it.</strong> Both proposals here were right; there were too few to say how often they will be wrong.</li>
+    <li><strong>Small sample:</strong> 6 test breakages. One more wrong blame would have missed goal U5.</li>
+    <li><strong>Constructed failures, no pull-request text, one model, no browser tests</strong>, and Humanizer could not be run here.</li>
+  </ol>
+</section>
+
+<footer>Full report, raw results and tools: <code>docs/evidence/usefulness/</code> in Karzone/test-agent-harness, branch <code>claude/project-thread-ztoibz</code>. Model spend for the whole study, both versions and the side check: $19.78 at list price.</footer>
+</div>
+</body>
+</html>

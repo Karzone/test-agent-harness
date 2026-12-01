@@ -1,0 +1,27 @@
+{
+ "id": "FV-B-fa9787a",
+ "arm": "after",
+ "project": "FluentValidation",
+ "sha": "fa9787a0d4fd0c0b99f9682292d76d5ad97ba6cb",
+ "title": "fix: reject inverted range when comparer returns negative other than -1",
+ "date": "2026-09-09",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "FluentValidation.Tests.ExclusiveBetweenValidatorTests.When_the_to_is_smaller_than_the_from_then_the_validator_should_throw_for_chars",
+  "FluentValidation.Tests.InclusiveBetweenValidatorTests.When_the_to_is_smaller_than_the_from_then_the_validator_should_throw_for_chars"
+ ],
+ "filter": "FullyQualifiedName~FluentValidation.Tests.ExclusiveBetweenValidatorTests.When_the_to_is_smaller_than_the_from_then_the_validator_should_throw_for_chars|FullyQualifiedName~FluentValidation.Tests.InclusiveBetweenValidatorTests.When_the_to_is_smaller_than_the_from_then_the_validator_should_throw_for_chars",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The product regressed: `IComparer` only guarantees the sign, so `== -1` is wrong. The test is right.\n\nI made no edits. The change in `src/FluentValidation/Validators/RangeValidator.cs` replaced `comparer.Compare(to, from) < 0` with `comparer.Compare(to, from) == -1`. That change also deleted the comment saying that `IComparer<T>` only guarantees the sign, not the magnitude.\n\n`char` comparison returns the difference between the two values. Comparing `'a'` with `'c'` gives -2, so the new `== -1` check misses it. No exception is thrown for the reversed char range in the inclusive and exclusive validators. The strings test still passes, presumably because string comparison returns -1 for that input.\n\nThe tests expect an `ArgumentOutOfRangeException` when `to` is smaller than `from`, which is the intended behaviour. Nothing in the diff suggests that behaviour was deliberately changed. The fix belongs in the product: restore the `< 0` check.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 34,
+ "modelCalls": 2,
+ "promptTokens": 6687,
+ "completionTokens": 651,
+ "httpErrors": 0
+}

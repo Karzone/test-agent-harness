@@ -1,0 +1,27 @@
+{
+ "id": "YD-B-abc49b7",
+ "arm": "before",
+ "project": "YamlDotNet",
+ "sha": "abc49b7ca9611f91cfa8b780d157d810a36bd2fa",
+ "title": "Fix NullReferenceException when serializing null System.Type properties",
+ "date": "2026-04-09",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "YamlDotNet.Test.Serialization.SerializationTests.CanSerializeNullType",
+  "YamlDotNet.Test.Serialization.SerializationTests.NullTypeRoundTrips"
+ ],
+ "filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.CanSerializeNullType|FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.NullTypeRoundTrips",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect. The tests are correct, and the recent change broke the product.\n\n- **What the tests check:** `CanSerializeNullType` serializes an object with `MyType = (Type)null` and expects the output to contain `MyType:`. `NullTypeRoundTrips` serializes a `ClassWithTypeProperty` with a null `MyType` and expects it to come back as null. Both are reasonable expectations for a nullable `Type` property.\n- **What the change did:** The diff to `SystemTypeConverter.cs` removed the null handling.\n  - `WriteYaml` used to emit an empty plain scalar when `value == null`. It now runs `(Type)value!` and then `systemType.AssemblyQualifiedName`, so a null value throws.\n  - `ReadYaml` used to return null for an empty scalar. It now passes the empty string to `Type.GetType(..., throwOnError: true)`, so reading an empty scalar would also fail.\n- **Why the failure matches:** Both tests fail with a `NullReferenceException` at `SystemTypeConverter.WriteYaml`, line 50. The failure is in the product code, not in the test setup.\n\nFixing this means restoring the null branches in `SystemTypeConverter`. That is a product change, so I edited nothing.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 51,
+ "modelCalls": 7,
+ "promptTokens": 62421,
+ "completionTokens": 1269,
+ "httpErrors": 0
+}

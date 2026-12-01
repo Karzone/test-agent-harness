@@ -1,0 +1,26 @@
+{
+ "id": "CH-B-9a7f093",
+ "arm": "before",
+ "project": "CsvHelper",
+ "sha": "9a7f0934633687f8ec58b58b5d81cb69633c541c",
+ "title": "Fixed issue with `TypeConverter<T>` where `T` is `Nullable` did not work.",
+ "date": "2024-04-03",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "CsvHelper.Tests.TypeConversion.TypeConverter1Tests.ConvertToString_NullableBoolean_Converts"
+ ],
+ "filter": "FullyQualifiedName~CsvHelper.Tests.TypeConversion.TypeConverter1Tests.ConvertToString_NullableBoolean_Converts",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The product code regressed. The test is correct, so I changed nothing.\n\n- **The test:** It calls `ITypeConverter.ConvertToString(null, ...)` on a `TypeConverter<bool?>`. It expects an empty string, because the converter returns `value?.ToString() ?? \"\"`. Passing null to a nullable converter is valid.\n- **The change:** The explicit interface implementation went from `ConvertToString((T)value, ...)` to `value is T v ? ... : throw new InvalidCastException()`.\n- **Why it fails:** `null is T` is always false, even when `T` is `bool?` or a reference type. The new code therefore throws `InvalidCastException` for every null value. The old `(T)value` cast accepted null for nullable and reference types.\n- **Impact:** Writing any null value through a generic `TypeConverter<T>` now throws. That is a real behaviour regression, not just a test problem.\n\nA fix would let null through when `T` allows it, for example `value is null ? ConvertToString(default, ...) : value is T v ? ... : throw`. Reverting to `(T)value` would also work.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 28,
+ "modelCalls": 2,
+ "promptTokens": 5727,
+ "completionTokens": 602,
+ "httpErrors": 0
+}

@@ -52,9 +52,9 @@ public static class WorkspaceTools
             new Tool(
                 new ToolDefinition(
                     "read_file",
-                    "Read a text file by relative path.",
-                    """{"type":"object","properties":{"path":{"type":"string"}},"required":["path"]}"""),
-                (arguments, _) => Task.FromResult(ReadFile(root, RequiredString(arguments, "path")))),
+                    "Read a text file by relative path. For a large file, pass start_line and end_line (1-based, inclusive) to read only those lines, numbered.",
+                    """{"type":"object","properties":{"path":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["path"]}"""),
+                (arguments, _) => Task.FromResult(ReadFile(root, RequiredString(arguments, "path"), OptionalInt(arguments, "start_line"), OptionalInt(arguments, "end_line")))),
 
             new Tool(
                 new ToolDefinition(
@@ -88,13 +88,37 @@ public static class WorkspaceTools
         return files.Count > MaxListedFiles ? listing + $"\n...({files.Count - MaxListedFiles} more)" : listing;
     }
 
-    private static string ReadFile(string root, string path)
+    private static string ReadFile(string root, string path, int? startLine = null, int? endLine = null)
     {
         var full = Resolve(root, path);
         if (!File.Exists(full)) return $"File not found: {path}";
 
-        var text = File.ReadAllText(full);
-        return text.Length <= MaxFileChars ? text : text[..MaxFileChars] + "\n...(truncated)";
+        if (startLine is null && endLine is null)
+        {
+            var text = File.ReadAllText(full);
+            if (text.Length <= MaxFileChars) return text;
+            var shownLines = text[..MaxFileChars].Count(c => c == '\n');
+            var totalLines = text.Count(c => c == '\n') + 1;
+            return text[..MaxFileChars] + $"\n...(truncated after about line {shownLines} of {totalLines}; pass start_line and end_line to read the rest, or search for what you need)";
+        }
+
+        var lines = File.ReadAllLines(full);
+        var first = Math.Max(1, startLine ?? 1);
+        var last = Math.Min(lines.Length, endLine ?? first + 199);
+        if (first > lines.Length) return $"{path} has only {lines.Length} lines.";
+
+        var output = new StringBuilder();
+        for (var number = first; number <= last; number++)
+        {
+            output.Append(number).Append(": ").AppendLine(lines[number - 1]);
+            if (output.Length > MaxFileChars)
+            {
+                output.AppendLine($"...(stopped at line {number} of {lines.Length}; ask for a smaller range)");
+                break;
+            }
+        }
+        if (last < lines.Length && output.Length <= MaxFileChars) output.AppendLine($"...(lines {last + 1} to {lines.Length} not shown)");
+        return output.ToString().TrimEnd();
     }
 
     private static string Search(string root, string text)
@@ -216,6 +240,16 @@ public static class WorkspaceTools
 
     private static string RequiredString(JsonElement arguments, string name) =>
         OptionalString(arguments, name) ?? throw new ArgumentException($"Missing required argument \"{name}\".");
+
+    private static int? OptionalInt(JsonElement arguments, string name) =>
+        arguments.ValueKind == JsonValueKind.Object && arguments.TryGetProperty(name, out var value)
+            ? value.ValueKind switch
+            {
+                JsonValueKind.Number when value.TryGetInt32(out var number) => number,
+                JsonValueKind.String when int.TryParse(value.GetString(), out var number) => number,
+                _ => null,
+            }
+            : null;
 
     private static string? OptionalString(JsonElement arguments, string name) =>
         arguments.ValueKind == JsonValueKind.Object

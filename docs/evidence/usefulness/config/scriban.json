@@ -1,0 +1,26 @@
+{
+ "name": "Scriban",
+ "url": "https://github.com/scriban/scriban",
+ "repo": "/home/user/rp/scriban",
+ "work": "/home/user/rp/work-scriban",
+ "branch": "origin/master",
+ "since": "2024-01-01",
+ "until": "2026-11-30",
+ "productRoots": [
+  "src/Scriban"
+ ],
+ "testRoots": [
+  "src/Scriban.Tests"
+ ],
+ "testProjects": [
+  "src/Scriban.Tests/Scriban.Tests.csproj"
+ ],
+ "tfm": "net10.0",
+ "maxCases": {
+  "test-side": 5,
+  "product-bug": 3
+ },
+ "maxCandidatesPerCategory": 25,
+ "short": "SC",
+ "neighbourNamespace": "Scriban.Tests"
+}

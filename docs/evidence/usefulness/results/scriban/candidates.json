@@ -1,0 +1,1450 @@
+[
+ {
+  "sha": "2c2dc65210fe8313663c2666f8ae9af6d508e09c",
+  "title": "Make string.capitalize and capitalizewords culture invariant (#694)",
+  "date": "2026-11-22",
+  "productFiles": [
+   "src/Scriban/Functions/StringFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFunctions.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 86
+ },
+ {
+  "sha": "9bf8be3d9e02fcd643ca5bb8e1be0da721705572",
+  "title": "Fix string.slice1 throwing when a negative start is before the string (#695)",
+  "date": "2026-11-22",
+  "productFiles": [
+   "src/Scriban/Functions/StringFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFiles/400-builtins/430-string.out.txt",
+   "src/Scriban.Tests/TestFiles/400-builtins/430-string.txt",
+   "src/Scriban.Tests/TestFiles/500-liquid/530-liquid-pipes.out.txt",
+   "src/Scriban.Tests/TestFiles/500-liquid/530-liquid-pipes.txt"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "Scriban.Tests.TestParser.A400_builtins",
+   "Scriban.Tests.TestParser.A500_liquid"
+  ],
+  "filter": "FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins|FullyQualifiedName~Scriban.Tests.TestParser.A500_liquid",
+  "badBase": "9bf8be3d9e02fcd643ca5bb8e1be0da721705572",
+  "goodSha": "9bf8be3d9e02fcd643ca5bb8e1be0da721705572",
+  "mineSeconds": 72
+ },
+ {
+  "sha": "6e278bc7f0058e12da0265b3eff69109b2ffaede",
+  "title": "Cache CultureInfo in format functions and reuse the html.strip Regex (#693)",
+  "date": "2026-11-08",
+  "productFiles": [
+   "src/Scriban/Functions/HtmlFunctions.cs",
+   "src/Scriban/Functions/MathFunctions.cs",
+   "src/Scriban/Functions/ObjectFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFunctions.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 67
+ },
+ {
+  "sha": "8c98fc6e5d35d7bc893073821edf3d082602c235",
+  "title": "Enforce conversion budgets and reset builtin render state",
+  "date": "2026-11-07",
+  "productFiles": [
+   "src/Scriban/Functions/ArrayFunctions.cs",
+   "src/Scriban/Functions/HtmlFunctions.cs",
+   "src/Scriban/Functions/MathFunctions.cs",
+   "src/Scriban/Functions/ObjectFunctions.cs",
+   "src/Scriban/Functions/StringFunctions.cs",
+   "src/Scriban/Runtime/CustomFunction.Generated.cs",
+   "src/Scriban/Runtime/JsonElementExtensions.cs",
+   "src/Scriban/Runtime/ScriptObject.cs",
+   "src/Scriban/TemplateContext.Helpers.cs",
+   "src/Scriban/TemplateContext.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestResourceGuards.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "only adds tests; no existing test was modified"
+ },
+ {
+  "sha": "466aeb2f0cf66cc67e8c0c30461839e0a082eaf8",
+  "title": "Guard string-producing builtins with LimitToString (GHSA-95w2-9mjq-6c74)",
+  "date": "2026-10-24",
+  "productFiles": [
+   "src/Scriban/Functions/DateTimeFunctions.cs",
+   "src/Scriban/Functions/MathFunctions.cs",
+   "src/Scriban/Functions/ObjectFunctions.cs",
+   "src/Scriban/Functions/RegexFunctions.cs",
+   "src/Scriban/Functions/StringFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 73
+ },
+ {
+  "sha": "6b9c69bf9178e3323a0216aa6bbf3d3aa664f6ee",
+  "title": "Bound stack depth and CPU of postfix chains, array compare, big integers",
+  "date": "2026-10-24",
+  "productFiles": [
+   "src/Scriban/Functions/ObjectFunctions.cs",
+   "src/Scriban/Parsing/Parser.Expressions.cs",
+   "src/Scriban/Runtime/ScriptArray.cs",
+   "src/Scriban/Runtime/ScriptRange.cs",
+   "src/Scriban/Syntax/Expressions/ScriptBinaryExpression.cs",
+   "src/Scriban/TemplateContext.Helpers.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestParser.cs",
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 72
+ },
+ {
+  "sha": "7f481f465b77589459d22d6dbf83095fda461046",
+  "title": "Make function values opaque to template member access",
+  "date": "2026-10-24",
+  "productFiles": [
+   "src/Scriban/TemplateContext.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 94
+ },
+ {
+  "sha": "eb8d441f5c2196779f1a29c24c6eb092dcbe3b4d",
+  "title": "Support subtracting a timespan from a date (#691)",
+  "date": "2026-10-15",
+  "productFiles": [
+   "src/Scriban/Syntax/Expressions/ScriptBinaryExpression.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFunctions.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 88
+ },
+ {
+  "sha": "b916a431461ec8a6dcd1d6819e304726308242d3",
+  "title": "Fix array.sort failing on numbers of different types (#689)",
+  "date": "2026-09-21",
+  "productFiles": [
+   "src/Scriban/Functions/ArrayFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFunctions.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "undoing the product fix stops the tests compiling (new API), so it is not a behaviour replay",
+  "mineSeconds": 47
+ },
+ {
+  "sha": "7da8681ac357a4a92a259d8d7d6757a0b0d8cdcf",
+  "title": "Make date parsing documentation timezone-independent (#685)",
+  "date": "2026-09-20",
+  "productFiles": [
+   "src/Scriban/Functions/DateTimeFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestDateParseTimeZones.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "only adds tests; no existing test was modified"
+ },
+ {
+  "sha": "e4e1f0760daede27acd72f8eab489d5df2c42fa2",
+  "title": "Decouple output and string limits without breaking defaults (#683)",
+  "date": "2026-09-20",
+  "productFiles": [
+   "src/Scriban/ScriptLimitBehavior.cs",
+   "src/Scriban/TemplateContext.Helpers.cs",
+   "src/Scriban/TemplateContext.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestAsync.cs",
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 74
+ },
+ {
+  "sha": "cf09047a407451f6a9dbfa0a824c9a7379d711c4",
+  "title": "Fix date.parse with %x and %X combined with other specifiers (#690)",
+  "date": "2026-09-20",
+  "productFiles": [
+   "src/Scriban/Functions/DateTimeFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestDateParseCulturePatterns.cs",
+   "src/Scriban.Tests/TestFiles/400-builtins/440-date.out.txt",
+   "src/Scriban.Tests/TestFiles/400-builtins/440-date.txt"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "Scriban.Tests.TestDateParseCulturePatterns.ParseCombinedStandardPatterns",
+   "Scriban.Tests.TestParser.A400_builtins"
+  ],
+  "filter": "FullyQualifiedName~Scriban.Tests.TestDateParseCulturePatterns.ParseCombinedStandardPatterns|FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins",
+  "badBase": "cf09047a407451f6a9dbfa0a824c9a7379d711c4",
+  "goodSha": "cf09047a407451f6a9dbfa0a824c9a7379d711c4",
+  "mineSeconds": 73
+ },
+ {
+  "sha": "a11477946359f6b817d2894e9e44a1587e42efbd",
+  "title": "Fix date.parse_to_string formatting output with the parse pattern converter (#688)",
+  "date": "2026-09-20",
+  "productFiles": [
+   "src/Scriban/Functions/DateTimeFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFiles/400-builtins/440-date.out.txt",
+   "src/Scriban.Tests/TestFiles/400-builtins/440-date.txt"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "Scriban.Tests.TestParser.A400_builtins"
+  ],
+  "filter": "FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins",
+  "badBase": "a11477946359f6b817d2894e9e44a1587e42efbd",
+  "goodSha": "a11477946359f6b817d2894e9e44a1587e42efbd",
+  "mineSeconds": 66
+ },
+ {
+  "sha": "a8b8e5a80402e2cdf4054b1d83a958fe603ddb13",
+  "title": "Fix date.parse not matching full month names with %B (#686)",
+  "date": "2026-09-20",
+  "productFiles": [
+   "src/Scriban/Functions/DateTimeFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFiles/400-builtins/440-date.out.txt",
+   "src/Scriban.Tests/TestFiles/400-builtins/440-date.txt"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "8983a5f3ac015081dfa85ec2d41271a062385f0f",
+  "title": "Fix string.truncatewords ignoring its ellipsis argument (#687)",
+  "date": "2026-09-20",
+  "productFiles": [
+   "src/Scriban/Functions/StringFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFiles/400-builtins/430-string.out.txt",
+   "src/Scriban.Tests/TestFiles/400-builtins/430-string.txt",
+   "src/Scriban.Tests/TestFiles/500-liquid/530-liquid-pipes.out.txt",
+   "src/Scriban.Tests/TestFiles/500-liquid/530-liquid-pipes.txt"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "ee8311de714a2e70526f9df7281fbe97d24bcdbb",
+  "title": "Fix TestUtcDateNow comparing utc_now against local time (#684)",
+  "date": "2026-09-20",
+  "productFiles": [],
+  "testFiles": [
+   "src/Scriban.Tests/TestParser.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "47045277bb1572f21650e66e34d0a909a844b76c",
+  "title": "Document nullable context guidance for 7.4.0",
+  "date": "2026-09-05",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d3ed0884e37d4495df08dc86e4098b1a16134783",
+  "title": "Fix custom variable scope and avoid interface helper allocations",
+  "date": "2026-09-05",
+  "productFiles": [
+   "src/Scriban/Runtime/IScriptObject.cs",
+   "src/Scriban/Runtime/ScriptObject.cs",
+   "src/Scriban/Runtime/ScriptObjectExtensions.cs",
+   "src/Scriban/TemplateContext.Variables.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "2912180bcd221366478611c9e584331ed6447b9e",
+  "title": "Restore rendering hot-path performance",
+  "date": "2026-09-04",
+  "productFiles": [
+   "src/Scriban/Runtime/DynamicCustomFunction.cs",
+   "src/Scriban/Runtime/EmptyScriptObject.cs",
+   "src/Scriban/Runtime/IScriptObject.cs",
+   "src/Scriban/Runtime/ScriptArray.cs",
+   "src/Scriban/Runtime/ScriptObject.cs",
+   "src/Scriban/Runtime/ScriptObjectExtensions.cs",
+   "src/Scriban/Syntax/Statements/ScriptLoopStatementBase.cs",
+   "src/Scriban/Syntax/Statements/ScriptTableRowStatement.cs",
+   "src/Scriban/TemplateContext.Variables.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 64
+ },
+ {
+  "sha": "ab484803df12fa2101a970605c091d46527a4e01",
+  "title": "Reset output limit for each render (#679)",
+  "date": "2026-09-02",
+  "productFiles": [
+   "src/Scriban/ScribanAsync.generated.cs",
+   "src/Scriban/Template.cs",
+   "src/Scriban/TemplateContext.Helpers.cs",
+   "src/Scriban/TemplateContext.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestAsync.cs",
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 59
+ },
+ {
+  "sha": "420513a9d017fa54b23ba78a9f21a12187a8dd97",
+  "title": "Allow platform-specific parser depth guard",
+  "date": "2026-07-29",
+  "productFiles": [],
+  "testFiles": [
+   "src/Scriban.Tests/TestParser.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ebb0c6382317f6f59dc842d95c0f35d400c620b2",
+  "title": "Add NuGet Trusted Publishing via dotnet-releaser",
+  "date": "2026-07-29",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a1caafbe634b1ca6bedbeffb2015d8d4c7b7e8bf",
+  "title": "Bump deps",
+  "date": "2026-07-29",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d17bd4bf6e9a4cfef56ba4096115d8eee1e2345c",
+  "title": "Share LoopLimit across nested iteration",
+  "date": "2026-07-29",
+  "productFiles": [
+   "src/Scriban/Functions/ArrayFunctions.cs",
+   "src/Scriban/Functions/ObjectFunctions.cs",
+   "src/Scriban/Runtime/Accessors/ListAccessor.cs",
+   "src/Scriban/Runtime/ScriptArray.cs",
+   "src/Scriban/Runtime/ScriptRange.cs",
+   "src/Scriban/TemplateContext.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestAsync.cs",
+   "src/Scriban.Tests/TestJsonSupport/TestObjectFunctions.cs",
+   "src/Scriban.Tests/TestQueryable.cs",
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "Scriban.Tests.TestRuntime.LazyArrayMultiplyShouldAllowWorkWithinLoopLimit"
+  ],
+  "filter": "FullyQualifiedName~Scriban.Tests.TestRuntime.LazyArrayMultiplyShouldAllowWorkWithinLoopLimit",
+  "badBase": "41c27a183f8fc18caa45c9236f68a23cab680953",
+  "goodSha": "d17bd4bf6e9a4cfef56ba4096115d8eee1e2345c",
+  "mineSeconds": 76
+ },
+ {
+  "sha": "41c27a183f8fc18caa45c9236f68a23cab680953",
+  "title": "Enforce LoopLimit when expanding indexed arrays",
+  "date": "2026-07-29",
+  "productFiles": [
+   "src/Scriban/Runtime/Accessors/ListAccessor.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 57
+ },
+ {
+  "sha": "9fe9627bdb4a3454a61b5c3813ad4aabef2cd219",
+  "title": "Avoid work when multiplying empty strings",
+  "date": "2026-07-29",
+  "productFiles": [
+   "src/Scriban/Syntax/Expressions/ScriptBinaryExpression.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 57
+ },
+ {
+  "sha": "973edd1f1c10fae7d3a8650ac0d309d52072102c",
+  "title": "Enforce LoopLimit for lazy array multiplication",
+  "date": "2026-07-29",
+  "productFiles": [
+   "src/Scriban/Runtime/ScriptRange.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 59
+ },
+ {
+  "sha": "c3f03bfc912e14b306a01a03e611f606b05f9c33",
+  "title": "Fix missing tests",
+  "date": "2026-06-23",
+  "productFiles": [],
+  "testFiles": [
+   "src/Scriban.Tests/TestParser.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "8872919995b8baae3008c2d3be6f0fad04e812ac",
+  "title": "Allow nulls in nullable builtin functions",
+  "date": "2026-06-22",
+  "productFiles": [
+   "src/Scriban/Functions/ArrayFunctions.cs",
+   "src/Scriban/Functions/MathFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFiles/400-builtins/410-array.out.txt",
+   "src/Scriban.Tests/TestFiles/400-builtins/410-array.txt",
+   "src/Scriban.Tests/TestFiles/400-builtins/420-math.out.txt",
+   "src/Scriban.Tests/TestFiles/400-builtins/420-math.txt"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 56
+ },
+ {
+  "sha": "4ca0455a39d7bcafccb545420028ae014b1cc2aa",
+  "title": "Fix build warning",
+  "date": "2026-06-08",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "99cc7c61665e52b865076f6097e67ca5103b56ae",
+  "title": "Clarify URL escaping semantics",
+  "date": "2026-06-08",
+  "productFiles": [
+   "src/Scriban/Functions/HtmlFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFiles/400-builtins/470-html.out.txt",
+   "src/Scriban.Tests/TestFiles/400-builtins/470-html.txt",
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 58
+ },
+ {
+  "sha": "c7377a60c6e067c97f9ffe0e7821fb5b11f8eb76",
+  "title": "Restrict reflected writes to public setters",
+  "date": "2026-05-30",
+  "productFiles": [
+   "src/Scriban/Runtime/Accessors/TypedObjectAccessor.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 57
+ },
+ {
+  "sha": "34d1cd12632d1c09cb5ca9bd7f7d1f1fef13b74f",
+  "title": "Document safe include file loading",
+  "date": "2026-05-30",
+  "productFiles": [
+   "src/Scriban/Runtime/ITemplateLoader.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "29294e1b470039a6e2605d1a9b81b07375bb9d30",
+  "title": "Clarify MemberFilter sandbox limitations",
+  "date": "2026-05-29",
+  "productFiles": [
+   "src/Scriban/Functions/ObjectFunctions.cs",
+   "src/Scriban/TemplateContext.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "54b781ecdbba3f340d50f7d58bc8f096b36e3c04",
+  "title": "Fix parametric function variable scope (#676)",
+  "date": "2026-05-29",
+  "productFiles": [
+   "src/Scriban/ScribanAsync.generated.cs",
+   "src/Scriban/Syntax/Statements/ScriptFunction.cs",
+   "src/Scriban/TemplateContext.Variables.cs",
+   "src/Scriban/TemplateContext.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestAsync.cs",
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "390db7fff43b42b22ef5da45625a1ba913a2ce95",
+  "title": "Clarify variable scope documentation",
+  "date": "2026-05-28",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d45f7f03c3407729da7fe663c180ce780adb9329",
+  "title": "Document member filters as reflection-only",
+  "date": "2026-05-24",
+  "productFiles": [
+   "src/Scriban/Runtime/ScriptObjectExtensions.cs",
+   "src/Scriban/ScribanAsync.generated.cs",
+   "src/Scriban/Template.cs",
+   "src/Scriban/TemplateContext.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "8fdbd687bbe8f00085c4c4c5b2b3b8d529933949",
+  "title": "Stop parsing at expression depth limit",
+  "date": "2026-05-24",
+  "productFiles": [
+   "src/Scriban/Parsing/Parser.Expressions.cs",
+   "src/Scriban/Parsing/Parser.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestParser.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 56
+ },
+ {
+  "sha": "205ca6a7c2349d3d388bd5f1f7729ee198c0d5e5",
+  "title": "Limit array multiplication growth",
+  "date": "2026-05-24",
+  "productFiles": [
+   "src/Scriban/Runtime/ScriptArray.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 52
+ },
+ {
+  "sha": "7fdf19df7db01c5e57888c5cc31e4d05f3d75440",
+  "title": "Merge commit from fork",
+  "date": "2026-05-12",
+  "productFiles": [
+   "src/Scriban/Functions/ArrayFunctions.cs",
+   "src/Scriban/Functions/ObjectFunctions.cs",
+   "src/Scriban/Runtime/CustomFunction.Generated.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: src/Directory.Packages.props"
+ },
+ {
+  "sha": "c8094b09f35a9a6249a050011076400f8d76625d",
+  "title": "Fix readme with source embedding (#671)",
+  "date": "2026-04-13",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "41e94911e662a8fa385f0679b221da209ca2f465",
+  "title": "Fix System.Text.Json to use 9.0.14 instead (Fixes #668)",
+  "date": "2026-04-08",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "c3ec3103a8f32a99354ea4c8c3cd4fde264f2d3e",
+  "title": "Added DateTime.UtcNow Support (#667)",
+  "date": "2026-04-07",
+  "productFiles": [
+   "src/Scriban/Functions/DateTimeFunctions.cs",
+   "src/Scriban/Runtime/CustomFunction.Generated.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt",
+   "src/Scriban.Tests/TestParser.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "Scriban.Tests.TestParser.A400_builtins"
+  ],
+  "filter": "FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins",
+  "badBase": "37f226ac0e970a7437d223c7eb12d3f556f046a8",
+  "goodSha": "c3ec3103a8f32a99354ea4c8c3cd4fde264f2d3e",
+  "mineSeconds": 62
+ },
+ {
+  "sha": "37f226ac0e970a7437d223c7eb12d3f556f046a8",
+  "title": "Fix runtime polyfills (#665)",
+  "date": "2026-03-29",
+  "productFiles": [
+   "src/Scriban/Helpers/AotAttributes.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "73895d33784a0f90e4a1785d7ee678a02d52f87f",
+  "title": "Remove H1 headings from site docs",
+  "date": "2026-03-27",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "5946a931602ca4e6ceda98705b8b390241cefcad",
+  "title": "Use GitHub alerts in documentation",
+  "date": "2026-03-27",
+  "productFiles": [
+   "src/Scriban/Functions/RegexFunctions.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "32ce64cd0b53020f6ae716e4448eed3a68cc698a",
+  "title": "Document TemplateContext runtime controls",
+  "date": "2026-03-27",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "60ab0d94f7132b58c29722ab089bd86c2c6a8dc0",
+  "title": "Fix include indentation after newline",
+  "date": "2026-03-26",
+  "productFiles": [
+   "src/Scriban/ScribanAsync.generated.cs",
+   "src/Scriban/TemplateContext.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestIncludes.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "e8b19f66fcf1b0a5d2e2dcb22ef7e98e616b8c1a",
+  "title": "Remove duplicated runtime attributes",
+  "date": "2026-03-26",
+  "productFiles": [
+   "src/Scriban/Helpers/NullableCompatibility.cs",
+   "src/Scriban/Helpers/StringHelper.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "3f49de5085311625aa9d1f9bc5577b9da3ff62fd",
+  "title": "Fix IsPackable for CheckSourceEmbedded.csproj",
+  "date": "2026-03-23",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "10fda3e07c6c9756bc3715c392807183ff7155f1",
+  "title": "Fix nullable builtin string regressions (Fixes #661)",
+  "date": "2026-03-23",
+  "productFiles": [
+   "src/Scriban/Functions/ArrayFunctions.cs",
+   "src/Scriban/Functions/DateTimeFunctions.cs",
+   "src/Scriban/Functions/HtmlFunctions.cs",
+   "src/Scriban/Functions/MathFunctions.cs",
+   "src/Scriban/Functions/ObjectFunctions.cs",
+   "src/Scriban/Functions/StringFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFunctions.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "b02ae9bae8e4084e63f4353a018e07e020380aad",
+  "title": "Fix nullable for source embedded (Fixes #660)",
+  "date": "2026-03-23",
+  "productFiles": [
+   "src/Scriban/Functions/HtmlFunctions.cs",
+   "src/Scriban/Helpers/AotAttributes.cs",
+   "src/Scriban/Parsing/LexerOptions.cs",
+   "src/Scriban/Runtime/IListAccessor.cs",
+   "src/Scriban/Runtime/IObjectAccessor.cs",
+   "src/Scriban/Runtime/IScriptObject.cs",
+   "src/Scriban/Runtime/IScriptTransformable.cs",
+   "src/Scriban/Runtime/ITemplateLoader.cs",
+   "src/Scriban/ScriptPrinter.cs",
+   "src/Scriban/Syntax/Expressions/ScriptIncrementDecrementExpression.cs",
+   "src/Scriban/Syntax/IScriptCustomBinaryOperation.cs",
+   "src/Scriban/Syntax/IScriptVariablePath.cs",
+   "src/Scriban/Syntax/ScriptList.cs",
+   "src/Scriban/Syntax/Statements/ScriptTableRowStatement.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a0f28c4616af87898e5e67e9c0c90dc9f8dc0fe1",
+  "title": "Remove legacy demo from README (#659)",
+  "date": "2026-03-23",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "0ee308c75ad3818033cfd4a465e30437101672ab",
+  "title": "Update documentation about source embedded",
+  "date": "2026-03-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "5e34a12d062bebd2c0cd93d5c964329da9268f60",
+  "title": "Add Scriban.CheckSourceEmbedded csproj",
+  "date": "2026-03-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "dc0d2722cac97762dad6c9d7c3b5f6ce865919e0",
+  "title": "Remove old changelog.md from slnx",
+  "date": "2026-03-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "10bd302ac84c86a6d4acc70721d5c19b929c01b3",
+  "title": "Update ci",
+  "date": "2026-03-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "461f2707b63ecfb708947ea083c5d9712b534b00",
+  "title": "Update documentation",
+  "date": "2026-03-22",
+  "productFiles": [],
+  "testFiles": [
+   "src/Scriban.Tests/TestAot.cs",
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "25d148a104dd4d679a1a1932442616599e003c2f",
+  "title": "Fix NU5129 as no-warning",
+  "date": "2026-03-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ebfc40540b3f44d430a37210cd18cf2b2f6aeef5",
+  "title": "Fix Scriban.props and ci",
+  "date": "2026-03-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "b3f915e5e3e43dc52438f7db746a0e45500c9265",
+  "title": "Update readme",
+  "date": "2026-03-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "bafc1b5bf8c0feed4ec32a44d8bf3dab83e7244b",
+  "title": "Update ci",
+  "date": "2026-03-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "f2ea38fa6a04beca5b57aef350b9d917967f4636",
+  "title": "Remove Nustache",
+  "date": "2026-03-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "035db9a3953f37700b352463cee95bb42b83db03",
+  "title": "Add public comments to generated visitor code",
+  "date": "2026-03-22",
+  "productFiles": [
+   "src/Scriban/ScribanVisitors.generated.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "0c2291750f6f6e73bf91fbb99b9b7855aa120f22",
+  "title": "Change LexerOptions / ParserOptions to record",
+  "date": "2026-03-22",
+  "productFiles": [
+   "src/Scriban/Parsing/Lexer.cs",
+   "src/Scriban/Parsing/LexerOptions.cs",
+   "src/Scriban/Parsing/Parser.cs",
+   "src/Scriban/Parsing/ParserOptions.cs",
+   "src/Scriban/Template.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/ScriptRewriterTests.cs",
+   "src/Scriban.Tests/TestParser.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: src/Scriban/Scriban.props"
+ },
+ {
+  "sha": "de47d8ad47186285e1ce2b3af04459ffeb2a80bb",
+  "title": "Fix generator execution after nullable support",
+  "date": "2026-03-21",
+  "productFiles": [
+   "src/Scriban/Runtime/CustomFunction.Generated.cs",
+   "src/Scriban/ScribanVisitors.generated.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "3f080790629d687708e12eb4d06faecc8ea03e74",
+  "title": "Update deps",
+  "date": "2026-03-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "e5f6950f1dd24b001a20f5f17f29f6edc4fb1d29",
+  "title": "Add nullable support",
+  "date": "2026-03-21",
+  "productFiles": [
+   "src/Scriban/Functions/ArrayFunctions.cs",
+   "src/Scriban/Functions/DateTimeFunctions.cs",
+   "src/Scriban/Functions/HtmlFunctions.cs",
+   "src/Scriban/Functions/IncludeFunction.cs",
+   "src/Scriban/Functions/IncludeJoinFunction.cs",
+   "src/Scriban/Functions/LiquidBuiltinsFunctions.cs",
+   "src/Scriban/Functions/MathFunctions.cs",
+   "src/Scriban/Functions/ObjectFunctions.cs",
+   "src/Scriban/Functions/RegexFunctions.cs",
+   "src/Scriban/Functions/StringFunctions.cs",
+   "src/Scriban/Helpers/FastStack.cs",
+   "src/Scriban/Helpers/InlineList.cs",
+   "src/Scriban/Helpers/NullableCompatibility.cs",
+   "src/Scriban/Helpers/ReflectionHelper.cs",
+   "src/Scriban/LogMessageBag.cs",
+   "src/Scriban/Parsing/Lexer.cs",
+   "src/Scriban/Parsing/LogMessage.cs",
+   "src/Scriban/Parsing/Parser.Expressions.cs",
+   "src/Scriban/Parsing/Parser.Statements.Liquid.cs",
+   "src/Scriban/Parsing/Parser.Statements.Scriban.cs",
+   "src/Scriban/Parsing/Parser.Statements.cs",
+   "src/Scriban/Parsing/Parser.Terminals.cs",
+   "src/Scriban/Parsing/Parser.cs",
+   "src/Scriban/Parsing/ParserOptions.cs",
+   "src/Scriban/Parsing/SourceSpan.cs",
+   "src/Scriban/Parsing/TextPosition.cs",
+   "src/Scriban/Parsing/Token.cs",
+   "src/Scriban/Parsing/TokenTypeExtensions.cs",
+   "src/Scriban/Runtime/Accessors/ArrayAccessor.cs",
+   "src/Scriban/Runtime/Accessors/DictionaryAccessor.cs",
+   "src/Scriban/Runtime/Accessors/ListAccessor.cs",
+   "src/Scriban/Runtime/Accessors/NullAccessor.cs",
+   "src/Scriban/Runtime/Accessors/PrimitiveAccessor.cs",
+   "src/Scriban/Runtime/Accessors/ScriptObjectAccessor.cs",
+   "src/Scriban/Runtime/Accessors/StringAccessor.cs",
+   "src/Scriban/Runtime/Accessors/TypedObjectAccessor.cs",
+   "src/Scriban/Runtime/CustomFunction.Generated.cs",
+   "src/Scriban/Runtime/DelegateCustomFunction.cs",
+   "src/Scriban/Runtime/DynamicCustomFunction.cs",
+   "src/Scriban/Runtime/EmptyScriptObject.cs",
+   "src/Scriban/Runtime/IListAccessor.cs",
+   "src/Scriban/Runtime/IObjectAccessor.cs",
+   "src/Scriban/Runtime/IScriptCustomFunction.cs",
+   "src/Scriban/Runtime/IScriptObject.cs",
+   "src/Scriban/Runtime/IScriptOutput.cs",
+   "src/Scriban/Runtime/IScriptTransformable.cs",
+   "src/Scriban/Runtime/ITemplateLoader.cs",
+   "src/Scriban/Runtime/ScriptArray.cs",
+   "src/Scriban/Runtime/ScriptLazy.cs",
+   "src/Scriban/Runtime/ScriptObject.cs",
+   "src/Scriban/Runtime/ScriptObjectExtensions.cs",
+   "src/Scriban/Runtime/ScriptRange.cs",
+   "src/Scriban/Runtime/StringBuilderOutput.cs",
+   "src/Scriban/Runtime/TextWriterOutput.cs",
+   "src/Scriban/ScribanAsync.generated.cs",
+   "src/Scriban/ScribanVisitors.generated.cs",
+   "src/Scriban/ScriptPrinter.cs",
+   "src/Scriban/Syntax/Expressions/ScriptAnonymousFunction.cs",
+   "src/Scriban/Syntax/Expressions/ScriptArgumentBinary.cs",
+   "src/Scriban/Syntax/Expressions/ScriptArrayInitializerExpression.cs",
+   "src/Scriban/Syntax/Expressions/ScriptAssignExpression.cs",
+   "src/Scriban/Syntax/Expressions/ScriptBinaryExpression.cs",
+   "src/Scriban/Syntax/Expressions/ScriptConditionalExpression.cs",
+   "src/Scriban/Syntax/Expressions/ScriptFunctionCall.cs",
+   "src/Scriban/Syntax/Expressions/ScriptIncrementDecrementExpression.cs",
+   "src/Scriban/Syntax/Expressions/ScriptIndexerExpression.cs",
+   "src/Scriban/Syntax/Expressions/ScriptInterpolatedExpression.cs",
+   "src/Scriban/Syntax/Expressions/ScriptInterpolatedStringExpression.cs",
+   "src/Scriban/Syntax/Expressions/ScriptIsEmptyExpression.cs",
+   "src/Scriban/Syntax/Expressions/ScriptLiteral.cs",
+   "src/Scriban/Syntax/Expressions/ScriptMemberExpression.cs",
+   "src/Scriban/Syntax/Expressions/ScriptNamedArgument.cs",
+   "src/Scriban/Syntax/Expressions/ScriptNestedExpression.cs",
+   "src/Scriban/Syntax/Expressions/ScriptObjectInitializerExpression.cs",
+   "src/Scriban/Syntax/Expressions/ScriptObjectMember.cs",
+   "src/Scriban/Syntax/Expressions/ScriptPipeCall.cs",
+   "src/Scriban/Syntax/Expressions/ScriptThisExpression.cs",
+   "src/Scriban/Syntax/Expressions/ScriptUnaryExpression.cs",
+   "src/Scriban/Syntax/Expressions/ScriptVariable.cs",
+   "src/Scriban/Syntax/IScriptCustomBinaryOperation.cs",
+   "src/Scriban/Syntax/IScriptVariablePath.cs",
+   "src/Scriban/Syntax/ScientificFunctionCallRewriter.cs",
+   "src/Scriban/Syntax/ScriptFormatter.cs",
+   "src/Scriban/Syntax/ScriptFormatterOptions.cs",
+   "src/Scriban/Syntax/ScriptFrontMatter.cs",
+   "src/Scriban/Syntax/ScriptList.cs",
+   "src/Scriban/Syntax/ScriptNode.cs",
+   "src/Scriban/Syntax/ScriptNodeExtensions.cs",
+   "src/Scriban/Syntax/ScriptPage.cs",
+   "src/Scriban/Syntax/ScriptParameterContainerExtensions.cs",
+   "src/Scriban/Syntax/ScriptRewriter.cs",
+   "src/Scriban/Syntax/ScriptRuntimeException.cs",
+   "src/Scriban/Syntax/ScriptStringSlice.cs",
+   "src/Scriban/Syntax/ScriptSyntaxAttribute.cs",
+   "src/Scriban/Syntax/ScriptToken.cs",
+   "src/Scriban/Syntax/ScriptVerbatim.cs",
+   "src/Scriban/Syntax/ScriptVisitor.cs",
+   "src/Scriban/Syntax/Statements/ScriptBlockStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptBreakStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptCaptureStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptCaseStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptContinueStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptElseStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptEndStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptEscapeStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptExpressionStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptForStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptFunction.cs",
+   "src/Scriban/Syntax/Statements/ScriptIfStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptImportStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptLoopStatementBase.cs",
+   "src/Scriban/Syntax/Statements/ScriptNopStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptParameter.cs",
+   "src/Scriban/Syntax/Statements/ScriptRawStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptReadOnlyStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptReturnStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptTableRowStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptWhenStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptWhileStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptWithStatement.cs",
+   "src/Scriban/Syntax/Statements/ScriptWrapStatement.cs",
+   "src/Scriban/Template.cs",
+   "src/Scriban/TemplateContext.Helpers.cs",
+   "src/Scriban/TemplateContext.Variables.cs",
+   "src/Scriban/TemplateContext.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/CustomTemplateLoader.cs",
+   "src/Scriban.Tests/LiquidTests/Helper.cs",
+   "src/Scriban.Tests/LiquidTests/IfElseTests.cs",
+   "src/Scriban.Tests/LiquidTests/IncludeTagTests.cs",
+   "src/Scriban.Tests/LiquidTests/StandardTagTests.cs",
+   "src/Scriban.Tests/LiquidTests/UnlessElseTests.cs",
+   "src/Scriban.Tests/Scriban.Tests.csproj",
+   "src/Scriban.Tests/ScriptRewriterTests.cs",
+   "src/Scriban.Tests/TestAot.cs",
+   "src/Scriban.Tests/TestAsync.cs",
+   "src/Scriban.Tests/TestFilesHelper.cs",
+   "src/Scriban.Tests/TestFormatter.cs",
+   "src/Scriban.Tests/TestFunctions.cs",
+   "src/Scriban.Tests/TestIncludes.cs",
+   "src/Scriban.Tests/TestJsonSupport/TestModelWithJsonElement.cs",
+   "src/Scriban.Tests/TestJsonSupport/TestObjectFunctions.cs",
+   "src/Scriban.Tests/TestJsonSupport/TestScriptArrayJson.cs",
+   "src/Scriban.Tests/TestParser.cs",
+   "src/Scriban.Tests/TestQueryable.cs",
+   "src/Scriban.Tests/TestRuntime.cs",
+   "src/Scriban.Tests/TestStringSlice.cs",
+   "src/Scriban.Tests/TextAssert.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: src/Directory.Packages.props, src/Scriban.AsyncCodeGen/Scriban.AsyncCodeGen.csproj, src/Scriban.DelegateCodeGen/Scriban.DelegateCodeGen.csproj"
+ },
+ {
+  "sha": "8557aadf7172f268d2c4a9c619c0b3a342bb0fc1",
+  "title": "Remove completed issue plan",
+  "date": "2026-03-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "3ec006c9ea9bf8ea8b4731a043a2a8d01d464a96",
+  "title": "Finalize follow-up plan",
+  "date": "2026-03-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "1df80f771cae1834e1ee8800a881a77d70ec98db",
+  "title": "Support dotted array.sort paths",
+  "date": "2026-03-21",
+  "productFiles": [
+   "src/Scriban/Functions/ArrayFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFunctions.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 20
+ },
+ {
+  "sha": "b3571666b9f3e200a6016ab23da46d1b98c4e47b",
+  "title": "Make array.sort stable",
+  "date": "2026-03-21",
+  "productFiles": [
+   "src/Scriban/Functions/ArrayFunctions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFunctions.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 15
+ },
+ {
+  "sha": "2f99ca64dd27937223361ef96369d2482359ab86",
+  "title": "Update follow-up plan",
+  "date": "2026-03-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ecca082b302607dc87803b1d9d14a717de545c31",
+  "title": "Await async model members",
+  "date": "2026-03-21",
+  "productFiles": [
+   "src/Scriban/ScribanAsync.generated.cs",
+   "src/Scriban/TemplateContext.Variables.cs",
+   "src/Scriban/TemplateContext.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestAsync.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 14
+ },
+ {
+  "sha": "4cb135ab021fea93a4bda1038146cbbf3c534620",
+  "title": "Fix pipe argument docs",
+  "date": "2026-03-21",
+  "productFiles": [],
+  "testFiles": [
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d56dc4e186a1bbae559ae928c5db0b06e1e80b6e",
+  "title": "Fix AsyncCodeGen solution lookup",
+  "date": "2026-03-21",
+  "productFiles": [
+   "src/Scriban/ScribanAsync.generated.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "e4693e771c63509db3e41df651f64d4b8d41c748",
+  "title": "Fix null-conditional indexers",
+  "date": "2026-03-21",
+  "productFiles": [
+   "src/Scriban/ScribanAsync.generated.cs",
+   "src/Scriban/Syntax/Expressions/ScriptIndexerExpression.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestAsync.cs",
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "a12cd0ba053d203fde3f257c6d40c40a05d3af86",
+  "title": "Fix delegate optional defaults",
+  "date": "2026-03-21",
+  "productFiles": [
+   "src/Scriban/Runtime/DelegateCustomFunction.cs",
+   "src/Scriban/Runtime/DynamicCustomFunction.cs",
+   "src/Scriban/Runtime/ScriptObjectExtensions.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "732715439fe7bcb38f21002ff26a124fa8bfa30d",
+  "title": "Fix TemplateLoader doc reference",
+  "date": "2026-03-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a58550f18cc8aae4acdc68cf7ff82b1251555bba",
+  "title": "Add AOT/trimming compatibility (#656)",
+  "date": "2026-03-21",
+  "productFiles": [
+   "src/Scriban/Functions/DateTimeFunctions.cs",
+   "src/Scriban/Functions/LiquidBuiltinsFunctions.cs",
+   "src/Scriban/Functions/ObjectFunctions.cs",
+   "src/Scriban/Helpers/AotAttributes.cs",
+   "src/Scriban/Helpers/ReflectionHelper.cs",
+   "src/Scriban/Runtime/Accessors/DictionaryAccessor.cs",
+   "src/Scriban/Runtime/Accessors/TypedObjectAccessor.cs",
+   "src/Scriban/Runtime/DelegateCustomFunction.cs",
+   "src/Scriban/Runtime/DynamicCustomFunction.cs",
+   "src/Scriban/Runtime/ScriptLazy.cs",
+   "src/Scriban/Runtime/ScriptObject.cs",
+   "src/Scriban/Runtime/ScriptObjectExtensions.cs",
+   "src/Scriban/Template.cs",
+   "src/Scriban/TemplateContext.Helpers.cs",
+   "src/Scriban/TemplateContext.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestAot.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: src/Scriban.Tests.Aot/Scriban.Tests.Aot.csproj, src/Scriban/Scriban.props"
+ },
+ {
+  "sha": "570466a4a657c52abfbed082b459c4801662cccb",
+  "title": "Add security tests for untested protection paths",
+  "date": "2026-03-21",
+  "productFiles": [],
+  "testFiles": [
+   "src/Scriban.Tests/TestParser.cs",
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d3841086397f1a143e52d1f4d0837a321b2b5012",
+  "title": "Enforce LimitToString in string Append, Prepend, Replace, ReplaceFirst",
+  "date": "2026-03-21",
+  "productFiles": [
+   "src/Scriban/Functions/StringFunctions.cs",
+   "src/Scriban/Runtime/CustomFunction.Generated.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFunctions.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 20
+ },
+ {
+  "sha": "9abb65bbacc848760090e4d8719a542ecfc5d84e",
+  "title": "Disable STJ for source-embedded builds",
+  "date": "2026-03-21",
+  "productFiles": [
+   "src/Scriban/Functions/ObjectFunctions.cs",
+   "src/Scriban/Runtime/JsonElementExtensions.cs",
+   "src/Scriban/Runtime/ScriptArray.cs",
+   "src/Scriban/Runtime/ScriptObjectExtensions.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "b6c65c797ee917e0569ca6b2a80c95abb5b5dd75",
+  "title": "Sync builtin overload docs with DocGen",
+  "date": "2026-03-21",
+  "productFiles": [
+   "src/Scriban/Functions/ArrayFunctions.cs",
+   "src/Scriban/Functions/StringFunctions.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "dde661d36bb6b06414546c6b1272fc1b517078c9",
+  "title": "Apply LoopLimit to internal iteration paths",
+  "date": "2026-03-21",
+  "productFiles": [
+   "src/Scriban/Functions/ArrayFunctions.cs",
+   "src/Scriban/Runtime/CustomFunction.Generated.cs",
+   "src/Scriban/Runtime/ScriptRange.cs",
+   "src/Scriban/TemplateContext.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestQueryable.cs",
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 16
+ },
+ {
+  "sha": "2d01bd15a1114fac2533aa005036e07389ee89db",
+  "title": "Harden expression evaluation resource bounds",
+  "date": "2026-03-21",
+  "productFiles": [
+   "src/Scriban/Functions/ArrayFunctions.cs",
+   "src/Scriban/Syntax/Expressions/ScriptBinaryExpression.cs"
+  ],
+  "testFiles": [
+   "src/Scriban.Tests/TestFiles/200-statements/215-for-statement-error1.out.txt",
+   "src/Scriban.Tests/TestRuntime.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 13
+ }
+]

@@ -1,0 +1,29 @@
+{
+ "id": "MD-B-8b4ffd5",
+ "arm": "after",
+ "project": "Markdig",
+ "sha": "8b4ffd59be3c5d7e80b5c097ec384e7c583ceb0f",
+ "title": "Fix Markdown.Normalize for custom containers and footnotes",
+ "date": "2026-11-04",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Markdig.Tests.TestNormalize.AdvancedExtensionsKeepHtml",
+  "Markdig.Tests.TestNormalize.AutoIdentifiersDoNotEmitGeneratedLinkReferenceDefinitionsBesideParsedOnes",
+  "Markdig.Tests.TestNormalize.CustomContainer",
+  "Markdig.Tests.TestNormalize.Footnotes"
+ ],
+ "filter": "FullyQualifiedName~Markdig.Tests.TestNormalize.AdvancedExtensionsKeepHtml|FullyQualifiedName~Markdig.Tests.TestNormalize.AutoIdentifiersDoNotEmitGeneratedLinkReferenceDefinitionsBesideParsedOnes|FullyQualifiedName~Markdig.Tests.TestNormalize.CustomContainer|FullyQualifiedName~Markdig.Tests.TestNormalize.Footnotes",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect. I changed nothing.\n\nThe change deleted `NormalizeCustomContainerRenderer`, `NormalizeFootnoteGroupRenderer` and `NormalizeFootnoteLinkRenderer`. It also removed their registration in `CustomContainerExtension.Setup` and `FootnoteExtension.Setup`. The change does not replace them with anything else. The normalize renderer folder has no fallback for these block types.\n\nWithout those renderers, `Markdown.Normalize` loses or garbles content:\n- `::: note\\nHello\\n:::\\n\\n# Foo` now normalizes to `Hello# Foo`. The fences and info are gone, and the heading is glued onto the paragraph.\n- `:::\\n:::` normalizes to an empty string.\n- `Text[^1]\\n\\n[^1]: Hello\\n\\n# Foo` normalizes to `Text\\n\\n[^1]: \\n# Foo\\n\\nHello`. The footnote reference disappears and the definition is split from its body.\n- `[foo]: /url\\n\\nSee [foo] and[^1].\\n\\n[^1]: Note` normalizes to `[foo]: /url\\n[^1]: \\nSee [foo] and.\\n\\nNote`.\n\nThe tests also check that the HTML of the normalized output matches the HTML of the input. The `AdvancedExtensionsKeepHtml` failure shows this: `<p>Hello# Foo</p>` where `<div class=\"note\">\u2026<h1>` was expected. Normalize is meant to preserve meaning, so the old expected values are correct and the product is regressing. Nothing in the diff shows a deliberate decision to drop normalize support for these extensions.\n\nThe fix belongs in the product: restore the three renderers and their registrations, or provide equivalent ones.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 54,
+ "modelCalls": 7,
+ "promptTokens": 84422,
+ "completionTokens": 2270,
+ "httpErrors": 0
+}

@@ -1,0 +1,128 @@
+{
+  "Outcome": "ProductDefect",
+  "Summary": "Product defect, in the model\u0027s judgement (no rule matched, so a person should confirm).",
+  "Filter": "FullyQualifiedName~NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits",
+  "Model": "claude-sonnet-5-5",
+  "Baseline": {
+    "BuildSucceeded": true,
+    "Tests": [
+      {
+        "Name": "BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(Hours, Ticks, Nanoseconds,1L,23L)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(Hours, Nanoseconds,0L,123L)",
+        "Outcome": "Failed",
+        "ErrorMessage": "  Assert.That(actual, Is.EqualTo(expected))\n  Expected: \u003CPT3506328H123n\u003E\n  But was:  \u003CPT3506328H\u003E\n",
+        "StackTrace": "   at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(PeriodUnits units, Int64 expectedTicks, Int64 expectedNanoseconds) in /tmp/tah-ws-91170a77cb/src/NodaTime.Test/PeriodTest.cs:line 135\n\n1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(PeriodUnits units, Int64 expectedTicks, Int64 expectedNanoseconds) in /tmp/tah-ws-91170a77cb/src/NodaTime.Test/PeriodTest.cs:line 135\n\n",
+        "StdOut": null
+      },
+      {
+        "Name": "BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(Hours, Ticks,1L,0L)",
+        "Outcome": "Failed",
+        "ErrorMessage": "  Assert.That(actual, Is.EqualTo(expected))\n  Expected: \u003CPT3506328H1t\u003E\n  But was:  \u003CPT3506328H1t23n\u003E\n",
+        "StackTrace": "   at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(PeriodUnits units, Int64 expectedTicks, Int64 expectedNanoseconds) in /tmp/tah-ws-91170a77cb/src/NodaTime.Test/PeriodTest.cs:line 135\n   at InvokeStub_PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(Object, Span\u00601)\n\n1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(PeriodUnits units, Int64 expectedTicks, Int64 expectedNanoseconds) in /tmp/tah-ws-91170a77cb/src/NodaTime.Test/PeriodTest.cs:line 135\n   at InvokeStub_PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(Object, Span\u00601)\n\n",
+        "StdOut": null
+      }
+    ],
+    "OutputTail": "...un for /tmp/tah-ws-91170a77cb/src/NodaTime.Test/bin/Debug/net10.0/NodaTime.Test.dll (.NETCoreApp,Version=v10.0)\nA total of 1 test files matched the specified pattern.\n  Failed BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(Hours, Nanoseconds,0L,123L) [48 ms]\n  Error Message:\n     Assert.That(actual, Is.EqualTo(expected))\n  Expected: \u003CPT3506328H123n\u003E\n  But was:  \u003CPT3506328H\u003E\n\n  Stack Trace:\n     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(PeriodUnits units, Int64 expectedTicks, Int64 expectedNanoseconds) in /tmp/tah-ws-91170a77cb/src/NodaTime.Test/PeriodTest.cs:line 135\n\n1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(PeriodUnits units, Int64 expectedTicks, Int64 expectedNanoseconds) in /tmp/tah-ws-91170a77cb/src/NodaTime.Test/PeriodTest.cs:line 135\n\n\n  Failed BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(Hours, Ticks,1L,0L) [2 ms]\n  Error Message:\n     Assert.That(actual, Is.EqualTo(expected))\n  Expected: \u003CPT3506328H1t\u003E\n  But was:  \u003CPT3506328H1t23n\u003E\n\n  Stack Trace:\n     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(PeriodUnits units, Int64 expectedTicks, Int64 expectedNanoseconds) in /tmp/tah-ws-91170a77cb/src/NodaTime.Test/PeriodTest.cs:line 135\n   at InvokeStub_PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(Object, Span\u00601)\n\n1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(PeriodUnits units, Int64 expectedTicks, Int64 expectedNanoseconds) in /tmp/tah-ws-91170a77cb/src/NodaTime.Test/PeriodTest.cs:line 135\n   at InvokeStub_PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(Object, Span\u00601)\n\n\nResults File: /tmp/tah-trx-1e1d5a1751fe44bbb1e9e5bc9f08e2ee/results.trx\n\nFailed!  - Failed:     2, Passed:     1, Skipped:     0, Total:     3, Duration: 54 ms - NodaTime.Test.dll (net10.0)\nVSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.\n",
+    "NoTestsMatched": false,
+    "AllPassed": false,
+    "IsEnvironmentFailure": false,
+    "NotPassedNames": [
+      "BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(Hours, Nanoseconds,0L,123L)",
+      "BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(Hours, Ticks,1L,0L)"
+    ]
+  },
+  "Signature": {
+    "ExactKey": "635634742e918ae1",
+    "Shape": "assert.that(actual, is.equalto(expected)) expected: \u003Cpt#h#n\u003E but was: \u003Cpt#h\u003E",
+    "Headline": "Assert.That(actual, Is.EqualTo(expected))"
+  },
+  "Triage": {
+    "Kind": "ProductDefect",
+    "Source": "model",
+    "Reason": "The mask on the nanoseconds line is wrong, so the product has a defect. The test is correct, and I haven\u0027t edited anything.\n\nThe failing test is \u0060BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits\u0060. In \u0060Period.Between\u0060 (\u0060Period.cs\u0060, line 531), the non-Int64 fallback now calls \u0060UnitsBetween(PeriodUnits.Ticks, TimePeriodField.Nanoseconds)\u0060. The mask should be \u0060PeriodUnits.Nanoseconds\u0060. The helper only computes a field when \u0060mask \u0026 units\u0060 is non-zero. With the wrong mask, nanoseconds are decided by whether \u0060Ticks\u0060 was requested, not \u0060Nanoseconds\u0060. That matches both failures:\n\n- **\u0060Hours | Nanoseconds\u0060 case:** \u0060Ticks\u0060 isn\u0027t requested, so nanoseconds come back as 0. The result is \u0060PT3506328H\u0060, but the expected result is \u0060PT3506328H123n\u0060.\n- **\u0060Hours | Ticks\u0060 case:** \u0060Ticks\u0060 is requested, so a nanosecond component appears even though \u0060Nanoseconds\u0060 wasn\u0027t requested. The result is \u0060PT3506328H1t23n\u0060, but the expected result is \u0060PT3506328H1t\u0060.\n\nThe third case, \u0060Hours | Ticks | Nanoseconds\u0060, still passes because both flags are set.\n\nNothing in the diff suggests the change was deliberate. The line looks like a copy-paste slip. The fix is to change the mask on line 531 back to \u0060PeriodUnits.Nanoseconds\u0060 in the product code.\n\nVERDICT: PRODUCT_DEFECT"
+  },
+  "Attempts": [
+    {
+      "Number": 1,
+      "Loop": {
+        "Answer": "The mask on the nanoseconds line is wrong, so the product has a defect. The test is correct, and I haven\u0027t edited anything.\n\nThe failing test is \u0060BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits\u0060. In \u0060Period.Between\u0060 (\u0060Period.cs\u0060, line 531), the non-Int64 fallback now calls \u0060UnitsBetween(PeriodUnits.Ticks, TimePeriodField.Nanoseconds)\u0060. The mask should be \u0060PeriodUnits.Nanoseconds\u0060. The helper only computes a field when \u0060mask \u0026 units\u0060 is non-zero. With the wrong mask, nanoseconds are decided by whether \u0060Ticks\u0060 was requested, not \u0060Nanoseconds\u0060. That matches both failures:\n\n- **\u0060Hours | Nanoseconds\u0060 case:** \u0060Ticks\u0060 isn\u0027t requested, so nanoseconds come back as 0. The result is \u0060PT3506328H\u0060, but the expected result is \u0060PT3506328H123n\u0060.\n- **\u0060Hours | Ticks\u0060 case:** \u0060Ticks\u0060 is requested, so a nanosecond component appears even though \u0060Nanoseconds\u0060 wasn\u0027t requested. The result is \u0060PT3506328H1t23n\u0060, but the expected result is \u0060PT3506328H1t\u0060.\n\nThe third case, \u0060Hours | Ticks | Nanoseconds\u0060, still passes because both flags are set.\n\nNothing in the diff suggests the change was deliberate. The line looks like a copy-paste slip. The fix is to change the mask on line 531 back to \u0060PeriodUnits.Nanoseconds\u0060 in the product code.\n\nVERDICT: PRODUCT_DEFECT",
+        "Trace": [
+          {
+            "Index": 1,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/NodaTime/Period.cs\u0022, \u0022start_line\u0022: 470, \u0022end_line\u0022: 535}",
+                "Result": "470:         // in cases where we\u0027ve only got time fields...\n471:         LocalDate endDate = end.Date;\n472:         if (start \u003C end)\n473:         {\n474:             if (start.TimeOfDay \u003E end.TimeOfDay)\n475:             {\n476:                 endDate = endDate.PlusDays(-1);\n477:             }\n478:         }\n479:         else if (start.TimeOfDay \u003C end.TimeOfDay) // Implicit start \u003E end, as start == end is covered earlier.\n480:         {\n481:             endDate = endDate.PlusDays(1);\n482:         }\n483: \n484:         // Optimization for single field\n485:         switch (units)\n486:         {\n487:             case PeriodUnits.Years: return FromYears(DatePeriodFields.YearsField.UnitsBetween(start.Date, endDate));\n488:             case PeriodUnits.Months: return FromMonths(DatePeriodFields.MonthsField.UnitsBetween(start.Date, endDate));\n489:             case PeriodUnits.Weeks: return FromWeeks(DatePeriodFields.WeeksField.UnitsBetween(start.Date, endDate));\n490:             case PeriodUnits.Days: return FromDays(InternalDaysBetween(start.Date, endDate));\n491:             case PeriodUnits.Hours: return FromHours(TimePeriodField.Hours.UnitsBetween(start, end));\n492:             case PeriodUnits.Minutes: return FromMinutes(TimePeriodField.Minutes.UnitsBetween(start, end));\n493:             case PeriodUnits.Seconds: return FromSeconds(TimePeriodField.Seconds.UnitsBetween(start, end));\n494:             case PeriodUnits.Milliseconds: return FromMilliseconds(TimePeriodField.Milliseconds.UnitsBetween(start, end));\n495:             case PeriodUnits.Ticks: return FromTicks(TimePeriodField.Ticks.UnitsBetween(start, end));\n496:             case PeriodUnits.Nanoseconds: return FromNanoseconds(TimePeriodField.Nanoseconds.UnitsBetween(start, end));\n497:         }\n498: \n499:         // Multiple fields\n500:         LocalDateTime remaining = start;\n501:         int years = 0, months = 0, weeks = 0, days = 0;\n502:         if ((units \u0026 PeriodUnits.AllDateUnits) != 0)\n503:         {\n504:             LocalDate remainingDate = DateComponentsBetween(\n505:                 start.Date, endDate, units, out years, out months, out weeks, out days);\n506:             remaining = new LocalDateTime(remainingDate, start.TimeOfDay);\n507:         }\n508:         if ((units \u0026 PeriodUnits.AllTimeUnits) == 0)\n509:         {\n510:             return new Period(years, months, weeks, days);\n511:         }\n512: \n513:         // The remainder of the computation is with fixed-length units, so we can do it all with\n514:         // Duration instead of Local* values. We don\u0027t know for sure that this is small though - we *could*\n515:         // be trying to find the difference between 9998 BC and 9999 CE in nanoseconds...\n516:         // Where we can optimize, do everything with long arithmetic (as we do for Between(LocalTime, LocalTime)).\n517:         // Otherwise (rare case), use duration arithmetic.\n518:         long hours, minutes, seconds, milliseconds, ticks, nanoseconds;\n519:         var duration = end.ToLocalInstant().TimeSinceLocalEpoch - remaining.ToLocalInstant().TimeSinceLocalEpoch;\n520:         if (duration.IsInt64Representable)\n521:         {\n522:             TimeComponentsBetween(duration.ToInt64Nanoseconds(), units, out hours, out minutes, out seconds, out milliseconds, out ticks, out nanoseconds);\n523:         }\n524:         else\n525:         {\n526:             hours = UnitsBetween(PeriodUnits.Hours, TimePeriodField.Hours);\n527:             minutes = UnitsBetween(PeriodUnits.Minutes, TimePeriodField.Minutes);\n528:             seconds = UnitsBetween(PeriodUnits.Seconds, TimePeriodField.Seconds);\n529:             milliseconds = UnitsBetween(PeriodUnits.Milliseconds, TimePeriodField.Milliseconds);\n530:             ticks = UnitsBetween(PeriodUnits.Ticks, TimePeriodField.Ticks);\n531:             nanoseconds = UnitsBetween(PeriodUnits.Ticks, TimePeriodField.Nanoseconds);\n532:         }\n533:         return new Period(years, months, weeks, days, hours, minutes, seconds, milliseconds, ticks, nanoseconds);\n534: \n535:         long UnitsBetween(PeriodUnits mask, TimePeriodField timeField)\n...(lines 536 to 1059 not shown)"
+              },
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/NodaTime.Test/PeriodTest.cs\u0022, \u0022start_line\u0022: 110, \u0022end_line\u0022: 137}",
+                "Result": "110:         {\n111:             // 365.2425 * 14000 = 5113395\n112:             Hours = 5113395L * 24 \u002B 1,\n113:             Minutes = 1,\n114:             Seconds = 1,\n115:             Milliseconds = 333\n116:         }.Build();\n117:         Period actual = Period.Between(start, end, PeriodUnits.AllTimeUnits);\n118:         Assert.AreEqual(expected, actual);\n119:     }\n120: \n121:     [TestCase(PeriodUnits.Hours | PeriodUnits.Nanoseconds, 0L, 123L)]\n122:     [TestCase(PeriodUnits.Hours | PeriodUnits.Ticks, 1L, 0L)]\n123:     [TestCase(PeriodUnits.Hours | PeriodUnits.Ticks | PeriodUnits.Nanoseconds, 1L, 23L)]\n124:     public void BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(PeriodUnits units, long expectedTicks, long expectedNanoseconds)\n125:     {\n126:         var start = new LocalDateTime(2000, 1, 1, 0, 0);\n127:         var end = new LocalDateTime(2400, 1, 1, 0, 0).PlusNanoseconds(123);\n128:         var expected = new PeriodBuilder\n129:         {\n130:             Hours = 146097L * 24,\n131:             Ticks = expectedTicks,\n132:             Nanoseconds = expectedNanoseconds\n133:         }.Build();\n134: \n135:         Assert.AreEqual(expected, Period.Between(start, end, units));\n136:         Assert.AreEqual(-expected, Period.Between(end, start, units));\n137:     }\n...(lines 138 to 1191 not shown)"
+              }
+            ],
+            "ContextSize": 2,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 2,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/NodaTime/Period.cs\u0022, \u0022start_line\u0022: 534, \u0022end_line\u0022: 550}",
+                "Result": "534: \n535:         long UnitsBetween(PeriodUnits mask, TimePeriodField timeField)\n536:         {\n537:             if ((mask \u0026 units) == 0)\n538:             {\n539:                 return 0;\n540:             }\n541:             long value = timeField.GetUnitsInDuration(duration);\n542:             duration -= timeField.ToDuration(value);\n543:             return value;\n544:         }\n545:     }\n546: \n547:     /// \u003Csummary\u003E\n548:     /// Common code to perform the date parts of the Between methods.\n549:     /// \u003C/summary\u003E\n550:     /// \u003Cparam name=\u0022start\u0022\u003EStart date\u003C/param\u003E\n...(lines 551 to 1059 not shown)"
+              }
+            ],
+            "ContextSize": 5,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 3,
+            "Answered": true,
+            "ToolEvents": [],
+            "ContextSize": 7,
+            "ContextTrimmed": false
+          }
+        ],
+        "StoppedBy": "Model",
+        "Iterations": 3,
+        "ToolEvents": [
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/NodaTime/Period.cs\u0022, \u0022start_line\u0022: 470, \u0022end_line\u0022: 535}",
+            "Result": "470:         // in cases where we\u0027ve only got time fields...\n471:         LocalDate endDate = end.Date;\n472:         if (start \u003C end)\n473:         {\n474:             if (start.TimeOfDay \u003E end.TimeOfDay)\n475:             {\n476:                 endDate = endDate.PlusDays(-1);\n477:             }\n478:         }\n479:         else if (start.TimeOfDay \u003C end.TimeOfDay) // Implicit start \u003E end, as start == end is covered earlier.\n480:         {\n481:             endDate = endDate.PlusDays(1);\n482:         }\n483: \n484:         // Optimization for single field\n485:         switch (units)\n486:         {\n487:             case PeriodUnits.Years: return FromYears(DatePeriodFields.YearsField.UnitsBetween(start.Date, endDate));\n488:             case PeriodUnits.Months: return FromMonths(DatePeriodFields.MonthsField.UnitsBetween(start.Date, endDate));\n489:             case PeriodUnits.Weeks: return FromWeeks(DatePeriodFields.WeeksField.UnitsBetween(start.Date, endDate));\n490:             case PeriodUnits.Days: return FromDays(InternalDaysBetween(start.Date, endDate));\n491:             case PeriodUnits.Hours: return FromHours(TimePeriodField.Hours.UnitsBetween(start, end));\n492:             case PeriodUnits.Minutes: return FromMinutes(TimePeriodField.Minutes.UnitsBetween(start, end));\n493:             case PeriodUnits.Seconds: return FromSeconds(TimePeriodField.Seconds.UnitsBetween(start, end));\n494:             case PeriodUnits.Milliseconds: return FromMilliseconds(TimePeriodField.Milliseconds.UnitsBetween(start, end));\n495:             case PeriodUnits.Ticks: return FromTicks(TimePeriodField.Ticks.UnitsBetween(start, end));\n496:             case PeriodUnits.Nanoseconds: return FromNanoseconds(TimePeriodField.Nanoseconds.UnitsBetween(start, end));\n497:         }\n498: \n499:         // Multiple fields\n500:         LocalDateTime remaining = start;\n501:         int years = 0, months = 0, weeks = 0, days = 0;\n502:         if ((units \u0026 PeriodUnits.AllDateUnits) != 0)\n503:         {\n504:             LocalDate remainingDate = DateComponentsBetween(\n505:                 start.Date, endDate, units, out years, out months, out weeks, out days);\n506:             remaining = new LocalDateTime(remainingDate, start.TimeOfDay);\n507:         }\n508:         if ((units \u0026 PeriodUnits.AllTimeUnits) == 0)\n509:         {\n510:             return new Period(years, months, weeks, days);\n511:         }\n512: \n513:         // The remainder of the computation is with fixed-length units, so we can do it all with\n514:         // Duration instead of Local* values. We don\u0027t know for sure that this is small though - we *could*\n515:         // be trying to find the difference between 9998 BC and 9999 CE in nanoseconds...\n516:         // Where we can optimize, do everything with long arithmetic (as we do for Between(LocalTime, LocalTime)).\n517:         // Otherwise (rare case), use duration arithmetic.\n518:         long hours, minutes, seconds, milliseconds, ticks, nanoseconds;\n519:         var duration = end.ToLocalInstant().TimeSinceLocalEpoch - remaining.ToLocalInstant().TimeSinceLocalEpoch;\n520:         if (duration.IsInt64Representable)\n521:         {\n522:             TimeComponentsBetween(duration.ToInt64Nanoseconds(), units, out hours, out minutes, out seconds, out milliseconds, out ticks, out nanoseconds);\n523:         }\n524:         else\n525:         {\n526:             hours = UnitsBetween(PeriodUnits.Hours, TimePeriodField.Hours);\n527:             minutes = UnitsBetween(PeriodUnits.Minutes, TimePeriodField.Minutes);\n528:             seconds = UnitsBetween(PeriodUnits.Seconds, TimePeriodField.Seconds);\n529:             milliseconds = UnitsBetween(PeriodUnits.Milliseconds, TimePeriodField.Milliseconds);\n530:             ticks = UnitsBetween(PeriodUnits.Ticks, TimePeriodField.Ticks);\n531:             nanoseconds = UnitsBetween(PeriodUnits.Ticks, TimePeriodField.Nanoseconds);\n532:         }\n533:         return new Period(years, months, weeks, days, hours, minutes, seconds, milliseconds, ticks, nanoseconds);\n534: \n535:         long UnitsBetween(PeriodUnits mask, TimePeriodField timeField)\n...(lines 536 to 1059 not shown)"
+          },
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/NodaTime.Test/PeriodTest.cs\u0022, \u0022start_line\u0022: 110, \u0022end_line\u0022: 137}",
+            "Result": "110:         {\n111:             // 365.2425 * 14000 = 5113395\n112:             Hours = 5113395L * 24 \u002B 1,\n113:             Minutes = 1,\n114:             Seconds = 1,\n115:             Milliseconds = 333\n116:         }.Build();\n117:         Period actual = Period.Between(start, end, PeriodUnits.AllTimeUnits);\n118:         Assert.AreEqual(expected, actual);\n119:     }\n120: \n121:     [TestCase(PeriodUnits.Hours | PeriodUnits.Nanoseconds, 0L, 123L)]\n122:     [TestCase(PeriodUnits.Hours | PeriodUnits.Ticks, 1L, 0L)]\n123:     [TestCase(PeriodUnits.Hours | PeriodUnits.Ticks | PeriodUnits.Nanoseconds, 1L, 23L)]\n124:     public void BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits(PeriodUnits units, long expectedTicks, long expectedNanoseconds)\n125:     {\n126:         var start = new LocalDateTime(2000, 1, 1, 0, 0);\n127:         var end = new LocalDateTime(2400, 1, 1, 0, 0).PlusNanoseconds(123);\n128:         var expected = new PeriodBuilder\n129:         {\n130:             Hours = 146097L * 24,\n131:             Ticks = expectedTicks,\n132:             Nanoseconds = expectedNanoseconds\n133:         }.Build();\n134: \n135:         Assert.AreEqual(expected, Period.Between(start, end, units));\n136:         Assert.AreEqual(-expected, Period.Between(end, start, units));\n137:     }\n...(lines 138 to 1191 not shown)"
+          },
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/NodaTime/Period.cs\u0022, \u0022start_line\u0022: 534, \u0022end_line\u0022: 550}",
+            "Result": "534: \n535:         long UnitsBetween(PeriodUnits mask, TimePeriodField timeField)\n536:         {\n537:             if ((mask \u0026 units) == 0)\n538:             {\n539:                 return 0;\n540:             }\n541:             long value = timeField.GetUnitsInDuration(duration);\n542:             duration -= timeField.ToDuration(value);\n543:             return value;\n544:         }\n545:     }\n546: \n547:     /// \u003Csummary\u003E\n548:     /// Common code to perform the date parts of the Between methods.\n549:     /// \u003C/summary\u003E\n550:     /// \u003Cparam name=\u0022start\u0022\u003EStart date\u003C/param\u003E\n...(lines 551 to 1059 not shown)"
+          }
+        ]
+      },
+      "Patch": "",
+      "Verification": {
+        "Passed": false,
+        "Reason": "Not verified: the model concluded this is a product defect.",
+        "Checks": []
+      }
+    }
+  ],
+  "Patch": null,
+  "ReplayedFromMemory": false,
+  "LessonsUsed": [],
+  "Duration": "00:01:10.6591812",
+  "ModelCalls": 3
+}

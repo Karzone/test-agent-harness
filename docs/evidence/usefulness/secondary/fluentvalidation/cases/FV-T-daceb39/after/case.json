@@ -1,0 +1,29 @@
+{
+ "id": "FV-T-daceb39",
+ "arm": "after",
+ "project": "FluentValidation",
+ "sha": "daceb391a3841185bbccbd865339ca77a6c20a3b",
+ "title": "Merge branch 'main' into 12.x-dev",
+ "date": "2024-09-14",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid",
+  "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_nullable",
+  "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_ignoring_trailing_zeroes",
+  "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_they_are_equal"
+ ],
+ "filter": "FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_nullable|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_ignoring_trailing_zeroes|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_they_are_equal",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect, so I changed nothing and did not run the tests again.\n\n**What fails.** All four tests check the `{Digits}` and `{ActualScale}` values in the `PrecisionScaleValidator` error message. The validator now reports different numbers from what the tests expect.\n\n| Case | Test expects | Validator reports |\n|---|---|---|\n| `1565.0M` with `PrecisionScale(4, 2, true)` | \"4 digits and 0 decimals\" | \"6 digits and 2 decimals\" |\n| `123.456778m` with `PrecisionScale(2, 2, false)` | \"3 digits and 6 decimals\" | \"9 digits and 6 decimals\" |\n| `123.456778m` with `PrecisionScale(4, 2, false)` | \"3 digits and 6 decimals\" | \"9 digits and 6 decimals\" |\n\n**Cause.** `src/FluentValidation/Validators/PrecisionScaleValidator.cs` (lines 79\u201386) now pads the reported numbers. It sets `printedActualScale = Math.Max(scale, Scale)` and `printedActualPrecision = Math.Max(actualIntegerDigits, 1) + printedActualScale`. It then reports those as `ActualScale` and `Digits`.\n\n**Why I think the new output is wrong.**\n- `1565.0M` has no decimals once trailing zeros are ignored, but the message says \"2 decimals were found\".\n- The value `1M` has 0 decimals, but the message would report 2.\n- The old values in the tests, which count only the integer-part digits and the real scale, are the ones that match the value being validated. The padded values describe a number that was never supplied.\n\n**Diff.** The visible part of the diff only adds `WhereAsync` and `AsyncFilter` for collection rules, plus Latvian language registration. None of that touches the precision/scale message, so nothing there shows this change was intended. I did not see the rest of the diff, since it was truncated. The docs and `Changelog.txt` don't announce any change to this message either.\n\nThe tests are correct, and weakening them would hide a regression. The validator should report the real integer-digit count and the real scale.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 75,
+ "modelCalls": 7,
+ "promptTokens": 99934,
+ "completionTokens": 6084,
+ "httpErrors": 0
+}

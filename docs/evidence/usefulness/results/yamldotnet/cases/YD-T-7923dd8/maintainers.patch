@@ -1,0 +1,43 @@
+diff --git a/YamlDotNet.Test/Analyzers/StaticGenerator/ObjectTests.cs b/YamlDotNet.Test/Analyzers/StaticGenerator/ObjectTests.cs
+index 9128cf6..0fd73e8 100644
+--- a/YamlDotNet.Test/Analyzers/StaticGenerator/ObjectTests.cs
++++ b/YamlDotNet.Test/Analyzers/StaticGenerator/ObjectTests.cs
+@@ -231,8 +231,8 @@ SomeDictionary:
+         public void EnumSerializationUsesEnumMemberAttributeWithEmptyValue()
+         {
+             var serializer = new StaticSerializerBuilder(new StaticContext()).Build();
+-            var actual = serializer.Serialize(EnumMemberedEnum.EmptyValue);
+-            Assert.Equal("EmptyValue", actual.TrimNewLines());
++            var actual = serializer.Serialize(new EnumMemberedEnumHarness { Test = EnumMemberedEnum.EmptyValue });
++            Assert.Equal("Test: ''", actual.TrimNewLines());
+         }
+ 
+         [Fact]
+@@ -243,6 +243,12 @@ SomeDictionary:
+             Assert.Equal("NullValue", actual.TrimNewLines());
+         }
+ 
++        [YamlSerializable]
++        public class EnumMemberedEnumHarness
++        {
++            public EnumMemberedEnum Test { get; set; }
++        }
++
+         [YamlSerializable]
+         public enum EnumMemberedEnum
+         {
+diff --git a/YamlDotNet.Test/Serialization/SerializationTests.cs b/YamlDotNet.Test/Serialization/SerializationTests.cs
+index 3da25ab..7bff67b 100644
+--- a/YamlDotNet.Test/Serialization/SerializationTests.cs
++++ b/YamlDotNet.Test/Serialization/SerializationTests.cs
+@@ -1500,8 +1500,8 @@ y:
+         public void EnumSerializationUsesEnumMemberAttributeWithEmptyValue()
+         {
+             var serializer = new SerializerBuilder().Build();
+-            var actual = serializer.Serialize(EnumMemberedEnum.EmptyValue);
+-            Assert.Equal("EmptyValue", actual.TrimNewLines());
++            var actual = serializer.Serialize(new { Test = EnumMemberedEnum.EmptyValue });
++            Assert.Equal("Test: ''", actual.TrimNewLines());
+         }
+ 
+         [Fact]

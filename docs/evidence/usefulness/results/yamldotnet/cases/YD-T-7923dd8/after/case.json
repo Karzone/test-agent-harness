@@ -1,0 +1,26 @@
+{
+ "id": "YD-T-7923dd8",
+ "arm": "after",
+ "project": "YamlDotNet",
+ "sha": "7923dd8e600f7fea7710f3b45f3fadcfa1aa589c",
+ "title": "Removes sealed from a number of classes and respects empty strings in enummember",
+ "date": "2024-09-26",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "YamlDotNet.Test.Serialization.SerializationTests.EnumSerializationUsesEnumMemberAttributeWithEmptyValue"
+ ],
+ "filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.EnumSerializationUsesEnumMemberAttributeWithEmptyValue",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The product has a regression. The test is correct and I changed nothing.\n\n- **What the test expects:** `[EnumMember(Value = \"\")]` on `EmptyValue` should serialize as the member name, `\"EmptyValue\"`. The static-generator tests (`ObjectTests.cs:231-235`) expect the same. The deserializer test (`DeserializerTest.cs:523-525`) reads `\"EmptyValue\"` back as `EmptyValue`. `SerializableSyntaxReceiver.HandleEnum` agrees: it only uses the attribute value when `!string.IsNullOrWhiteSpace(...)`, otherwise it keeps the member name.\n- **What actually happens:** `ReflectionTypeInspector.GetEnumValue` (`YamlDotNet/Serialization/TypeInspectors/ReflectionTypeInspector.cs:62`) only checks `attribute?.Value != null`. An empty `Value` replaces the name, so the result is `\"\"`. The serializer then emits `--- ''`, which is the actual value in the failure.\n- **Why it is not a test issue or intended change:** the visible part of the diff only removes `sealed` from several classes, and none of that touches enum handling. The reflection path now disagrees with the static-generator path and with the test.\n- **Likely fix:** in `GetEnumValue`, use `!string.IsNullOrWhiteSpace(attribute?.Value)` instead of `!= null`.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 53,
+ "modelCalls": 6,
+ "promptTokens": 46521,
+ "completionTokens": 1856,
+ "httpErrors": 0
+}

@@ -1,0 +1,679 @@
+diff --git a/src/Scriban/Functions/ArrayFunctions.cs b/src/Scriban/Functions/ArrayFunctions.cs
+index 542b65f..a5c7788 100644
+--- a/src/Scriban/Functions/ArrayFunctions.cs
++++ b/src/Scriban/Functions/ArrayFunctions.cs
+@@ -61,11 +61,11 @@ namespace Scriban.Functions
+             }
+ 
+             var array = new ScriptArray();
+-            var loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(list);
+             foreach (var item in list)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 array.Add(item);
+             }
+ 
+@@ -248,11 +248,11 @@ namespace Scriban.Functions
+             var arguments = new ScriptArray();
+             arguments.Add(null);
+             arguments.AddRange(args);
+-            var loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(list);
+             foreach (var item in list)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 arguments[0] = item;
+                 var result = ScriptFunctionCall.Call(context, context.CurrentNode, scriptFunction, arguments);
+                 if (result is bool b && b)
+@@ -286,11 +286,11 @@ namespace Scriban.Functions
+         private static IEnumerable EachInternal(TemplateContext context, ScriptNode? callerContext, SourceSpan span, IEnumerable list, IScriptCustomFunction function, Type destType)
+         {
+             var arg = new ScriptArray(1);
+-            var loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(list);
+             foreach (var item in list)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 var itemToTransform = context.ToObject(span, item, destType);
+                 arg[0] = itemToTransform;
+                 var itemTransformed = ScriptFunctionCall.Call(context, callerContext, function, arg);
+@@ -325,11 +325,11 @@ namespace Scriban.Functions
+         static IEnumerable FilterInternal(TemplateContext context, ScriptNode? callerContext, SourceSpan span, IEnumerable list, IScriptCustomFunction function, Type destType)
+         {
+             var arg = new ScriptArray(1);
+-            var loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(list);
+             foreach (var item in list)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 var itemToTransform = context.ToObject(span, item, destType);
+                 arg[0] = itemToTransform;
+                 var itemTransformed = ScriptFunctionCall.Call(context, callerContext, function, arg);
+@@ -419,13 +419,13 @@ namespace Scriban.Functions
+             }
+ 
+             var array = new ScriptArray();
+-            var loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             if (list is not null)
+             {
+                 var loopType = GetLoopType(list);
+                 foreach (var item in list)
+                 {
+-                    context.StepLoop(span, ref loopStep, loopType);
++                    context.StepLoop(span, loopType);
+                     array.Add(item);
+                 }
+             }
+@@ -433,7 +433,7 @@ namespace Scriban.Functions
+             // Make sure that the list has already inserted elements before the index
+             for (int i = array.Count; i < index; i++)
+             {
+-                context.StepLoop(span, ref loopStep);
++                context.StepLoop(span);
+                 array.Add(null);
+             }
+ 
+@@ -476,11 +476,11 @@ namespace Scriban.Functions
+             var text = new StringBuilder();
+             bool afterFirst = false;
+             var arg = new ScriptArray(1);
+-            var loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(list);
+             foreach (var obj in list)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 if (afterFirst)
+                 {
+                     ValidateJoinedTextLength(context, span, text.Length, delimiter?.Length ?? 0);
+@@ -558,11 +558,11 @@ namespace Scriban.Functions
+ 
+             object? last = null;
+             var hasValue = false;
+-            var loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(list);
+             foreach (var item in list)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 last = item;
+                 hasValue = true;
+             }
+@@ -637,11 +637,11 @@ namespace Scriban.Functions
+                 yield break;
+             }
+ 
+-            var loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(enumerable);
+             foreach (var item in enumerable)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 var itemAccessor = context.GetMemberAccessor(item);
+                 if (itemAccessor.HasMember(context, span, item, member))
+                 {
+@@ -731,11 +731,11 @@ namespace Scriban.Functions
+             }
+ 
+             var array = new ScriptArray();
+-            var loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(list);
+             foreach (var item in list)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 array.Add(item);
+             }
+ 
+@@ -825,6 +825,7 @@ namespace Scriban.Functions
+                 return 0;
+             }
+ 
++            using var loopScope = context.EnterLoopScope();
+             var collection = list as ICollection;
+             if (collection is not null)
+             {
+@@ -833,11 +834,10 @@ namespace Scriban.Functions
+             }
+ 
+             var count = 0;
+-            var loopStep = 0;
+             var loopType = GetLoopType(list);
+             foreach (var _ in list)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 count++;
+             }
+ 
+@@ -888,11 +888,11 @@ namespace Scriban.Functions
+             }
+ 
+             var realList = new List<object?>();
+-            var loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(enumerable);
+             foreach (var item in enumerable)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 realList.Add(item);
+             }
+             if (realList.Count == 0)
+@@ -1026,11 +1026,11 @@ namespace Scriban.Functions
+                 return false;
+             }
+ 
+-            var loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(list);
+             foreach (var element in list)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 if (element == item || (element is not null && element.Equals(item))) return true;
+                 if (element is Enum e && CompareEnum(e, item)) return true;
+             }
+diff --git a/src/Scriban/Functions/ObjectFunctions.cs b/src/Scriban/Functions/ObjectFunctions.cs
+index 1fd5f88..8cba158 100644
+--- a/src/Scriban/Functions/ObjectFunctions.cs
++++ b/src/Scriban/Functions/ObjectFunctions.cs
+@@ -466,13 +466,13 @@ namespace Scriban.Functions
+ #pragma warning restore CS0108
+         {
+             if (value is null) return new ScriptArray();
++            using var loopScope = context.EnterLoopScope();
+             if (value is IDictionary<string, object?> dictStringObject)
+             {
+                 var values = new ScriptArray();
+-                var loopStep = 0;
+                 foreach (var memberValue in dictStringObject.Values)
+                 {
+-                    context.StepLoop(context.CurrentSpan, ref loopStep);
++                    context.StepLoop(context.CurrentSpan);
+                     values.Add(memberValue);
+                 }
+                 return values;
+@@ -482,10 +482,9 @@ namespace Scriban.Functions
+ 
+             var accessor = context.GetMemberAccessor(value);
+             var scriptArray = new ScriptArray();
+-            var memberLoopStep = 0;
+             foreach(var member in accessor.GetMembers(context, context.CurrentSpan, value))
+             {
+-                context.StepLoop(context.CurrentSpan, ref memberLoopStep);
++                context.StepLoop(context.CurrentSpan);
+                 _ = accessor.TryGetValue(context, context.CurrentSpan, value, member, out var memberValue);
+                 scriptArray.Add(memberValue);
+             }
+@@ -495,11 +494,11 @@ namespace Scriban.Functions
+         private static ScriptArray ToScriptArray(TemplateContext context, SourceSpan span, IEnumerable values)
+         {
+             var result = new ScriptArray();
+-            var loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(values);
+             foreach (var value in values)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 result.Add(value);
+             }
+ 
+@@ -573,6 +572,7 @@ namespace Scriban.Functions
+             using var stream = new MemoryStream();
+             var writer = new Utf8JsonWriter(stream, writerOptions);
+             var path = new HashSet<object>(ReferenceEqualityComparer.Default);
++            using var loopScope = context.EnterLoopScope();
+ 
+             WriteValue(context, writer, value, 0, path);
+             writer.Flush();
+@@ -630,6 +630,7 @@ namespace Scriban.Functions
+                         {
+                             foreach (var x in list)
+                             {
++                                context.StepLoop(context.CurrentSpan);
+                                 WriteValue(context, writer, x, depth, path);
+                             }
+                         }
+@@ -641,6 +642,7 @@ namespace Scriban.Functions
+                         var accessor = context.GetMemberAccessor(value);
+                         foreach (var member in accessor.GetMembers(context, context.CurrentSpan, value))
+                         {
++                            context.StepLoop(context.CurrentSpan);
+                             if (accessor.TryGetValue(context, context.CurrentSpan, value, member, out var memberValue))
+                             {
+                                 writer.WritePropertyName(member);
+diff --git a/src/Scriban/Runtime/Accessors/ListAccessor.cs b/src/Scriban/Runtime/Accessors/ListAccessor.cs
+index cd81dbb..0eea1d1 100644
+--- a/src/Scriban/Runtime/Accessors/ListAccessor.cs
++++ b/src/Scriban/Runtime/Accessors/ListAccessor.cs
+@@ -48,10 +48,10 @@ namespace Scriban.Runtime.Accessors
+                 return;
+             }
+             // Auto-expand the array in case of accessing a range outside the current value
+-            var loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             for (int i = list.Count; i <= index; i++)
+             {
+-                context.StepLoop(span, ref loopStep);
++                context.StepLoop(span);
+                 // TODO: If the array doesn't support null value, we shoud add a default value or throw an error?
+                 list.Add(null);
+             }
+diff --git a/src/Scriban/Runtime/ScriptArray.cs b/src/Scriban/Runtime/ScriptArray.cs
+index a09e5c6..86e5e49 100644
+--- a/src/Scriban/Runtime/ScriptArray.cs
++++ b/src/Scriban/Runtime/ScriptArray.cs
+@@ -513,16 +513,11 @@ namespace Scriban.Runtime
+                         throw new ScriptRuntimeException(span, "Array multiplication result length exceeds the maximum supported array length.");
+                     }
+ 
+-                    if (context.LoopLimit > 0 && resultLength > context.LoopLimit)
+-                    {
+-                        throw new ScriptRuntimeException(span, $"Exceeding number of iteration limit `{context.LoopLimit}` for internal iteration.");
+-                    }
+-
++                    using var loopScope = context.EnterLoopScope();
++                    context.StepLoop(span, resultLength + intModifier);
+                     var newArray = new ScriptArray<T>((int)resultLength);
+-                    var loopStep = 0;
+                     for (int i = 0; i < intModifier; i++)
+                     {
+-                        context.StepLoop(span, ref loopStep);
+                         newArray.AddRange(array);
+                     }
+ 
+diff --git a/src/Scriban/Runtime/ScriptRange.cs b/src/Scriban/Runtime/ScriptRange.cs
+index 8223a74..8816a58 100644
+--- a/src/Scriban/Runtime/ScriptRange.cs
++++ b/src/Scriban/Runtime/ScriptRange.cs
+@@ -111,11 +111,11 @@ namespace Scriban.Runtime
+ 
+         private static IEnumerable OffsetImpl(TemplateContext context, SourceSpan span, IEnumerable list, int index)
+         {
+-            int loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(list);
+             foreach (var item in list)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 if (index <= 0)
+                 {
+                     yield return item;
+@@ -153,11 +153,11 @@ namespace Scriban.Runtime
+ 
+         private static IEnumerable LimitImpl(TemplateContext context, SourceSpan span, IEnumerable list, int count)
+         {
+-            int loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(list);
+             foreach (var item in list)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 if (count <= 0)
+                 {
+                     break;
+@@ -225,11 +225,11 @@ namespace Scriban.Runtime
+         {
+             if (list is null) yield break;
+ 
+-            int loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(list);
+             foreach (var item in list)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 if (item is not null)
+                 {
+                     yield return item;
+@@ -239,12 +239,12 @@ namespace Scriban.Runtime
+ 
+         private static IEnumerable UniqImpl(TemplateContext context, SourceSpan span, IEnumerable list)
+         {
+-            int loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(list);
+             var distinct = new HashSet<object?>();
+             foreach (var item in list)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 if (distinct.Add(item))
+                 {
+                     yield return item;
+@@ -255,11 +255,11 @@ namespace Scriban.Runtime
+         private static IEnumerable ReverseImpl(TemplateContext context, SourceSpan span, IEnumerable list)
+         {
+             var items = new List<object?>();
+-            int loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(list);
+             foreach (var item in list)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 items.Add(item);
+             }
+ 
+@@ -308,11 +308,11 @@ namespace Scriban.Runtime
+ 
+         private static IEnumerable ShiftLeftImpl(TemplateContext context, SourceSpan span, IEnumerable left, object? value)
+         {
+-            int loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(left);
+             foreach (var o in left)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 yield return o;
+             }
+             yield return value;
+@@ -336,13 +336,13 @@ namespace Scriban.Runtime
+ 
+         private static IEnumerable ShiftRightImpl(TemplateContext context, SourceSpan span, object? value, IEnumerable right)
+         {
++            using var loopScope = context.EnterLoopScope();
+             yield return value;
+ 
+-            int loopStep = 0;
+             var loopType = GetLoopType(right);
+             foreach (var o in right)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 yield return o;
+             }
+         }
+@@ -367,15 +367,14 @@ namespace Scriban.Runtime
+ 
+         private static IEnumerable MultiplyImpl(TemplateContext context, SourceSpan span, IEnumerable left, int count)
+         {
+-            int repetitionLoopStep = 0;
+-            int itemLoopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(left);
+             for (int i = 0; i < count; i++)
+             {
+-                context.StepLoop(span, ref repetitionLoopStep);
++                context.StepLoop(span);
+                 foreach (var value in left)
+                 {
+-                    context.StepLoop(span, ref itemLoopStep, loopType);
++                    context.StepLoop(span, loopType);
+                     yield return value;
+                 }
+             }
+@@ -413,11 +412,11 @@ namespace Scriban.Runtime
+ 
+         private static IEnumerable DivideImpl(TemplateContext context, SourceSpan span, IEnumerable left, int count)
+         {
+-            int loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(left);
+             foreach (var value in left)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 if (count < 0) break;
+                 yield return value;
+                 count--;
+@@ -437,11 +436,11 @@ namespace Scriban.Runtime
+         private static IEnumerable ModulusImpl(TemplateContext context, SourceSpan span, IEnumerable left, int modulus)
+         {
+             int index = 0;
+-            int loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(left);
+             foreach (var value in left)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 if ((index % modulus) == 0) yield return value;
+                 index++;
+             }
+@@ -495,18 +494,18 @@ namespace Scriban.Runtime
+ 
+         private static IEnumerable ConcatImpl(TemplateContext context, SourceSpan span, IEnumerable left, IEnumerable right)
+         {
+-            int loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var leftLoopType = GetLoopType(left);
+             foreach (var value in left)
+             {
+-                context.StepLoop(span, ref loopStep, leftLoopType);
++                context.StepLoop(span, leftLoopType);
+                 yield return value;
+             }
+ 
+             var rightLoopType = GetLoopType(right);
+             foreach (var value in right)
+             {
+-                context.StepLoop(span, ref loopStep, rightLoopType);
++                context.StepLoop(span, rightLoopType);
+                 yield return value;
+             }
+         }
+@@ -707,6 +706,7 @@ namespace Scriban.Runtime
+ 
+         private static bool CompareTo(TemplateContext context, SourceSpan span, ScriptBinaryOperator op, IEnumerable<object?> left, IEnumerable<object?> right)
+         {
++            using var loopScope = context.EnterLoopScope();
+             var leftItems = MaterializeValues(context, span, left);
+             var rightItems = MaterializeValues(context, span, right);
+ 
+@@ -742,6 +742,7 @@ namespace Scriban.Runtime
+             // Otherwise we need to compare each element
+             for (var i = 0; i < leftItems.Count; i++)
+             {
++                context.StepLoop(span);
+                 var leftValue = leftItems[i];
+                 var rightValue = rightItems[i];
+                 if (ScriptBinaryExpression.Evaluate(context, span, op, leftValue, rightValue) is not true)
+@@ -756,11 +757,11 @@ namespace Scriban.Runtime
+         private static IEnumerable<object?> BinaryOrImpl(TemplateContext context, SourceSpan span, IEnumerable<object?> left, IEnumerable<object?> right)
+         {
+             var seen = new HashSet<object?>();
+-            int loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var leftLoopType = GetLoopType(left);
+             foreach (var item in left)
+             {
+-                context.StepLoop(span, ref loopStep, leftLoopType);
++                context.StepLoop(span, leftLoopType);
+                 if (seen.Add(item))
+                 {
+                     yield return item;
+@@ -770,7 +771,7 @@ namespace Scriban.Runtime
+             var rightLoopType = GetLoopType(right);
+             foreach (var item in right)
+             {
+-                context.StepLoop(span, ref loopStep, rightLoopType);
++                context.StepLoop(span, rightLoopType);
+                 if (seen.Add(item))
+                 {
+                     yield return item;
+@@ -782,18 +783,18 @@ namespace Scriban.Runtime
+         {
+             var rightValues = new HashSet<object?>();
+             var yielded = new HashSet<object?>();
+-            int loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var rightLoopType = GetLoopType(right);
+             foreach (var item in right)
+             {
+-                context.StepLoop(span, ref loopStep, rightLoopType);
++                context.StepLoop(span, rightLoopType);
+                 rightValues.Add(item);
+             }
+ 
+             var leftLoopType = GetLoopType(left);
+             foreach (var item in left)
+             {
+-                context.StepLoop(span, ref loopStep, leftLoopType);
++                context.StepLoop(span, leftLoopType);
+                 if (rightValues.Contains(item) && yielded.Add(item))
+                 {
+                     yield return item;
+@@ -804,11 +805,11 @@ namespace Scriban.Runtime
+         private static List<object?> MaterializeValues(TemplateContext context, SourceSpan span, IEnumerable<object?> values)
+         {
+             var items = new List<object?>();
+-            int loopStep = 0;
++            using var loopScope = context.EnterLoopScope();
+             var loopType = GetLoopType(values);
+             foreach (var value in values)
+             {
+-                context.StepLoop(span, ref loopStep, loopType);
++                context.StepLoop(span, loopType);
+                 items.Add(value);
+             }
+ 
+diff --git a/src/Scriban/TemplateContext.cs b/src/Scriban/TemplateContext.cs
+index 87416cd..2808099 100644
+--- a/src/Scriban/TemplateContext.cs
++++ b/src/Scriban/TemplateContext.cs
+@@ -56,7 +56,8 @@ namespace Scriban
+         private FastStack<object?> _caseValues;
+         private int _callDepth;
+         private bool _isFunctionCallDisabled;
+-        private int _loopStep;
++        private int _loopDepth;
++        private long _loopStep;
+         private int _getOrSetValueLevel;
+         private FastStack<VariableContext> _availableGlobalContexts;
+         private FastStack<VariableContext> _availableFunctionContexts;
+@@ -291,7 +292,8 @@ namespace Scriban
+         public MemberFilterDelegate? MemberFilter { get; set; }
+ 
+         /// <summary>
+-        /// A loop limit that can be used at runtime to limit the number of loops. Default is 1000.
++        /// A loop limit that caps cumulative iterations across each dynamically nested iteration tree. Default is 1000.
++        /// Language loops and internal iteration share the same budget until the outermost iteration exits.
+         /// Set to 0 to disable checking loop limit.
+         /// </summary>
+         public int LoopLimit { get; set; }
+@@ -1099,6 +1101,7 @@ namespace Scriban
+             _loops.Push(loop);
+             PushVariableScope(VariableScope.Loop);
+             OnEnterLoop(loop);
++            EnterLoopScopeCore();
+         }
+ 
+         /// <summary>
+@@ -1122,10 +1125,7 @@ namespace Scriban
+             {
+                 PopVariableScope(VariableScope.Loop);
+                 _loops.Pop();
+-                if (!IsInLoop)
+-                {
+-                    _loopStep = 0;
+-                }
++                ExitLoopScopeCore();
+             }
+         }
+ 
+@@ -1143,16 +1143,52 @@ namespace Scriban
+             Queryable
+         }
+ 
+-        internal void StepLoop(SourceSpan span, ref int loopStep, LoopType loopType = LoopType.Default)
++        internal LoopScope EnterLoopScope()
++        {
++            EnterLoopScopeCore();
++            return new LoopScope(this);
++        }
++
++        private void EnterLoopScopeCore()
++        {
++            if (_loopDepth == 0)
++            {
++                _loopStep = 0;
++            }
++            _loopDepth++;
++        }
++
++        private void ExitLoopScopeCore()
++        {
++            Debug.Assert(_loopDepth > 0);
++            _loopDepth--;
++            if (_loopDepth == 0)
++            {
++                _loopStep = 0;
++            }
++        }
++
++        internal void StepLoop(SourceSpan span, LoopType loopType = LoopType.Default)
+         {
++            StepLoop(span, 1, loopType);
++        }
++
++        internal void StepLoop(SourceSpan span, long stepCount, LoopType loopType = LoopType.Default)
++        {
++            Debug.Assert(_loopDepth > 0);
+             CheckAbort();
+ 
+-            loopStep++;
++            if (stepCount < 0)
++            {
++                throw new ArgumentOutOfRangeException(nameof(stepCount));
++            }
++
++            _loopStep = long.MaxValue - _loopStep < stepCount ? long.MaxValue : _loopStep + stepCount;
+             var loopLimit = loopType == LoopType.Queryable
+                 ? LoopLimitQueryable.GetValueOrDefault(LoopLimit)
+                 : LoopLimit;
+ 
+-            if (loopLimit != 0 && loopStep > loopLimit)
++            if (loopLimit != 0 && _loopStep > loopLimit)
+             {
+                 throw new ScriptRuntimeException(span, $"Exceeding number of iteration limit `{loopLimit}` for internal iteration.");
+             }
+@@ -1161,6 +1197,7 @@ namespace Scriban
+         internal bool StepLoop(ScriptLoopStatementBase loop, LoopType loopType = LoopType.Default)
+         {
+             Debug.Assert(_loops.Count > 0);
++            Debug.Assert(_loopDepth > 0);
+ 
+             _loopStep++;
+ 
+@@ -1187,6 +1224,21 @@ namespace Scriban
+             return OnStepLoop(loop);
+         }
+ 
++        internal readonly struct LoopScope : IDisposable
++        {
++            private readonly TemplateContext _context;
++
++            public LoopScope(TemplateContext context)
++            {
++                _context = context;
++            }
++
++            public void Dispose()
++            {
++                _context.ExitLoopScopeCore();
++            }
++        }
++
+         /// <summary>
+         /// Called when stepping into a loop.
+         /// </summary>

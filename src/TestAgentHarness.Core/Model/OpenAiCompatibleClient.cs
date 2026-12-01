@@ -35,7 +35,7 @@ public sealed class OpenAiCompatibleClient : IModelClient
     public string Name => _model;
 
     /// <summary>Builds a client from TAH_BASE_URL, TAH_API_KEY and TAH_MODEL.</summary>
-    public static OpenAiCompatibleClient FromEnvironment(string? modelOverride = null)
+    public static OpenAiCompatibleClient FromEnvironment(string? modelOverride = null, Action<string>? log = null)
     {
         var baseUrl = Environment.GetEnvironmentVariable("TAH_BASE_URL") ?? "https://openrouter.ai/api/v1";
         var apiKey = Environment.GetEnvironmentVariable("TAH_API_KEY")
@@ -43,8 +43,17 @@ public sealed class OpenAiCompatibleClient : IModelClient
         var model = modelOverride
             ?? Environment.GetEnvironmentVariable("TAH_MODEL")
             ?? throw new InvalidOperationException("Set TAH_MODEL or pass --model.");
-        return new OpenAiCompatibleClient(baseUrl, apiKey, model);
+        return new OpenAiCompatibleClient(baseUrl, apiKey, model) { Log = log };
     }
+
+    /// <summary>How many times one model call is tried before the error is passed on.</summary>
+    public int MaxTries { get; init; } = 4;
+
+    /// <summary>Waits between tries. Replaceable so tests do not sleep.</summary>
+    public Func<TimeSpan, CancellationToken, Task> Delay { get; init; } = Task.Delay;
+
+    /// <summary>Called for each retry with the reason, so the trace shows it.</summary>
+    public Action<string>? Log { get; init; }
 
     public async Task<ModelResponse> CompleteAsync(
         IReadOnlyList<ChatMessage> messages,
@@ -52,17 +61,42 @@ public sealed class OpenAiCompatibleClient : IModelClient
         CancellationToken cancellationToken = default)
     {
         var body = BuildRequest(_model, messages, tools).ToJsonString();
-        using var content = new StringContent(body, Encoding.UTF8, "application/json");
-        using var response = await _http.PostAsync("chat/completions", content, cancellationToken);
-        var text = await response.Content.ReadAsStringAsync(cancellationToken);
 
-        if (!response.IsSuccessStatusCode)
+        // A dropped connection, a timeout, rate limiting or a server error is
+        // transient: one of them must not throw away a whole run. Anything else
+        // (a bad key, a bad request) fails at once.
+        for (var attempt = 1; ; attempt++)
         {
-            throw new HttpRequestException($"Model call failed ({(int)response.StatusCode}): {Truncate(text, 600)}");
-        }
+            string reason;
+            try
+            {
+                using var content = new StringContent(body, Encoding.UTF8, "application/json");
+                using var response = await _http.PostAsync("chat/completions", content, cancellationToken);
+                var text = await response.Content.ReadAsStringAsync(cancellationToken);
 
-        return ParseResponse(text);
+                if (response.IsSuccessStatusCode) return ParseResponse(text);
+
+                var failure = new HttpRequestException($"Model call failed ({(int)response.StatusCode}): {Truncate(text, 600)}", null, response.StatusCode);
+                if (!IsTransient((int)response.StatusCode) || attempt >= MaxTries) throw failure;
+                reason = $"HTTP {(int)response.StatusCode}";
+            }
+            catch (HttpRequestException error) when (error.StatusCode is null && attempt < MaxTries)
+            {
+                reason = "network error: " + error.Message;
+            }
+            catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested && attempt < MaxTries)
+            {
+                reason = "the request timed out";
+            }
+
+            var wait = TimeSpan.FromSeconds(Math.Pow(2, attempt)); // 2, 4, 8 s
+            Log?.Invoke($"[model] call failed ({reason}); retrying in {wait.TotalSeconds:0} s (try {attempt + 1} of {MaxTries})");
+            await Delay(wait, cancellationToken);
+        }
     }
+
+    /// <summary>Request timeout, rate limited, server errors, and Anthropic's "overloaded".</summary>
+    public static bool IsTransient(int status) => status is 408 or 429 or 500 or 502 or 503 or 504 or 529;
 
     public static JsonObject BuildRequest(string model, IReadOnlyList<ChatMessage> messages, IReadOnlyList<ToolDefinition> tools)
     {

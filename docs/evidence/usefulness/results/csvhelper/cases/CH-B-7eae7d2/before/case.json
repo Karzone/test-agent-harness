@@ -1,0 +1,26 @@
+{
+ "id": "CH-B-7eae7d2",
+ "arm": "before",
+ "project": "CsvHelper",
+ "sha": "7eae7d2062f27324424d3d123e8ea0d8b7e6c6b6",
+ "title": "Merge branch 'Soulrein-fix-empty-dataframe-when-loading-HasHeaderRecord-false'",
+ "date": "2024-01-24",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "CsvHelper.Tests.DataTableTests.CsvDataReaderTests.DataTableLoadNoHeaderTest"
+ ],
+ "filter": "FullyQualifiedName~CsvHelper.Tests.DataTableTests.CsvDataReaderTests.DataTableLoadNoHeaderTest",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect. I changed nothing, and I did not re-run the test.\n\n**What the test does:** `DataTableLoadNoHeaderTest` builds a `CsvReader` with `HasHeaderRecord = false` and two data rows. It wraps the reader in a `CsvDataReader` and calls `DataTable.Load(dataReader)`. It expects 2 rows and gets 0. `DataTable.Load` builds its columns from the reader's schema table, so an empty schema means no columns and nothing to load.\n\n**What the change did:** In `CsvDataReader.GetSchemaTable()`, the old code looped over `csv.ColumnCount` and added one schema row per column. When there was no header, it used the ordinal as the column name. The new code only builds schema rows inside `if (csv.Configuration.HasHeaderRecord)`, and loops over `csv.HeaderRecord`. With `HasHeaderRecord = false`, the schema table comes back with zero rows.\n\n**Why the test is right:** The test checks that a headerless CSV can be loaded into a `DataTable`. The rest of `CsvDataReader` still supports that case. The constructor sets `skipNextRead = true` for it, and `GetName` returns `string.Empty` when there is no header. The only intentional-looking change is the header-record loop, and it breaks a case that used to work. The `CsvReader.cs` using reorder in the diff is cosmetic and unrelated.\n\n**Fix to make in the product:** Restore schema rows for the no-header case. Loop over `csv.ColumnCount` (or `Parser.Count`) and use the ordinal as the column name when `HasHeaderRecord` is false.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 39,
+ "modelCalls": 2,
+ "promptTokens": 12851,
+ "completionTokens": 867,
+ "httpErrors": 0
+}

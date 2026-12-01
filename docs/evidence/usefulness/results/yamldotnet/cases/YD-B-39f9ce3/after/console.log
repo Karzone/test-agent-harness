@@ -1,0 +1,35 @@
+Model: claude-sonnet-5-5
+Test:  FullyQualifiedName~YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString
+
+[harness] workspace: /tmp/tah-ws-6098ff3da5
+[harness] running the test to capture the failure...
+[harness] triage: Unknown (none) - No triage rule matched; the model will investigate.
+[harness] recording which neighbouring tests already fail...
+[harness] attempt 1 of 3
+[iter 1] read_file({"path": "YamlDotNet/Serialization/Utilities/StringExtensions.cs", "start_line": 28, "end_line": 85}) -> 28:     /// <summary> 29:     /// Various string extension methods 30:     /// </summary> 31:     internal sta...
+[iter 1] read_file({"path": "YamlDotNet.Test/Serialization/NamingConventionTests.cs", "start_line": 80, "end_line": 100...) -> 80:  81:         public static IEnumerable<object[]> AllNamingConventions() 82:         { 83:             yiel...
+[iter 2] answered
+
+--- Attempt 1: agent trace ---
+
+[iter 1] 2 tool call(s) [ctx: 2]
+  -> read_file({"path": "YamlDotNet/Serialization/Utilities/StringExtensions.cs", "start_line": 28, "end_line": 85})
+     28:     /// <summary> 29:     /// Various string extension methods 30:     /// </summary> 31:     internal static class StringExte...
+  -> read_file({"path": "YamlDotNet.Test/Serialization/NamingConventionTests.cs", "start_line": 80, "end_line": 100})
+     80:  81:         public static IEnumerable<object[]> AllNamingConventions() 82:         { 83:             yield return new object[...
+[iter 2] answered [ctx: 5]
+Stopped by: Model after 2 iteration(s)
+Agent said: This is a product defect, and I didn't edit anything.  The change removed the `string.IsNullOrEmpty(str)` early-return guards from two methods in `StringExtensions.cs`: - `ToCamelOrPascalCase` now rea...
+Verify:     FAIL - Not verified: the model concluded this is a product defect.
+
+--- Result ---
+
+Outcome:     ProductDefect
+Triage:      ProductDefect (model)
+Attempts:    1
+Model calls: 2
+Time:        56.0 s
+Product defect, in the model's judgement (no rule matched, so a person should confirm).
+
+Output written to /home/user/test-agent-harness/docs/evidence/usefulness/results/yamldotnet/cases/YD-B-39f9ce3/after
+

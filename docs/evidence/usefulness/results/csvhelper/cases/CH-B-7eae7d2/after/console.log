@@ -1,0 +1,35 @@
+Model: claude-sonnet-5-5
+Test:  FullyQualifiedName~CsvHelper.Tests.DataTableTests.CsvDataReaderTests.DataTableLoadNoHeaderTest
+
+[harness] workspace: /tmp/tah-ws-3b76276762
+[harness] running the test to capture the failure...
+[harness] triage: Unknown (none) - No triage rule matched; the model will investigate.
+[harness] recording which neighbouring tests already fail...
+[harness] attempt 1 of 3
+[iter 1] read_file({"path": "tests/CsvHelper.Tests/DataTableTests/CsvDataReaderTests.cs", "start_line": 120, "end_line"...) -> 120: 		{ 121: 			var s = new StringBuilder(); 122: 			s.AppendLine("Id,Name"); 123: 			s.AppendLine("1,one,a")...
+[iter 1] read_file({"path": "src/CsvHelper/CsvDataReader.cs", "start_line": 255, "end_line": 340}) -> 255: 				} 256: 			} 257:  258: 			throw new IndexOutOfRangeException($"Field with name '{name}' and prepared ...
+[iter 2] answered
+
+--- Attempt 1: agent trace ---
+
+[iter 1] 2 tool call(s) [ctx: 2]
+  -> read_file({"path": "tests/CsvHelper.Tests/DataTableTests/CsvDataReaderTests.cs", "start_line": 120, "end_line": 200})
+     120: 		{ 121: 			var s = new StringBuilder(); 122: 			s.AppendLine("Id,Name"); 123: 			s.AppendLine("1,one,a"); 124: 			s.AppendLi...
+  -> read_file({"path": "src/CsvHelper/CsvDataReader.cs", "start_line": 255, "end_line": 340})
+     255: 				} 256: 			} 257:  258: 			throw new IndexOutOfRangeException($"Field with name '{name}' and prepared name '{namePrepared}...
+[iter 2] answered [ctx: 5]
+Stopped by: Model after 2 iteration(s)
+Agent said: This is a product defect in `CsvDataReader.GetSchemaTable`, so I changed nothing.  - **What the test does:** `DataTableLoadNoHeaderTest` reads a headerless CSV (`HasHeaderRecord = false`) through `Csv...
+Verify:     FAIL - Not verified: the model concluded this is a product defect.
+
+--- Result ---
+
+Outcome:     ProductDefect
+Triage:      ProductDefect (model)
+Attempts:    1
+Model calls: 2
+Time:        32.6 s
+Product defect, in the model's judgement (no rule matched, so a person should confirm).
+
+Output written to /home/user/test-agent-harness/docs/evidence/usefulness/results/csvhelper/cases/CH-B-7eae7d2/after
+

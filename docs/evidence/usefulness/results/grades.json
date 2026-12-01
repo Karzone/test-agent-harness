@@ -1,0 +1,26 @@
+{
+ "SC-T-c3ec310:before": {
+  "grade": "same",
+  "reason": "Identical to the maintainers' change: adds utc_now to the expected builtin list in 400-builtins.out.txt. (The maintainers also added a new test, which is not repair work.)"
+ },
+ "SC-T-c3ec310:after": {
+  "grade": "same",
+  "reason": "Identical to the maintainers' change: adds utc_now to the expected builtin list in 400-builtins.out.txt."
+ },
+ "SC-T-d17bd4b:after": {
+  "grade": "acceptable",
+  "reason": "Different from the maintainers but keeps the test's intent (lazy multiply works inside the loop limit): it raises the test's LoopLimit from 10 to 30, where the maintainers shrank the work from *10 to *3 and the expected size from 10 to 3. The model flagged the number for a person to check."
+ },
+ "NT-T-926f6d7:before": {
+  "grade": "same",
+  "reason": "Identical to the maintainers: adds America/Coyhaique to the approved XML schema snapshot. Note: the old harness applied this as a verified fix because it did not treat *.approved.* snapshot files as expectations."
+ },
+ "NT-T-926f6d7:after": {
+  "grade": "same",
+  "reason": "Identical to the maintainers: adds America/Coyhaique to the approved XML schema snapshot, now offered as a proposal because snapshot files count as expectations."
+ },
+ "CH-T-f9e5fa4:after": {
+  "grade": "same",
+  "reason": "Same repair as the maintainers' key change (object to object? in the FastDynamicObject tests after the product enabled nullable annotations). The maintainers also reformatted the file; the harness also dropped the file's byte-order mark."
+ }
+}

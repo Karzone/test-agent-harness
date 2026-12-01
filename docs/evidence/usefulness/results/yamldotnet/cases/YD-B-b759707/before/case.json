@@ -1,0 +1,27 @@
+{
+ "id": "YD-B-b759707",
+ "arm": "before",
+ "project": "YamlDotNet",
+ "sha": "b75970731bd59b516629aaf75fc6fc7f7aa74c30",
+ "title": "Fix TODOs, typos, and add missing tests",
+ "date": "2026-04-09",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "YamlDotNet.Test.Serialization.ScalarNodeDeserializerTests.Base60Integer_RejectsInvalidSexagesimalDigit",
+  "YamlDotNet.Test.Serialization.ScalarNodeDeserializerTests.Base60Integer_RejectsSecondChunkOf60"
+ ],
+ "filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.ScalarNodeDeserializerTests.Base60Integer_RejectsInvalidSexagesimalDigit|FullyQualifiedName~YamlDotNet.Test.Serialization.ScalarNodeDeserializerTests.Base60Integer_RejectsSecondChunkOf60",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The product is missing the check these two tests expect, so this is a product defect. I changed nothing. My two edit calls replaced text with identical text, so the diff is empty. I didn't run `run_test`; the failure output already shows no exception being thrown.\n\n**What the tests expect**\n- `Base60Integer_RejectsInvalidSexagesimalDigit` deserializes `\"1:99\"` into an `int`.\n- `Base60Integer_RejectsSecondChunkOf60` deserializes `\"1:60\"` into an `int`.\n- Both expect a `YamlException` whose inner exception is a `FormatException`, with a message matching `*sexagesimal*less than 60*`.\n- This matches YAML 1.1, where every base-60 digit after the first must be below 60.\n- The test file also has a case showing that the first chunk may exceed 59 (`100:30` gives 6030), so the tests don't over-constrain.\n\n**What the product does**\n- The base-60 path in `ScalarNodeDeserializer.DeserializeIntegerHelper` splits the value on `:`. For each chunk it multiplies the running result by 60 and adds `ulong.Parse(chunk)`.\n- That loop has no range check. A comment right above it says `// TODO: verify that chunks after the first are non-negative and less than 60`.\n- A search of the repository finds no code that throws a \"sexagesimal\" error, and the only `FormatException` in this file is the boolean one. So `1:99` and `1:60` parse silently to 159 and 120.\n\n**The diff**\n- The visible part only changes XML doc comments in the date and time converters.\n- The rest of the diff was truncated, so I couldn't see all of it. But the missing validation is a standing TODO in the current code, not something I can fix from the test side.\n\n**Why not a test fix**\n- The tests describe correct behavior and their assertions are reasonable.\n- Making them pass would mean weakening them, which isn't allowed.\n- The fix belongs in the product: reject non-first chunks that are 60 or more by throwing a `FormatException` with a message like \"sexagesimal digit must be less than 60\".\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 79,
+ "modelCalls": 19,
+ "promptTokens": 340454,
+ "completionTokens": 3995,
+ "httpErrors": 0
+}

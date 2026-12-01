@@ -1,0 +1,144 @@
+diff --git a/YamlDotNet/Serialization/ObjectFactories/DefaultObjectFactory.cs b/YamlDotNet/Serialization/ObjectFactories/DefaultObjectFactory.cs
+index b5b0ec6..7ded332 100644
+--- a/YamlDotNet/Serialization/ObjectFactories/DefaultObjectFactory.cs
++++ b/YamlDotNet/Serialization/ObjectFactories/DefaultObjectFactory.cs
+@@ -32,7 +32,7 @@ namespace YamlDotNet.Serialization.ObjectFactories
+     /// <summary>
+     /// Creates objects using Activator.CreateInstance.
+     /// </summary>
+-    public sealed class DefaultObjectFactory : ObjectFactoryBase
++    public class DefaultObjectFactory : ObjectFactoryBase
+     {
+         private readonly Dictionary<Type, ConcurrentDictionary<Type, MethodInfo[]>> stateMethods = new()
+         {
+diff --git a/YamlDotNet/Serialization/TypeInspectors/CachedTypeInspector.cs b/YamlDotNet/Serialization/TypeInspectors/CachedTypeInspector.cs
+index 743b3b5..80cbe5e 100644
+--- a/YamlDotNet/Serialization/TypeInspectors/CachedTypeInspector.cs
++++ b/YamlDotNet/Serialization/TypeInspectors/CachedTypeInspector.cs
+@@ -30,7 +30,7 @@ namespace YamlDotNet.Serialization.TypeInspectors
+     /// <summary>
+     /// Wraps another <see cref="ITypeInspector"/> and applies caching.
+     /// </summary>
+-    public sealed class CachedTypeInspector : TypeInspectorSkeleton
++    public class CachedTypeInspector : TypeInspectorSkeleton
+     {
+         private readonly ITypeInspector innerTypeDescriptor;
+         private readonly ConcurrentDictionary<Type, List<IPropertyDescriptor>> cache = new ConcurrentDictionary<Type, List<IPropertyDescriptor>>();
+diff --git a/YamlDotNet/Serialization/TypeInspectors/CompositeTypeInspector.cs b/YamlDotNet/Serialization/TypeInspectors/CompositeTypeInspector.cs
+index af366e6..53c1c80 100644
+--- a/YamlDotNet/Serialization/TypeInspectors/CompositeTypeInspector.cs
++++ b/YamlDotNet/Serialization/TypeInspectors/CompositeTypeInspector.cs
+@@ -28,7 +28,7 @@ namespace YamlDotNet.Serialization.TypeInspectors
+     /// <summary>
+     /// Aggregates the results from multiple <see cref="ITypeInspector" /> into a single one.
+     /// </summary>
+-    public sealed class CompositeTypeInspector : TypeInspectorSkeleton
++    public class CompositeTypeInspector : TypeInspectorSkeleton
+     {
+         private readonly IEnumerable<ITypeInspector> typeInspectors;
+ 
+diff --git a/YamlDotNet/Serialization/TypeInspectors/NamingConventionTypeInspector.cs b/YamlDotNet/Serialization/TypeInspectors/NamingConventionTypeInspector.cs
+index 5a4356a..c77bd00 100644
+--- a/YamlDotNet/Serialization/TypeInspectors/NamingConventionTypeInspector.cs
++++ b/YamlDotNet/Serialization/TypeInspectors/NamingConventionTypeInspector.cs
+@@ -29,7 +29,7 @@ namespace YamlDotNet.Serialization.TypeInspectors
+     /// Wraps another <see cref="ITypeInspector"/> and applies a
+     /// naming convention to the names of the properties.
+     /// </summary>
+-    public sealed class NamingConventionTypeInspector : TypeInspectorSkeleton
++    public class NamingConventionTypeInspector : TypeInspectorSkeleton
+     {
+         private readonly ITypeInspector innerTypeDescriptor;
+         private readonly INamingConvention namingConvention;
+diff --git a/YamlDotNet/Serialization/TypeInspectors/ReadableAndWritablePropertiesTypeInspector.cs b/YamlDotNet/Serialization/TypeInspectors/ReadableAndWritablePropertiesTypeInspector.cs
+index d2418af..9eac967 100644
+--- a/YamlDotNet/Serialization/TypeInspectors/ReadableAndWritablePropertiesTypeInspector.cs
++++ b/YamlDotNet/Serialization/TypeInspectors/ReadableAndWritablePropertiesTypeInspector.cs
+@@ -28,7 +28,7 @@ namespace YamlDotNet.Serialization.TypeInspectors
+     /// <summary>
+     /// Returns the properties of a type that are both readable and writable.
+     /// </summary>
+-    public sealed class ReadableAndWritablePropertiesTypeInspector : TypeInspectorSkeleton
++    public class ReadableAndWritablePropertiesTypeInspector : TypeInspectorSkeleton
+     {
+         private readonly ITypeInspector innerTypeDescriptor;
+ 
+diff --git a/YamlDotNet/Serialization/TypeInspectors/ReadableFieldsTypeInspector.cs b/YamlDotNet/Serialization/TypeInspectors/ReadableFieldsTypeInspector.cs
+index 51fbb3d..e779f2a 100644
+--- a/YamlDotNet/Serialization/TypeInspectors/ReadableFieldsTypeInspector.cs
++++ b/YamlDotNet/Serialization/TypeInspectors/ReadableFieldsTypeInspector.cs
+@@ -30,7 +30,7 @@ namespace YamlDotNet.Serialization.TypeInspectors
+     /// <summary>
+     /// Returns the properties and fields of a type that are readable.
+     /// </summary>
+-    public sealed class ReadableFieldsTypeInspector : ReflectionTypeInspector
++    public class ReadableFieldsTypeInspector : ReflectionTypeInspector
+     {
+         private readonly ITypeResolver typeResolver;
+ 
+@@ -46,7 +46,7 @@ namespace YamlDotNet.Serialization.TypeInspectors
+                 .Select(p => (IPropertyDescriptor)new ReflectionFieldDescriptor(p, typeResolver));
+         }
+ 
+-        private sealed class ReflectionFieldDescriptor : IPropertyDescriptor
++        protected class ReflectionFieldDescriptor : IPropertyDescriptor
+         {
+             private readonly FieldInfo fieldInfo;
+             private readonly ITypeResolver typeResolver;
+diff --git a/YamlDotNet/Serialization/TypeInspectors/ReadablePropertiesTypeInspector.cs b/YamlDotNet/Serialization/TypeInspectors/ReadablePropertiesTypeInspector.cs
+index 903781e..e578d52 100644
+--- a/YamlDotNet/Serialization/TypeInspectors/ReadablePropertiesTypeInspector.cs
++++ b/YamlDotNet/Serialization/TypeInspectors/ReadablePropertiesTypeInspector.cs
+@@ -30,7 +30,7 @@ namespace YamlDotNet.Serialization.TypeInspectors
+     /// <summary>
+     /// Returns the properties of a type that are readable.
+     /// </summary>
+-    public sealed class ReadablePropertiesTypeInspector : ReflectionTypeInspector
++    public class ReadablePropertiesTypeInspector : ReflectionTypeInspector
+     {
+         private readonly ITypeResolver typeResolver;
+         private readonly bool includeNonPublicProperties;
+@@ -60,7 +60,7 @@ namespace YamlDotNet.Serialization.TypeInspectors
+                 .Select(p => (IPropertyDescriptor)new ReflectionPropertyDescriptor(p, typeResolver));
+         }
+ 
+-        private sealed class ReflectionPropertyDescriptor : IPropertyDescriptor
++        protected class ReflectionPropertyDescriptor : IPropertyDescriptor
+         {
+             private readonly PropertyInfo propertyInfo;
+             private readonly ITypeResolver typeResolver;
+diff --git a/YamlDotNet/Serialization/TypeInspectors/ReflectionTypeInspector.cs b/YamlDotNet/Serialization/TypeInspectors/ReflectionTypeInspector.cs
+index 00273f8..23eade3 100644
+--- a/YamlDotNet/Serialization/TypeInspectors/ReflectionTypeInspector.cs
++++ b/YamlDotNet/Serialization/TypeInspectors/ReflectionTypeInspector.cs
+@@ -59,7 +59,7 @@ namespace YamlDotNet.Serialization.TypeInspectors
+             if (enumMembers.Length > 0)
+             {
+                 var attribute = enumMembers[0].GetCustomAttribute<EnumMemberAttribute>();
+-                if (!string.IsNullOrWhiteSpace(attribute?.Value))
++                if (attribute?.Value != null)
+                 {
+                     result = attribute.Value;
+                 }
+diff --git a/YamlDotNet/Serialization/TypeInspectors/WritablePropertiesTypeInspector.cs b/YamlDotNet/Serialization/TypeInspectors/WritablePropertiesTypeInspector.cs
+index 2111f05..2b9a689 100644
+--- a/YamlDotNet/Serialization/TypeInspectors/WritablePropertiesTypeInspector.cs
++++ b/YamlDotNet/Serialization/TypeInspectors/WritablePropertiesTypeInspector.cs
+@@ -30,7 +30,7 @@ namespace YamlDotNet.Serialization.TypeInspectors
+     /// <summary>
+     /// Returns the properties of a type that are writable.
+     /// </summary>
+-    public sealed class WritablePropertiesTypeInspector : ReflectionTypeInspector
++    public class WritablePropertiesTypeInspector : ReflectionTypeInspector
+     {
+         private readonly ITypeResolver typeResolver;
+         private readonly bool includeNonPublicProperties;
+@@ -61,7 +61,7 @@ namespace YamlDotNet.Serialization.TypeInspectors
+                 .ToArray();
+         }
+ 
+-        private sealed class ReflectionPropertyDescriptor : IPropertyDescriptor
++        protected class ReflectionPropertyDescriptor : IPropertyDescriptor
+         {
+             private readonly PropertyInfo propertyInfo;
+             private readonly ITypeResolver typeResolver;

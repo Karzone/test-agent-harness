@@ -1,0 +1,23 @@
+diff --git a/src/FluentValidation/Internal/PropertyChain.cs b/src/FluentValidation/Internal/PropertyChain.cs
+index 0ecb224..7262160 100644
+--- a/src/FluentValidation/Internal/PropertyChain.cs
++++ b/src/FluentValidation/Internal/PropertyChain.cs
+@@ -140,17 +140,7 @@ public class PropertyChain {
+ 	/// <param name="parentChain">The parent chain to compare</param>
+ 	/// <returns>True if the current chain is the child of the other chain, otherwise false</returns>
+ 	public bool IsChildChainOf(PropertyChain parentChain) {
+-		if (parentChain._memberNames.Count > _memberNames.Count) {
+-			return false;
+-		}
+-
+-		for (int i = 0; i < parentChain._memberNames.Count; i++) {
+-			if (!string.Equals(_memberNames[i], parentChain._memberNames[i], StringComparison.Ordinal)) {
+-				return false;
+-			}
+-		}
+-
+-		return true;
++		return ToString().StartsWith(parentChain.ToString());
+ 	}
+ 
+ 	[Obsolete("BuildPropertyName is deprecated due to its misleading name. Use BuildPropertyPath instead which does the same thing.")]

@@ -204,6 +204,6 @@ public static partial class FailureTriage
     [GeneratedRegex(@"\.(html?|cshtml|razor|jsx|tsx|vue|svelte)$", RegexOptions.IgnoreCase)]
     private static partial Regex MarkupFileRegex();
 
-    [GeneratedRegex(@"VERDICT\s*:\s*(TEST_ISSUE|PRODUCT_DEFECT|ENVIRONMENT)", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"VERDICT\s*:\s*(TEST_ISSUE|PRODUCT_DEFECT|ENVIRONMENT|BEHAVIOU?R_CHANGE)", RegexOptions.IgnoreCase)]
     private static partial Regex ModelVerdictRegex();
 }

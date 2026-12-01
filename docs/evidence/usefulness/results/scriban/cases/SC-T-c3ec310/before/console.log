@@ -1,0 +1,48 @@
+Model: claude-sonnet-5-5
+Test:  FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins
+
+[harness] workspace: /tmp/tah-ws-597355586b
+[harness] running the test to capture the failure...
+[harness] triage: Unknown (none) - No triage rule matched; the model will investigate.
+[harness] recording which neighbouring tests already fail...
+[harness] attempt 1 of 3
+[iter 1] search({"text": "parse_to_string"}) -> src/Scriban/Functions/LiquidBuiltinsFunctions.cs:55: case "date": target = "date"; member = "parse_to_string";...
+[iter 2] read_file({"path": "src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt"}) -> List of all the builtin <array> functions:  add  add_range  any  compact  concat  contains  cycle  each  filte...
+[iter 3] replace_in_file({"path": "src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt", "old_text": " to_string\n\...) -> Edited src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt.
+[iter 3] run_test({}) -> PASSED: 9 of 9 test(s) passed.
+[iter 4] answered
+[verify] target test, run 1 of 3...
+[verify] target test, run 2 of 3...
+[verify] target test, run 3 of 3...
+[verify] neighbouring tests...
+[harness] verify: PASS - 1 file(s) changed, about 1 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 1016 neighbouring test(s) checked, none newly broken
+
+--- Attempt 1: agent trace ---
+
+[iter 1] 1 tool call(s) [ctx: 2]
+  -> search({"text": "parse_to_string"})
+     src/Scriban/Functions/LiquidBuiltinsFunctions.cs:55: case "date": target = "date"; member = "parse_to_string"; return true; src/Sc...
+[iter 2] 1 tool call(s) [ctx: 4]
+  -> read_file({"path": "src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt"})
+     List of all the builtin <array> functions:  add  add_range  any  compact  concat  contains  cycle  each  filter  first  insert_at ...
+[iter 3] 2 tool call(s) [ctx: 6]
+  -> replace_in_file({"path": "src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt", "old_text": " to_string\n\nList of a...)
+     Edited src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt.
+  -> run_test({})
+     PASSED: 9 of 9 test(s) passed.
+[iter 4] answered [ctx: 9]
+Stopped by: Model after 4 iteration(s)
+Agent said: The test was out of date, not the product. The test now passes (9 of 9).  The change added a new built-in, `date.utc_now`, in `DateTimeFunctions.cs`. It also registered the function in `CustomFunction...
+Verify:     PASS - 1 file(s) changed, about 1 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 1016 neighbouring test(s) checked, none newly broken
+
+--- Result ---
+
+Outcome:     Fixed
+Triage:      Unknown (none)
+Attempts:    1
+Model calls: 4
+Time:        120.1 s
+Verified fix on attempt 1: 1 file(s) changed, about 1 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 1016 neighbouring test(s) checked, none newly broken.
+
+Output written to /home/user/test-agent-harness/docs/evidence/usefulness/results/scriban/cases/SC-T-c3ec310/before
+

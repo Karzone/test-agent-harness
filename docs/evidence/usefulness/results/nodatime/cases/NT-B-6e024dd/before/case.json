@@ -1,0 +1,28 @@
+{
+ "id": "NT-B-6e024dd",
+ "arm": "before",
+ "project": "NodaTime",
+ "sha": "6e024ddefed3ea21169f0eca5ab5c32312adb9cf",
+ "title": "Fix arithmetic Persian leap years before 474",
+ "date": "2026-11-07",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticLeapYearsRepeatEvery2820Years",
+  "NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearEndBefore474",
+  "NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearsBefore474"
+ ],
+ "filter": "FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticLeapYearsRepeatEvery2820Years|FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearEndBefore474|FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearsBefore474",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The product code is wrong, so I changed nothing.\n\n**Evidence**\n- The diff removes the floored modulo in `PersianYearMonthDayCalculator.Arithmetic.IsLeapYear`. It goes from `((offsetYear + 2820) % 2820) + 474` back to `(offsetYear % 2820) + 474`.\n- For years 1\u2013473, `offsetYear` is negative. C#'s `%` truncates toward zero, so `cycleYear` comes out below 474. That is outside the 474\u20133293 cycle the formula `((cycleYear + 38) * 31) % 128 < 31` is defined for.\n- I worked year 24 by hand:\n  - **Current code:** `offsetYear = -450`, so `cycleYear = 24`. Then `(62 * 31) % 128 = 2`, which is below 31, so it reports a leap year. The test expects non-leap, which matches the failure (\"Expected: False, But was: True\").\n  - **Floored modulo:** `cycleYear = 2844`. Then `(2882 * 31) % 128 = 126`, so it is not a leap year. This agrees with the test and with the 2820-year repetition.\n- The wrong leap years shift the new-year dates for years before 474. That explains `ArithmeticYearEndBefore474` getting 30 December 0024 instead of 1 January 0025.\n- `ArithmeticLeapYearsRepeatEvery2820Years` also fails, because year 24 and year 2844 now disagree.\n- The tests assert the documented property that the arithmetic calendar repeats every 2820 years. They are consistent with each other and with the removed comment, so the test code is not stale.\n\nThe fix is to restore the floored modulo in `IsLeapYear`. I did not edit anything.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 73,
+ "modelCalls": 2,
+ "promptTokens": 12092,
+ "completionTokens": 1055,
+ "httpErrors": 0
+}

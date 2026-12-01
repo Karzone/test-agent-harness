@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~NodaTime.Test.Calendars.BadiCalendarSystemTest.PlusMonths_ToLastMonthOfNextYear",
+  "ExactKey": "b06b67a2f1c0bfe0",
+  "Shape": "assert.that(actual, is.equalto(expected)) expected: # but was: #",
+  "Headline": "Assert.That(actual, Is.EqualTo(expected))"
+}

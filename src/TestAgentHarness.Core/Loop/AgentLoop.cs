@@ -43,7 +43,8 @@ public static class AgentLoop
         ToolRegistry tools,
         LoopGuardrail guardrail,
         Action<string>? log = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        Func<int, string?>? nudge = null)
     {
         var trace = new List<LoopIteration>();
         var allEvents = new List<ToolEvent>();
@@ -59,6 +60,13 @@ public static class AgentLoop
             {
                 log?.Invoke($"[iter {index}] stopped: {reason}");
                 return new LoopResult(reason, trace, StoppedBy.Guardrail);
+            }
+
+            // A note from the harness before this turn, such as "your turns are running out".
+            if (nudge?.Invoke(index) is { } note)
+            {
+                log?.Invoke($"[iter {index}] harness note: {OneLine(note, 100)}");
+                messages.Add(ChatMessage.User("Note from the harness: " + note));
             }
 
             var contextSize = messages.Count;

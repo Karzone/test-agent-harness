@@ -1,0 +1,15 @@
+diff --git a/src/Scriban/Functions/StringFunctions.cs b/src/Scriban/Functions/StringFunctions.cs
+index 0e0fc51..66c9a7b 100644
+--- a/src/Scriban/Functions/StringFunctions.cs
++++ b/src/Scriban/Functions/StringFunctions.cs
+@@ -835,6 +835,10 @@ namespace Scriban.Functions
+ 
+             if (start < 0)
+             {
++                if (start + length <= 0)
++                {
++                    return string.Empty;
++                }
+                 length = length + start;
+                 start = 0;
+             }

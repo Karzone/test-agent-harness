@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~FluentValidation.Tests.ValidatorTesterTester.ShouldHaveValidationErrorFor_WithPropertyName_Only_throws",
+  "ExactKey": "ce436659a68c6d70",
+  "Shape": "assert.equal() failure expected: expected to have errors only matching specified conditions ---- unexpected errors: [#]: * must be less than *. actual: expected to have errors only matching specified conditions ---- unexpected errors:",
+  "Headline": "Assert.Equal() Failure"
+}

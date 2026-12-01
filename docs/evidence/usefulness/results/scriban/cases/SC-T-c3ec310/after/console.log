@@ -1,0 +1,55 @@
+Model: claude-sonnet-5-5
+Test:  FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins
+
+[harness] workspace: /tmp/tah-ws-2fe76904f8
+[harness] running the test to capture the failure...
+[harness] triage: Unknown (none) - No triage rule matched; the model will investigate.
+[harness] recording which neighbouring tests already fail...
+[harness] attempt 1 of 3
+[iter 1] search({"text": "parse_to_string"}) -> src/Scriban/Functions/LiquidBuiltinsFunctions.cs:55: case "date": target = "date"; member = "parse_to_string";...
+[iter 2] read_file({"path": "src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt", "start_line": 85, "end_lin...) -> 85:  upcase 86:  whitespace 87:  88: List of all the builtin <date> functions: 89:  add_days 90:  add_hours 91...
+[iter 3] replace_in_file({"path": "src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt", "old_text": "  parse_to_st...) -> Rejected: old_text was not found in the file. Read the file and copy the text exactly.
+[iter 3] run_test({}) -> FAILED: 8 of 9 test(s) passed. - A400_builtins("400-builtins/400-builtins.txt"): Failed   Error: Assert.That(a...
+[iter 4] replace_in_file({"path": "src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt", "old_text": "parse_to_stri...) -> Edited src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt.
+[iter 4] run_test({}) -> PASSED: 9 of 9 test(s) passed.
+[iter 5] answered
+[verify] target test, run 1 of 3...
+[verify] target test, run 2 of 3...
+[verify] target test, run 3 of 3...
+[verify] neighbouring tests...
+[harness] verify: PASS - 1 file(s) changed, about 1 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 1016 neighbouring test(s) checked, none newly broken
+
+--- Attempt 1: agent trace ---
+
+[iter 1] 1 tool call(s) [ctx: 2]
+  -> search({"text": "parse_to_string"})
+     src/Scriban/Functions/LiquidBuiltinsFunctions.cs:55: case "date": target = "date"; member = "parse_to_string"; return true; src/Sc...
+[iter 2] 1 tool call(s) [ctx: 4]
+  -> read_file({"path": "src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt", "start_line": 85, "end_line": 106})
+     85:  upcase 86:  whitespace 87:  88: List of all the builtin <date> functions: 89:  add_days 90:  add_hours 91:  add_milliseconds ...
+[iter 3] 2 tool call(s) [ctx: 6]
+  -> replace_in_file({"path": "src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt", "old_text": "  parse_to_string\n  to...)
+     Rejected: old_text was not found in the file. Read the file and copy the text exactly.
+  -> run_test({})
+     FAILED: 8 of 9 test(s) passed. - A400_builtins("400-builtins/400-builtins.txt"): Failed   Error: Assert.That(actual, Is.EqualTo(ex...
+[iter 4] 2 tool call(s) [ctx: 9]
+  -> replace_in_file({"path": "src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt", "old_text": "parse_to_string\n to_st...)
+     Edited src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt.
+  -> run_test({})
+     PASSED: 9 of 9 test(s) passed.
+[iter 5] answered [ctx: 12]
+Stopped by: Model after 5 iteration(s)
+Agent said: The test failed because the expected output was out of date, not because the product is wrong.  The diff adds a new built-in, `date.utc_now`. It adds `DateTimeFunctions.UtcNow()` with documentation, a...
+Verify:     PASS - 1 file(s) changed, about 1 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 1016 neighbouring test(s) checked, none newly broken
+
+--- Result ---
+
+Outcome:     Fixed
+Triage:      Unknown (none)
+Attempts:    1
+Model calls: 5
+Time:        137.2 s
+Verified fix on attempt 1: 1 file(s) changed, about 1 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 1016 neighbouring test(s) checked, none newly broken.
+
+Output written to /home/user/test-agent-harness/docs/evidence/usefulness/results/scriban/cases/SC-T-c3ec310/after
+
