@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~Markdig.Tests.TestLinkHelper.TestAutoLinkUrlSchemeLength",
+  "ExactKey": "e77184efff156c1e",
+  "Shape": "assert.that(condition, is.true) expected: true but was: false",
+  "Headline": "Assert.That(condition, Is.True)"
+}

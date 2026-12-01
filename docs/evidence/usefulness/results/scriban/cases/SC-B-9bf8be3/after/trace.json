@@ -1,0 +1,342 @@
+{
+  "Outcome": "ProductDefect",
+  "Summary": "Product defect, in the model\u0027s judgement (no rule matched, so a person should confirm).",
+  "Filter": "FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins|FullyQualifiedName~Scriban.Tests.TestParser.A500_liquid",
+  "Model": "claude-sonnet-5-5",
+  "Baseline": {
+    "BuildSucceeded": true,
+    "Tests": [
+      {
+        "Name": "A400_builtins(\u0022400-builtins/430-string.txt\u0022)",
+        "Outcome": "Failed",
+        "ErrorMessage": "  Assert.That(actual, Is.EqualTo(expected))\n  Expected string length 2206 but was 1587. Strings differ at index 0.\n  Expected: \u00224\\n0\\nTest\\nTest\\ntest\\ntest\\nthis-is-a-value\\ntest\\nitems\\nremove:Thi...\u0022\n  But was:  \u0022text(39,13) : error : length (\u0027-5\u0027) must be a non-negative va...\u0022\n  -----------^\n",
+        "StackTrace": "   at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at Scriban.Tests.TextAssert.AreEqual(String expected, String actual, DiffStyle diffStyle, TextWriter output) in /tmp/tah-ws-0cb618a259/src/Scriban.Tests/TextAssert.cs:line 97\n   at Scriban.Tests.TextAssert.AreEqual(String expected, String actual) in /tmp/tah-ws-0cb618a259/src/Scriban.Tests/TextAssert.cs:line 26\n   at Scriban.Tests.TestParser.AssertTemplate(String expected, String input, ScriptLang lang, Boolean isRoundtripTest, Boolean supportExactRoundtrip, Object model, Boolean specialLiquid, Boolean expectParsingErrorForRountrip, Boolean supportRoundTrip, Boolean testASTInstead) in /tmp/tah-ws-0cb618a259/src/Scriban.Tests/TestParser.cs:line 1248\n   at Scriban.Tests.TestParser.TestFile(String inputName, Boolean testASTInstead) in /tmp/tah-ws-0cb618a259/src/Scriban.Tests/TestParser.cs:line 1041\n   at Scriban.Tests.TestParser.A400_builtins(String inputName) in /tmp/tah-ws-0cb618a259/src/Scriban.Tests/TestParser.cs:line 722\n   at InvokeStub_TestParser.A400_builtins(Object, Span\u00601)\n\n1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at Scriban.Tests.TextAssert...",
+        "StdOut": "...\n\u0022This is a string\u0022 | string.append null: This is a string\nmd5: 098f6bcd4621d373cade4e832627b4f6\nsha1: a94a8fe5ccb19ba61c4c0873d391e987982fbbd3\nsha256: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\nsha512: ee26b0dd4af7e749aa1a8ee3c10ae9923f618980772e473f8819a5d4940e0db27ac185f8a0e1d5f84f88bc887fd67b143732c304cc5fa9ad8e6f57f50028a8ff\nhmac_sha1: 1aa349585ed7ecbd3b9c486a30067e395ca4b356\nhmac_sha256: 0329a06b62cd16b33eb6792be8c60b158d89a2ee3a876fce9a881ebb488c0914\nhmac_sha512: f8a4f0a209167bc192a1bffaa01ecdb09e06c57f96530d92ec9ccea0090d290e55071306d6b654f26ae0c8721f7e48a2d7130b881151f2cec8d61d941a6be88a\n\u0022tota\u0022 | string.contains \u0022ta\u0022: true\nnull | string.contains \u0022ta\u0022: false\n\u0022tota\u0022 | string.contains null: false\n\u0022\u0022 | string.empty : true\n\u0022tota\u0022 | string.empty : false\n\u0022\u0022 | string.whitespace : true\n\u0022  \u0022 | string.whitespace : true\n\u0022tota\u0022 | string.whitespace : false\n\u0022tota\u0022 | string.starts_with \u0022ta\u0022: false\n\u0022tota\u0022 | string.starts_with \u0022to\u0022: true\nnull | string.starts_with \u0022ta\u0022: false\n\u0022tota\u0022 | string.starts_with null: false\n\u0022tota\u0022 | string.ends_with \u0022ta\u0022: true\n\u0022tota\u0022 | string.ends_with \u0022to\u0022: false\nnull | string.ends_with \u0022ta\u0022: false\n\u0022tota\u0022 | string.ends_with null: false\nTest Convert from string to numbers:\n\u0022123\u0022 | string.to_int \u002B 1: 124\n\u00221234567891234567\u0022 | string.to_long \u002B 1: 1234567891234568\n\u0022123.2\u0022 | string.to_float \u002B 1: 124.2\n\u0022123.2\u0022 | string.to_double \u002B 1: 124.2\nhello     world\nhello     world\nIs \u0022Scriban\u0022 equal to \u0022SCRIBAN\u0022: true\nIs \u0022Scriban\u0022 equal to \u0022Liquid\u0022: false"
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/513-liquid-statement-cycle-error1.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/410-array.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/400-builtins.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/510-liquid-statement-if.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/530-liquid-pipes.txt\u0022)",
+        "Outcome": "Failed",
+        "ErrorMessage": "  Assert.That(actual, Is.EqualTo(expected))\n  Expected string length 33 but was 1586. Strings differ at index 0.\n  Expected: \u0022\\nab...\\nThe cat came back --\\n[][]\\n\u0022\n  But was:  \u0022text(4,36) : error : length (\u0027-5\u0027) must be a non-negative val...\u0022\n  -----------^\n",
+        "StackTrace": "   at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at Scriban.Tests.TextAssert.AreEqual(String expected, String actual, DiffStyle diffStyle, TextWriter output) in /tmp/tah-ws-0cb618a259/src/Scriban.Tests/TextAssert.cs:line 97\n   at Scriban.Tests.TextAssert.AreEqual(String expected, String actual) in /tmp/tah-ws-0cb618a259/src/Scriban.Tests/TextAssert.cs:line 26\n   at Scriban.Tests.TestParser.AssertTemplate(String expected, String input, ScriptLang lang, Boolean isRoundtripTest, Boolean supportExactRoundtrip, Object model, Boolean specialLiquid, Boolean expectParsingErrorForRountrip, Boolean supportRoundTrip, Boolean testASTInstead) in /tmp/tah-ws-0cb618a259/src/Scriban.Tests/TestParser.cs:line 1248\n   at Scriban.Tests.TestParser.TestFile(String inputName, Boolean testASTInstead) in /tmp/tah-ws-0cb618a259/src/Scriban.Tests/TestParser.cs:line 1041\n   at Scriban.Tests.TestParser.A500_liquid(String inputName) in /tmp/tah-ws-0cb618a259/src/Scriban.Tests/TestParser.cs:line 728\n   at InvokeStub_TestParser.A500_liquid(Object, Span\u00601)\n\n1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at Scriban.Tests.TextAssert.Are...",
+        "StdOut": "...Exception: length (\u0027-5\u0027) must be a non-negative value. (Parameter \u0027length\u0027)\nActual value was -5.\n   at System.ArgumentOutOfRangeException.ThrowNegative[T](T value, String paramName)\n   at System.ArgumentOutOfRangeException.ThrowIfNegative[T](T value, String paramName)\n   at System.String.ThrowSubstringArgumentOutOfRange(Int32 startIndex, Int32 length)\n   at System.String.Substring(Int32 startIndex, Int32 length)\n   at Scriban.Functions.StringFunctions.Slice1(String text, Int32 start, Int32 length) in /tmp/tah-ws-0cb618a259/src/Scriban/Functions/StringFunctions.cs:line 847\n   at Scriban.Runtime.DynamicCustomFunction.Functionstring_string_int_int___Opt.Invoke(TemplateContext context, ScriptNode callerContext, ScriptArray arguments, ScriptBlockStatement blockStatement) in /tmp/tah-ws-0cb618a259/src/Scriban/Runtime/CustomFunction.Generated.cs:line 1332\n   at Scriban.Syntax.ScriptFunctionCall.Call(TemplateContext context, ScriptNode callerContext, Object functionObject, Boolean processPipeArguments, IReadOnlyList\u00601 arguments) in /tmp/tah-ws-0cb618a259/src/Scriban/Syntax/Expressions/ScriptFunctionCall.cs:line 303\n   at Scriban.Syntax.ScriptFunctionCall.Evaluate(TemplateContext context) in /tmp/tah-ws-0cb618a259/src/Scriban/Syntax/Expressions/ScriptFunctionCall.cs:line 136\n   at Scriban.TemplateContext.Evaluate(ScriptNode scriptNode, Boolean aliasReturnedFunction) in /tmp/tah-ws-0cb618a259/src/Scriban/TemplateContext.cs:line 968\n\nExpected\n-----------\n\nab...\nThe cat came back --\n[][]"
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/501-liquid-raw.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/520-liquid-statement-include-error1.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/520-liquid-statement-capture.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/511-liquid-statement-unless.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/513-liquid-statement-for-cycle.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/510-liquid-statement-if-error1.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/460-regex.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/420-math.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/511-liquid-statement-unless-error1.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/520-liquid-statement-capture2.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/512-liquid-statement-case-when.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/450-object.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/513-liquid-statement-for.variables.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/500-liquid-assign-error1.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/410-array-cycle-error1.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/520-liquid-statement-include-error2.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/513-liquid-statement-for.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/500-liquid-variables.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/440-date.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A500_liquid(\u0022500-liquid/502-liquid-comment.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/470-html.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      }
+    ],
+    "OutputTail": "... came back --\n [][]\n \n \n Index    Expected     Actual\n ----------------------------\n \u003E\u003E\u003E 0      10   \\n    116  t  \n *** 1      97   a     101  e  \n *** 2      98   b     120  x  \n *** 3      46   .     116  t  \n *** 4      46   .     40   (  \n *** 5      46   .     52   4  \n *** 6      10   \\n    44   ,  \n *** 7      84   T     51   3  \n *** 8      104  h     54   6  \n *** 9      101  e     41   )  \n Actual\n -----------\n text(4,36) : error : length (\u0027-5\u0027) must be a non-negative value. (Parameter \u0027length\u0027)\n Actual value was -5.. Reason: System.ArgumentOutOfRangeException: length (\u0027-5\u0027) must be a non-negative value. (Parameter \u0027length\u0027)\n Actual value was -5.\n    at System.ArgumentOutOfRangeException.ThrowNegative[T](T value, String paramName)\n    at System.ArgumentOutOfRangeException.ThrowIfNegative[T](T value, String paramName)\n    at System.String.ThrowSubstringArgumentOutOfRange(Int32 startIndex, Int32 length)\n    at System.String.Substring(Int32 startIndex, Int32 length)\n    at Scriban.Functions.StringFunctions.Slice1(String text, Int32 start, Int32 length) in /tmp/tah-ws-0cb618a259/src/Scriban/Functions/StringFunctions.cs:line 847\n    at Scriban.Runtime.DynamicCustomFunction.Functionstring_string_int_int___Opt.Invoke(TemplateContext context, ScriptNode callerContext, ScriptArray arguments, ScriptBlockStatement blockStatement) in /tmp/tah-ws-0cb618a259/src/Scriban/Runtime/CustomFunction.Generated.cs:line 1332\n    at Scriban.Syntax.ScriptFunctionCall.Call(TemplateContext context, ScriptNode callerContext, Object functionObject, Boolean processPipeArguments, IReadOnlyList\u00601 arguments) in /tmp/tah-ws-0cb618a259/src/Scriban/Syntax/Expressions/ScriptFunctionCall.cs:line 303\n    at Scriban.Syntax.ScriptFunctionCall.Evaluate(TemplateContext context) in /tmp/tah-ws-0cb618a259/src/Scriban/Syntax/Expressions/ScriptFunctionCall.cs:line 136\n    at Scriban.TemplateContext.Evaluate(ScriptNode scriptNode, Boolean aliasReturnedFunction) in /tmp/tah-ws-0cb618a259/src/Scriban/TemplateContext.cs:line 968\n \n Expected\n -----------\n \n ab...\n The cat came back --\n [][]\n \n\n\nResults File: /tmp/tah-trx-a88dc15aa1b14a8ca0770772618ec5c2/results.trx\n\nFailed!  - Failed:     2, Passed:    25, Skipped:     0, Total:    27, Duration: 404 ms - Scriban.Tests.dll (net10.0)\nVSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.\n",
+    "NoTestsMatched": false,
+    "AllPassed": false,
+    "IsEnvironmentFailure": false,
+    "NotPassedNames": [
+      "A400_builtins(\u0022400-builtins/430-string.txt\u0022)",
+      "A500_liquid(\u0022500-liquid/530-liquid-pipes.txt\u0022)"
+    ]
+  },
+  "Signature": {
+    "ExactKey": "b73c60aa69b63cbe",
+    "Shape": "assert.that(actual, is.equalto(expected)) expected string length # but was #. strings differ at index #. expected: * but was: * -----------^",
+    "Headline": "Assert.That(actual, Is.EqualTo(expected))"
+  },
+  "Triage": {
+    "Kind": "ProductDefect",
+    "Source": "model",
+    "Reason": "This is a product defect, so I changed nothing.\n\nThe failing template, \u0060430-string.txt\u0060, runs \u0060{{ \u0022test\u0022 | string.slice1 (-10) }}\u0060 on line 39. In \u0060Slice1\u0060, \u0060start\u0060 becomes -6 after adding the text length of 4. The code then sets \u0060length = 1 \u002B (-6) = -5\u0060 and calls \u0060text.Substring(start, length)\u0060 with it. That throws the error \u0060length (\u0027-5\u0027) must be a non-negative value\u0060, which is what the test output shows.\n\nThe diff removed this guard from \u0060Slice1\u0060 in \u0060StringFunctions.cs\u0060:\n\n\u0060\u0060\u0060csharp\nif (start \u002B length \u003C= 0) { return string.Empty; }\n\u0060\u0060\u0060\n\nThe \u0060Slice\u0060 function, a few lines above, still has the same guard. Nothing in the diff suggests the new behaviour was intended. It replaces a template that rendered an empty string with an exception, and the test file still expects the empty string. The test is correct. The fix is to restore the guard in \u0060Slice1\u0060, which is product code.\n\nVERDICT: PRODUCT_DEFECT"
+  },
+  "Attempts": [
+    {
+      "Number": 1,
+      "Loop": {
+        "Answer": "This is a product defect, so I changed nothing.\n\nThe failing template, \u0060430-string.txt\u0060, runs \u0060{{ \u0022test\u0022 | string.slice1 (-10) }}\u0060 on line 39. In \u0060Slice1\u0060, \u0060start\u0060 becomes -6 after adding the text length of 4. The code then sets \u0060length = 1 \u002B (-6) = -5\u0060 and calls \u0060text.Substring(start, length)\u0060 with it. That throws the error \u0060length (\u0027-5\u0027) must be a non-negative value\u0060, which is what the test output shows.\n\nThe diff removed this guard from \u0060Slice1\u0060 in \u0060StringFunctions.cs\u0060:\n\n\u0060\u0060\u0060csharp\nif (start \u002B length \u003C= 0) { return string.Empty; }\n\u0060\u0060\u0060\n\nThe \u0060Slice\u0060 function, a few lines above, still has the same guard. Nothing in the diff suggests the new behaviour was intended. It replaces a template that rendered an empty string with an exception, and the test file still expects the empty string. The test is correct. The fix is to restore the guard in \u0060Slice1\u0060, which is product code.\n\nVERDICT: PRODUCT_DEFECT",
+        "Trace": [
+          {
+            "Index": 1,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/Scriban/Functions/StringFunctions.cs\u0022, \u0022start_line\u0022: \u0022800.0\u0022, \u0022end_line\u0022: \u0022870.0\u0022}",
+                "Result": "// Copyright (c) Alexandre Mutel. All rights reserved.\n// Licensed under the BSD-Clause 2 license.\n// See license.txt file in the project root for full license information.\n\n#nullable enable\n\nusing System;\nusing System.Collections;\nusing System.Globalization;\nusing System.Linq;\nusing System.Runtime.CompilerServices;\nusing System.Text;\nusing System.Text.RegularExpressions;\nusing Scriban.Runtime;\nusing Scriban.Syntax;\n\nnamespace Scriban.Functions\n{\n    /// \u003Csummary\u003E\n    /// String functions available through the builtin object \u0027string\u0060.\n    /// \u003C/summary\u003E\n#if SCRIBAN_PUBLIC\n    public\n#else\n    internal\n#endif\n    class StringFunctions : ScriptObject\n    {\n        [ThreadStatic] private static StringBuilder? _tlsBuilder;\n\n        private static StringBuilder GetTempStringBuilder()\n        {\n            var builder = _tlsBuilder;\n            if (builder is null) builder = _tlsBuilder = new StringBuilder(1024);\n            return builder;\n        }\n\n        private static void ReleaseBuilder(StringBuilder builder) =\u003E builder.Length = 0;\n\n        /// \u003Csummary\u003E\n        /// Initializes a new instance of the \u003Csee cref=\u0022StringFunctions\u0022/\u003E class.\n        /// \u003C/summary\u003E\n        public StringFunctions()\n        {\n            // Override the imported \u0060escape\u0060 function to verify LimitToString with the TemplateContext\n            SetValue(\u0022escape\u0022, DynamicCustomFunction.Create(new Func\u003CTemplateContext, string?, string?\u003E(EscapeWithLimit)), true);\n        }\n\n        private static string? EscapeWithLimit(TemplateContext context, string? text)\n        {\n            if (text is not null \u0026\u0026 context.LimitToString \u003E 0 \u0026\u0026 (long)text.Length * 4 \u003E context.LimitToString)\n            {\n                VerifyResultStringLength(context, GetEscapedLength(text));\n            }\n            return Escape(text);\n        }\n\n        private static long GetEscapedLength(string text)\n        {\n            long length = text.Length;\n            foreach (var c in text)\n            {\n                if (c \u003C 32 || c == \u0027\u0022\u0027 || c == \u0027\\\\\u0027)\n                {\n                    // See Escape: \u0060\\x\u0060 \u002B 2 hex digits for control characters without a short escape, otherwise 2 characters\n                    length \u002B= c switch\n                    {\n                        \u0027\u0022\u0027 or \u0027\\\\\u0027 or \u0027\\a\u0027 or \u0027\\b\u0027 or \u0027\\t\u0027 or \u0027\\r\u0027 or \u0027\\v\u0027 or \u0027\\f\u0027 or \u0027\\n\u0027 =\u003E 1,\n                        _ =\u003E 3\n                    };\n                }\n            }\n            return length;\n        }\n\n        /// \u003Csummary\u003E\n        /// Escapes a string with escape characters.\n        /// \u003C/summary\u003E\n        /// \u003Cparam name=\u0022text\u0022\u003EThe input string\u003C/param\u003E\n        /// \u003Creturns\u003EThe two strings concatenated\u003C/returns\u003E\n        /// \u003Cremarks\u003E\n        /// \u0060\u0060\u0060scriban-html\n        /// {{ \u0022Hel\\tlo\\n\\\u0022W\\\\orld\u0022 | string.escape }}\n        /// \u0060\u0060\u0060\n        /// \u0060\u0060\u0060html\n        /// Hel\\tlo\\n\\\u0022W\\\\orld\n        /// \u0060\u0060\u0060\n        /// \u003C/remarks\u003E\n        public static string? Escape(string? text)\n        {\n            if (text is null) return text;\n            StringBuilder? builder = null;\n            for (int i = 0; i \u003C text.Length; i\u002B\u002B)\n            {\n                var c = text[i];\n                if (c \u003C 32 || c == \u0027\u0022\u0027 || c == \u0027\\\\\u0027)\n                {\n                    string appendText;\n                    switch (c)\n                    {\n                        case \u0027\u0022\u0027:\n                            appendText = @\u0022\\\u0022\u0022\u0022;\n                            break;\n                        case \u0027\\\\\u0027:\n                            appendText = @\u0022\\\\\u0022;\n                            break;\n                        /*case \u0027{\u0027:\n                            appendText = @\u0022\\{\u0022;\n                            break;*/\n                        case \u0027\\a\u0027:\n                            appendText = @\u0022\\a\u0022;\n                            break;\n                        case \u0027\\b\u0027:\n                            appendText = @\u0022\\b\u0022;\n                            break;\n                        case \u0027\\t\u0027:\n                            appendText = @\u0022\\t\u0022;\n                            break;\n                        case \u0027\\r\u0027:\n                            appendText = @\u0022\\r\u0022;\n                            break;\n                        case \u0027\\v\u0027:\n                            appendText = @\u0022\\v\u0022;\n                            break;\n                        case \u0027\\f\u0027:\n                            appendText = @\u0022\\f\u0022;\n                            break;\n                        case \u0027\\n\u0027:\n                            appendText = @\u0022\\n\u0022;\n                            break;\n                        default:\n                            appendText = @$\u0022\\x{(int)c:x2}\u0022;\n                            break;\n                    }\n\n                    if (builder is null)\n                    {\n                        builder = new StringBuilder(text.Length \u002B 10);\n                        if (i \u003E 0) builder.Append(text, 0, i);\n                    }\n\n                    builder.Append(appendText);\n                }\n                else if (builder is not null)\n                {\n                    // TODO: could be more optimized by adding range\n                    builder.Append(c);\n                }\n            }\n\n            return builder is not null ? builder.ToString() : text;\n        }\n\n        [ScriptMemberIgnore]\n        public static string Append(string? text, string? with)\n        {\n            return (text ?? string.Empty) \u002B (with ?? string.Empty);\n        }\n\n        /// \u003Csummary\u003E\n        /// Concatenates two strings\n        /// \u003C/summary\u003E\n        /// \u003Cparam name=\u0022context\u0022\u003EThe template context\u003C/param\u003E\n        /// \u003Cparam name=\u0022text\u0022\u003EThe input string\u003C/param\u003E\n        /// \u003Cparam name=\u0022with\u0022\u003EThe text to append\u003C/param\u003E\n        /// \u003Creturns\u003EThe two strings concatenated\u003C/returns\u003E\n        /// \u003Cremarks\u003E\n        /// \u0060\u0060\u0060scriban-html\n        /// {{ \u0022Hello\u0022 | string.append \u0022 World\u0022 }}\n        /// \u0060\u0060\u0060\n        /// \u0060\u0060\u0060html\n        /// Hello World\n        /// \u0060\u0060\u0060\n        /// \u003C/remarks\u003E\n        public static string Append(TemplateContext context, string? text, string? with)\n        {\n       \n...(truncated)"
+              },
+              {
+                "Tool": "search",
+                "ArgumentsJson": "{\u0022text\u0022: \u0022-5\u0022}",
+                "Result": "src/Scriban/Functions/StringFunctions.cs:1260: /// Converts a string into a SHA-512 hash using a hash message authentication code (HMAC). Pass the secret key for the message as a parameter to the function.\nsrc/Scriban/Functions/StringFunctions.cs:1264: /// \u003Creturns\u003EThe \u0060SHA-512\u0060 hash of the input string using a hash message authentication code (HMAC)\u003C/returns\u003E\nsrc/Scriban/Functions/MathFunctions.cs:41: /// {{ -5| math.abs }}\nsrc/Scriban.Benchmarks/Scriban.Benchmarks.csproj:10: \u003CProject\u003E{8a58a7e2-627c-4f41-933f-5ac92adfab48}\u003C/Project\u003E\nsrc/Scriban.Tests/TestRuntime.cs:1684: var template = Template.Parse(\u0022{{ if -5.32 \u003C 0 }}yo{{ end }}\u0022);\nsrc/Scriban.Tests/TestParser.cs:173: [TestCase(\u0022-5|\u003Emath.abs\u0022, 5, \u0022-5 |\u003E math.abs\u0022)]\nsrc/Scriban.Tests/TestParser.cs:174: [TestCase(\u0022-5*2|\u003Emath.abs\u0022, 10, \u0022-5 * 2 |\u003E math.abs\u0022)]\nsrc/Scriban.Tests/TestFiles/400-builtins/430-string.txt:25: {{ \u0022test\u0022 | string.slice (-5) 3 }}\nsrc/Scriban.Tests/TestFiles/400-builtins/430-string.txt:33: {{ \u0022test\u0022 | string.slice1 (-5) 3 }}\nsrc/Scriban.Tests/TestFiles/200-statements/205-case-when-statement-const-expression.txt:2: test_value = -5\nsrc/Scriban.Tests/TestFiles/200-statements/205-case-when-statement-const-expression.txt:8: when -5\nsrc/Scriban.Tests/TestFiles/200-statements/205-case-when-statement-const-expression.txt:15: test_value = -5\nsrc/Scriban.Tests/TestFiles/200-statements/205-case-when-statement-const-expression.txt:24: test_value = -5\nsite/readme.md:7: \u003Csection class=\u0022text-center py-5\u0022\u003E\nsite/readme.md:27: \u003Csection id=\u0022playground\u0022 class=\u0022container my-5\u0022 data-api-url=\u0022{{site.playground_api_url}}\u0022\u003E\nsite/readme.md:75: \u003Csection class=\u0022container my-5\u0022\u003E\nsite/readme.md:76: \u003Cdiv class=\u0022row row-cols-1 row-cols-lg-2 gx-5 gy-4\u0022\u003E\nsite/readme.md:158: \u003Csection class=\u0022container my-5\u0022\u003E\nsite/docs/builtins/string.md:1312: Converts a string into a SHA-512 hash using a hash message authentication code (HMAC). Pass the secret key for the message as a parameter to the function.\nsite/docs/builtins/string.md:1321: The \u0060SHA-512\u0060 hash of the input string using a hash message authentication code (HMAC)\nsite/docs/builtins/math.md:43: \u003E **input** [Try out](/?template=%7B%7B%20-15.5%7C%20math.abs%20%7D%7D%0A%7B%7B%20-5%7C%20math.abs%20%7D%7D\u0026model=%7B%7D)\nsite/docs/builtins/math.md:46: {{ \u0022{{\u0022 }} -5| math.abs {{ \u0022}}\u0022 }}"
+              }
+            ],
+            "ContextSize": 2,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 2,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "search",
+                "ArgumentsJson": "{\u0022text\u0022: \u0022non-negative\u0022}",
+                "Result": "src/Scriban/Helpers/FastStack.cs:24: // must be a non-negative number."
+              },
+              {
+                "Tool": "search",
+                "ArgumentsJson": "{\u0022text\u0022: \u0022length = length \u002B start\u0022}",
+                "Result": "src/Scriban/Functions/StringFunctions.cs:790: length = length \u002B start;\nsrc/Scriban/Functions/StringFunctions.cs:838: length = length \u002B start;"
+              }
+            ],
+            "ContextSize": 5,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 3,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/Scriban/Functions/StringFunctions.cs\u0022, \u0022start_line\u0022: 765, \u0022end_line\u0022: 870}",
+                "Result": "765:         /// \u0060\u0060\u0060\n766:         /// \u003C/remarks\u003E\n767:         public static string Slice(string? text, int start, int? length = null)\n768:         {\n769:             if (text is null || text.Length == 0 || start \u003E= text.Length)\n770:             {\n771:                 return string.Empty;\n772:             }\n773: \n774:             if (start \u003C 0)\n775:             {\n776:                 start = start \u002B text.Length;\n777:             }\n778: \n779:             if (!length.HasValue)\n780:             {\n781:                 length = text.Length;\n782:             }\n783: \n784:             if (start \u003C 0)\n785:             {\n786:                 if (start \u002B length \u003C= 0)\n787:                 {\n788:                     return string.Empty;\n789:                 }\n790:                 length = length \u002B start;\n791:                 start = 0;\n792:             }\n793: \n794:             if (start \u002B length \u003E text.Length)\n795:             {\n796:                 length = text.Length - start;\n797:             }\n798: \n799:             return text.Substring(start, length.Value);\n800:         }\n801: \n802:         /// \u003Csummary\u003E\n803:         /// The slice returns a substring, starting at the specified index. An optional second parameter can be passed to specify the length of the substring.\n804:         /// If no second parameter is given, a substring with the first character will be returned.\n805:         /// \u003C/summary\u003E\n806:         /// \u003Cparam name=\u0022text\u0022\u003EThe input string\u003C/param\u003E\n807:         /// \u003Cparam name=\u0022start\u0022\u003EThe starting index character where the slice should start from the input \u0060text\u0060 string\u003C/param\u003E\n808:         /// \u003Cparam name=\u0022length\u0022\u003EThe number of character. Default is 1, meaning that only the first character at \u0060start\u0060 position will be returned.\u003C/param\u003E\n809:         /// \u003Creturns\u003EThe input string sliced\u003C/returns\u003E\n810:         /// \u003Cremarks\u003E\n811:         /// \u0060\u0060\u0060scriban-html\n812:         /// {{ \u0022hello\u0022 | string.slice1 0 }}\n813:         /// {{ \u0022hello\u0022 | string.slice1 1 }}\n814:         /// {{ \u0022hello\u0022 | string.slice1 1 3 }}\n815:         /// {{ \u0022hello\u0022 | string.slice1 1 length: 3 }}\n816:         /// \u0060\u0060\u0060\n817:         /// \u0060\u0060\u0060html\n818:         /// h\n819:         /// e\n820:         /// ell\n821:         /// ell\n822:         /// \u0060\u0060\u0060\n823:         /// \u003C/remarks\u003E\n824:         public static string Slice1(string? text, int start, int length = 1)\n825:         {\n826:             if (text is null || text.Length == 0 || start \u003E text.Length || length \u003C= 0)\n827:             {\n828:                 return string.Empty;\n829:             }\n830: \n831:             if (start \u003C 0)\n832:             {\n833:                 start = start \u002B text.Length;\n834:             }\n835: \n836:             if (start \u003C 0)\n837:             {\n838:                 length = length \u002B start;\n839:                 start = 0;\n840:             }\n841: \n842:             if (start \u002B length \u003E text.Length)\n843:             {\n844:                 length = text.Length - start;\n845:             }\n846: \n847:             return text.Substring(start, length);\n848:         }\n849: \n850:         /// \u003Csummary\u003E\n851:         /// The \u0060split\u0060 function takes on a substring as a parameter.\n852:         /// The substring is used as a delimiter to divide a string into an array. You can output different parts of an array using \u0060array\u0060 functions.\n853:         /// \u003C/summary\u003E\n854:         /// \u003Cparam name=\u0022text\u0022\u003EThe input string\u003C/param\u003E\n855:         /// \u003Cparam name=\u0022match\u0022\u003EThe string used to split the input \u0060text\u0060 string\u003C/param\u003E\n856:         /// \u003Creturns\u003EAn enumeration of the substrings\u003C/returns\u003E\n857:         /// \u003Cremarks\u003E\n858:         /// \u0060\u0060\u0060scriban-html\n859:         /// {{ for word in \u0022Hi, how are you today?\u0022 | string.split \u0027 \u0027 ~}}\n860:         /// {{ word }}\n861:         /// {{ end ~}}\n862:         /// \u0060\u0060\u0060\n863:         /// \u0060\u0060\u0060html\n864:         /// Hi,\n865:         /// how\n866:         /// are\n867:         /// you\n868:         /// today?\n869:         /// \u0060\u0060\u0060\n870:         /// \u003C/remarks\u003E\n...(lines 871 to 1517 not shown)"
+              }
+            ],
+            "ContextSize": 8,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 4,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/Scriban.Tests/TestFiles/400-builtins/430-string.txt\u0022, \u0022start_line\u0022: 20, \u0022end_line\u0022: 40}",
+                "Result": "20: {{ null | string.replace_first \u0027test\u0027 \u0027boom\u0027}}\n21: {{ \u0022yoyo\u0022 | string.replace_first null \u0027boom\u0027}}\n22: {{ \u0022test     \u0022 | string.rstrip }}\n23: slice:{{ \u0022test\u0022 | string.slice 1 }}\n24: {{ \u0022test\u0022 | string.slice 1 2 }}\n25: {{ \u0022test\u0022 | string.slice (-5) 3 }}\n26: {{ \u0022test\u0022 | string.slice 3 5 }}\n27: {{ null | string.slice 1 }}\n28: {{ \u0022test\u0022 | string.slice 10 }}\n29: {{ \u0022test\u0022 | string.slice (-2) }}\n30: {{ \u0022test\u0022 | string.slice (-10) }}\n31: slice1:{{ \u0022test\u0022 | string.slice1 1 }}\n32: {{ \u0022test\u0022 | string.slice1 1 2 }}\n33: {{ \u0022test\u0022 | string.slice1 (-5) 3 }}\n34: {{ \u0022test\u0022 | string.slice1 3 5 }}\n35: {{ null | string.slice1 1 }}\n36: {{ \u0022test\u0022 | string.slice1 10 }}\n37: {{ \u0022test\u0022 | string.slice1 (-2) }}\n38: {{ \u0022test\u0022 | string.slice1 10 }}\n39: {{ \u0022test\u0022 | string.slice1 (-10) }}\n40: {{ \u0022test\u0022 | string.slice1 (-10) 3 }}\n...(lines 41 to 96 not shown)"
+              }
+            ],
+            "ContextSize": 10,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 5,
+            "Answered": true,
+            "ToolEvents": [],
+            "ContextSize": 12,
+            "ContextTrimmed": false
+          }
+        ],
+        "StoppedBy": "Model",
+        "Iterations": 5,
+        "ToolEvents": [
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/Scriban/Functions/StringFunctions.cs\u0022, \u0022start_line\u0022: \u0022800.0\u0022, \u0022end_line\u0022: \u0022870.0\u0022}",
+            "Result": "// Copyright (c) Alexandre Mutel. All rights reserved.\n// Licensed under the BSD-Clause 2 license.\n// See license.txt file in the project root for full license information.\n\n#nullable enable\n\nusing System;\nusing System.Collections;\nusing System.Globalization;\nusing System.Linq;\nusing System.Runtime.CompilerServices;\nusing System.Text;\nusing System.Text.RegularExpressions;\nusing Scriban.Runtime;\nusing Scriban.Syntax;\n\nnamespace Scriban.Functions\n{\n    /// \u003Csummary\u003E\n    /// String functions available through the builtin object \u0027string\u0060.\n    /// \u003C/summary\u003E\n#if SCRIBAN_PUBLIC\n    public\n#else\n    internal\n#endif\n    class StringFunctions : ScriptObject\n    {\n        [ThreadStatic] private static StringBuilder? _tlsBuilder;\n\n        private static StringBuilder GetTempStringBuilder()\n        {\n            var builder = _tlsBuilder;\n            if (builder is null) builder = _tlsBuilder = new StringBuilder(1024);\n            return builder;\n        }\n\n        private static void ReleaseBuilder(StringBuilder builder) =\u003E builder.Length = 0;\n\n        /// \u003Csummary\u003E\n        /// Initializes a new instance of the \u003Csee cref=\u0022StringFunctions\u0022/\u003E class.\n        /// \u003C/summary\u003E\n        public StringFunctions()\n        {\n            // Override the imported \u0060escape\u0060 function to verify LimitToString with the TemplateContext\n            SetValue(\u0022escape\u0022, DynamicCustomFunction.Create(new Func\u003CTemplateContext, string?, string?\u003E(EscapeWithLimit)), true);\n        }\n\n        private static string? EscapeWithLimit(TemplateContext context, string? text)\n        {\n            if (text is not null \u0026\u0026 context.LimitToString \u003E 0 \u0026\u0026 (long)text.Length * 4 \u003E context.LimitToString)\n            {\n                VerifyResultStringLength(context, GetEscapedLength(text));\n            }\n            return Escape(text);\n        }\n\n        private static long GetEscapedLength(string text)\n        {\n            long length = text.Length;\n            foreach (var c in text)\n            {\n                if (c \u003C 32 || c == \u0027\u0022\u0027 || c == \u0027\\\\\u0027)\n                {\n                    // See Escape: \u0060\\x\u0060 \u002B 2 hex digits for control characters without a short escape, otherwise 2 characters\n                    length \u002B= c switch\n                    {\n                        \u0027\u0022\u0027 or \u0027\\\\\u0027 or \u0027\\a\u0027 or \u0027\\b\u0027 or \u0027\\t\u0027 or \u0027\\r\u0027 or \u0027\\v\u0027 or \u0027\\f\u0027 or \u0027\\n\u0027 =\u003E 1,\n                        _ =\u003E 3\n                    };\n                }\n            }\n            return length;\n        }\n\n        /// \u003Csummary\u003E\n        /// Escapes a string with escape characters.\n        /// \u003C/summary\u003E\n        /// \u003Cparam name=\u0022text\u0022\u003EThe input string\u003C/param\u003E\n        /// \u003Creturns\u003EThe two strings concatenated\u003C/returns\u003E\n        /// \u003Cremarks\u003E\n        /// \u0060\u0060\u0060scriban-html\n        /// {{ \u0022Hel\\tlo\\n\\\u0022W\\\\orld\u0022 | string.escape }}\n        /// \u0060\u0060\u0060\n        /// \u0060\u0060\u0060html\n        /// Hel\\tlo\\n\\\u0022W\\\\orld\n        /// \u0060\u0060\u0060\n        /// \u003C/remarks\u003E\n        public static string? Escape(string? text)\n        {\n            if (text is null) return text;\n            StringBuilder? builder = null;\n            for (int i = 0; i \u003C text.Length; i\u002B\u002B)\n            {\n                var c = text[i];\n                if (c \u003C 32 || c == \u0027\u0022\u0027 || c == \u0027\\\\\u0027)\n                {\n                    string appendText;\n                    switch (c)\n                    {\n                        case \u0027\u0022\u0027:\n                            appendText = @\u0022\\\u0022\u0022\u0022;\n                            break;\n                        case \u0027\\\\\u0027:\n                            appendText = @\u0022\\\\\u0022;\n                            break;\n                        /*case \u0027{\u0027:\n                            appendText = @\u0022\\{\u0022;\n                            break;*/\n                        case \u0027\\a\u0027:\n                            appendText = @\u0022\\a\u0022;\n                            break;\n                        case \u0027\\b\u0027:\n                            appendText = @\u0022\\b\u0022;\n                            break;\n                        case \u0027\\t\u0027:\n                            appendText = @\u0022\\t\u0022;\n                            break;\n                        case \u0027\\r\u0027:\n                            appendText = @\u0022\\r\u0022;\n                            break;\n                        case \u0027\\v\u0027:\n                            appendText = @\u0022\\v\u0022;\n                            break;\n                        case \u0027\\f\u0027:\n                            appendText = @\u0022\\f\u0022;\n                            break;\n                        case \u0027\\n\u0027:\n                            appendText = @\u0022\\n\u0022;\n                            break;\n                        default:\n                            appendText = @$\u0022\\x{(int)c:x2}\u0022;\n                            break;\n                    }\n\n                    if (builder is null)\n                    {\n                        builder = new StringBuilder(text.Length \u002B 10);\n                        if (i \u003E 0) builder.Append(text, 0, i);\n                    }\n\n                    builder.Append(appendText);\n                }\n                else if (builder is not null)\n                {\n                    // TODO: could be more optimized by adding range\n                    builder.Append(c);\n                }\n            }\n\n            return builder is not null ? builder.ToString() : text;\n        }\n\n        [ScriptMemberIgnore]\n        public static string Append(string? text, string? with)\n        {\n            return (text ?? string.Empty) \u002B (with ?? string.Empty);\n        }\n\n        /// \u003Csummary\u003E\n        /// Concatenates two strings\n        /// \u003C/summary\u003E\n        /// \u003Cparam name=\u0022context\u0022\u003EThe template context\u003C/param\u003E\n        /// \u003Cparam name=\u0022text\u0022\u003EThe input string\u003C/param\u003E\n        /// \u003Cparam name=\u0022with\u0022\u003EThe text to append\u003C/param\u003E\n        /// \u003Creturns\u003EThe two strings concatenated\u003C/returns\u003E\n        /// \u003Cremarks\u003E\n        /// \u0060\u0060\u0060scriban-html\n        /// {{ \u0022Hello\u0022 | string.append \u0022 World\u0022 }}\n        /// \u0060\u0060\u0060\n        /// \u0060\u0060\u0060html\n        /// Hello World\n        /// \u0060\u0060\u0060\n        /// \u003C/remarks\u003E\n        public static string Append(TemplateContext context, string? text, string? with)\n        {\n       \n...(truncated)"
+          },
+          {
+            "Tool": "search",
+            "ArgumentsJson": "{\u0022text\u0022: \u0022-5\u0022}",
+            "Result": "src/Scriban/Functions/StringFunctions.cs:1260: /// Converts a string into a SHA-512 hash using a hash message authentication code (HMAC). Pass the secret key for the message as a parameter to the function.\nsrc/Scriban/Functions/StringFunctions.cs:1264: /// \u003Creturns\u003EThe \u0060SHA-512\u0060 hash of the input string using a hash message authentication code (HMAC)\u003C/returns\u003E\nsrc/Scriban/Functions/MathFunctions.cs:41: /// {{ -5| math.abs }}\nsrc/Scriban.Benchmarks/Scriban.Benchmarks.csproj:10: \u003CProject\u003E{8a58a7e2-627c-4f41-933f-5ac92adfab48}\u003C/Project\u003E\nsrc/Scriban.Tests/TestRuntime.cs:1684: var template = Template.Parse(\u0022{{ if -5.32 \u003C 0 }}yo{{ end }}\u0022);\nsrc/Scriban.Tests/TestParser.cs:173: [TestCase(\u0022-5|\u003Emath.abs\u0022, 5, \u0022-5 |\u003E math.abs\u0022)]\nsrc/Scriban.Tests/TestParser.cs:174: [TestCase(\u0022-5*2|\u003Emath.abs\u0022, 10, \u0022-5 * 2 |\u003E math.abs\u0022)]\nsrc/Scriban.Tests/TestFiles/400-builtins/430-string.txt:25: {{ \u0022test\u0022 | string.slice (-5) 3 }}\nsrc/Scriban.Tests/TestFiles/400-builtins/430-string.txt:33: {{ \u0022test\u0022 | string.slice1 (-5) 3 }}\nsrc/Scriban.Tests/TestFiles/200-statements/205-case-when-statement-const-expression.txt:2: test_value = -5\nsrc/Scriban.Tests/TestFiles/200-statements/205-case-when-statement-const-expression.txt:8: when -5\nsrc/Scriban.Tests/TestFiles/200-statements/205-case-when-statement-const-expression.txt:15: test_value = -5\nsrc/Scriban.Tests/TestFiles/200-statements/205-case-when-statement-const-expression.txt:24: test_value = -5\nsite/readme.md:7: \u003Csection class=\u0022text-center py-5\u0022\u003E\nsite/readme.md:27: \u003Csection id=\u0022playground\u0022 class=\u0022container my-5\u0022 data-api-url=\u0022{{site.playground_api_url}}\u0022\u003E\nsite/readme.md:75: \u003Csection class=\u0022container my-5\u0022\u003E\nsite/readme.md:76: \u003Cdiv class=\u0022row row-cols-1 row-cols-lg-2 gx-5 gy-4\u0022\u003E\nsite/readme.md:158: \u003Csection class=\u0022container my-5\u0022\u003E\nsite/docs/builtins/string.md:1312: Converts a string into a SHA-512 hash using a hash message authentication code (HMAC). Pass the secret key for the message as a parameter to the function.\nsite/docs/builtins/string.md:1321: The \u0060SHA-512\u0060 hash of the input string using a hash message authentication code (HMAC)\nsite/docs/builtins/math.md:43: \u003E **input** [Try out](/?template=%7B%7B%20-15.5%7C%20math.abs%20%7D%7D%0A%7B%7B%20-5%7C%20math.abs%20%7D%7D\u0026model=%7B%7D)\nsite/docs/builtins/math.md:46: {{ \u0022{{\u0022 }} -5| math.abs {{ \u0022}}\u0022 }}"
+          },
+          {
+            "Tool": "search",
+            "ArgumentsJson": "{\u0022text\u0022: \u0022non-negative\u0022}",
+            "Result": "src/Scriban/Helpers/FastStack.cs:24: // must be a non-negative number."
+          },
+          {
+            "Tool": "search",
+            "ArgumentsJson": "{\u0022text\u0022: \u0022length = length \u002B start\u0022}",
+            "Result": "src/Scriban/Functions/StringFunctions.cs:790: length = length \u002B start;\nsrc/Scriban/Functions/StringFunctions.cs:838: length = length \u002B start;"
+          },
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/Scriban/Functions/StringFunctions.cs\u0022, \u0022start_line\u0022: 765, \u0022end_line\u0022: 870}",
+            "Result": "765:         /// \u0060\u0060\u0060\n766:         /// \u003C/remarks\u003E\n767:         public static string Slice(string? text, int start, int? length = null)\n768:         {\n769:             if (text is null || text.Length == 0 || start \u003E= text.Length)\n770:             {\n771:                 return string.Empty;\n772:             }\n773: \n774:             if (start \u003C 0)\n775:             {\n776:                 start = start \u002B text.Length;\n777:             }\n778: \n779:             if (!length.HasValue)\n780:             {\n781:                 length = text.Length;\n782:             }\n783: \n784:             if (start \u003C 0)\n785:             {\n786:                 if (start \u002B length \u003C= 0)\n787:                 {\n788:                     return string.Empty;\n789:                 }\n790:                 length = length \u002B start;\n791:                 start = 0;\n792:             }\n793: \n794:             if (start \u002B length \u003E text.Length)\n795:             {\n796:                 length = text.Length - start;\n797:             }\n798: \n799:             return text.Substring(start, length.Value);\n800:         }\n801: \n802:         /// \u003Csummary\u003E\n803:         /// The slice returns a substring, starting at the specified index. An optional second parameter can be passed to specify the length of the substring.\n804:         /// If no second parameter is given, a substring with the first character will be returned.\n805:         /// \u003C/summary\u003E\n806:         /// \u003Cparam name=\u0022text\u0022\u003EThe input string\u003C/param\u003E\n807:         /// \u003Cparam name=\u0022start\u0022\u003EThe starting index character where the slice should start from the input \u0060text\u0060 string\u003C/param\u003E\n808:         /// \u003Cparam name=\u0022length\u0022\u003EThe number of character. Default is 1, meaning that only the first character at \u0060start\u0060 position will be returned.\u003C/param\u003E\n809:         /// \u003Creturns\u003EThe input string sliced\u003C/returns\u003E\n810:         /// \u003Cremarks\u003E\n811:         /// \u0060\u0060\u0060scriban-html\n812:         /// {{ \u0022hello\u0022 | string.slice1 0 }}\n813:         /// {{ \u0022hello\u0022 | string.slice1 1 }}\n814:         /// {{ \u0022hello\u0022 | string.slice1 1 3 }}\n815:         /// {{ \u0022hello\u0022 | string.slice1 1 length: 3 }}\n816:         /// \u0060\u0060\u0060\n817:         /// \u0060\u0060\u0060html\n818:         /// h\n819:         /// e\n820:         /// ell\n821:         /// ell\n822:         /// \u0060\u0060\u0060\n823:         /// \u003C/remarks\u003E\n824:         public static string Slice1(string? text, int start, int length = 1)\n825:         {\n826:             if (text is null || text.Length == 0 || start \u003E text.Length || length \u003C= 0)\n827:             {\n828:                 return string.Empty;\n829:             }\n830: \n831:             if (start \u003C 0)\n832:             {\n833:                 start = start \u002B text.Length;\n834:             }\n835: \n836:             if (start \u003C 0)\n837:             {\n838:                 length = length \u002B start;\n839:                 start = 0;\n840:             }\n841: \n842:             if (start \u002B length \u003E text.Length)\n843:             {\n844:                 length = text.Length - start;\n845:             }\n846: \n847:             return text.Substring(start, length);\n848:         }\n849: \n850:         /// \u003Csummary\u003E\n851:         /// The \u0060split\u0060 function takes on a substring as a parameter.\n852:         /// The substring is used as a delimiter to divide a string into an array. You can output different parts of an array using \u0060array\u0060 functions.\n853:         /// \u003C/summary\u003E\n854:         /// \u003Cparam name=\u0022text\u0022\u003EThe input string\u003C/param\u003E\n855:         /// \u003Cparam name=\u0022match\u0022\u003EThe string used to split the input \u0060text\u0060 string\u003C/param\u003E\n856:         /// \u003Creturns\u003EAn enumeration of the substrings\u003C/returns\u003E\n857:         /// \u003Cremarks\u003E\n858:         /// \u0060\u0060\u0060scriban-html\n859:         /// {{ for word in \u0022Hi, how are you today?\u0022 | string.split \u0027 \u0027 ~}}\n860:         /// {{ word }}\n861:         /// {{ end ~}}\n862:         /// \u0060\u0060\u0060\n863:         /// \u0060\u0060\u0060html\n864:         /// Hi,\n865:         /// how\n866:         /// are\n867:         /// you\n868:         /// today?\n869:         /// \u0060\u0060\u0060\n870:         /// \u003C/remarks\u003E\n...(lines 871 to 1517 not shown)"
+          },
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/Scriban.Tests/TestFiles/400-builtins/430-string.txt\u0022, \u0022start_line\u0022: 20, \u0022end_line\u0022: 40}",
+            "Result": "20: {{ null | string.replace_first \u0027test\u0027 \u0027boom\u0027}}\n21: {{ \u0022yoyo\u0022 | string.replace_first null \u0027boom\u0027}}\n22: {{ \u0022test     \u0022 | string.rstrip }}\n23: slice:{{ \u0022test\u0022 | string.slice 1 }}\n24: {{ \u0022test\u0022 | string.slice 1 2 }}\n25: {{ \u0022test\u0022 | string.slice (-5) 3 }}\n26: {{ \u0022test\u0022 | string.slice 3 5 }}\n27: {{ null | string.slice 1 }}\n28: {{ \u0022test\u0022 | string.slice 10 }}\n29: {{ \u0022test\u0022 | string.slice (-2) }}\n30: {{ \u0022test\u0022 | string.slice (-10) }}\n31: slice1:{{ \u0022test\u0022 | string.slice1 1 }}\n32: {{ \u0022test\u0022 | string.slice1 1 2 }}\n33: {{ \u0022test\u0022 | string.slice1 (-5) 3 }}\n34: {{ \u0022test\u0022 | string.slice1 3 5 }}\n35: {{ null | string.slice1 1 }}\n36: {{ \u0022test\u0022 | string.slice1 10 }}\n37: {{ \u0022test\u0022 | string.slice1 (-2) }}\n38: {{ \u0022test\u0022 | string.slice1 10 }}\n39: {{ \u0022test\u0022 | string.slice1 (-10) }}\n40: {{ \u0022test\u0022 | string.slice1 (-10) 3 }}\n...(lines 41 to 96 not shown)"
+          }
+        ]
+      },
+      "Patch": "",
+      "Verification": {
+        "Passed": false,
+        "Reason": "Not verified: the model concluded this is a product defect.",
+        "Checks": []
+      }
+    }
+  ],
+  "Patch": null,
+  "ReplayedFromMemory": false,
+  "LessonsUsed": [],
+  "Duration": "00:00:53.9745253",
+  "ModelCalls": 5
+}

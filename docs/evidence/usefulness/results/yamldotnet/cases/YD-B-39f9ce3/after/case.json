@@ -1,0 +1,26 @@
+{
+ "id": "YD-B-39f9ce3",
+ "arm": "after",
+ "project": "YamlDotNet",
+ "sha": "39f9ce3aa2ff3ee06ac571bc18c9801580c1e516",
+ "title": "Fix IndexOutOfRangeException when applying a naming convention to an empty string",
+ "date": "2026-09-15",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString"
+ ],
+ "filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect, and I didn't edit anything.\n\nThe change removed the `string.IsNullOrEmpty(str)` early-return guards from two methods in `StringExtensions.cs`:\n- `ToCamelOrPascalCase` now reads `text[0]` on an empty string. This is what breaks `LowerCaseNamingConvention`, and the same call is made through `ToCamelCase`.\n- `FromCamelCase` now reads `str[0]` on an empty string. This is what breaks `UnderscoredNamingConvention` and `HyphenatedNamingConvention`.\n\nThe test `ApplyingConventionToEmptyStringReturnsEmptyString` expects every naming convention to return an empty string for empty input, which is reasonable. The stack traces show `IndexOutOfRangeException` at exactly those two lines.\n\nNothing in the diff adds a replacement behaviour for empty input, so the removal looks like a lost guard rather than a deliberate change. The fix is to restore the guards in `StringExtensions.cs`. Changing the test would only hide the crash.\n\nI didn't run `run_test` because I made no edit.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 57,
+ "modelCalls": 2,
+ "promptTokens": 8964,
+ "completionTokens": 709,
+ "httpErrors": 0
+}

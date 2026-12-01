@@ -1,0 +1,26 @@
+{
+ "id": "NT-B-340e08e",
+ "arm": "after",
+ "project": "NodaTime",
+ "sha": "340e08e19797152d00453c9afba38c1641755f17",
+ "title": "Fix Bad\u00ed\u02bf PlusMonths for additions ending in month 19",
+ "date": "2026-10-16",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "NodaTime.Test.Calendars.BadiCalendarSystemTest.PlusMonths_ToLastMonthOfNextYear"
+ ],
+ "filter": "FullyQualifiedName~NodaTime.Test.Calendars.BadiCalendarSystemTest.PlusMonths_ToLastMonthOfNextYear",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect: a recent change to `AddMonths` broke month wrap-around, and the test is correct.\n\nThe test starts at year 180, month 19, day 1 and adds 19 months. It expects year 181, month 19, day 1.\n\nIn `BadiYearMonthDayCalculator.AddMonths`, `nextMonthNum` is 19 + 19 = 38. The month numbers are 1-based, so the wrap-around has to subtract 1 before the divide and modulo, then add it back.\n\n- **Before the diff:** the year was `thisYear + 37/19 = +1`, and the month was `37 % 19 + 1 = 19`. That gives 181/19, which is what the test expects.\n- **After the diff:** the year is `thisYear + 38/19 = +2`, and the month is `38 % 19 = 0`. That gives year 182 and month 0, which is an invalid date. The test reports a wrong year; the actual value shown is 0, which matches the invalid month.\n\nThe diff removed the `-1` / `+1` adjustment for 1-based months. The result is wrong for any month that lands exactly on a multiple of 19, and the month can come out as 0. Nothing in the diff suggests this was deliberate, so it is not a behaviour change. The test's expectation is valid, so I changed nothing. The fix belongs in the product: restore `(nextMonthNum - 1) / MonthsInYear` and `(nextMonthNum - 1) % MonthsInYear + 1`.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 70,
+ "modelCalls": 2,
+ "promptTokens": 7702,
+ "completionTokens": 820,
+ "httpErrors": 0
+}

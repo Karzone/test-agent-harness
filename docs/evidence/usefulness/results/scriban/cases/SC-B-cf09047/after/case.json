@@ -1,0 +1,27 @@
+{
+ "id": "SC-B-cf09047",
+ "arm": "after",
+ "project": "Scriban",
+ "sha": "cf09047a407451f6a9dbfa0a824c9a7379d711c4",
+ "title": "Fix date.parse with %x and %X combined with other specifiers (#690)",
+ "date": "2026-09-20",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Scriban.Tests.TestDateParseCulturePatterns.ParseCombinedStandardPatterns",
+  "Scriban.Tests.TestParser.A400_builtins"
+ ],
+ "filter": "FullyQualifiedName~Scriban.Tests.TestDateParseCulturePatterns.ParseCombinedStandardPatterns|FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The product change broke date parsing, and the tests are correct, so I changed nothing.\n\n**What the diff did.** The diff to `DateTimeFunctions.ParseCustomFormat` removed two things:\n- The up-front scan that finds `%g` anywhere in the pattern and switches to invariant culture for the whole pattern.\n- `ExpandStandardFormat`, which turned `%x` and `%X` into the culture's `ShortDatePattern` and `LongTimePattern`.\n\n**Why that breaks parsing.** `%x` and `%X` now put the bare standard specifiers `\"d\"` and `\"T\"` into the combined pattern. Inside a larger pattern like `\"d T\"`, `d` means day-of-month and `T` is a literal. `TryParseExact` therefore fails, and `ParseDateTime` returns `default(DateTime)`. That is the `0001-01-01 00:00:00` in the failures.\n\n**Why the tests are right.**\n- `TestDateParseCulturePatterns` covers `%x %X` with fr-FR and de-DE input. It also covers `%g` in any position, which now has to come before the pattern is expanded.\n- `440-date.txt` line 57 parses `'01/05/2016 21:22:23' '%x %X'`, and its expected output line is unchanged.\n- The `date.parse` documentation in `site/docs/builtins/date.md` still says `%x` and `%X` can be combined and that `%g` applies to the whole pattern.\n\nNothing in the change updates the tests or the docs to match, so the behaviour was not changed on purpose. This is a regression in the product.\n\nThe fix belongs in `DateTimeFunctions.cs`: restore the `%g` pre-scan and `ExpandStandardFormat`.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 112,
+ "modelCalls": 10,
+ "promptTokens": 99847,
+ "completionTokens": 3078,
+ "httpErrors": 0
+}

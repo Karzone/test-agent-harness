@@ -1,0 +1,26 @@
+{
+ "id": "FV-B-bae8916",
+ "arm": "after",
+ "project": "FluentValidation",
+ "sha": "bae8916523805170e5dee6ee3e23c2937d2e2ec3",
+ "title": "Fix ArgumentNullException in TestValidationResult when a failure has a null PropertyName",
+ "date": "2026-07-06",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "FluentValidation.Tests.ValidatorTesterTester.Does_not_throw_when_a_failure_has_a_null_property_name"
+ ],
+ "filter": "FullyQualifiedName~FluentValidation.Tests.ValidatorTesterTester.Does_not_throw_when_a_failure_has_a_null_property_name",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The null guard in `NormalizePropertyName` was removed, and that is what breaks this test. This is a product defect, so I changed nothing.\n\n- **Before the diff:** `NormalizePropertyName` was `propertyName is null ? null : Regex.Replace(...)`.\n- **After the diff:** it calls `Regex.Replace(propertyName, ...)` directly.\n- **What fails:** `ShouldHaveValidationErrorFor` normalizes `x.PropertyName` for every failure. A failure with a null `PropertyName` now makes `Regex.Replace` throw `ArgumentNullException (Parameter 'input')`.\n- **Why the test is right:** the test `Does_not_throw_when_a_failure_has_a_null_property_name` expects this case to be handled. The code around line 68 also treats a null or empty property name as valid input (`string.IsNullOrEmpty(x.PropertyName)`).\n\nThe fix is to restore the null check in `src/FluentValidation/TestHelper/TestValidationResult.cs`. I didn't make that edit because only test code may be changed here. I also didn't run `run_test`, since there was no change to verify.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 41,
+ "modelCalls": 2,
+ "promptTokens": 6904,
+ "completionTokens": 640,
+ "httpErrors": 0
+}

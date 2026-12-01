@@ -1,0 +1,26 @@
+{
+ "id": "CH-T-f9e5fa4",
+ "arm": "before",
+ "project": "CsvHelper",
+ "sha": "f9e5fa47d7f53c9efa5b5509f438219b8495f7bb",
+ "title": "Added nullable to FastDynamicObject.",
+ "date": "2024-06-21",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "compile-break",
+ "failingTests": [
+  "CsvHelper.Tests.Dynamic.FastDynamicObjectTests"
+ ],
+ "filter": "FullyQualifiedName~CsvHelper.Tests.Dynamic.FastDynamicObjectTests.",
+ "exitCode": 1,
+ "outcome": "NotFixed",
+ "triageSource": "none",
+ "triageReason": "No triage rule matched; the model will investigate.",
+ "attempts": 3,
+ "summary": "No verified fix after 3 attempt(s). Last rejection: The fix broke tests that were passing before: CsvHelper.Tests.Mappings.ConstructorParameter.CultureInfoAttributeTests.CsvConfiguration_FromType_InvalidAttribute_ThrowsCultureNotFoundException, CsvHelper.Tests.TypeConversion.TypeConverterFactoryTests.WriteTypeConverterGenericInt, CsvHelper.Tests.Writing.MultipleFieldsFromOnePropertyTests.WriteMultipleFieldsFromSinglePropertyTest, CsvHelper.Tests.TypeConversion.TypeConverterFactoryTests.WriteTypeConverterFactory",
+ "seconds": 248,
+ "modelCalls": 16,
+ "promptTokens": 128244,
+ "completionTokens": 7789,
+ "httpErrors": 0
+}

@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits",
+  "ExactKey": "635634742e918ae1",
+  "Shape": "assert.that(actual, is.equalto(expected)) expected: \u003Cpt#h#n\u003E but was: \u003Cpt#h\u003E",
+  "Headline": "Assert.That(actual, Is.EqualTo(expected))"
+}

@@ -1,0 +1,2142 @@
+[
+ {
+  "sha": "6e024ddefed3ea21169f0eca5ab5c32312adb9cf",
+  "title": "Fix arithmetic Persian leap years before 474",
+  "date": "2026-11-07",
+  "productFiles": [
+   "src/NodaTime/Calendars/PersianYearMonthDayCalculator.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Calendars/PersianCalendarSystemTest.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 3,
+  "allFailing": [
+   "NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticLeapYearsRepeatEvery2820Years",
+   "NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearEndBefore474",
+   "NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearsBefore474"
+  ],
+  "filter": "FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticLeapYearsRepeatEvery2820Years|FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearEndBefore474|FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearsBefore474",
+  "badBase": "6e024ddefed3ea21169f0eca5ab5c32312adb9cf",
+  "goodSha": "6e024ddefed3ea21169f0eca5ab5c32312adb9cf",
+  "mineSeconds": 139
+ },
+ {
+  "sha": "51307d031b531c612155d890bd60beffa2fbddf7",
+  "title": "Allow Badi week-year 0",
+  "date": "2026-11-07",
+  "productFiles": [
+   "src/NodaTime/Calendars/BadiYearMonthDayCalculator.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Calendars/BadiCalendarSystemTest.cs",
+   "src/NodaTime.Test/Calendars/SimpleWeekYearRuleTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 122
+ },
+ {
+  "sha": "fae3217c8f036863bbee109c5e183f2ff260a3ee",
+  "title": "Handle gzip-compressed tar archives in the TZDB compiler",
+  "date": "2026-11-05",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "fa91eefaa39153da91ca27adf6834c1411eaf136",
+  "title": "fix: honor nanosecond units in Period.Between",
+  "date": "2026-11-05",
+  "productFiles": [
+   "src/NodaTime/Period.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/PeriodTest.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits"
+  ],
+  "filter": "FullyQualifiedName~NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits",
+  "badBase": "fa91eefaa39153da91ca27adf6834c1411eaf136",
+  "goodSha": "fa91eefaa39153da91ca27adf6834c1411eaf136",
+  "mineSeconds": 133
+ },
+ {
+  "sha": "3d290520894faa6f16c80eebac8c5ebbf9df136a",
+  "title": "Update TZDB to 2026f",
+  "date": "2026-10-28",
+  "productFiles": [
+   "src/NodaTime/TimeZones/Tzdb.nzd"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "649ce5a1c8ddf439eaed7b3bf9157882363cb937",
+  "title": "Ignore formatting commit in git blame",
+  "date": "2026-10-25",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "89ad4e98e46b9e0be64389c6706e24ee77ba1077",
+  "title": "Reformat all source in the main solution",
+  "date": "2026-10-25",
+  "productFiles": [
+   "src/NodaTime/AmbiguousTimeException.cs",
+   "src/NodaTime/Annotations/FxCopAttributes.cs",
+   "src/NodaTime/Annotations/ImmutableAttribute.cs",
+   "src/NodaTime/Annotations/JetBrainsAnnotations.cs",
+   "src/NodaTime/Annotations/MutableAttribute.cs",
+   "src/NodaTime/Annotations/SpecialNullHandlingAttribute.cs",
+   "src/NodaTime/Annotations/TestExemptionAttribute.cs",
+   "src/NodaTime/Annotations/TrustedAttribute.cs",
+   "src/NodaTime/Annotations/VisibleForTestingAttribute.cs",
+   "src/NodaTime/AnnualDate.cs",
+   "src/NodaTime/AssemblyInfo.cs",
+   "src/NodaTime/CalendarOrdinal.cs",
+   "src/NodaTime/CalendarSystem.cs",
+   "src/NodaTime/Calendars/BadiYearMonthDayCalculator.cs",
+   "src/NodaTime/Calendars/CopticYearMonthDayCalculator.cs",
+   "src/NodaTime/Calendars/Era.cs",
+   "src/NodaTime/Calendars/EraCalculator.cs",
+   "src/NodaTime/Calendars/FixedMonthYearMonthDayCalculator.cs",
+   "src/NodaTime/Calendars/GJEraCalculator.cs",
+   "src/NodaTime/Calendars/GJYearMonthDayCalculator.cs",
+   "src/NodaTime/Calendars/GregorianYearMonthDayCalculator.cs",
+   "src/NodaTime/Calendars/HebrewMonthConverter.cs",
+   "src/NodaTime/Calendars/HebrewMonthNumbering.cs",
+   "src/NodaTime/Calendars/HebrewScripturalCalculator.cs",
+   "src/NodaTime/Calendars/HebrewYearMonthDayCalculator.cs",
+   "src/NodaTime/Calendars/IWeekYearRule.cs",
+   "src/NodaTime/Calendars/IslamicEpoch.cs",
+   "src/NodaTime/Calendars/IslamicLeapYearPattern.cs",
+   "src/NodaTime/Calendars/IslamicYearMonthDayCalculator.cs",
+   "src/NodaTime/Calendars/JulianYearMonthDayCalculator.cs",
+   "src/NodaTime/Calendars/PersianYearMonthDayCalculator.cs",
+   "src/NodaTime/Calendars/RegularYearMonthDayCalculator.cs",
+   "src/NodaTime/Calendars/SimpleWeekYearRule.cs",
+   "src/NodaTime/Calendars/SingleEraCalculator.cs",
+   "src/NodaTime/Calendars/UmAlQuraYearMonthDayCalculator.cs",
+   "src/NodaTime/Calendars/WeekYearRules.cs",
+   "src/NodaTime/Calendars/YearMonthDayCalculator.cs",
+   "src/NodaTime/Calendars/YearStartCacheEntry.cs",
+   "src/NodaTime/DateAdjusters.cs",
+   "src/NodaTime/DateInterval.cs",
+   "src/NodaTime/DateTimeZone.cs",
+   "src/NodaTime/DateTimeZoneProviders.cs",
+   "src/NodaTime/Duration.cs",
+   "src/NodaTime/Extensions/ClockExtensions.cs",
+   "src/NodaTime/Extensions/DateOnlyExtensions.cs",
+   "src/NodaTime/Extensions/DateTimeExtensions.cs",
+   "src/NodaTime/Extensions/DateTimeOffsetExtensions.cs",
+   "src/NodaTime/Extensions/DateTimeZoneProviderExtensions.cs",
+   "src/NodaTime/Extensions/DayOfWeekExtensions.cs",
+   "src/NodaTime/Extensions/IsoDayOfWeekExtensions.cs",
+   "src/NodaTime/Extensions/StopwatchExtensions.cs",
+   "src/NodaTime/Extensions/TimeOnlyExtensions.cs",
+   "src/NodaTime/Extensions/TimeSpanExtensions.cs",
+   "src/NodaTime/Fields/DatePeriodFields.cs",
+   "src/NodaTime/Fields/FixedLengthDatePeriodField.cs",
+   "src/NodaTime/Fields/IDatePeriodField.cs",
+   "src/NodaTime/Fields/MonthsPeriodField.cs",
+   "src/NodaTime/Fields/TimePeriodField.cs",
+   "src/NodaTime/Fields/YearsPeriodField.cs",
+   "src/NodaTime/Globalization/NodaFormatInfo.cs",
+   "src/NodaTime/Globalization/PatternResources.cs",
+   "src/NodaTime/IClock.cs",
+   "src/NodaTime/IDateTimeZoneProvider.cs",
+   "src/NodaTime/Instant.cs",
+   "src/NodaTime/Interval.cs",
+   "src/NodaTime/IsoDayOfWeek.cs",
+   "src/NodaTime/LocalDate.cs",
+   "src/NodaTime/LocalDateTime.cs",
+   "src/NodaTime/LocalInstant.cs",
+   "src/NodaTime/LocalTime.cs",
+   "src/NodaTime/NodaConstants.cs",
+   "src/NodaTime/Offset.cs",
+   "src/NodaTime/OffsetDate.cs",
+   "src/NodaTime/OffsetDateTime.cs",
+   "src/NodaTime/OffsetTime.cs",
+   "src/NodaTime/Period.cs",
+   "src/NodaTime/PeriodBuilder.cs",
+   "src/NodaTime/PeriodUnits.cs",
+   "src/NodaTime/SkippedTimeException.cs",
+   "src/NodaTime/SystemClock.cs",
+   "src/NodaTime/Text/AnnualDatePattern.cs",
+   "src/NodaTime/Text/AnnualDatePatternParser.cs",
+   "src/NodaTime/Text/CompositePatternBuilder.cs",
+   "src/NodaTime/Text/Delegates.cs",
+   "src/NodaTime/Text/DurationPattern.cs",
+   "src/NodaTime/Text/DurationPatternParser.cs",
+   "src/NodaTime/Text/FixedFormatInfoPatternParser.cs",
+   "src/NodaTime/Text/FormatHelper.cs",
+   "src/NodaTime/Text/IPartialPattern.cs",
+   "src/NodaTime/Text/IPattern.cs",
+   "src/NodaTime/Text/InstantPattern.cs",
+   "src/NodaTime/Text/InstantPatternParser.cs",
+   "src/NodaTime/Text/InvalidPatternException.cs",
+   "src/NodaTime/Text/LocalDatePattern.cs",
+   "src/NodaTime/Text/LocalDatePatternParser.cs",
+   "src/NodaTime/Text/LocalDateTimePattern.cs",
+   "src/NodaTime/Text/LocalDateTimePatternParser.cs",
+   "src/NodaTime/Text/LocalTimePattern.cs",
+   "src/NodaTime/Text/LocalTimePatternParser.cs",
+   "src/NodaTime/Text/OffsetDatePattern.cs",
+   "src/NodaTime/Text/OffsetDatePatternParser.cs",
+   "src/NodaTime/Text/OffsetDateTimePattern.cs",
+   "src/NodaTime/Text/OffsetDateTimePatternParser.cs",
+   "src/NodaTime/Text/OffsetPattern.cs",
+   "src/NodaTime/Text/OffsetPatternParser.cs",
+   "src/NodaTime/Text/OffsetTimePattern.cs",
+   "src/NodaTime/Text/OffsetTimePatternParser.cs",
+   "src/NodaTime/Text/ParseBucket.cs",
+   "src/NodaTime/Text/ParseResult.cs",
+   "src/NodaTime/Text/Patterns/DatePatternHelper.cs",
+   "src/NodaTime/Text/Patterns/IPatternParser.cs",
+   "src/NodaTime/Text/Patterns/PatternBclSupport.cs",
+   "src/NodaTime/Text/Patterns/PatternCursor.cs",
+   "src/NodaTime/Text/Patterns/PatternFields.cs",
+   "src/NodaTime/Text/Patterns/SteppedPatternBuilder.cs",
+   "src/NodaTime/Text/Patterns/TimePatternHelper.cs",
+   "src/NodaTime/Text/PeriodPattern.cs",
+   "src/NodaTime/Text/TextCursor.cs",
+   "src/NodaTime/Text/TextErrorMessages.cs",
+   "src/NodaTime/Text/TypeConverterBase.cs",
+   "src/NodaTime/Text/TypeConverterSettings.cs",
+   "src/NodaTime/Text/TypeConverters.cs",
+   "src/NodaTime/Text/UnparsableValueException.cs",
+   "src/NodaTime/Text/ValueCursor.cs",
+   "src/NodaTime/Text/YearMonthPattern.cs",
+   "src/NodaTime/Text/YearMonthPatternParser.cs",
+   "src/NodaTime/Text/ZonedDateTimePattern.cs",
+   "src/NodaTime/Text/ZonedDateTimePatternParser.cs",
+   "src/NodaTime/TimeAdjusters.cs",
+   "src/NodaTime/TimeZones/BclDateTimeZone.cs",
+   "src/NodaTime/TimeZones/BclDateTimeZoneSource.cs",
+   "src/NodaTime/TimeZones/CachedDateTimeZone.cs",
+   "src/NodaTime/TimeZones/CachingZoneIntervalMap.cs",
+   "src/NodaTime/TimeZones/Cldr/MapZone.cs",
+   "src/NodaTime/TimeZones/Cldr/WindowsZones.cs",
+   "src/NodaTime/TimeZones/DateTimeZoneCache.cs",
+   "src/NodaTime/TimeZones/DateTimeZoneNotFoundException.cs",
+   "src/NodaTime/TimeZones/Delegates.cs",
+   "src/NodaTime/TimeZones/FixedDateTimeZone.cs",
+   "src/NodaTime/TimeZones/IDateTimeZoneSource.cs",
+   "src/NodaTime/TimeZones/IO/DateTimeZoneReader.cs",
+   "src/NodaTime/TimeZones/IO/DateTimeZoneWriter.cs",
+   "src/NodaTime/TimeZones/IO/IDateTimeZoneReader.cs",
+   "src/NodaTime/TimeZones/IO/IDateTimeZoneWriter.cs",
+   "src/NodaTime/TimeZones/IO/TzdbStreamData.cs",
+   "src/NodaTime/TimeZones/IO/TzdbStreamField.cs",
+   "src/NodaTime/TimeZones/IO/TzdbStreamFieldId.cs",
+   "src/NodaTime/TimeZones/IZoneIntervalMap.cs",
+   "src/NodaTime/TimeZones/InvalidDateTimeZoneSourceException.cs",
+   "src/NodaTime/TimeZones/PartialZoneIntervalMap.cs",
+   "src/NodaTime/TimeZones/PrecalculatedDateTimeZone.cs",
+   "src/NodaTime/TimeZones/Resolvers.cs",
+   "src/NodaTime/TimeZones/SingleZoneIntervalMap.cs",
+   "src/NodaTime/TimeZones/StandardDaylightAlternatingMap.cs",
+   "src/NodaTime/TimeZones/TimeZoneInfoInterceptor.cs",
+   "src/NodaTime/TimeZones/Transition.cs",
+   "src/NodaTime/TimeZones/TransitionMode.cs",
+   "src/NodaTime/TimeZones/TzdbDateTimeZoneSource.cs",
+   "src/NodaTime/TimeZones/TzdbZone1970Location.cs",
+   "src/NodaTime/TimeZones/TzdbZoneLocation.cs",
+   "src/NodaTime/TimeZones/ZoneEqualityComparer.cs",
+   "src/NodaTime/TimeZones/ZoneInterval.cs",
+   "src/NodaTime/TimeZones/ZoneLocalMapping.cs",
+   "src/NodaTime/TimeZones/ZoneRecurrence.cs",
+   "src/NodaTime/TimeZones/ZoneYearOffset.cs",
+   "src/NodaTime/Utility/BclConversions.cs",
+   "src/NodaTime/Utility/Cache.cs",
+   "src/NodaTime/Utility/HashCodeHelper.cs",
+   "src/NodaTime/Utility/InvalidNodaDataException.cs",
+   "src/NodaTime/Utility/Preconditions.cs",
+   "src/NodaTime/Utility/ReferenceEqualityComparer.cs",
+   "src/NodaTime/Utility/TickArithmetic.cs",
+   "src/NodaTime/Xml/XmlSchemaDefinition.cs",
+   "src/NodaTime/Xml/XmlSerializationSettings.cs",
+   "src/NodaTime/YearMonth.cs",
+   "src/NodaTime/YearMonthDay.cs",
+   "src/NodaTime/YearMonthDayCalendar.cs",
+   "src/NodaTime/ZonedClock.cs",
+   "src/NodaTime/ZonedDateTime.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Annotations/MutabilityTest.cs",
+   "src/NodaTime.Test/Annotations/PurityTest.cs",
+   "src/NodaTime.Test/Annotations/ReflectionTest.cs",
+   "src/NodaTime.Test/Annotations/SecurityTest.cs",
+   "src/NodaTime.Test/Annotations/TrustedTest.cs",
+   "src/NodaTime.Test/AnnualDateTest.cs",
+   "src/NodaTime.Test/CalendarSystemTest.Era.cs",
+   "src/NodaTime.Test/CalendarSystemTest.Ids.cs",
+   "src/NodaTime.Test/CalendarSystemTest.Validation.cs",
+   "src/NodaTime.Test/CalendarSystemTest.cs",
+   "src/NodaTime.Test/Calendars/BadiCalendarSystemTest.cs",
+   "src/NodaTime.Test/Calendars/BclCalendars.cs",
+   "src/NodaTime.Test/Calendars/BclEquivalenceHelper.cs",
+   "src/NodaTime.Test/Calendars/CopticCalendarSystemTest.cs",
+   "src/NodaTime.Test/Calendars/EraTest.cs",
+   "src/NodaTime.Test/Calendars/GregorianCalendarSystemTest.cs",
+   "src/NodaTime.Test/Calendars/HebrewCalendarSystemTest.cs",
+   "src/NodaTime.Test/Calendars/HebrewEcclesiasticalCalculatorTest.cs",
+   "src/NodaTime.Test/Calendars/HebrewMonthConverterTest.cs",
+   "src/NodaTime.Test/Calendars/IslamicCalendarSystemTest.cs",
+   "src/NodaTime.Test/Calendars/IsoCalendarSystemTest.Era.cs",
+   "src/NodaTime.Test/Calendars/IsoCalendarSystemTest.FieldValidation.cs",
+   "src/NodaTime.Test/Calendars/IsoCalendarSystemTest.cs",
+   "src/NodaTime.Test/Calendars/JulianCalendarSystemTest.Era.cs",
+   "src/NodaTime.Test/Calendars/JulianCalendarSystemTest.cs",
+   "src/NodaTime.Test/Calendars/PersianCalendarSystemTest.cs",
+   "src/NodaTime.Test/Calendars/SimpleWeekYearRuleTest.cs",
+   "src/NodaTime.Test/Calendars/UmAlQuraYearMonthDayCalculatorTest.cs",
+   "src/NodaTime.Test/Calendars/WeekYearRulesTest.cs",
+   "src/NodaTime.Test/Calendars/YearMonthDayCalculatorTest.cs",
+   "src/NodaTime.Test/ConsistencyTest.cs",
+   "src/NodaTime.Test/CultureSaver.cs",
+   "src/NodaTime.Test/DateAdjustersTest.cs",
+   "src/NodaTime.Test/DateIntervalTest.cs",
+   "src/NodaTime.Test/DateTimeZoneProvidersTest.cs",
+   "src/NodaTime.Test/DateTimeZoneTest.GetZoneIntervals.cs",
+   "src/NodaTime.Test/DateTimeZoneTest.Ids.cs",
+   "src/NodaTime.Test/DateTimeZoneTest.LocalConversions.cs",
+   "src/NodaTime.Test/DateTimeZoneTest.MapLocal.cs",
+   "src/NodaTime.Test/DateTimeZoneTest.cs",
+   "src/NodaTime.Test/DurationTest.Construction.cs",
+   "src/NodaTime.Test/DurationTest.Operators.cs",
+   "src/NodaTime.Test/DurationTest.cs",
+   "src/NodaTime.Test/ExceptionConstructorTests.cs",
+   "src/NodaTime.Test/Extensions/ClockExtensionsTest.cs",
+   "src/NodaTime.Test/Extensions/DateOnlyExtensionsTest.cs",
+   "src/NodaTime.Test/Extensions/DateTimeExtensionsTest.cs",
+   "src/NodaTime.Test/Extensions/DateTimeOffsetExtensionsTest.cs",
+   "src/NodaTime.Test/Extensions/DateTimeZoneProviderExtensionsTest.cs",
+   "src/NodaTime.Test/Extensions/StopwatchExtensionsTest.cs",
+   "src/NodaTime.Test/Extensions/TimeOnlyExtensionsTest.cs",
+   "src/NodaTime.Test/Extensions/TimeSpanExtensionsTest.cs",
+   "src/NodaTime.Test/Fields/TimePeriodFieldTest.cs",
+   "src/NodaTime.Test/Globalization/FailingCultureInfo.cs",
+   "src/NodaTime.Test/Globalization/NodaFormatInfoTest.cs",
+   "src/NodaTime.Test/Ignore.cs",
+   "src/NodaTime.Test/InstantTest.Format.cs",
+   "src/NodaTime.Test/InstantTest.Operators.cs",
+   "src/NodaTime.Test/InstantTest.cs",
+   "src/NodaTime.Test/IntervalTest.cs",
+   "src/NodaTime.Test/LocalDateTest.BasicProperties.cs",
+   "src/NodaTime.Test/LocalDateTest.Comparison.cs",
+   "src/NodaTime.Test/LocalDateTest.Construction.cs",
+   "src/NodaTime.Test/LocalDateTest.Conversion.cs",
+   "src/NodaTime.Test/LocalDateTest.PeriodArithmetic.cs",
+   "src/NodaTime.Test/LocalDateTest.Pseudomutators.cs",
+   "src/NodaTime.Test/LocalDateTest.cs",
+   "src/NodaTime.Test/LocalDateTimeTest.Pseudomutators.cs",
+   "src/NodaTime.Test/LocalDateTimeTest.cs",
+   "src/NodaTime.Test/LocalInstantTest.cs",
+   "src/NodaTime.Test/LocalTimeTest.Construction.cs",
+   "src/NodaTime.Test/LocalTimeTest.Conversion.cs",
+   "src/NodaTime.Test/LocalTimeTest.Operators.cs",
+   "src/NodaTime.Test/LocalTimeTest.Pseudomutators.cs",
+   "src/NodaTime.Test/LocalTimeTest.cs",
+   "src/NodaTime.Test/NamedWrapper.cs",
+   "src/NodaTime.Test/NodaConstantsTest.cs",
+   "src/NodaTime.Test/OffsetDateTest.cs",
+   "src/NodaTime.Test/OffsetDateTimeTest.cs",
+   "src/NodaTime.Test/OffsetTest.Construction.cs",
+   "src/NodaTime.Test/OffsetTest.Operators.cs",
+   "src/NodaTime.Test/OffsetTest.cs",
+   "src/NodaTime.Test/OffsetTimeTest.cs",
+   "src/NodaTime.Test/PeriodBuilderTest.cs",
+   "src/NodaTime.Test/PeriodTest.cs",
+   "src/NodaTime.Test/SystemClockTest.cs",
+   "src/NodaTime.Test/TestHelper.cs",
+   "src/NodaTime.Test/TestObjects.cs",
+   "src/NodaTime.Test/Testing/Extensions/DurationConstructionTest.cs",
+   "src/NodaTime.Test/Testing/Extensions/LocalDateConstructionTest.cs",
+   "src/NodaTime.Test/Testing/FakeClockTest.cs",
+   "src/NodaTime.Test/Testing/TimeZones/FakeDateTimeZoneSourceTest.cs",
+   "src/NodaTime.Test/Testing/TimeZones/MultiTransitionDateTimeZoneTest.cs",
+   "src/NodaTime.Test/Text/AnnualDatePatternTest.cs",
+   "src/NodaTime.Test/Text/CompositePatternBuilderPatternTest.cs",
+   "src/NodaTime.Test/Text/Cultures.cs",
+   "src/NodaTime.Test/Text/DurationPatternTest.cs",
+   "src/NodaTime.Test/Text/FormatHelperTest.cs",
+   "src/NodaTime.Test/Text/InstantPatternTest.cs",
+   "src/NodaTime.Test/Text/LocalDatePatternTest.cs",
+   "src/NodaTime.Test/Text/LocalDateTimePatternTest.cs",
+   "src/NodaTime.Test/Text/LocalTimePatternTest.cs",
+   "src/NodaTime.Test/Text/OffsetDatePatternTest.cs",
+   "src/NodaTime.Test/Text/OffsetDateTimePatternTest.cs",
+   "src/NodaTime.Test/Text/OffsetPatternTest.cs",
+   "src/NodaTime.Test/Text/OffsetTimePatternTest.cs",
+   "src/NodaTime.Test/Text/ParseResultTest.cs",
+   "src/NodaTime.Test/Text/PatternNamingTest.cs",
+   "src/NodaTime.Test/Text/PatternTestBase.cs",
+   "src/NodaTime.Test/Text/PatternTestData.cs",
+   "src/NodaTime.Test/Text/Patterns/PatternCursorTest.cs",
+   "src/NodaTime.Test/Text/Patterns/PatternFieldsExtensionsTest.cs",
+   "src/NodaTime.Test/Text/Patterns/SteppedPatternBuilderTest.cs",
+   "src/NodaTime.Test/Text/PeriodPatternTest.NormalizingIso.cs",
+   "src/NodaTime.Test/Text/PeriodPatternTest.Roundtrip.cs",
+   "src/NodaTime.Test/Text/PeriodPatternTest.cs",
+   "src/NodaTime.Test/Text/TextCursorTestBase.cs",
+   "src/NodaTime.Test/Text/TypeConvertersTest.cs",
+   "src/NodaTime.Test/Text/ValueCursorTest.cs",
+   "src/NodaTime.Test/Text/YearMonthPatternTest.cs",
+   "src/NodaTime.Test/Text/ZonedDateTimePatternTest.cs",
+   "src/NodaTime.Test/TimeAdjustersTest.cs",
+   "src/NodaTime.Test/TimeZones/AlgiersTest.cs",
+   "src/NodaTime.Test/TimeZones/BclDateTimeZoneSourceTest.cs",
+   "src/NodaTime.Test/TimeZones/BclDateTimeZoneTest.LinuxAdjustmentRules.cs",
+   "src/NodaTime.Test/TimeZones/BclDateTimeZoneTest.cs",
+   "src/NodaTime.Test/TimeZones/CachedDateTimeZoneTest.cs",
+   "src/NodaTime.Test/TimeZones/Cldr/MapZoneTest.cs",
+   "src/NodaTime.Test/TimeZones/Cldr/WindowsZonesTest.cs",
+   "src/NodaTime.Test/TimeZones/DateTimeZoneCacheTest.cs",
+   "src/NodaTime.Test/TimeZones/EtcTest.cs",
+   "src/NodaTime.Test/TimeZones/FixedDateTimeZoneTest.cs",
+   "src/NodaTime.Test/TimeZones/IO/DateTimeZoneReaderTest.cs",
+   "src/NodaTime.Test/TimeZones/IO/DtzIoHelper.cs",
+   "src/NodaTime.Test/TimeZones/IO/IoStream.cs",
+   "src/NodaTime.Test/TimeZones/IO/ReadWriteTest.cs",
+   "src/NodaTime.Test/TimeZones/IO/TzdbStreamDataTest.cs",
+   "src/NodaTime.Test/TimeZones/IO/TzdbStreamFieldTest.cs",
+   "src/NodaTime.Test/TimeZones/JordanTest.cs",
+   "src/NodaTime.Test/TimeZones/MiscellaneousBugReports.cs",
+   "src/NodaTime.Test/TimeZones/ParisTest.cs",
+   "src/NodaTime.Test/TimeZones/PartialZoneIntervalMapTest.cs",
+   "src/NodaTime.Test/TimeZones/PrecalculatedDateTimeZoneTest.cs",
+   "src/NodaTime.Test/TimeZones/ResolversTest.cs",
+   "src/NodaTime.Test/TimeZones/StandardDaylightAlternatingMapTest.cs",
+   "src/NodaTime.Test/TimeZones/TimeZoneInfoReplacer.cs",
+   "src/NodaTime.Test/TimeZones/TransitionTest.cs",
+   "src/NodaTime.Test/TimeZones/TzTestHelper.cs",
+   "src/NodaTime.Test/TimeZones/TzdbDateTimeZoneSourceTest.cs",
+   "src/NodaTime.Test/TimeZones/TzdbDateTimeZoneTest.cs",
+   "src/NodaTime.Test/TimeZones/TzdbZone1970LocationTest.cs",
+   "src/NodaTime.Test/TimeZones/TzdbZoneLocationTest.cs",
+   "src/NodaTime.Test/TimeZones/ZoneEqualityComparerTest.cs",
+   "src/NodaTime.Test/TimeZones/ZoneIntervalTest.cs",
+   "src/NodaTime.Test/TimeZones/ZoneRecurrenceTest.cs",
+   "src/NodaTime.Test/TimeZones/ZoneYearOffsetTest.cs",
+   "src/NodaTime.Test/Utility/BclConversionsTest.cs",
+   "src/NodaTime.Test/Utility/CacheTest.cs",
+   "src/NodaTime.Test/Utility/PreconditionsTest.cs",
+   "src/NodaTime.Test/Utility/ReferenceEqualityComparerTest.cs",
+   "src/NodaTime.Test/Utility/TickArithmeticTest.cs",
+   "src/NodaTime.Test/Xml/XmlSchemaTest.cs",
+   "src/NodaTime.Test/YearMonthDayCalendarTest.cs",
+   "src/NodaTime.Test/YearMonthDayTest.cs",
+   "src/NodaTime.Test/YearMonthTest.BasicProperties.cs",
+   "src/NodaTime.Test/YearMonthTest.Comparison.cs",
+   "src/NodaTime.Test/YearMonthTest.Construction.cs",
+   "src/NodaTime.Test/YearMonthTest.Misc.cs",
+   "src/NodaTime.Test/YearMonthTest.XmlSerialization.cs",
+   "src/NodaTime.Test/YearMonthTest.cs",
+   "src/NodaTime.Test/ZonedClockTest.cs",
+   "src/NodaTime.Test/ZonedDateTimeTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 118
+ },
+ {
+  "sha": "b4885d0bec641ac4a38f39b4cca26a0213b9f618",
+  "title": "Regenerate TZDB 2026e with CLDR v49",
+  "date": "2026-10-22",
+  "productFiles": [
+   "src/NodaTime/TimeZones/Tzdb.nzd"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "2c01b7b6ad50b082908f5c12af8ea790fe03c403",
+  "title": "Add CLDR v49",
+  "date": "2026-10-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "190ed54bc626ae6410656aca113d539c8de9dbdf",
+  "title": "Check the validity of the template year when using it as a default",
+  "date": "2026-10-18",
+  "productFiles": [
+   "src/NodaTime/Text/LocalDatePatternParser.cs",
+   "src/NodaTime/Text/ParseResult.cs",
+   "src/NodaTime/Text/TextErrorMessages.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Text/LocalDatePatternTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 122
+ },
+ {
+  "sha": "ae1c2173bd453e674d87f90f7cffeeb7ce284f97",
+  "title": "Introduce a calendar \"default era\" to use where necessary",
+  "date": "2026-10-18",
+  "productFiles": [
+   "src/NodaTime/CalendarSystem.cs",
+   "src/NodaTime/Calendars/EraCalculator.cs",
+   "src/NodaTime/Calendars/GJEraCalculator.cs",
+   "src/NodaTime/Calendars/SingleEraCalculator.cs",
+   "src/NodaTime/Text/LocalDatePatternParser.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Text/LocalDatePatternTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 213
+ },
+ {
+  "sha": "2a61d1617ba770aec1c4b694aa9a8f1091bd794e",
+  "title": "Move ForOrdinalUncached back to just under ForOrdinal",
+  "date": "2026-10-18",
+  "productFiles": [
+   "src/NodaTime/CalendarSystem.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "6b4aaae433d62c8f4298600775246e9bdda075ad",
+  "title": "Check hashes more thoroughly when updating TZDB",
+  "date": "2026-10-17",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "888ae4323c648e7d860682655d52e0857622b04f",
+  "title": "Use an environment variable to push to nuget in update-all.sh",
+  "date": "2026-10-17",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "729074ae39d457ef8adea7cf05788b3438bd4c29",
+  "title": "Expect quoted strings in pattern text to be short",
+  "date": "2026-10-17",
+  "productFiles": [
+   "src/NodaTime/Text/Patterns/PatternCursor.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "6ed7abb822f3a02638b71baa70d26371ec09ea7e",
+  "title": "Check whether a year is valid before finding the days in a month",
+  "date": "2026-10-16",
+  "productFiles": [
+   "src/NodaTime/Calendars/RegularYearMonthDayCalculator.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/LocalDateTest.Pseudomutators.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 190
+ },
+ {
+  "sha": "8a2831b4ea311bb0edd125939a645518d4701a0e",
+  "title": "Fix test method names",
+  "date": "2026-10-16",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/LocalDateTest.Pseudomutators.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a7be6907508db83cae4b156915d10f478c46486c",
+  "title": "Add more test cases for fix to #1908",
+  "date": "2026-10-16",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/Calendars/BadiCalendarSystemTest.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a6ccc2c02145c0cdfeceeeac98c370d4ae2fc4b2",
+  "title": "Detect the number of days in Ayyami Ha correctly in the Badi calendar",
+  "date": "2026-10-16",
+  "productFiles": [
+   "src/NodaTime/Calendars/BadiYearMonthDayCalculator.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Calendars/BadiCalendarSystemTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 246
+ },
+ {
+  "sha": "3307dc9cd7a8f88dc06b5dd2fc61990d93e10ffc",
+  "title": "Parameterise tests for fix for #1914",
+  "date": "2026-10-16",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/Calendars/BadiCalendarSystemTest.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "340e08e19797152d00453c9afba38c1641755f17",
+  "title": "Fix Bad\u00ed\u02bf PlusMonths for additions ending in month 19",
+  "date": "2026-10-16",
+  "productFiles": [
+   "src/NodaTime/Calendars/BadiYearMonthDayCalculator.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Calendars/BadiCalendarSystemTest.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "NodaTime.Test.Calendars.BadiCalendarSystemTest.PlusMonths_ToLastMonthOfNextYear"
+  ],
+  "filter": "FullyQualifiedName~NodaTime.Test.Calendars.BadiCalendarSystemTest.PlusMonths_ToLastMonthOfNextYear",
+  "badBase": "340e08e19797152d00453c9afba38c1641755f17",
+  "goodSha": "340e08e19797152d00453c9afba38c1641755f17",
+  "mineSeconds": 207
+ },
+ {
+  "sha": "a6080513a19dab0312f3245910ec90aced51c83e",
+  "title": "Return failures (instead of throwing) on date units outside Int32 range for normalizing PeriodPattern",
+  "date": "2026-10-16",
+  "productFiles": [
+   "src/NodaTime/Text/PeriodPattern.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Text/PeriodPatternTest.NormalizingIso.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 153
+ },
+ {
+  "sha": "357be71a9b53f5a625dc220e524ef0452c8fec45",
+  "title": "Add nesting for PeriodPatternTest",
+  "date": "2026-10-16",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/NodaTime.Test.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "34545735305dddae4187622a644b691b26e67049",
+  "title": "Limit date units in roundtrip period parsing to 32-bit integers",
+  "date": "2026-10-16",
+  "productFiles": [
+   "src/NodaTime/Text/PeriodPattern.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Text/PeriodPatternTest.Roundtrip.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 136
+ },
+ {
+  "sha": "c151ed5cde6e318f845cfe15fcae649837cb3d08",
+  "title": "Improve code coverage",
+  "date": "2026-10-14",
+  "productFiles": [
+   "src/NodaTime/Period.cs",
+   "src/NodaTime/Utility/HashCodeHelper.cs",
+   "src/NodaTime/Utility/ReferenceEqualityComparer.cs",
+   "src/NodaTime/YearMonthDay.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/AnnualDateTest.cs",
+   "src/NodaTime.Test/DateAdjustersTest.cs",
+   "src/NodaTime.Test/DateIntervalTest.cs",
+   "src/NodaTime.Test/DateTimeZoneTest.GetZoneIntervals.cs",
+   "src/NodaTime.Test/DurationTest.Construction.cs",
+   "src/NodaTime.Test/LocalDateTimeTest.cs",
+   "src/NodaTime.Test/LocalInstantTest.cs",
+   "src/NodaTime.Test/LocalTimeTest.Operators.cs",
+   "src/NodaTime.Test/LocalTimeTest.cs",
+   "src/NodaTime.Test/OffsetTest.cs",
+   "src/NodaTime.Test/PeriodTest.cs",
+   "src/NodaTime.Test/TestHelper.cs",
+   "src/NodaTime.Test/Utility/HashCodeHelperTest.cs",
+   "src/NodaTime.Test/Utility/ReferenceEqualityComparerTest.cs",
+   "src/NodaTime.Test/YearMonthDayTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 158
+ },
+ {
+  "sha": "b184616482cb0a0997acb9fdbcd6f5b89701845d",
+  "title": "Fix runsettings for code coverage",
+  "date": "2026-10-14",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/coverageparams.xml",
+   "src/NodaTime.Test/coverlet.runsettings"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "30246f8090650c3df170411b539019389da9b3a5",
+  "title": "Restore codecov functionality",
+  "date": "2026-10-14",
+  "productFiles": [
+   "src/NodaTime/Utility/Preconditions.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/NodaTime.Test.csproj",
+   "src/NodaTime.Test/coverlet.runsettings"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: Directory.Packages.props, src/NodaTime.Test/NodaTime.Test.csproj"
+ },
+ {
+  "sha": "331a7735955cfe3a205e07dbfee779f36ee46582",
+  "title": "Apply more checks when parsing",
+  "date": "2026-10-13",
+  "productFiles": [
+   "src/NodaTime/Text/LocalDatePatternParser.cs",
+   "src/NodaTime/Text/LocalDateTimePatternParser.cs",
+   "src/NodaTime/Text/OffsetDatePatternParser.cs",
+   "src/NodaTime/Text/OffsetDateTimePatternParser.cs",
+   "src/NodaTime/Text/OffsetPatternParser.cs",
+   "src/NodaTime/Text/YearMonthPatternParser.cs",
+   "src/NodaTime/Text/ZonedDateTimePatternParser.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Text/InstantPatternTest.cs",
+   "src/NodaTime.Test/Text/LocalDatePatternTest.cs",
+   "src/NodaTime.Test/Text/LocalDateTimePatternTest.cs",
+   "src/NodaTime.Test/Text/OffsetDatePatternTest.cs",
+   "src/NodaTime.Test/Text/OffsetDateTimePatternTest.cs",
+   "src/NodaTime.Test/Text/OffsetPatternTest.cs",
+   "src/NodaTime.Test/Text/YearMonthPatternTest.cs",
+   "src/NodaTime.Test/Text/ZonedDateTimePatternTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 142
+ },
+ {
+  "sha": "4dd26f1ddfa71e14418ebd279258d0bb5c087d34",
+  "title": "Update TZDB to 2026e",
+  "date": "2026-09-30",
+  "productFiles": [
+   "src/NodaTime/TimeZones/Tzdb.nzd"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "fcd80e11216ba403ccce0abbcedc41ba37bb352e",
+  "title": "Patch/minor updates to dependencies",
+  "date": "2026-09-27",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "8dc20fb58aaa8f87474622b703865f8425987d21",
+  "title": "Update NUnit to 5.0.0",
+  "date": "2026-09-27",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/GlobalUsings.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "7f36cf37ba0181eaec0074ee118ca0d1cf8b3090",
+  "title": "Move the hour-24 cases into ParseFailureData",
+  "date": "2026-09-21",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/Text/OffsetTimePatternTest.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "fbd563bf09b7d750163e281687c77fa8eba7e867",
+  "title": "Reject hour 24 in OffsetTime patterns",
+  "date": "2026-09-21",
+  "productFiles": [
+   "src/NodaTime/Text/OffsetTimePatternParser.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Text/OffsetTimePatternTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 147
+ },
+ {
+  "sha": "3d72198fbf1fb0a43813ccfc52a61f6ca41fa241",
+  "title": "Remove gsutil from scripts",
+  "date": "2026-09-19",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "7aa2e026eb6c129fd3411d9a19223d0a2931fd50",
+  "title": "Update to TZDB 2026d",
+  "date": "2026-09-12",
+  "productFiles": [
+   "src/NodaTime/TimeZones/Tzdb.nzd"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "67f788570b9b5972f52aa316fa1cf32b73439eb6",
+  "title": "Bump the github-actions group with 2 updates",
+  "date": "2026-07-16",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "26394006afa4f36a34bfd55bb107dfcb51a76ab0",
+  "title": "Add Dependabot configuration",
+  "date": "2026-07-16",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "b274681356b8cea31bbad8ef03854cd6f475656b",
+  "title": "Fix declaration of AOT compatibility for .NET 8 target",
+  "date": "2026-07-16",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d3964660c5770de6d3a98988bc136cbfe7d6881d",
+  "title": "Update TZDB to 2026c",
+  "date": "2026-07-09",
+  "productFiles": [
+   "src/NodaTime/TimeZones/Tzdb.nzd"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "f52cfc79b3997c7020cc19357aeb76ecbaaef930",
+  "title": "Retire v3.2.x from TZDB updates",
+  "date": "2026-07-09",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a23a74ab82e93d5b1267c3106000f1037bb5ec1a",
+  "title": "Accept unambiguous, case-insensitive prefixes in TZDB month/day parsing",
+  "date": "2026-06-30",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "c69933acf0268c67df33ab2b870995cef269b394",
+  "title": "Initial Claude docs",
+  "date": "2026-06-29",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "59692eaa575cbbf8437f8f6ad94338bd25c2d4c3",
+  "title": "Add CLDR v48.2 Windows zone data",
+  "date": "2026-06-11",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "1ef4466c4571370d54cbcb16529b70aa60190270",
+  "title": "Update GitHub actions",
+  "date": "2026-06-06",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "985c7bc7debaaf2b8abfcd2a823179b398e6901f",
+  "title": "Use the CLDR version for the WindowsZones Version property",
+  "date": "2026-05-17",
+  "productFiles": [
+   "src/NodaTime/TimeZones/Cldr/WindowsZones.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "769ee7b1a2895b693245263f7824b1048edb768d",
+  "title": "Remove SharpCompress in NodaTime tools",
+  "date": "2026-05-17",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "333f7d098d8ca91e693a86955edce563838ba475",
+  "title": "Update dependencies",
+  "date": "2026-05-12",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "2dfc9852d1f6f8f3561e87fda2d9f647bea0913a",
+  "title": "Update TZDB to 2026b",
+  "date": "2026-04-23",
+  "productFiles": [
+   "src/NodaTime/TimeZones/Tzdb.nzd"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "050dc107f470baf14a3363f37234b0cbb67cea5b",
+  "title": "Update TZDB to 2026a",
+  "date": "2026-03-02",
+  "productFiles": [
+   "src/NodaTime/TimeZones/Tzdb.nzd"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a7417764c9df191b904ed5e3a99f5dc1760f4101",
+  "title": "Fix main branch update script",
+  "date": "2026-03-02",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "9a1728f41c871b6dd6e900f93afc9dbd2c7c4ffd",
+  "title": "Fix 3.3 update script",
+  "date": "2026-03-02",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "bab76f949aa941c49056fbfe980b7995b7615261",
+  "title": "Use slnx file when updating main",
+  "date": "2026-03-02",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "9322d2d23fdf5d99cd792ffb2bc90ede053876cb",
+  "title": "Add tests for the range of Duration64 and Instant64 values",
+  "date": "2026-01-05",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/HighPerformance/Duration64Test.cs",
+   "src/NodaTime.Test/HighPerformance/Instant64Test.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "c8b0f81dd7d22cd7e48544cabfd2f3ed3ec4d5f3",
+  "title": "Update 3.3.x when updating tzdb",
+  "date": "2026-01-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "69c79edf278d6f915f9b88c062e8afb0f8a30a56",
+  "title": "Update PackageValidationBaselineVersion to 3.3.0",
+  "date": "2026-01-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "0c28177ce692febbbc864ad843746e3207ede104",
+  "title": "Release v3.3.0",
+  "date": "2026-01-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "c7e0c6b96f0e9c3ac17c57049b7e215ed66a017c",
+  "title": "Minor documentation tweaks for Duration64.",
+  "date": "2025-12-22",
+  "productFiles": [
+   "src/NodaTime/HighPerformance/Duration64.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a2f4c1cb2be3ca9cf8a9d9977cf8ebdbb5b585d5",
+  "title": "Address review comments.",
+  "date": "2025-12-22",
+  "productFiles": [
+   "src/NodaTime/HighPerformance/Duration64.cs",
+   "src/NodaTime/HighPerformance/Instant64.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/HighPerformance/Duration64Test.cs",
+   "src/NodaTime.Test/HighPerformance/Instant64Test.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 275
+ },
+ {
+  "sha": "34fc82c925565b1c98019165d533c3405bb8b81b",
+  "title": "Add conversions between Duration64/Instant64 and BCL types",
+  "date": "2025-12-22",
+  "productFiles": [
+   "src/NodaTime/HighPerformance/Duration64.cs",
+   "src/NodaTime/HighPerformance/Instant64.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/HighPerformance/Duration64Test.cs",
+   "src/NodaTime.Test/HighPerformance/Instant64Test.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 212
+ },
+ {
+  "sha": "86d8637d74883c823cf03d754ddce08c14a73eb5",
+  "title": "First pass at the HighPerformance types, Duration64 and Instant64",
+  "date": "2025-12-22",
+  "productFiles": [
+   "src/NodaTime/HighPerformance/Duration64.cs",
+   "src/NodaTime/HighPerformance/Instant64.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/HighPerformance/Duration64Test.Construction.cs",
+   "src/NodaTime.Test/HighPerformance/Duration64Test.Operators.cs",
+   "src/NodaTime.Test/HighPerformance/Duration64Test.cs",
+   "src/NodaTime.Test/HighPerformance/Instant64Test.Operators.cs",
+   "src/NodaTime.Test/HighPerformance/Instant64Test.cs",
+   "src/NodaTime.Test/NodaTime.Test.csproj"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: src/NodaTime.Test/NodaTime.Test.csproj"
+ },
+ {
+  "sha": "aa89b043cbbfb5ee0a7939a7099ddcd40f7e1c91",
+  "title": "Update NUnit3TestAdapter to 6.0.1",
+  "date": "2025-12-20",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "6480fc61bbbece9bed3d29f99f606b8daa1e22f0",
+  "title": "Add CLDR files for v46 and v47",
+  "date": "2025-12-14",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "20f1f56b00d5a2e3c1300223dbda628f032e50eb",
+  "title": "TFM and dependency updates, migration to slnx",
+  "date": "2025-12-14",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/NodaTime.Test.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d2f61694f9683d462a91b97dad8992e92ec17392",
+  "title": "Update to TZDB 2025c",
+  "date": "2025-12-11",
+  "productFiles": [
+   "src/NodaTime/TimeZones/Tzdb.nzd"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "bf473b4eded36d457937c20692fa57da3ead26a6",
+  "title": "3.1 is now EOL, effectively - no need to update it with TZDB updates.",
+  "date": "2025-12-04",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "59faeaa1f574e440b22849b426072553a45a52ee",
+  "title": "Remove NodaTime.Testing dependency from benchmarks",
+  "date": "2025-08-24",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "13fd6e1b132fc0d57ae398bbd6864cc4d7119a1e",
+  "title": "Update depedencies",
+  "date": "2025-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d76811e999105412b5125b8e5a4c22a2b8c4177a",
+  "title": "Remove net6.0 targets for testing",
+  "date": "2025-07-31",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/NodaTime.Test.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "926f6d7c99bd99a571bdff0d5e0f31a35bf49f1a",
+  "title": "Update TZDB to 2025b",
+  "date": "2025-03-23",
+  "productFiles": [
+   "src/NodaTime/TimeZones/Tzdb.nzd"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Xml/XmlSchemaTest.XmlSchema.approved.xml"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "NodaTime.Test.Xml.XmlSchemaTest.XmlSchema"
+  ],
+  "filter": "FullyQualifiedName~NodaTime.Test.Xml.XmlSchemaTest.XmlSchema",
+  "badBase": "d0f7542e41cb84b898d3614644f462c80c9e3983",
+  "goodSha": "926f6d7c99bd99a571bdff0d5e0f31a35bf49f1a",
+  "mineSeconds": 169
+ },
+ {
+  "sha": "d0f7542e41cb84b898d3614644f462c80c9e3983",
+  "title": "Remove all coverage and AppVeyor files",
+  "date": "2025-02-08",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "e73e3483f2f90af2b723b65c307e02612046bc64",
+  "title": "Update all packages",
+  "date": "2025-02-08",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "9a35f4f448888fd964742253247e23502b8c88ef",
+  "title": "Adopt central package management",
+  "date": "2025-02-08",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/NodaTime.Test.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "28ca4e7b1e4f045698144634fbf8feca0e0093f1",
+  "title": "Update SystemClock test to account for time passing.",
+  "date": "2025-01-08",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/SystemClockTest.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d0d2cc86c3bbad6c64c6afa0622f9834e549c796",
+  "title": "Tiny tweaks to Period",
+  "date": "2024-11-17",
+  "productFiles": [
+   "src/NodaTime/Period.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d32e15b5e523326aa16770ac78ee6dab25f913a8",
+  "title": "Add NanosecondsBetween method to Period (#1836)",
+  "date": "2024-11-16",
+  "productFiles": [
+   "src/NodaTime/Period.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/PeriodTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 144
+ },
+ {
+  "sha": "db8b0587a59bbedac6291f0188d046d9348da39a",
+  "title": "Fix a typo in the doc comments for DaysBetween().",
+  "date": "2024-11-16",
+  "productFiles": [
+   "src/NodaTime/Period.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "10b8f5a7e49a81070c88397d86821113a57fb8e7",
+  "title": "Add hard-coded mapping for Turkey time zone standard name on Windows",
+  "date": "2024-10-13",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "72e1aedf20f98499bf54485d7825fbe89492678b",
+  "title": "Update TZDB update scripts post-3.2 release",
+  "date": "2024-10-13",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "9e568e2b0afcfd161b973257cbd8212f54248525",
+  "title": "From now on, compare against 3.2.0 for compatibility.",
+  "date": "2024-10-13",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "71c1434fecb372e8f8e2f9ec802f7115dd93894f",
+  "title": "More release action fixes",
+  "date": "2024-10-13",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "cbcdf9740d53d48a5c52dc9149950e99a43e5eaa",
+  "title": "Fix typo in release action",
+  "date": "2024-10-13",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "91827e9766407c9e84133e6a4dbb3c90e86fc599",
+  "title": "Fix push action",
+  "date": "2024-10-13",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "25f33413ea46a5d49df2a1103a9bc41b5c457498",
+  "title": "Release Noda Time 3.2.0",
+  "date": "2024-10-13",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "28cbe50fcd2a434d23d3078a8fa49698887fcc94",
+  "title": "Add CLDR v45 data (pre-3.2.0 release)",
+  "date": "2024-10-13",
+  "productFiles": [
+   "src/NodaTime/TimeZones/Tzdb.nzd"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "fd047c0435a09fc4065b3d2df4fec6f370c91c8a",
+  "title": "Add TimeProvider extension methods",
+  "date": "2024-10-13",
+  "productFiles": [
+   "src/NodaTime/Extensions/TimeProviderExtensions.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Annotations/ReflectionTest.cs",
+   "src/NodaTime.Test/Extensions/TimeProviderExtensionsTest.cs",
+   "src/NodaTime.Test/NodaTime.Test.csproj"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: src/NodaTime.Test/NodaTime.Test.csproj"
+ },
+ {
+  "sha": "945b612225cd1a4b9739ca06b0e205d796c04172",
+  "title": "Add tests for otherwise-not-covered members",
+  "date": "2024-09-28",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/DurationTest.Operators.cs",
+   "src/NodaTime.Test/OffsetTest.cs",
+   "src/NodaTime.Test/PeriodTest.cs",
+   "src/NodaTime.Test/TestHelper.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "7656f76bf203488dbafe07bf4ab4bde50b923327",
+  "title": "Move members in Offset for consistency",
+  "date": "2024-09-28",
+  "productFiles": [
+   "src/NodaTime/Offset.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "6d4ff463322eb7b2443c8240846db703f8d40a31",
+  "title": "Added generic math support.",
+  "date": "2024-09-28",
+  "productFiles": [
+   "src/NodaTime/AnnualDate.cs",
+   "src/NodaTime/DateInterval.cs",
+   "src/NodaTime/Duration.cs",
+   "src/NodaTime/Instant.cs",
+   "src/NodaTime/Interval.cs",
+   "src/NodaTime/LocalDate.cs",
+   "src/NodaTime/LocalDateTime.cs",
+   "src/NodaTime/LocalTime.cs",
+   "src/NodaTime/Offset.cs",
+   "src/NodaTime/OffsetDate.cs",
+   "src/NodaTime/OffsetDateTime.cs",
+   "src/NodaTime/OffsetTime.cs",
+   "src/NodaTime/Period.cs",
+   "src/NodaTime/TimeZones/ZoneInterval.cs",
+   "src/NodaTime/YearMonth.cs",
+   "src/NodaTime/YearMonthDay.cs",
+   "src/NodaTime/ZonedDateTime.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/PeriodTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 138
+ },
+ {
+  "sha": "34a6d4444b9f919a020ad0b2fee31e4c10e0f0eb",
+  "title": "Update TZDB to 2024b",
+  "date": "2024-09-05",
+  "productFiles": [
+   "src/NodaTime/TimeZones/Tzdb.nzd"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "65e90ae3050cfbce5e8a67ff1354100147e1e7ee",
+  "title": "Improve perf of LocalDate.WithCalendar if calendar is unchanged (#1810)",
+  "date": "2024-08-12",
+  "productFiles": [
+   "src/NodaTime/LocalDate.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/LocalDateTest.Conversion.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 129
+ },
+ {
+  "sha": "bdc193d8778e6f29ee4e836bab6eac1e1132941e",
+  "title": "feat: add Period.MinValue and Period.MaxValue (#1808)",
+  "date": "2024-06-25",
+  "productFiles": [
+   "src/NodaTime/Period.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/PeriodTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 115
+ },
+ {
+  "sha": "016483fd9e16265b071881c0dc090d08a167ecc7",
+  "title": "Remove nonsensical aspect of capture for invariant methods.",
+  "date": "2024-06-17",
+  "productFiles": [
+   "src/NodaTime/Text/AnnualDatePattern.cs",
+   "src/NodaTime/Text/DurationPattern.cs",
+   "src/NodaTime/Text/LocalDatePattern.cs",
+   "src/NodaTime/Text/LocalTimePattern.cs",
+   "src/NodaTime/Text/OffsetPattern.cs",
+   "src/NodaTime/Text/YearMonthPattern.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "65cdf8f52684f51d3fd1a65896ed3512dc0d258f",
+  "title": "remove `TemplateValueData`",
+  "date": "2024-05-25",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/Text/LocalTimePatternTest.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "388e606db933f9227f01ef4be4a5ceff37aab5ec",
+  "title": "move `DefaultPatternData` test cases into `FormatAndParseData`",
+  "date": "2024-05-25",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/Text/LocalTimePatternTest.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a50139ad50624783d0d9ea655993861ab190dbe9",
+  "title": "`Period.Between()` test should cover `LocalDateTime` overload",
+  "date": "2024-05-25",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/PeriodTest.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "8c41fe377b8ff8121b2942e749c2a3b81e797e20",
+  "title": "Conditionalize the dependency on System.Runtime.CompilerServices.Unsafe.",
+  "date": "2024-04-02",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "93c3dc1538b1dda3680565b079a5f6f7a74a876b",
+  "title": "Stricter API compatibility checking",
+  "date": "2024-03-23",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "f75a634c0f9e2da0f177b0a1051cdf5c25d4faca",
+  "title": "Add compatibility checks on each PR and push.",
+  "date": "2024-03-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "40c5fbf9c2ba58f441efa237e37669ee18316c9c",
+  "title": "Miscellaneous small bits of tidying up",
+  "date": "2024-03-21",
+  "productFiles": [
+   "src/NodaTime/LocalDate.cs",
+   "src/NodaTime/LocalInstant.cs",
+   "src/NodaTime/TimeZones/BclDateTimeZone.cs",
+   "src/NodaTime/TimeZones/PrecalculatedDateTimeZone.cs",
+   "src/NodaTime/Utility/Preconditions.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/TimeZones/BclDateTimeZoneTest.LinuxAdjustmentRules.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 111
+ },
+ {
+  "sha": "b3d6d9d8d5c250710d1362329519d6bd36482964",
+  "title": "Use invariant formatting for all interpolated strings",
+  "date": "2024-03-21",
+  "productFiles": [
+   "src/NodaTime/AmbiguousTimeException.cs",
+   "src/NodaTime/CalendarSystem.cs",
+   "src/NodaTime/Calendars/BadiYearMonthDayCalculator.cs",
+   "src/NodaTime/Calendars/SimpleWeekYearRule.cs",
+   "src/NodaTime/Calendars/UmAlQuraYearMonthDayCalculator.cs",
+   "src/NodaTime/Calendars/WeekYearRules.cs",
+   "src/NodaTime/DateInterval.cs",
+   "src/NodaTime/DateTimeZone.cs",
+   "src/NodaTime/Duration.cs",
+   "src/NodaTime/Globalization/NodaFormatInfo.cs",
+   "src/NodaTime/Interval.cs",
+   "src/NodaTime/SkippedTimeException.cs",
+   "src/NodaTime/Text/LocalDateTimePatternParser.cs",
+   "src/NodaTime/Text/TextCursor.cs",
+   "src/NodaTime/TimeZones/BclDateTimeZoneSource.cs",
+   "src/NodaTime/TimeZones/Cldr/MapZone.cs",
+   "src/NodaTime/TimeZones/DateTimeZoneCache.cs",
+   "src/NodaTime/TimeZones/IO/DateTimeZoneReader.cs",
+   "src/NodaTime/TimeZones/IO/TzdbStreamData.cs",
+   "src/NodaTime/TimeZones/IO/TzdbStreamField.cs",
+   "src/NodaTime/TimeZones/PrecalculatedDateTimeZone.cs",
+   "src/NodaTime/TimeZones/StandardDaylightAlternatingMap.cs",
+   "src/NodaTime/TimeZones/Transition.cs",
+   "src/NodaTime/TimeZones/TzdbDateTimeZoneSource.cs",
+   "src/NodaTime/TimeZones/TzdbZone1970Location.cs",
+   "src/NodaTime/TimeZones/ZoneEqualityComparer.cs",
+   "src/NodaTime/TimeZones/ZoneInterval.cs",
+   "src/NodaTime/TimeZones/ZoneRecurrence.cs",
+   "src/NodaTime/TimeZones/ZoneYearOffset.cs",
+   "src/NodaTime/Utility/Preconditions.cs",
+   "src/NodaTime/Xml/XmlSchemaDefinition.cs",
+   "src/NodaTime/ZonedDateTime.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "73bb6d933378635a9c6c73c3cf8f1b62646ef0a3",
+  "title": "Convert all internal static readonly fields into read-only autoprops",
+  "date": "2024-03-21",
+  "productFiles": [
+   "src/NodaTime/CalendarSystem.cs",
+   "src/NodaTime/DateTimeZoneProviders.cs",
+   "src/NodaTime/Duration.cs",
+   "src/NodaTime/Fields/DatePeriodFields.cs",
+   "src/NodaTime/Fields/TimePeriodField.cs",
+   "src/NodaTime/Globalization/NodaFormatInfo.cs",
+   "src/NodaTime/Instant.cs",
+   "src/NodaTime/LocalInstant.cs",
+   "src/NodaTime/OffsetDateTime.cs",
+   "src/NodaTime/Period.cs",
+   "src/NodaTime/Text/AnnualDatePattern.cs",
+   "src/NodaTime/Text/DurationPattern.cs",
+   "src/NodaTime/Text/InstantPattern.cs",
+   "src/NodaTime/Text/LocalDatePattern.cs",
+   "src/NodaTime/Text/LocalDateTimePattern.cs",
+   "src/NodaTime/Text/LocalTimePattern.cs",
+   "src/NodaTime/Text/OffsetDatePattern.cs",
+   "src/NodaTime/Text/OffsetDateTimePattern.cs",
+   "src/NodaTime/Text/OffsetPattern.cs",
+   "src/NodaTime/Text/OffsetTimePattern.cs",
+   "src/NodaTime/Text/ParseResult.cs",
+   "src/NodaTime/Text/YearMonthPattern.cs",
+   "src/NodaTime/Text/ZonedDateTimePattern.cs",
+   "src/NodaTime/TimeZones/IO/DateTimeZoneWriter.cs",
+   "src/NodaTime/TimeZones/TzdbDateTimeZoneSource.cs",
+   "src/NodaTime/ZonedDateTime.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "e913a53d2d20636bdc56dd2a8786976731792b0c",
+  "title": "Remove trailing whitespace",
+  "date": "2024-03-21",
+  "productFiles": [
+   "src/NodaTime/Annotations/JetBrainsAnnotations.cs",
+   "src/NodaTime/CalendarSystem.cs",
+   "src/NodaTime/Calendars/IslamicLeapYearPattern.cs",
+   "src/NodaTime/Calendars/WeekYearRules.cs",
+   "src/NodaTime/Duration.cs",
+   "src/NodaTime/Extensions/DateTimeExtensions.cs",
+   "src/NodaTime/Extensions/DateTimeOffsetExtensions.cs",
+   "src/NodaTime/Extensions/DayOfWeekExtensions.cs",
+   "src/NodaTime/Extensions/IsoDayOfWeekExtensions.cs",
+   "src/NodaTime/Extensions/TimeSpanExtensions.cs",
+   "src/NodaTime/IDateTimeZoneProvider.cs",
+   "src/NodaTime/Instant.cs",
+   "src/NodaTime/LocalDate.cs",
+   "src/NodaTime/LocalDateTime.cs",
+   "src/NodaTime/LocalInstant.cs",
+   "src/NodaTime/Offset.cs",
+   "src/NodaTime/Period.cs",
+   "src/NodaTime/PeriodUnits.cs",
+   "src/NodaTime/SkippedTimeException.cs",
+   "src/NodaTime/Text/FixedFormatInfoPatternParser.cs",
+   "src/NodaTime/Text/IPattern.cs",
+   "src/NodaTime/Text/LocalDatePatternParser.cs",
+   "src/NodaTime/Text/LocalTimePatternParser.cs",
+   "src/NodaTime/Text/Patterns/PatternBclSupport.cs",
+   "src/NodaTime/Text/Patterns/SteppedPatternBuilder.cs",
+   "src/NodaTime/Text/UnparsableValueException.cs",
+   "src/NodaTime/TimeZones/BclDateTimeZone.cs",
+   "src/NodaTime/TimeZones/BclDateTimeZoneSource.cs",
+   "src/NodaTime/TimeZones/CachingZoneIntervalMap.cs",
+   "src/NodaTime/TimeZones/Cldr/MapZone.cs",
+   "src/NodaTime/TimeZones/Cldr/WindowsZones.cs",
+   "src/NodaTime/TimeZones/DateTimeZoneCache.cs",
+   "src/NodaTime/TimeZones/FixedDateTimeZone.cs",
+   "src/NodaTime/TimeZones/IDateTimeZoneSource.cs",
+   "src/NodaTime/TimeZones/IO/DateTimeZoneWriter.cs",
+   "src/NodaTime/TimeZones/IO/IDateTimeZoneReader.cs",
+   "src/NodaTime/TimeZones/PrecalculatedDateTimeZone.cs",
+   "src/NodaTime/TimeZones/Resolvers.cs",
+   "src/NodaTime/TimeZones/Transition.cs",
+   "src/NodaTime/TimeZones/TzdbDateTimeZoneSource.cs",
+   "src/NodaTime/TimeZones/TzdbZone1970Location.cs",
+   "src/NodaTime/TimeZones/ZoneInterval.cs",
+   "src/NodaTime/TimeZones/ZoneRecurrence.cs",
+   "src/NodaTime/TimeZones/ZoneYearOffset.cs",
+   "src/NodaTime/Utility/Cache.cs",
+   "src/NodaTime/Utility/TickArithmetic.cs",
+   "src/NodaTime/YearMonth.cs",
+   "src/NodaTime/YearMonthDay.cs",
+   "src/NodaTime/YearMonthDayCalendar.cs",
+   "src/NodaTime/ZonedDateTime.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Calendars/BadiCalendarSystemTest.cs",
+   "src/NodaTime.Test/Calendars/CopticCalendarSystemTest.cs",
+   "src/NodaTime.Test/Calendars/HebrewEcclesiasticalCalculatorTest.cs",
+   "src/NodaTime.Test/Calendars/UmAlQuraYearMonthDayCalculatorTest.cs",
+   "src/NodaTime.Test/Calendars/YearMonthDayCalculatorTest.cs",
+   "src/NodaTime.Test/DateTimeZoneTest.GetZoneIntervals.cs",
+   "src/NodaTime.Test/DateTimeZoneTest.LocalConversions.cs",
+   "src/NodaTime.Test/InstantTest.cs",
+   "src/NodaTime.Test/IntervalTest.cs",
+   "src/NodaTime.Test/LocalDateTest.Comparison.cs",
+   "src/NodaTime.Test/LocalDateTimeTest.cs",
+   "src/NodaTime.Test/LocalInstantTest.cs",
+   "src/NodaTime.Test/LocalTimeTest.Operators.cs",
+   "src/NodaTime.Test/OffsetDateTimeTest.cs",
+   "src/NodaTime.Test/OffsetTest.Construction.cs",
+   "src/NodaTime.Test/OffsetTest.cs",
+   "src/NodaTime.Test/OffsetTimeTest.cs",
+   "src/NodaTime.Test/PeriodTest.cs",
+   "src/NodaTime.Test/TestHelper.cs",
+   "src/NodaTime.Test/Text/AnnualDatePatternTest.cs",
+   "src/NodaTime.Test/Text/Cultures.cs",
+   "src/NodaTime.Test/Text/DurationPatternTest.cs",
+   "src/NodaTime.Test/Text/FormatHelperTest.cs",
+   "src/NodaTime.Test/Text/LocalDatePatternTest.cs",
+   "src/NodaTime.Test/Text/LocalDateTimePatternTest.cs",
+   "src/NodaTime.Test/Text/LocalTimePatternTest.cs",
+   "src/NodaTime.Test/Text/OffsetDatePatternTest.cs",
+   "src/NodaTime.Test/Text/OffsetDateTimePatternTest.cs",
+   "src/NodaTime.Test/Text/OffsetTimePatternTest.cs",
+   "src/NodaTime.Test/Text/ParseResultTest.cs",
+   "src/NodaTime.Test/Text/PatternTestBase.cs",
+   "src/NodaTime.Test/Text/PatternTestData.cs",
+   "src/NodaTime.Test/Text/PeriodPatternTest.NormalizingIso.cs",
+   "src/NodaTime.Test/Text/PeriodPatternTest.Roundtrip.cs",
+   "src/NodaTime.Test/Text/YearMonthPatternTest.cs",
+   "src/NodaTime.Test/Text/ZonedDateTimePatternTest.cs",
+   "src/NodaTime.Test/TimeZones/BclDateTimeZoneTest.cs",
+   "src/NodaTime.Test/TimeZones/IO/DtzIoHelper.cs",
+   "src/NodaTime.Test/TimeZones/IO/IoStream.cs",
+   "src/NodaTime.Test/TimeZones/IO/ReadWriteTest.cs",
+   "src/NodaTime.Test/TimeZones/IO/TzdbStreamDataTest.cs",
+   "src/NodaTime.Test/TimeZones/PrecalculatedDateTimeZoneTest.cs",
+   "src/NodaTime.Test/TimeZones/StandardDaylightAlternatingMapTest.cs",
+   "src/NodaTime.Test/TimeZones/TzdbDateTimeZoneSourceTest.cs",
+   "src/NodaTime.Test/TimeZones/ZoneEqualityComparerTest.cs",
+   "src/NodaTime.Test/TimeZones/ZoneYearOffsetTest.cs",
+   "src/NodaTime.Test/TypeInitializationTest.cs",
+   "src/NodaTime.Test/Utility/CacheTest.cs",
+   "src/NodaTime.Test/Utility/TickArithmeticTest.cs",
+   "src/NodaTime.Test/YearMonthTest.Comparison.cs",
+   "src/NodaTime.Test/YearMonthTest.Misc.cs",
+   "src/NodaTime.Test/ZonedDateTimeTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 94
+ },
+ {
+  "sha": "ebcfcd16ae1eb58c6257d86142f5752e80c6fd0e",
+  "title": "Validate AOT compatibility with both analyzers and a test app",
+  "date": "2024-03-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "45e7fa7e5e126d4d6ca3b5f49d3e33281cae054a",
+  "title": "Remove now-unnecessary netstandard2.0 package reference",
+  "date": "2024-02-20",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "5716089fb4ecc499f149f648cc46effdc68dce14",
+  "title": "Add a README.md for NuGet packages",
+  "date": "2024-02-20",
+  "productFiles": [
+   "src/NodaTime/README.md"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "92b59fa0e77036e1e42875bda8e070f4e9a9d8bd",
+  "title": "Update SauceControl.InheritDoc; remove SourceLink target",
+  "date": "2024-02-20",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "6976c2f9023c1ae59d959081f441e0ad9087748b",
+  "title": "Upgrade to NUnit 4",
+  "date": "2024-02-17",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/GlobalUsings.cs",
+   "src/NodaTime.Test/NodaTime.Test.csproj",
+   "src/NodaTime.Test/TimeZones/TzdbDateTimeZoneSourceTest.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "41cfd8aa5f5c3fef8eaed9a16d6937358851e670",
+  "title": "Update dependencies in all projects",
+  "date": "2024-02-17",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/NodaTime.Test.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "394d8443d85c579ab07756598b4eee4989ea6cba",
+  "title": "Add Duration.ToInt128Nanoseconds and Duration.FromNanoseconds(Int128)",
+  "date": "2024-02-17",
+  "productFiles": [
+   "src/NodaTime/Duration.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/DurationTest.Construction.cs",
+   "src/NodaTime.Test/DurationTest.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: src/NodaTime.Benchmarks/NodaTime.Benchmarks.csproj"
+ },
+ {
+  "sha": "2783722d5efe2719b0d45b8f4917a31a99054e28",
+  "title": "Add Instant.ToUnixTimeSecondsAndNanoseconds",
+  "date": "2024-02-17",
+  "productFiles": [
+   "src/NodaTime/Instant.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/InstantTest.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 115
+ },
+ {
+  "sha": "7db1e6634e35f3282715d42e2bb826fe87591b79",
+  "title": "Restore previously-removed constructors",
+  "date": "2024-02-11",
+  "productFiles": [
+   "src/NodaTime/Text/UnparsableValueException.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/ExceptionConstructorTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 111
+ },
+ {
+  "sha": "52e8d58f4f3308ab9ed5776f21fd9f5009a4d96e",
+  "title": "Fix testing under AppVeyor",
+  "date": "2024-02-05",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/YearMonthTest.Misc.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "52a90920f6e7a3bc4582103d2240c9bbaa7ae57b",
+  "title": "Go back to .NET SDK 8.0.100 to fix AppVeyor build",
+  "date": "2024-02-05",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "1fc41a244cbf4e6994b73fca0cdfccc07e05d814",
+  "title": "Code and project changes to support .NET 8",
+  "date": "2024-02-05",
+  "productFiles": [
+   "src/NodaTime/AnnualDate.cs",
+   "src/NodaTime/Duration.cs",
+   "src/NodaTime/Instant.cs",
+   "src/NodaTime/Interval.cs",
+   "src/NodaTime/LocalDate.cs",
+   "src/NodaTime/LocalDateTime.cs",
+   "src/NodaTime/LocalTime.cs",
+   "src/NodaTime/Offset.cs",
+   "src/NodaTime/OffsetDate.cs",
+   "src/NodaTime/OffsetDateTime.cs",
+   "src/NodaTime/OffsetTime.cs",
+   "src/NodaTime/YearMonth.cs",
+   "src/NodaTime/ZonedDateTime.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "8b0a42777df15d30466a99f437a0e7aff983c1a0",
+  "title": "First pass at building with .NET 8.0",
+  "date": "2024-02-05",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/NodaTime.Test.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "b4dbfc314a938c78fca325f668ae8d75cc066c0f",
+  "title": "Complete the sentence for an ancient comment",
+  "date": "2024-02-03",
+  "productFiles": [
+   "src/NodaTime/Duration.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "bad0e39abe88a2b678c6fb8dc70caedcf5de3590",
+  "title": "Optimize NodaFormatInfo for instances we expect to be reused",
+  "date": "2024-02-03",
+  "productFiles": [
+   "src/NodaTime/Globalization/NodaFormatInfo.cs"
+  ],
+  "testFiles": [
+   "src/NodaTime.Test/Globalization/NodaFormatInfoTest.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "test project stops compiling and no changed test class could be named",
+  "mineSeconds": 25
+ },
+ {
+  "sha": "580e8c55593bcefe3d9f9f9af0aab87076a7885f",
+  "title": "Update the maximum size of the internal cache for NodaFormatInfo",
+  "date": "2024-02-03",
+  "productFiles": [
+   "src/NodaTime/Globalization/NodaFormatInfo.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "8c6e16b23bf32c2e47e361400edeebd6cbef540c",
+  "title": "Avoid using NodaTime.Text in FixedDateTimeZone",
+  "date": "2024-02-03",
+  "productFiles": [
+   "src/NodaTime/TimeZones/FixedDateTimeZone.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "12cdd3da857aecc8f116aa8a9ef381fc6a764080",
+  "title": "Add custom benchmarking for concurrent operations",
+  "date": "2024-02-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "199ca894ef56ce0844055bb2592e2a5d7752782a",
+  "title": "Update TZDB to 2024a",
+  "date": "2024-02-01",
+  "productFiles": [
+   "src/NodaTime/TimeZones/Tzdb.nzd"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "071b055d5ba06463f92ae3f558595917857ec02a",
+  "title": "Add tests for type initialization",
+  "date": "2024-01-31",
+  "productFiles": [],
+  "testFiles": [
+   "src/NodaTime.Test/TypeInitializationTest.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "01590f3d224f9f7b7bd06bee8480f24ed1157700",
+  "title": "Show the actual file used from CLDR when generating nzd",
+  "date": "2024-01-09",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "cd5e6e77766098479b32d5185ae917268d90a754",
+  "title": "Add CLDR v44 Windows time zone mapping",
+  "date": "2024-01-09",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ }
+]

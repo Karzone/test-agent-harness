@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~FluentValidation.Tests.ExclusiveBetweenValidatorTests.When_the_to_is_smaller_than_the_from_then_the_validator_should_throw_for_chars|FullyQualifiedName~FluentValidation.Tests.InclusiveBetweenValidatorTests.When_the_to_is_smaller_than_the_from_then_the_validator_should_throw_for_chars",
+  "ExactKey": "9a30b9be5914198a",
+  "Shape": "assert.throws() failure expected: typeof(system.argumentoutofrangeexception) actual: (no exception was thrown)",
+  "Headline": "Assert.Throws() Failure"
+}

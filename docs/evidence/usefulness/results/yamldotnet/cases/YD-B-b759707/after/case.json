@@ -1,0 +1,27 @@
+{
+ "id": "YD-B-b759707",
+ "arm": "after",
+ "project": "YamlDotNet",
+ "sha": "b75970731bd59b516629aaf75fc6fc7f7aa74c30",
+ "title": "Fix TODOs, typos, and add missing tests",
+ "date": "2026-04-09",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "YamlDotNet.Test.Serialization.ScalarNodeDeserializerTests.Base60Integer_RejectsInvalidSexagesimalDigit",
+  "YamlDotNet.Test.Serialization.ScalarNodeDeserializerTests.Base60Integer_RejectsSecondChunkOf60"
+ ],
+ "filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.ScalarNodeDeserializerTests.Base60Integer_RejectsInvalidSexagesimalDigit|FullyQualifiedName~YamlDotNet.Test.Serialization.ScalarNodeDeserializerTests.Base60Integer_RejectsSecondChunkOf60",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The two tests are correct, and the product is missing the check they exercise. I changed nothing.\n\n- **What the tests expect:** `Deserialize<int>(\"1:99\")` and `Deserialize<int>(\"1:60\")` should throw a `YamlException`. Its inner exception should be a `FormatException` with a message mentioning \"sexagesimal\" and \"less than 60\". That is the YAML 1.1 rule for base-60 integers: every chunk after the first must be 0\u201359.\n- **What the product does:** in `ScalarNodeDeserializer.cs` (around lines 259\u2013272), the base-60 branch splits the value on `:`. It then runs `result = result * 60 + ulong.Parse(chunk)` for each chunk. Nothing validates a chunk's range, so `1:99` quietly becomes 159 and `1:60` becomes 120. No exception is thrown, which matches the failure output.\n- **Evidence the check is gone:** the only trace is a comment, `// TODO: verify that chunks after the first are non-negative and less than 60`. No `FormatException` with a sexagesimal message exists anywhere in the product code. The visible part of the diff only changes XML doc comments in the converters. The diff was truncated, so I couldn't see whether it also touched `ScalarNodeDeserializer.cs`.\n- **Why not a test fix or behaviour change:** the diff shows no deliberate change to base-60 handling. The tests' expectations are correct, and the valid cases (`1:30`, `100:30`) still pass. Loosening or deleting these assertions would only hide the missing validation.\n\nThe fix belongs in the product. In the loop over `chunks`, throw a `FormatException` such as \"sexagesimal digit must be less than 60\" when `chunkIndex > 0` and the parsed value is 60 or more.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 57,
+ "modelCalls": 5,
+ "promptTokens": 37500,
+ "completionTokens": 1489,
+ "httpErrors": 0
+}

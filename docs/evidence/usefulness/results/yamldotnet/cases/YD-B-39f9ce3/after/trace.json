@@ -1,0 +1,127 @@
+{
+  "Outcome": "ProductDefect",
+  "Summary": "Product defect, in the model\u0027s judgement (no rule matched, so a person should confirm).",
+  "Filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString",
+  "Model": "claude-sonnet-5-5",
+  "Baseline": {
+    "BuildSucceeded": true,
+    "Tests": [
+      {
+        "Name": "ApplyingConventionToEmptyStringReturnsEmptyString(convention: UnderscoredNamingConvention { })",
+        "Outcome": "Failed",
+        "ErrorMessage": "System.IndexOutOfRangeException : Index was outside the bounds of the array.",
+        "StackTrace": "   at System.String.get_Chars(Int32 index)\n   at YamlDotNet.Serialization.Utilities.StringExtensions.FromCamelCase(String str, String separator) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/Utilities/StringExtensions.cs:line 74\n   at YamlDotNet.Serialization.NamingConventions.UnderscoredNamingConvention.Apply(String value) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/NamingConventions/UnderscoredNamingConvention.cs:line 37\n   at YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString(INamingConvention convention) in /tmp/tah-ws-6098ff3da5/YamlDotNet.Test/Serialization/NamingConventionTests.cs:line 94\n   at InvokeStub_NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString(Object, Span\u00601)\n   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)",
+        "StdOut": null
+      },
+      {
+        "Name": "ApplyingConventionToEmptyStringReturnsEmptyString(convention: HyphenatedNamingConvention { })",
+        "Outcome": "Failed",
+        "ErrorMessage": "System.IndexOutOfRangeException : Index was outside the bounds of the array.",
+        "StackTrace": "   at System.String.get_Chars(Int32 index)\n   at YamlDotNet.Serialization.Utilities.StringExtensions.FromCamelCase(String str, String separator) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/Utilities/StringExtensions.cs:line 74\n   at YamlDotNet.Serialization.NamingConventions.HyphenatedNamingConvention.Apply(String value) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/NamingConventions/HyphenatedNamingConvention.cs:line 37\n   at YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString(INamingConvention convention) in /tmp/tah-ws-6098ff3da5/YamlDotNet.Test/Serialization/NamingConventionTests.cs:line 94\n   at InvokeStub_NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString(Object, Span\u00601)\n   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)",
+        "StdOut": null
+      },
+      {
+        "Name": "ApplyingConventionToEmptyStringReturnsEmptyString(convention: LowerCaseNamingConvention { })",
+        "Outcome": "Failed",
+        "ErrorMessage": "System.IndexOutOfRangeException : Index was outside the bounds of the array.",
+        "StackTrace": "   at System.String.get_Chars(Int32 index)\n   at YamlDotNet.Serialization.Utilities.StringExtensions.ToCamelOrPascalCase(String str, Func\u00602 firstLetterTransform) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/Utilities/StringExtensions.cs:line 36\n   at YamlDotNet.Serialization.Utilities.StringExtensions.ToCamelCase(String str) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/Utilities/StringExtensions.cs:line 49\n   at YamlDotNet.Serialization.NamingConventions.LowerCaseNamingConvention.Apply(String value) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/NamingConventions/LowerCaseNamingConvention.cs:line 37\n   at YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString(INamingConvention convention) in /tmp/tah-ws-6098ff3da5/YamlDotNet.Test/Serialization/NamingConventionTests.cs:line 94\n   at InvokeStub_NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString(Object, Span\u00601)\n   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)",
+        "StdOut": null
+      },
+      {
+        "Name": "ApplyingConventionToEmptyStringReturnsEmptyString(convention: PascalCaseNamingConvention { })",
+        "Outcome": "Failed",
+        "ErrorMessage": "System.IndexOutOfRangeException : Index was outside the bounds of the array.",
+        "StackTrace": "   at System.String.get_Chars(Int32 index)\n   at YamlDotNet.Serialization.Utilities.StringExtensions.ToCamelOrPascalCase(String str, Func\u00602 firstLetterTransform) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/Utilities/StringExtensions.cs:line 36\n   at YamlDotNet.Serialization.Utilities.StringExtensions.ToPascalCase(String str) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/Utilities/StringExtensions.cs:line 61\n   at YamlDotNet.Serialization.NamingConventions.PascalCaseNamingConvention.Apply(String value) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/NamingConventions/PascalCaseNamingConvention.cs:line 39\n   at YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString(INamingConvention convention) in /tmp/tah-ws-6098ff3da5/YamlDotNet.Test/Serialization/NamingConventionTests.cs:line 94\n   at InvokeStub_NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString(Object, Span\u00601)\n   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)",
+        "StdOut": null
+      },
+      {
+        "Name": "ApplyingConventionToEmptyStringReturnsEmptyString(convention: CamelCaseNamingConvention { })",
+        "Outcome": "Failed",
+        "ErrorMessage": "System.IndexOutOfRangeException : Index was outside the bounds of the array.",
+        "StackTrace": "   at System.String.get_Chars(Int32 index)\n   at YamlDotNet.Serialization.Utilities.StringExtensions.ToCamelOrPascalCase(String str, Func\u00602 firstLetterTransform) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/Utilities/StringExtensions.cs:line 36\n   at YamlDotNet.Serialization.Utilities.StringExtensions.ToCamelCase(String str) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/Utilities/StringExtensions.cs:line 49\n   at YamlDotNet.Serialization.NamingConventions.CamelCaseNamingConvention.Apply(String value) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/NamingConventions/CamelCaseNamingConvention.cs:line 39\n   at YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString(INamingConvention convention) in /tmp/tah-ws-6098ff3da5/YamlDotNet.Test/Serialization/NamingConventionTests.cs:line 94\n   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span\u00601 copyOfArgs, BindingFlags invokeAttr)",
+        "StdOut": null
+      }
+    ],
+    "OutputTail": "....InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)\n  Failed ApplyingConventionToEmptyStringReturnsEmptyString(convention: LowerCaseNamingConvention { }) [\u003C 1 ms]\n  Error Message:\n   System.IndexOutOfRangeException : Index was outside the bounds of the array.\n  Stack Trace:\n     at System.String.get_Chars(Int32 index)\n   at YamlDotNet.Serialization.Utilities.StringExtensions.ToCamelOrPascalCase(String str, Func\u00602 firstLetterTransform) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/Utilities/StringExtensions.cs:line 36\n   at YamlDotNet.Serialization.Utilities.StringExtensions.ToCamelCase(String str) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/Utilities/StringExtensions.cs:line 49\n   at YamlDotNet.Serialization.NamingConventions.LowerCaseNamingConvention.Apply(String value) in /tmp/tah-ws-6098ff3da5/YamlDotNet/Serialization/NamingConventions/LowerCaseNamingConvention.cs:line 37\n   at YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString(INamingConvention convention) in /tmp/tah-ws-6098ff3da5/YamlDotNet.Test/Serialization/NamingConventionTests.cs:line 94\n   at InvokeStub_NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString(Object, Span\u00601)\n   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)\nResults File: /tmp/tah-trx-c99d0e8aeb374ec8b64e2360173e4412/results.trx\n\nFailed!  - Failed:     5, Passed:     0, Skipped:     0, Total:     5, Duration: 17 ms - YamlDotNet.Test.dll (net10.0)\nVSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.\n[xUnit.net 00:00:00.69]     ApplyingConventionToEmptyStringReturnsEmptyString(convention: CamelCaseNamingConvention { }) [FAIL]\n[xUnit.net 00:00:00.71]     ApplyingConventionToEmptyStringReturnsEmptyString(convention: PascalCaseNamingConvention { }) [FAIL]\n[xUnit.net 00:00:00.71]     ApplyingConventionToEmptyStringReturnsEmptyString(convention: HyphenatedNamingConvention { }) [FAIL]\n[xUnit.net 00:00:00.71]     ApplyingConventionToEmptyStringReturnsEmptyString(convention: UnderscoredNamingConvention { }) [FAIL]\n[xUnit.net 00:00:00.71]     ApplyingConventionToEmptyStringReturnsEmptyString(convention: LowerCaseNamingConvention { }) [FAIL]\n",
+    "NoTestsMatched": false,
+    "AllPassed": false,
+    "IsEnvironmentFailure": false,
+    "NotPassedNames": [
+      "ApplyingConventionToEmptyStringReturnsEmptyString(convention: UnderscoredNamingConvention { })",
+      "ApplyingConventionToEmptyStringReturnsEmptyString(convention: HyphenatedNamingConvention { })",
+      "ApplyingConventionToEmptyStringReturnsEmptyString(convention: LowerCaseNamingConvention { })",
+      "ApplyingConventionToEmptyStringReturnsEmptyString(convention: PascalCaseNamingConvention { })",
+      "ApplyingConventionToEmptyStringReturnsEmptyString(convention: CamelCaseNamingConvention { })"
+    ]
+  },
+  "Signature": {
+    "ExactKey": "cb1ee79628552898",
+    "Shape": "system.indexoutofrangeexception : index was outside the bounds of the array.",
+    "Headline": "System.IndexOutOfRangeException : Index was outside the bounds of the array."
+  },
+  "Triage": {
+    "Kind": "ProductDefect",
+    "Source": "model",
+    "Reason": "This is a product defect, and I didn\u0027t edit anything.\n\nThe change removed the \u0060string.IsNullOrEmpty(str)\u0060 early-return guards from two methods in \u0060StringExtensions.cs\u0060:\n- \u0060ToCamelOrPascalCase\u0060 now reads \u0060text[0]\u0060 on an empty string. This is what breaks \u0060LowerCaseNamingConvention\u0060, and the same call is made through \u0060ToCamelCase\u0060.\n- \u0060FromCamelCase\u0060 now reads \u0060str[0]\u0060 on an empty string. This is what breaks \u0060UnderscoredNamingConvention\u0060 and \u0060HyphenatedNamingConvention\u0060.\n\nThe test \u0060ApplyingConventionToEmptyStringReturnsEmptyString\u0060 expects every naming convention to return an empty string for empty input, which is reasonable. The stack traces show \u0060IndexOutOfRangeException\u0060 at exactly those two lines.\n\nNothing in the diff adds a replacement behaviour for empty input, so the removal looks like a lost guard rather than a deliberate change. The fix is to restore the guards in \u0060StringExtensions.cs\u0060. Changing the test would only hide the crash.\n\nI didn\u0027t run \u0060run_test\u0060 because I made no edit.\n\nVERDICT: PRODUCT_DEFECT"
+  },
+  "Attempts": [
+    {
+      "Number": 1,
+      "Loop": {
+        "Answer": "This is a product defect, and I didn\u0027t edit anything.\n\nThe change removed the \u0060string.IsNullOrEmpty(str)\u0060 early-return guards from two methods in \u0060StringExtensions.cs\u0060:\n- \u0060ToCamelOrPascalCase\u0060 now reads \u0060text[0]\u0060 on an empty string. This is what breaks \u0060LowerCaseNamingConvention\u0060, and the same call is made through \u0060ToCamelCase\u0060.\n- \u0060FromCamelCase\u0060 now reads \u0060str[0]\u0060 on an empty string. This is what breaks \u0060UnderscoredNamingConvention\u0060 and \u0060HyphenatedNamingConvention\u0060.\n\nThe test \u0060ApplyingConventionToEmptyStringReturnsEmptyString\u0060 expects every naming convention to return an empty string for empty input, which is reasonable. The stack traces show \u0060IndexOutOfRangeException\u0060 at exactly those two lines.\n\nNothing in the diff adds a replacement behaviour for empty input, so the removal looks like a lost guard rather than a deliberate change. The fix is to restore the guards in \u0060StringExtensions.cs\u0060. Changing the test would only hide the crash.\n\nI didn\u0027t run \u0060run_test\u0060 because I made no edit.\n\nVERDICT: PRODUCT_DEFECT",
+        "Trace": [
+          {
+            "Index": 1,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022YamlDotNet/Serialization/Utilities/StringExtensions.cs\u0022, \u0022start_line\u0022: 28, \u0022end_line\u0022: 85}",
+                "Result": "28:     /// \u003Csummary\u003E\n29:     /// Various string extension methods\n30:     /// \u003C/summary\u003E\n31:     internal static class StringExtensions\n32:     {\n33:         private static string ToCamelOrPascalCase(string str, Func\u003Cchar, char\u003E firstLetterTransform)\n34:         {\n35:             var text = Regex.Replace(str, \u0022([_\\\\-])(?\u003Cchar\u003E[a-z])\u0022, match =\u003E match.Groups[\u0022char\u0022].Value.ToUpperInvariant(), RegexOptions.IgnoreCase);\n36:             return firstLetterTransform(text[0]) \u002B text.Substring(1);\n37:         }\n38: \n39: \n40:         /// \u003Csummary\u003E\n41:         /// Convert the string with underscores (this_is_a_test) or hyphens (this-is-a-test) to \n42:         /// camel case (thisIsATest). Camel case is the same as Pascal case, except the first letter\n43:         /// is lowercase.\n44:         /// \u003C/summary\u003E\n45:         /// \u003Cparam name=\u0022str\u0022\u003EString to convert\u003C/param\u003E\n46:         /// \u003Creturns\u003EConverted string\u003C/returns\u003E\n47:         public static string ToCamelCase(this string str)\n48:         {\n49:             return ToCamelOrPascalCase(str, char.ToLowerInvariant);\n50:         }\n51: \n52:         /// \u003Csummary\u003E\n53:         /// Convert the string with underscores (this_is_a_test) or hyphens (this-is-a-test) to \n54:         /// pascal case (ThisIsATest). Pascal case is the same as camel case, except the first letter\n55:         /// is uppercase.\n56:         /// \u003C/summary\u003E\n57:         /// \u003Cparam name=\u0022str\u0022\u003EString to convert\u003C/param\u003E\n58:         /// \u003Creturns\u003EConverted string\u003C/returns\u003E\n59:         public static string ToPascalCase(this string str)\n60:         {\n61:             return ToCamelOrPascalCase(str, char.ToUpperInvariant);\n62:         }\n63: \n64:         /// \u003Csummary\u003E\n65:         /// Convert the string from camelcase (thisIsATest) to a hyphenated (this-is-a-test) or \n66:         /// underscored (this_is_a_test) string\n67:         /// \u003C/summary\u003E\n68:         /// \u003Cparam name=\u0022str\u0022\u003EString to convert\u003C/param\u003E\n69:         /// \u003Cparam name=\u0022separator\u0022\u003ESeparator to use between segments\u003C/param\u003E\n70:         /// \u003Creturns\u003EConverted string\u003C/returns\u003E\n71:         public static string FromCamelCase(this string str, string separator)\n72:         {\n73:             // Ensure first letter is always lowercase\n74:             str = char.ToLower(str[0], CultureInfo.InvariantCulture) \u002B str.Substring(1);\n75: \n76:             str = Regex.Replace(str.ToCamelCase(), \u0022(?\u003Cchar\u003E[A-Z])\u0022, match =\u003E separator \u002B match.Groups[\u0022char\u0022].Value.ToLowerInvariant());\n77:             return str;\n78:         }\n79:     }\n80: }"
+              },
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022YamlDotNet.Test/Serialization/NamingConventionTests.cs\u0022, \u0022start_line\u0022: 80, \u0022end_line\u0022: 100}",
+                "Result": "80: \n81:         public static IEnumerable\u003Cobject[]\u003E AllNamingConventions()\n82:         {\n83:             yield return new object[] { CamelCaseNamingConvention.Instance };\n84:             yield return new object[] { PascalCaseNamingConvention.Instance };\n85:             yield return new object[] { HyphenatedNamingConvention.Instance };\n86:             yield return new object[] { UnderscoredNamingConvention.Instance };\n87:             yield return new object[] { LowerCaseNamingConvention.Instance };\n88:         }\n89: \n90:         [Theory]\n91:         [MemberData(nameof(AllNamingConventions))]\n92:         public void ApplyingConventionToEmptyStringReturnsEmptyString(INamingConvention convention)\n93:         {\n94:             convention.Apply(string.Empty).Should().Be(string.Empty);\n95:         }\n96: \n97:         private void ShouldApplyConventionGiven(string input, string expectedName, INamingConvention convention)\n98:         {\n99:             convention.Apply(input).Should().Be(expectedName);\n100:         }\n...(lines 101 to 102 not shown)"
+              }
+            ],
+            "ContextSize": 2,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 2,
+            "Answered": true,
+            "ToolEvents": [],
+            "ContextSize": 5,
+            "ContextTrimmed": false
+          }
+        ],
+        "StoppedBy": "Model",
+        "Iterations": 2,
+        "ToolEvents": [
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022YamlDotNet/Serialization/Utilities/StringExtensions.cs\u0022, \u0022start_line\u0022: 28, \u0022end_line\u0022: 85}",
+            "Result": "28:     /// \u003Csummary\u003E\n29:     /// Various string extension methods\n30:     /// \u003C/summary\u003E\n31:     internal static class StringExtensions\n32:     {\n33:         private static string ToCamelOrPascalCase(string str, Func\u003Cchar, char\u003E firstLetterTransform)\n34:         {\n35:             var text = Regex.Replace(str, \u0022([_\\\\-])(?\u003Cchar\u003E[a-z])\u0022, match =\u003E match.Groups[\u0022char\u0022].Value.ToUpperInvariant(), RegexOptions.IgnoreCase);\n36:             return firstLetterTransform(text[0]) \u002B text.Substring(1);\n37:         }\n38: \n39: \n40:         /// \u003Csummary\u003E\n41:         /// Convert the string with underscores (this_is_a_test) or hyphens (this-is-a-test) to \n42:         /// camel case (thisIsATest). Camel case is the same as Pascal case, except the first letter\n43:         /// is lowercase.\n44:         /// \u003C/summary\u003E\n45:         /// \u003Cparam name=\u0022str\u0022\u003EString to convert\u003C/param\u003E\n46:         /// \u003Creturns\u003EConverted string\u003C/returns\u003E\n47:         public static string ToCamelCase(this string str)\n48:         {\n49:             return ToCamelOrPascalCase(str, char.ToLowerInvariant);\n50:         }\n51: \n52:         /// \u003Csummary\u003E\n53:         /// Convert the string with underscores (this_is_a_test) or hyphens (this-is-a-test) to \n54:         /// pascal case (ThisIsATest). Pascal case is the same as camel case, except the first letter\n55:         /// is uppercase.\n56:         /// \u003C/summary\u003E\n57:         /// \u003Cparam name=\u0022str\u0022\u003EString to convert\u003C/param\u003E\n58:         /// \u003Creturns\u003EConverted string\u003C/returns\u003E\n59:         public static string ToPascalCase(this string str)\n60:         {\n61:             return ToCamelOrPascalCase(str, char.ToUpperInvariant);\n62:         }\n63: \n64:         /// \u003Csummary\u003E\n65:         /// Convert the string from camelcase (thisIsATest) to a hyphenated (this-is-a-test) or \n66:         /// underscored (this_is_a_test) string\n67:         /// \u003C/summary\u003E\n68:         /// \u003Cparam name=\u0022str\u0022\u003EString to convert\u003C/param\u003E\n69:         /// \u003Cparam name=\u0022separator\u0022\u003ESeparator to use between segments\u003C/param\u003E\n70:         /// \u003Creturns\u003EConverted string\u003C/returns\u003E\n71:         public static string FromCamelCase(this string str, string separator)\n72:         {\n73:             // Ensure first letter is always lowercase\n74:             str = char.ToLower(str[0], CultureInfo.InvariantCulture) \u002B str.Substring(1);\n75: \n76:             str = Regex.Replace(str.ToCamelCase(), \u0022(?\u003Cchar\u003E[A-Z])\u0022, match =\u003E separator \u002B match.Groups[\u0022char\u0022].Value.ToLowerInvariant());\n77:             return str;\n78:         }\n79:     }\n80: }"
+          },
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022YamlDotNet.Test/Serialization/NamingConventionTests.cs\u0022, \u0022start_line\u0022: 80, \u0022end_line\u0022: 100}",
+            "Result": "80: \n81:         public static IEnumerable\u003Cobject[]\u003E AllNamingConventions()\n82:         {\n83:             yield return new object[] { CamelCaseNamingConvention.Instance };\n84:             yield return new object[] { PascalCaseNamingConvention.Instance };\n85:             yield return new object[] { HyphenatedNamingConvention.Instance };\n86:             yield return new object[] { UnderscoredNamingConvention.Instance };\n87:             yield return new object[] { LowerCaseNamingConvention.Instance };\n88:         }\n89: \n90:         [Theory]\n91:         [MemberData(nameof(AllNamingConventions))]\n92:         public void ApplyingConventionToEmptyStringReturnsEmptyString(INamingConvention convention)\n93:         {\n94:             convention.Apply(string.Empty).Should().Be(string.Empty);\n95:         }\n96: \n97:         private void ShouldApplyConventionGiven(string input, string expectedName, INamingConvention convention)\n98:         {\n99:             convention.Apply(input).Should().Be(expectedName);\n100:         }\n...(lines 101 to 102 not shown)"
+          }
+        ]
+      },
+      "Patch": "",
+      "Verification": {
+        "Passed": false,
+        "Reason": "Not verified: the model concluded this is a product defect.",
+        "Checks": []
+      }
+    }
+  ],
+  "Patch": null,
+  "ReplayedFromMemory": false,
+  "LessonsUsed": [],
+  "Duration": "00:00:55.9796822",
+  "ModelCalls": 2
+}

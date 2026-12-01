@@ -1,0 +1,17 @@
+diff --git a/src/CsvHelper/TypeConversion/TypeConverter.cs b/src/CsvHelper/TypeConversion/TypeConverter.cs
+index 0d591da..238175d 100644
+--- a/src/CsvHelper/TypeConversion/TypeConverter.cs
++++ b/src/CsvHelper/TypeConversion/TypeConverter.cs
+@@ -32,6 +32,11 @@ namespace CsvHelper.TypeConversion
+ 
+ 		object ITypeConverter.ConvertFromString(string text, IReaderRow row, MemberMapData memberMapData) => ConvertFromString(text, row, memberMapData);
+ 
+-		string ITypeConverter.ConvertToString(object value, IWriterRow row, MemberMapData memberMapData) => ConvertToString((T)value, row, memberMapData);
++		string ITypeConverter.ConvertToString(object value, IWriterRow row, MemberMapData memberMapData)
++		{
++			return value is T v
++				? ConvertToString(v, row, memberMapData)
++				: throw new InvalidCastException();
++		}
+ 	}
+ }

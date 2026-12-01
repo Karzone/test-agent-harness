@@ -1,0 +1,26 @@
+{
+ "id": "NT-T-926f6d7",
+ "arm": "after",
+ "project": "NodaTime",
+ "sha": "926f6d7c99bd99a571bdff0d5e0f31a35bf49f1a",
+ "title": "Update TZDB to 2025b",
+ "date": "2025-03-23",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "NodaTime.Test.Xml.XmlSchemaTest.XmlSchema"
+ ],
+ "filter": "FullyQualifiedName~NodaTime.Test.Xml.XmlSchemaTest.XmlSchema",
+ "exitCode": 5,
+ "outcome": "ChangeProposed",
+ "triageSource": "model",
+ "triageReason": "The test failed because the schema approval file was out of date. The new tz database data added a zone ID, `America/Coyhaique`, so the generated schema is one line longer than the approved file.\n\n**Evidence**\n- The diff only changes the binary `Tzdb.nzd`, which is the tz data that the `zoneIds` enumeration in the XML schema is generated from.\n- Comparing `XmlSchemaTest.XmlSchema.received.xml` and `.approved.xml`, the only difference is one new line: `<xs:enumeration value=\"America/Coyhaique\" />`, right after `America/Costa_Rica`. Everything else matches, and the closing `Zulu` entry sits at line 763 in the received file versus 762 in the approved one.\n- The \"Could not find a diff tool\" error is just the approval reporter failing to open a diff tool. It is not a second problem.\n\n**Fix**\nI added that one line to `XmlSchemaTest.XmlSchema.approved.xml`. After that, `run_test` passed (2 of 2).\n\nA person should confirm that the new tz data is meant to include `America/Coyhaique`. I judged the change intended because the tz database file was deliberately updated. I can't read the binary diff to see which zones changed.\n\nVERDICT: BEHAVIOUR_CHANGE",
+ "attempts": 1,
+ "summary": "Change proposed on attempt 1, not applied: the fix updates an expected value, which a person must confirm. Otherwise verified: 1 file(s) changed, about 1 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 22503 neighbouring test(s) checked, none newly broken.",
+ "seconds": 156,
+ "modelCalls": 6,
+ "promptTokens": 70221,
+ "completionTokens": 1574,
+ "httpErrors": 0
+}

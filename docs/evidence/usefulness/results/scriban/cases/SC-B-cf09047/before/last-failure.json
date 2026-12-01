@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~Scriban.Tests.TestDateParseCulturePatterns.ParseCombinedStandardPatterns|FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins",
+  "ExactKey": "7a68e03a612f8328",
+  "Shape": "assert.that(actual, is.equalto(expected)) expected string length # but was #. strings differ at index #. expected: * but was: * ---------------------------------------------^",
+  "Headline": "Assert.That(actual, Is.EqualTo(expected))"
+}

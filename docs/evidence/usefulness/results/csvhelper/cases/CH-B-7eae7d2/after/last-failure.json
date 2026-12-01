@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~CsvHelper.Tests.DataTableTests.CsvDataReaderTests.DataTableLoadNoHeaderTest",
+  "ExactKey": "80ac1e9182fbf604",
+  "Shape": "assert.equal() failure expected: # actual: #",
+  "Headline": "Assert.Equal() Failure"
+}

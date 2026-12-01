@@ -1,0 +1,6 @@
+SC-B-9bf8be3 [before]: ProductDefect (model) 108s calls=12
+SC-B-cf09047 [before]: ProductDefect (model) 105s calls=10
+SC-B-a114779 [before]: ProductDefect (model) 74s calls=7
+SC-T-d17bd4b [before]: HarnessError (None) 119s calls=36
+SC-T-c3ec310 [before]: Fixed (none) 121s calls=4
+SC-T-d17bd4b [before]: NotFixed (none) 181s calls=60

@@ -1,0 +1,166 @@
+{
+  "Outcome": "Fixed",
+  "Summary": "Verified fix on attempt 1: 1 file(s) changed, about 24 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 1056 neighbouring test(s) checked, none newly broken.",
+  "Filter": "FullyQualifiedName~CsvHelper.Tests.Dynamic.FastDynamicObjectTests.",
+  "Model": "claude-sonnet-5-5",
+  "Baseline": {
+    "BuildSucceeded": false,
+    "Tests": [],
+    "OutputTail": "  Determining projects to restore...\n  Restored /tmp/tah-ws-c7217fd9fa/tests/CsvHelper.Tests/CsvHelper.Tests.csproj (in 824 ms).\n  Restored /tmp/tah-ws-c7217fd9fa/src/CsvHelper/CsvHelper.csproj (in 802 ms).\n  CsvHelper -\u003E /tmp/tah-ws-c7217fd9fa/src/CsvHelper/bin/Debug/net8.0/CsvHelper.dll\n/tmp/tah-ws-c7217fd9fa/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs(26,36): error CS8619: Nullability of reference types in value of type \u0027FastDynamicObject\u0027 doesn\u0027t match target type \u0027IDictionary\u003Cstring, object\u003E\u0027. [/tmp/tah-ws-c7217fd9fa/tests/CsvHelper.Tests/CsvHelper.Tests.csproj]\n/tmp/tah-ws-c7217fd9fa/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs(35,36): error CS8619: Nullability of reference types in value of type \u0027FastDynamicObject\u0027 doesn\u0027t match target type \u0027IDictionary\u003Cstring, object\u003E\u0027. [/tmp/tah-ws-c7217fd9fa/tests/CsvHelper.Tests/CsvHelper.Tests.csproj]\n/tmp/tah-ws-c7217fd9fa/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs(44,36): error CS8619: Nullability of reference types in value of type \u0027FastDynamicObject\u0027 doesn\u0027t match target type \u0027IDictionary\u003Cstring, object\u003E\u0027. [/tmp/tah-ws-c7217fd9fa/tests/CsvHelper.Tests/CsvHelper.Tests.csproj]\n/tmp/tah-ws-c7217fd9fa/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs(55,36): error CS8619: Nullability of reference types in value of type \u0027FastDynamicObject\u0027 doesn\u0027t match target type \u0027IDictionary\u003Cstring, object\u003E\u0027. [/tmp/tah-ws-c7217fd9fa/tests/CsvHelper.Tests/CsvHelper.Tests.csproj]\n/tmp/tah-ws-c7217fd9fa/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs(66,36): error CS8619: Nullability of reference types in value of type \u0027FastDynamicObject\u0027 doesn\u0027t match target type \u0027IDictionary\u003Cstring, object\u003E\u0027. [/tmp/tah-ws-c7217fd9fa/tests/CsvHelper.Tests/CsvHelper.Tests.csproj]\n/tmp/tah-ws-c7217fd9fa/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs(82,36): error CS8619: Nullability of reference types in value of type \u0027FastDynamicObject\u0027 doesn\u0027t match target type \u0027IDictionary\u003Cstring, object\u003E\u0027. [/tmp/tah-ws-c7217fd9fa/tests/CsvHelper.Tests/CsvHelper.Tests.csproj]\n",
+    "NoTestsMatched": false,
+    "AllPassed": false,
+    "IsEnvironmentFailure": false,
+    "NotPassedNames": []
+  },
+  "Signature": {
+    "ExactKey": "31368fdd9e5179d9",
+    "Shape": "build failed: determining projects to restore... restored #path (in #ms). restored #path (in #ms). csvhelper -\u003E #path #path(#,#): error cs#: nullability of reference types in value of type * doesn*idictionary\u003Cstring, object\u003E\u0027. [#path] #path(#,#): error cs#: nullability of reference types in value of type * doesn*idictionary\u003Cstring, object\u003E\u0027. [#path] #path(#,#): error cs#: nullability of reference ",
+    "Headline": "build failed:   Determining projects to restore..."
+  },
+  "Triage": {
+    "Kind": "Unknown",
+    "Source": "none",
+    "Reason": "No triage rule matched; the model will investigate."
+  },
+  "Attempts": [
+    {
+      "Number": 1,
+      "Loop": {
+        "Answer": "The build failed because of a nullability mismatch, and updating the test fixed it. All 7 tests in \u0060FastDynamicObjectTests\u0060 now pass.\n\nThe diff changed \u0060FastDynamicObject\u0060 from \u0060IDictionary\u003Cstring, object\u003E\u0060 to \u0060IDictionary\u003Cstring, object?\u003E\u0060. That is a deliberate nullable-annotation change: every member signature was updated consistently. The test file still declared \u0060IDictionary\u003Cstring, object\u003E\u0060 and \u0060KeyValuePair\u003Cstring, object\u003E[]\u0060. Under the project\u0027s nullable settings, assigning a \u0060FastDynamicObject\u0060 to the old type gave error CS8619 at six places in \u0060FastDynamicTests.cs\u0060.\n\nI changed those declarations to \u0060object?\u0060 in \u0060tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0060. No assertions or expected values were touched, and I made no product code changes. The tests still check the same behaviour. This is a test-side fix for an API signature change, not a change in what the product does.\n\nVERDICT: TEST_ISSUE",
+        "Trace": [
+          {
+            "Index": 1,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0022}",
+                "Result": "using System;\nusing System.Collections.Generic;\nusing Xunit;\n\nnamespace CsvHelper.Tests.Dynamic\n{\n\tpublic class FastDynamicObjectTests\n\t{\n\t\t[Fact]\n\t\tpublic void Dynamic_SetAndGet_Works()\n\t\t{\n\t\t\tdynamic obj = new FastDynamicObject();\n\t\t\tobj.Id = 1;\n\t\t\tobj.Name = \u0022one\u0022;\n\n\t\t\tvar id = obj.Id;\n\t\t\tvar name = obj.Name;\n\n\t\t\tAssert.Equal(1, id);\n\t\t\tAssert.Equal(\u0022one\u0022, name);\n\t\t}\n\n\t\t[Fact]\n\t\tpublic void CopyTo_NegativeIndex_Throws()\n\t\t{\n\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\n\n\t\t\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, -1));\n\t\t}\n\n\t\t[Fact]\n\t\tpublic void CopyTo_IndexLargerThanArrayLength_Throws()\n\t\t{\n\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\n\n\t\t\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, a.Length));\n\t\t}\n\n\t\t[Fact]\n\t\tpublic void CopyTo_SourceIsLargerThanDestination_Throws()\n\t\t{\n\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\t\t\td[\u0022a\u0022] = 1;\n\t\t\td[\u0022b\u0022] = 2;\n\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\n\n\t\t\tAssert.Throws\u003CArgumentException\u003E(() =\u003E d.CopyTo(a, 0));\n\t\t}\n\n\t\t[Fact]\n\t\tpublic void CopyTo_IndexGreaterThanZeroAndSourceIsLargerThanDestination_Throws()\n\t\t{\n\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\t\t\td[\u0022a\u0022] = 1;\n\t\t\td[\u0022b\u0022] = 2;\n\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[2];\n\n\t\t\tAssert.Throws\u003CArgumentException\u003E(() =\u003E d.CopyTo(a, 1));\n\t\t}\n\n\t\t[Fact]\n\t\tpublic void CopyTo_StartAtZero_Copies()\n\t\t{\n\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\t\t\td[\u0022a\u0022] = 1;\n\t\t\td[\u0022b\u0022] = 2;\n\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[2];\n\n\t\t\td.CopyTo(a, 0);\n\n\t\t\tAssert.Equal(\u0022a\u0022, a[0].Key);\n\t\t\tAssert.Equal(1, a[0].Value);\n\t\t\tAssert.Equal(\u0022b\u0022, a[1].Key);\n\t\t\tAssert.Equal(2, a[1].Value);\n\t\t}\n\n\t\t[Fact]\n\t\tpublic void CopyTo_StartGreaterThanZero_Copies()\n\t\t{\n\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\t\t\td[\u0022a\u0022] = 1;\n\t\t\td[\u0022b\u0022] = 2;\n\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[4];\n\n\t\t\td.CopyTo(a, 1);\n\n\t\t\tAssert.Null(a[0].Key);\n\t\t\tAssert.Null(a[0].Value);\n\t\t\tAssert.Equal(\u0022a\u0022, a[1].Key);\n\t\t\tAssert.Equal(1, a[1].Value);\n\t\t\tAssert.Equal(\u0022b\u0022, a[2].Key);\n\t\t\tAssert.Equal(2, a[2].Value);\n\t\t\tAssert.Null(a[3].Key);\n\t\t\tAssert.Null(a[3].Value);\n\t\t}\n\t}\n}\n"
+              }
+            ],
+            "ContextSize": 2,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 2,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "replace_in_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0022, \u0022old_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\\n\\n\\t\\t\\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, -1));\u0022, \u0022new_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object?\u003E[1];\\n\\n\\t\\t\\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, -1));\u0022}",
+                "Result": "Edited tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs."
+              },
+              {
+                "Tool": "replace_in_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0022, \u0022old_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\\n\\n\\t\\t\\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, a.Length));\u0022, \u0022new_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object?\u003E[1];\\n\\n\\t\\t\\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, a.Length));\u0022}",
+                "Result": "Edited tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs."
+              },
+              {
+                "Tool": "replace_in_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0022, \u0022old_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\u0022, \u0022new_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object?\u003E[1];\u0022}",
+                "Result": "Edited tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs."
+              },
+              {
+                "Tool": "replace_in_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0022, \u0022old_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object\u003E[2];\\n\\n\\t\\t\\tAssert.Throws\u0022, \u0022new_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object?\u003E[2];\\n\\n\\t\\t\\tAssert.Throws\u0022}",
+                "Result": "Edited tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs."
+              },
+              {
+                "Tool": "replace_in_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0022, \u0022old_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object\u003E[2];\\n\\n\\t\\t\\td.CopyTo\u0022, \u0022new_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object?\u003E[2];\\n\\n\\t\\t\\td.CopyTo\u0022}",
+                "Result": "Edited tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs."
+              },
+              {
+                "Tool": "replace_in_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0022, \u0022old_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object\u003E[4];\u0022, \u0022new_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object?\u003E[4];\u0022}",
+                "Result": "Edited tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs."
+              }
+            ],
+            "ContextSize": 4,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 3,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "run_test",
+                "ArgumentsJson": "{}",
+                "Result": "PASSED: 7 of 7 test(s) passed."
+              }
+            ],
+            "ContextSize": 11,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 4,
+            "Answered": true,
+            "ToolEvents": [],
+            "ContextSize": 13,
+            "ContextTrimmed": false
+          }
+        ],
+        "StoppedBy": "Model",
+        "Iterations": 4,
+        "ToolEvents": [
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0022}",
+            "Result": "using System;\nusing System.Collections.Generic;\nusing Xunit;\n\nnamespace CsvHelper.Tests.Dynamic\n{\n\tpublic class FastDynamicObjectTests\n\t{\n\t\t[Fact]\n\t\tpublic void Dynamic_SetAndGet_Works()\n\t\t{\n\t\t\tdynamic obj = new FastDynamicObject();\n\t\t\tobj.Id = 1;\n\t\t\tobj.Name = \u0022one\u0022;\n\n\t\t\tvar id = obj.Id;\n\t\t\tvar name = obj.Name;\n\n\t\t\tAssert.Equal(1, id);\n\t\t\tAssert.Equal(\u0022one\u0022, name);\n\t\t}\n\n\t\t[Fact]\n\t\tpublic void CopyTo_NegativeIndex_Throws()\n\t\t{\n\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\n\n\t\t\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, -1));\n\t\t}\n\n\t\t[Fact]\n\t\tpublic void CopyTo_IndexLargerThanArrayLength_Throws()\n\t\t{\n\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\n\n\t\t\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, a.Length));\n\t\t}\n\n\t\t[Fact]\n\t\tpublic void CopyTo_SourceIsLargerThanDestination_Throws()\n\t\t{\n\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\t\t\td[\u0022a\u0022] = 1;\n\t\t\td[\u0022b\u0022] = 2;\n\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\n\n\t\t\tAssert.Throws\u003CArgumentException\u003E(() =\u003E d.CopyTo(a, 0));\n\t\t}\n\n\t\t[Fact]\n\t\tpublic void CopyTo_IndexGreaterThanZeroAndSourceIsLargerThanDestination_Throws()\n\t\t{\n\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\t\t\td[\u0022a\u0022] = 1;\n\t\t\td[\u0022b\u0022] = 2;\n\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[2];\n\n\t\t\tAssert.Throws\u003CArgumentException\u003E(() =\u003E d.CopyTo(a, 1));\n\t\t}\n\n\t\t[Fact]\n\t\tpublic void CopyTo_StartAtZero_Copies()\n\t\t{\n\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\t\t\td[\u0022a\u0022] = 1;\n\t\t\td[\u0022b\u0022] = 2;\n\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[2];\n\n\t\t\td.CopyTo(a, 0);\n\n\t\t\tAssert.Equal(\u0022a\u0022, a[0].Key);\n\t\t\tAssert.Equal(1, a[0].Value);\n\t\t\tAssert.Equal(\u0022b\u0022, a[1].Key);\n\t\t\tAssert.Equal(2, a[1].Value);\n\t\t}\n\n\t\t[Fact]\n\t\tpublic void CopyTo_StartGreaterThanZero_Copies()\n\t\t{\n\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\t\t\td[\u0022a\u0022] = 1;\n\t\t\td[\u0022b\u0022] = 2;\n\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[4];\n\n\t\t\td.CopyTo(a, 1);\n\n\t\t\tAssert.Null(a[0].Key);\n\t\t\tAssert.Null(a[0].Value);\n\t\t\tAssert.Equal(\u0022a\u0022, a[1].Key);\n\t\t\tAssert.Equal(1, a[1].Value);\n\t\t\tAssert.Equal(\u0022b\u0022, a[2].Key);\n\t\t\tAssert.Equal(2, a[2].Value);\n\t\t\tAssert.Null(a[3].Key);\n\t\t\tAssert.Null(a[3].Value);\n\t\t}\n\t}\n}\n"
+          },
+          {
+            "Tool": "replace_in_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0022, \u0022old_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\\n\\n\\t\\t\\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, -1));\u0022, \u0022new_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object?\u003E[1];\\n\\n\\t\\t\\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, -1));\u0022}",
+            "Result": "Edited tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs."
+          },
+          {
+            "Tool": "replace_in_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0022, \u0022old_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\\n\\n\\t\\t\\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, a.Length));\u0022, \u0022new_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object?\u003E[1];\\n\\n\\t\\t\\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, a.Length));\u0022}",
+            "Result": "Edited tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs."
+          },
+          {
+            "Tool": "replace_in_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0022, \u0022old_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\u0022, \u0022new_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object?\u003E[1];\u0022}",
+            "Result": "Edited tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs."
+          },
+          {
+            "Tool": "replace_in_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0022, \u0022old_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object\u003E[2];\\n\\n\\t\\t\\tAssert.Throws\u0022, \u0022new_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object?\u003E[2];\\n\\n\\t\\t\\tAssert.Throws\u0022}",
+            "Result": "Edited tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs."
+          },
+          {
+            "Tool": "replace_in_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0022, \u0022old_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object\u003E[2];\\n\\n\\t\\t\\td.CopyTo\u0022, \u0022new_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object?\u003E[2];\\n\\n\\t\\t\\td.CopyTo\u0022}",
+            "Result": "Edited tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs."
+          },
+          {
+            "Tool": "replace_in_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\u0022, \u0022old_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object\u003E[4];\u0022, \u0022new_text\u0022: \u0022\\t\\t\\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\\n\\t\\t\\td[\\\u0022a\\\u0022] = 1;\\n\\t\\t\\td[\\\u0022b\\\u0022] = 2;\\n\\t\\t\\tvar a = new KeyValuePair\u003Cstring, object?\u003E[4];\u0022}",
+            "Result": "Edited tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs."
+          },
+          {
+            "Tool": "run_test",
+            "ArgumentsJson": "{}",
+            "Result": "PASSED: 7 of 7 test(s) passed."
+          }
+        ]
+      },
+      "Patch": "diff --git a/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs b/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\nindex c5e8283..8d0509e 100644\n--- a/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\n\u002B\u002B\u002B b/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\n@@ -1,4 \u002B1,4 @@\n-\uFEFFusing System;\n\u002Busing System;\n using System.Collections.Generic;\n using Xunit;\n \n@@ -23,8 \u002B23,8 @@ namespace CsvHelper.Tests.Dynamic\n \t\t[Fact]\n \t\tpublic void CopyTo_NegativeIndex_Throws()\n \t\t{\n-\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n-\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\n\u002B\t\t\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\n\u002B\t\t\tvar a = new KeyValuePair\u003Cstring, object?\u003E[1];\n \n \t\t\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, -1));\n \t\t}\n@@ -32,8 \u002B32,8 @@ namespace CsvHelper.Tests.Dynamic\n \t\t[Fact]\n \t\tpublic void CopyTo_IndexLargerThanArrayLength_Throws()\n \t\t{\n-\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n-\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\n\u002B\t\t\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\n\u002B\t\t\tvar a = new KeyValuePair\u003Cstring, object?\u003E[1];\n \n \t\t\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, a.Length));\n \t\t}\n@@ -41,10 \u002B41,10 @@ namespace CsvHelper.Tests.Dynamic\n \t\t[Fact]\n \t\tpublic void CopyTo_SourceIsLargerThanDestination_Throws()\n \t\t{\n-\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\u002B\t\t\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\n \t\t\td[\u0022a\u0022] = 1;\n \t\t\td[\u0022b\u0022] = 2;\n-\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\n\u002B\t\t\tvar a = new KeyValuePair\u003Cstring, object?\u003E[1];\n \n \t\t\tAssert.Throws\u003CArgumentException\u003E(() =\u003E d.CopyTo(a, 0));\n \t\t}\n@@ -52,10 \u002B52,10 @@ namespace CsvHelper.Tests.Dynamic\n \t\t[Fact]\n \t\tpublic void CopyTo_IndexGreaterThanZeroAndSourceIsLargerThanDestination_Throws()\n \t\t{\n-\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\u002B\t\t\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\n \t\t\td[\u0022a\u0022] = 1;\n \t\t\td[\u0022b\u0022] = 2;\n-\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[2];\n\u002B\t\t\tvar a = new KeyValuePair\u003Cstring, object?\u003E[2];\n \n \t\t\tAssert.Throws\u003CArgumentException\u003E(() =\u003E d.CopyTo(a, 1));\n \t\t}\n@@ -63,10 \u002B63,10 @@ namespace CsvHelper.Tests.Dynamic\n \t\t[Fact]\n \t\tpublic void CopyTo_StartAtZero_Copies()\n \t\t{\n-\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\u002B\t\t\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\n \t\t\td[\u0022a\u0022] = 1;\n \t\t\td[\u0022b\u0022] = 2;\n-\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[2];\n\u002B\t\t\tvar a = new KeyValuePair\u003Cstring, object?\u003E[2];\n \n \t\t\td.CopyTo(a, 0);\n \n@@ -79,10 \u002B79,10 @@ namespace CsvHelper.Tests.Dynamic\n \t\t[Fact]\n \t\tpublic void CopyTo_StartGreaterThanZero_Copies()\n \t\t{\n-\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\u002B\t\t\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\n \t\t\td[\u0022a\u0022] = 1;\n \t\t\td[\u0022b\u0022] = 2;\n-\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[4];\n\u002B\t\t\tvar a = new KeyValuePair\u003Cstring, object?\u003E[4];\n \n \t\t\td.CopyTo(a, 1);\n \n",
+      "Verification": {
+        "Passed": true,
+        "Reason": "1 file(s) changed, about 24 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 1056 neighbouring test(s) checked, none newly broken",
+        "Checks": [
+          "1 file(s) changed, about 24 line(s)",
+          "diff obeys the patch policy",
+          "target test passed 3 of 3 runs",
+          "1056 neighbouring test(s) checked, none newly broken"
+        ]
+      }
+    }
+  ],
+  "Patch": "diff --git a/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs b/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\nindex c5e8283..8d0509e 100644\n--- a/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\n\u002B\u002B\u002B b/tests/CsvHelper.Tests/Dynamic/FastDynamicTests.cs\n@@ -1,4 \u002B1,4 @@\n-\uFEFFusing System;\n\u002Busing System;\n using System.Collections.Generic;\n using Xunit;\n \n@@ -23,8 \u002B23,8 @@ namespace CsvHelper.Tests.Dynamic\n \t\t[Fact]\n \t\tpublic void CopyTo_NegativeIndex_Throws()\n \t\t{\n-\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n-\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\n\u002B\t\t\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\n\u002B\t\t\tvar a = new KeyValuePair\u003Cstring, object?\u003E[1];\n \n \t\t\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, -1));\n \t\t}\n@@ -32,8 \u002B32,8 @@ namespace CsvHelper.Tests.Dynamic\n \t\t[Fact]\n \t\tpublic void CopyTo_IndexLargerThanArrayLength_Throws()\n \t\t{\n-\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n-\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\n\u002B\t\t\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\n\u002B\t\t\tvar a = new KeyValuePair\u003Cstring, object?\u003E[1];\n \n \t\t\tAssert.Throws\u003CArgumentOutOfRangeException\u003E(() =\u003E d.CopyTo(a, a.Length));\n \t\t}\n@@ -41,10 \u002B41,10 @@ namespace CsvHelper.Tests.Dynamic\n \t\t[Fact]\n \t\tpublic void CopyTo_SourceIsLargerThanDestination_Throws()\n \t\t{\n-\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\u002B\t\t\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\n \t\t\td[\u0022a\u0022] = 1;\n \t\t\td[\u0022b\u0022] = 2;\n-\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[1];\n\u002B\t\t\tvar a = new KeyValuePair\u003Cstring, object?\u003E[1];\n \n \t\t\tAssert.Throws\u003CArgumentException\u003E(() =\u003E d.CopyTo(a, 0));\n \t\t}\n@@ -52,10 \u002B52,10 @@ namespace CsvHelper.Tests.Dynamic\n \t\t[Fact]\n \t\tpublic void CopyTo_IndexGreaterThanZeroAndSourceIsLargerThanDestination_Throws()\n \t\t{\n-\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\u002B\t\t\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\n \t\t\td[\u0022a\u0022] = 1;\n \t\t\td[\u0022b\u0022] = 2;\n-\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[2];\n\u002B\t\t\tvar a = new KeyValuePair\u003Cstring, object?\u003E[2];\n \n \t\t\tAssert.Throws\u003CArgumentException\u003E(() =\u003E d.CopyTo(a, 1));\n \t\t}\n@@ -63,10 \u002B63,10 @@ namespace CsvHelper.Tests.Dynamic\n \t\t[Fact]\n \t\tpublic void CopyTo_StartAtZero_Copies()\n \t\t{\n-\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\u002B\t\t\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\n \t\t\td[\u0022a\u0022] = 1;\n \t\t\td[\u0022b\u0022] = 2;\n-\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[2];\n\u002B\t\t\tvar a = new KeyValuePair\u003Cstring, object?\u003E[2];\n \n \t\t\td.CopyTo(a, 0);\n \n@@ -79,10 \u002B79,10 @@ namespace CsvHelper.Tests.Dynamic\n \t\t[Fact]\n \t\tpublic void CopyTo_StartGreaterThanZero_Copies()\n \t\t{\n-\t\t\tIDictionary\u003Cstring, object\u003E d = new FastDynamicObject();\n\u002B\t\t\tIDictionary\u003Cstring, object?\u003E d = new FastDynamicObject();\n \t\t\td[\u0022a\u0022] = 1;\n \t\t\td[\u0022b\u0022] = 2;\n-\t\t\tvar a = new KeyValuePair\u003Cstring, object\u003E[4];\n\u002B\t\t\tvar a = new KeyValuePair\u003Cstring, object?\u003E[4];\n \n \t\t\td.CopyTo(a, 1);\n \n",
+  "ReplayedFromMemory": false,
+  "LessonsUsed": [],
+  "Duration": "00:02:13.1204903",
+  "ModelCalls": 4
+}

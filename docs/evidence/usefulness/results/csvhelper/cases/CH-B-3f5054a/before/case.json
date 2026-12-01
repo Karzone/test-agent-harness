@@ -1,0 +1,26 @@
+{
+ "id": "CH-B-3f5054a",
+ "arm": "before",
+ "project": "CsvHelper",
+ "sha": "3f5054a84a730d808eded308241b856a1dc41444",
+ "title": "Merge branch 'Rob-Hague-fix-nongeneric-has-header'",
+ "date": "2024-01-26",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "CsvHelper.Tests.CsvWriterTests.WriteRecords_NonGeneric_HasHeaderRecord"
+ ],
+ "filter": "FullyQualifiedName~CsvHelper.Tests.CsvWriterTests.WriteRecords_NonGeneric_HasHeaderRecord",
+ "exitCode": 1,
+ "outcome": "NotFixed",
+ "triageSource": "none",
+ "triageReason": "No triage rule matched; the model will investigate.",
+ "attempts": 3,
+ "summary": "No verified fix after 3 attempt(s). Last rejection: No changes were made, so nothing can have been fixed.",
+ "seconds": 146,
+ "modelCalls": 60,
+ "promptTokens": 1486910,
+ "completionTokens": 9803,
+ "httpErrors": 0
+}

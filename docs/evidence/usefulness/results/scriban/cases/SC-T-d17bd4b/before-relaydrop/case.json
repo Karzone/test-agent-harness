@@ -1,0 +1,26 @@
+{
+ "id": "SC-T-d17bd4b",
+ "arm": "before",
+ "project": "Scriban",
+ "sha": "d17bd4bf6e9a4cfef56ba4096115d8eee1e2345c",
+ "title": "Share LoopLimit across nested iteration",
+ "date": "2026-07-29",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Scriban.Tests.TestRuntime.LazyArrayMultiplyShouldAllowWorkWithinLoopLimit"
+ ],
+ "filter": "FullyQualifiedName~Scriban.Tests.TestRuntime.LazyArrayMultiplyShouldAllowWorkWithinLoopLimit",
+ "exitCode": 2,
+ "outcome": "HarnessError",
+ "triageSource": null,
+ "triageReason": null,
+ "attempts": 0,
+ "summary": null,
+ "seconds": 119,
+ "modelCalls": 36,
+ "promptTokens": 806001,
+ "completionTokens": 8297,
+ "httpErrors": 0
+}

@@ -1,0 +1,26 @@
+{
+ "id": "CH-T-f9e5fa4",
+ "arm": "after",
+ "project": "CsvHelper",
+ "sha": "f9e5fa47d7f53c9efa5b5509f438219b8495f7bb",
+ "title": "Added nullable to FastDynamicObject.",
+ "date": "2024-06-21",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "compile-break",
+ "failingTests": [
+  "CsvHelper.Tests.Dynamic.FastDynamicObjectTests"
+ ],
+ "filter": "FullyQualifiedName~CsvHelper.Tests.Dynamic.FastDynamicObjectTests.",
+ "exitCode": 0,
+ "outcome": "Fixed",
+ "triageSource": "none",
+ "triageReason": "No triage rule matched; the model will investigate.",
+ "attempts": 1,
+ "summary": "Verified fix on attempt 1: 1 file(s) changed, about 24 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 1056 neighbouring test(s) checked, none newly broken.",
+ "seconds": 136,
+ "modelCalls": 4,
+ "promptTokens": 26962,
+ "completionTokens": 2260,
+ "httpErrors": 0
+}

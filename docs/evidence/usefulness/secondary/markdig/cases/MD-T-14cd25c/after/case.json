@@ -1,0 +1,27 @@
+{
+ "id": "MD-T-14cd25c",
+ "arm": "after",
+ "project": "Markdig",
+ "sha": "14cd25c744d282b89f3d72b1780d083d4208b8b8",
+ "title": "Add strict GFM pipe table parsing mode",
+ "date": "2026-09-19",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Markdig.Tests.Specs.GFMPipeTables.TestExtensionsGfmPipeTable.ExtensionsGfmPipeTable_Example020",
+  "Markdig.Tests.Specs.GFMPipeTables.TestExtensionsGfmPipeTable.ExtensionsGfmPipeTable_Example021"
+ ],
+ "filter": "FullyQualifiedName~Markdig.Tests.Specs.GFMPipeTables.TestExtensionsGfmPipeTable.ExtensionsGfmPipeTable_Example020|FullyQualifiedName~Markdig.Tests.Specs.GFMPipeTables.TestExtensionsGfmPipeTable.ExtensionsGfmPipeTable_Example021",
+ "exitCode": 0,
+ "outcome": "Fixed",
+ "triageSource": "none",
+ "triageReason": "No triage rule matched; the model will investigate.",
+ "attempts": 1,
+ "summary": "Verified fix on attempt 1: 2 file(s) changed, about 39 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 3889 neighbouring test(s) checked, none newly broken.",
+ "seconds": 175,
+ "modelCalls": 17,
+ "promptTokens": 255464,
+ "completionTokens": 10486,
+ "httpErrors": 0
+}

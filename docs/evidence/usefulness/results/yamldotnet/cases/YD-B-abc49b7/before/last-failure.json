@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.CanSerializeNullType|FullyQualifiedName~YamlDotNet.Test.Serialization.SerializationTests.NullTypeRoundTrips",
+  "ExactKey": "6770ac29970d51fe",
+  "Shape": "system.nullreferenceexception : object reference not set to an instance of an object.",
+  "Headline": "System.NullReferenceException : Object reference not set to an instance of an object."
+}

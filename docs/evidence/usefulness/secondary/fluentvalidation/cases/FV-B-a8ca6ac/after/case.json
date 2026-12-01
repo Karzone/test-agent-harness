@@ -1,0 +1,27 @@
+{
+ "id": "FV-B-a8ca6ac",
+ "arm": "after",
+ "project": "FluentValidation",
+ "sha": "a8ca6ac3e7f35da9448a28e0ab84ae914cca4fb1",
+ "title": "Fix OverflowException in IsInEnum for ulong flags enums",
+ "date": "2026-11-03",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "FluentValidation.Tests.EnumValidatorTests.Flags_enum_with_high_bit_set_in_ulong_is_invalid_when_using_undefined_value",
+  "FluentValidation.Tests.EnumValidatorTests.Flags_enum_with_high_bit_set_in_ulong_is_valid"
+ ],
+ "filter": "FullyQualifiedName~FluentValidation.Tests.EnumValidatorTests.Flags_enum_with_high_bit_set_in_ulong_is_invalid_when_using_undefined_value|FullyQualifiedName~FluentValidation.Tests.EnumValidatorTests.Flags_enum_with_high_bit_set_in_ulong_is_valid",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect. The tests are correct, and the diff removed a fix.\n\n- **Failing code:** `EvaluateFlagEnumValues` in `EnumValidator.cs` now calls `Convert.ToInt64(enumValue)` on every member of the enum. For a `ulong`-backed flags enum with a member above `long.MaxValue`, such as `HighBit`, that call throws `OverflowException`. That is exactly what the stack trace shows.\n- **What the diff removed:** the old code reinterpreted `ulong` values with `unchecked((long)ulongValue)`. Its comment said this matched the `(long)` cast that `IsFlagsEnumDefined` applies to `UInt64` property values. The diff deleted that branch and gave no replacement. Nothing suggests overflow on high-bit `ulong` flags was meant to be the new behaviour.\n- **The tests:** `Flags_enum_with_high_bit_set_in_ulong_is_valid` and `..._is_invalid_when_using_undefined_value` expect high-bit `ulong` flags to validate normally. The first expects defined values to pass and the second expects undefined values to fail cleanly. Neither expects an exception, so the tests have nothing to fix.\n\nI made no edits. The product fix is to restore the `enumValue is ulong ulongValue ? unchecked((long)ulongValue) : Convert.ToInt64(enumValue)` handling in `EvaluateFlagEnumValues`. I did not run `run_test`, since there was no change to check.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 46,
+ "modelCalls": 3,
+ "promptTokens": 15645,
+ "completionTokens": 865,
+ "httpErrors": 0
+}

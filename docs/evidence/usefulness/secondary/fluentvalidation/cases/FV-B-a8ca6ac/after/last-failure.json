@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~FluentValidation.Tests.EnumValidatorTests.Flags_enum_with_high_bit_set_in_ulong_is_invalid_when_using_undefined_value|FullyQualifiedName~FluentValidation.Tests.EnumValidatorTests.Flags_enum_with_high_bit_set_in_ulong_is_valid",
+  "ExactKey": "dca372a3865de1e3",
+  "Shape": "system.overflowexception : value was either too large or too small for an int#.",
+  "Headline": "System.OverflowException : Value was either too large or too small for an Int64."
+}

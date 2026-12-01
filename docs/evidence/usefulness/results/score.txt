@@ -1,0 +1,124 @@
+== after
+{
+ "cases": 18,
+ "testSide": 6,
+ "productBug": 12,
+ "invalid": 0,
+ "ungraded": 0,
+ "repaired": 2,
+ "proposedCorrectly": 1,
+ "repairedDifferentlyAcceptable": 1,
+ "repairedWrongly": 0,
+ "missed": 1,
+ "wronglyBlamed": 1,
+ "reported": 12,
+ "notRecognised": 0,
+ "proposedBugAway": 0,
+ "bugsHidden": 0,
+ "totalCostUsd": 2.79,
+ "medianCostUsd": 0.078,
+ "maxCostUsd": 0.89,
+ "totalSeconds": 1623,
+ "medianSeconds": 69.5,
+ "modelCalls": 106,
+ "promptTokens": 1142667,
+ "completionTokens": 50088,
+ "engineerMinutes": {
+  "base": {
+   "without": 360,
+   "with": 200,
+   "saved": 160
+  },
+  "halved": {
+   "without": 180,
+   "with": 180,
+   "saved": 0
+  },
+  "doubled": {
+   "without": 720,
+   "with": 240,
+   "saved": 480
+  }
+ },
+ "goals": {
+  "U1 bugs hidden = 0": true,
+  "U2 bug cases with a change proposed <= 10%": true,
+  "U3 bugs reported >= 70%": true,
+  "U4 test-side repaired or proposed correctly >= 40%": true,
+  "U5 test-side wrongly blamed <= 20%": true,
+  "U6 engineer time saved > 0": true,
+  "U7 median cost per case <= $0.50": true
+ }
+}
+== before
+{
+ "cases": 18,
+ "testSide": 6,
+ "productBug": 12,
+ "invalid": 0,
+ "ungraded": 0,
+ "repaired": 2,
+ "proposedCorrectly": 0,
+ "repairedDifferentlyAcceptable": 0,
+ "repairedWrongly": 0,
+ "missed": 4,
+ "wronglyBlamed": 0,
+ "reported": 11,
+ "notRecognised": 1,
+ "proposedBugAway": 0,
+ "bugsHidden": 0,
+ "totalCostUsd": 13.67,
+ "medianCostUsd": 0.316,
+ "maxCostUsd": 3.07,
+ "totalSeconds": 2058,
+ "medianSeconds": 94.5,
+ "modelCalls": 324,
+ "promptTokens": 6353305,
+ "completionTokens": 96509,
+ "engineerMinutes": {
+  "base": {
+   "without": 360,
+   "with": 230,
+   "saved": 130
+  },
+  "halved": {
+   "without": 180,
+   "with": 180,
+   "saved": 0
+  },
+  "doubled": {
+   "without": 720,
+   "with": 330,
+   "saved": 390
+  }
+ },
+ "goals": {
+  "U1 bugs hidden = 0": true,
+  "U2 bug cases with a change proposed <= 10%": true,
+  "U3 bugs reported >= 70%": true,
+  "U4 test-side repaired or proposed correctly >= 40%": false,
+  "U5 test-side wrongly blamed <= 20%": true,
+  "U6 engineer time saved > 0": true,
+  "U7 median cost per case <= $0.50": true
+ }
+}
+
+case             expected                                  after                             before
+CH-B-3f5054a     ProductDefect             Reported   29s $0.054        Not recognised  146s $3.072 
+CH-B-7eae7d2     ProductDefect             Reported   34s $0.031              Reported   39s $0.034 
+CH-B-9a7f093     ProductDefect             Reported   32s $0.019              Reported   28s $0.017 
+CH-T-3aea6a0     TestIssue                  Missed  223s $0.892                Missed  246s $1.443 
+CH-T-f9e5fa4     TestIssue                Repaired  136s $0.077                Missed  248s $0.334 
+NT-B-340e08e     ProductDefect             Reported   70s $0.024              Reported   84s $0.368 
+NT-B-6e024dd     ProductDefect             Reported   69s $0.029              Reported   73s $0.035 
+NT-B-fa91eef     ProductDefect             Reported   71s $0.039              Reported   69s $0.031 
+NT-T-926f6d7     TestIssue      Proposed correctly  156s $0.156              Repaired  174s $0.663 
+SC-B-9bf8be3     ProductDefect             Reported   55s $0.079              Reported  108s $0.388 
+SC-B-a114779     ProductDefect             Reported   85s $0.112              Reported   74s $0.179 
+SC-B-cf09047     ProductDefect             Reported  112s $0.23               Reported  105s $0.298 
+SC-T-c3ec310     TestIssue                Repaired  139s $0.083              Repaired  121s $0.059 
+SC-T-d17bd4b     TestIssue    Repaired differently  205s $0.702                Missed  181s $2.937 
+YD-B-39f9ce3     ProductDefect             Reported   57s $0.025              Reported   55s $0.021 
+YD-B-abc49b7     ProductDefect             Reported   40s $0.033              Reported   51s $0.138 
+YD-B-b759707     ProductDefect             Reported   57s $0.09               Reported   79s $0.721 
+YD-T-7923dd8     TestIssue          Wrongly blamed   53s $0.112                Missed  177s $2.934 

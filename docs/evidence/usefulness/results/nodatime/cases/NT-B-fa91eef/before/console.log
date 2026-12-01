@@ -1,0 +1,35 @@
+Model: claude-sonnet-5-5
+Test:  FullyQualifiedName~NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits
+
+[harness] workspace: /tmp/tah-ws-b728db8de2
+[harness] running the test to capture the failure...
+[harness] triage: Unknown (none) - No triage rule matched; the model will investigate.
+[harness] recording which neighbouring tests already fail...
+[harness] attempt 1 of 3
+[iter 1] read_file({"path": "src/NodaTime/Period.cs"}) -> // Copyright 2010 The Noda Time Authors. All rights reserved. // Use of this source code is governed by the Ap...
+[iter 1] read_file({"path": "src/NodaTime.Test/PeriodTest.cs"}) -> // Copyright 2010 The Noda Time Authors. All rights reserved. // Use of this source code is governed by the Ap...
+[iter 2] answered
+
+--- Attempt 1: agent trace ---
+
+[iter 1] 2 tool call(s) [ctx: 2]
+  -> read_file({"path": "src/NodaTime/Period.cs"})
+     // Copyright 2010 The Noda Time Authors. All rights reserved. // Use of this source code is governed by the Apache License 2.0, //...
+  -> read_file({"path": "src/NodaTime.Test/PeriodTest.cs"})
+     // Copyright 2010 The Noda Time Authors. All rights reserved. // Use of this source code is governed by the Apache License 2.0, //...
+[iter 2] answered [ctx: 5]
+Stopped by: Model after 2 iteration(s)
+Agent said: This is a product defect, so I changed nothing and didn't re-run the test.  **Evidence:** the change in `Period.cs` made the nanoseconds calculation in `Period.Between(LocalDateTime, LocalDateTime, un...
+Verify:     FAIL - Not verified: the model concluded this is a product defect.
+
+--- Result ---
+
+Outcome:     ProductDefect
+Triage:      ProductDefect (model)
+Attempts:    1
+Model calls: 2
+Time:        68.6 s
+Product defect, in the model's judgement (no rule matched, so a person should confirm).
+
+Output written to /home/user/test-agent-harness/docs/evidence/usefulness/results/nodatime/cases/NT-B-fa91eef/before
+

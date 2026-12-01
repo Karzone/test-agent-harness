@@ -1,0 +1,105 @@
+4f7e6e346 -           skip     does not change both product and test code | Use commit sha and dependabot
+ea74e8229 -           skip     does not change both product and test code | Improve benchmark suite for performance work
+8b5bc2bbd -           skip     does not change both product and test code | Cache custom attribute lookups per property descriptor
+96bfe8b6a -           skip     does not change both product and test code | Avoid per-key allocations in GetProperty
+be656c0e1 -           skip     does not change both product and test code | Add GitHub Actions CI for pull request builds
+c2d9f740a -           skip     does not change both product and test code | Cache the per-property key node when serializing
+ae71462fb test-side   no-failure no test fails in the broken state | Quote scalars with a leading or trailing tab
+a2cab12a7 test-side   no-failure no test fails in the broken state | Quote string scalars that resolve to null (#493)
+39f9ce3aa product-bug case     tests-fail | Fix IndexOutOfRangeException when applying a naming conventi
+62aa79e48 test-side   no-failure no test fails in the broken state | Preserve literal scalars during type inference
+f11c5c541 test-side   no-failure no test fails in the broken state | More unbounded recursion
+748334a8f -           skip     does not change both product and test code | Static deserializer builder needed the default maximum recur
+7de88b296 test-side   no-failure no test fails in the broken state | Added default maximum recursion level of 130 (max when using
+5e9db71c3 -           skip     does not change both product and test code | Revert package upgrades
+944739780 -           skip     does not change both product and test code | Use NET 10 with benchmarks
+6fc459000 product-bug no-failure no test fails in the broken state | Add a parse method wrapper and caching to fix AoT compilatio
+ba6dd7d1f test-side   skip     also changes build files: YamlDotNet.Core7AoTCompileTest/YamlDotNet.Co | Security improvements
+941fe12bc -           skip     does not change both product and test code | Remove secrets from appveyor.yml
+88231d553 -           skip     does not change both product and test code | Update the GitHub token in the build definition
+f0ccfd89f test-side   skip     also changes build files: YamlDotNet.Test/YamlDotNet.Test.csproj, Yaml | Improve Native AOT Support (Closes #1085)
+2867ff540 -           skip     does not change both product and test code | fix #1031
+4dcd477ac -           skip     does not change both product and test code | Fix grammar in comments in DefaultValuesHandling.cs
+ad266a284 -           skip     does not change both product and test code | Use string interning
+35b9d66ed -           skip     does not change both product and test code | Nullable fixes in non-public code
+1854a0b74 -           skip     does not change both product and test code | CodeQL Advanced Workflow
+4fae1f06a -           skip     does not change both product and test code | Improve type fidelity in UnquotedStringTypeDeserialization t
+caf23818d product-bug excluded the maintainers' own commit does not build or run here | Fix remaining spec cases during parsing: L383, C2SP
+a868b9558 product-bug excluded the maintainers' own commit does not build or run here | Fix YamlException.ToString() to include stack trace
+b75970731 product-bug excluded the maintainers' own commit does not build or run here | Fix TODOs, typos, and add missing tests
+8383b307a -           skip     does not change both product and test code | Fix infinite loop in source generator exception handler
+53ef0151b -           skip     does not change both product and test code | Use pre-compiled static Regex instances in ScalarNodeDeseria
+389900163 -           skip     does not change both product and test code | Reduce code duplication in converters and event emitters
+abc49b7ca product-bug excluded the maintainers' own commit does not build or run here | Fix NullReferenceException when serializing null System.Type
+95e6f0863 test-side   skip     only adds tests; no existing test was modified | Allow specifying a maximum recursion for the deserializer
+8d1a5cb7f -           skip     does not change both product and test code | Update the NuGet API key
+d563aabcc -           skip     does not change both product and test code | Fix for gitversion and pinning it so it doesnt break...again
+4cadc0fe9 test-side   excluded the maintainers' own commit does not build or run here | Clean-up the "IsKey" logic
+b8ac2a98f -           skip     does not change both product and test code | Update NuGet API key
+ae480660f -           skip     does not change both product and test code | Use .net8 for create release
+380e2c453 product-bug excluded the maintainers' own commit does not build or run here | Fix nullable field types due to compiler optimizations
+d6a3c1f46 product-bug excluded the maintainers' own commit does not build or run here | fix: serialization using IndentedTextWriter causes missing i
+63721ee84 test-side   excluded the maintainers' own commit does not build or run here | perf: Optimize number parse logics
+4f93e42fc test-side   skip     only adds tests; no existing test was modified | Support struct aot
+7bed5cf07 -           skip     does not change both product and test code | Disable fsharp on AOT/Trimming
+9a977ef47 test-side   excluded the maintainers' own commit does not build or run here | perf: Optimize regular numbers parse logics
+9495afa1f product-bug excluded the maintainers' own commit does not build or run here | fix: floating-point number serialization issue for non-norma
+caf23818d product-bug no-failure no test fails in the broken state | Fix remaining spec cases during parsing: L383, C2SP
+a868b9558 product-bug excluded undoing the product fix stops the tests compiling (new API), so it is  | Fix YamlException.ToString() to include stack trace
+b75970731 product-bug case     tests-fail | Fix TODOs, typos, and add missing tests
+abc49b7ca product-bug case     tests-fail | Fix NullReferenceException when serializing null System.Type
+4cadc0fe9 test-side   no-failure no test fails in the broken state | Clean-up the "IsKey" logic
+380e2c453 product-bug skip     category quota already reached | Fix nullable field types due to compiler optimizations
+d6a3c1f46 product-bug skip     category quota already reached | fix: serialization using IndentedTextWriter causes missing i
+63721ee84 test-side   no-failure no test fails in the broken state | perf: Optimize number parse logics
+9a977ef47 test-side   no-failure no test fails in the broken state | perf: Optimize regular numbers parse logics
+9495afa1f product-bug skip     category quota already reached | fix: floating-point number serialization issue for non-norma
+d2128b286 product-bug skip     category quota already reached | Fix JSON serialization for UTF-32 characters.
+1055eb783 test-side   no-failure no test fails in the broken state | Support YamlConverterAttribute in attribute overrides
+7923dd8e6 test-side   case     tests-fail | Removes sealed from a number of classes and respects empty s
+c664e430d -           skip     does not change both product and test code | Update testing libraries and migrate FluentAssertions syntax
+875a4cdc6 -           skip     does not change both product and test code | Use collection expressions
+485daaa7f product-bug skip     category quota already reached | Fix warnings when building in linux due to IDE0055 bugs
+006090bf9 -           skip     does not change both product and test code | Warnings as errors and compiler error cleanup
+f32388185 -           skip     does not change both product and test code | Convert to use Central Package Management
+3d2e5775f -           skip     does not change both product and test code | Fix analyzer warnings on NET 9 SDK
+00026fb05 -           skip     does not change both product and test code | Switch from .nuspec files to project properties
+1127009c5 test-side   excluded broken state does not build for a non-code reason | Prevent forced quoting of strings with leading backslash
+aa9be23fd product-bug skip     category quota already reached | Fix build warnings in linux
+32ecda72b -           skip     does not change both product and test code | Eliminate allocs in TypeConverterCache lookup path
+440d60762 test-side   excluded broken state does not build for a non-code reason | Dont use enummember attribute when it's null or empty
+06b67d958 -           skip     does not change both product and test code | Enable .NET analyzers
+03f0e59ed test-side   excluded broken state does not build for a non-code reason | Support keys larger > 1024 characters
+62b7f59ce product-bug skip     category quota already reached | Fix single element with anchor inline mapping
+5240bf77f -           skip     does not change both product and test code | Added private member yaml member attrribute regression test
+c3b5bd041 -           skip     does not change both product and test code | Made the typeconvertercache a concurrent dictionary
+fc7739834 -           skip     does not change both product and test code | Eliminate allocations from CharacterAnalyzer<StringLookAhead
+3e15cee9a -           skip     does not change both product and test code | Cache lookups to IEnumerable<IYamlTypeConverter>
+de005eb07 -           skip     does not change both product and test code | Eliminate allocations from ReflectionUtility.GetImplementedI
+462c5a087 -           skip     does not change both product and test code | Avoid closures in CachedTypeInspector
+6d89d8d09 -           skip     does not change both product and test code | Use Attribute.GetCustomAttributes to reduce allocations / im
+2e317a52e product-bug skip     category quota already reached | Fix property handling when there are hidden properties
+ae070f18c test-side   skip     only adds tests; no existing test was modified | Force a plain value
+63283fd4f -           skip     does not change both product and test code | Set Langversion to 12.0 and use global Directory.Build.props
+efcd9c61b test-side   excluded broken state does not build for a non-code reason | Make DefaultObjectFactory thread safe
+9fe961091 -           skip     does not change both product and test code | Use ContinuousDelivery for gitversion to fix the builds
+8808c6f72 product-bug skip     also changes build files: YamlDotNet.Core7AoTCompileTest.Model/YamlDot | Fix bugs and add features
+760472fd7 -           skip     does not change both product and test code | Optimize YamlScalarNode.Load and YamlMappingNode.Load
+66cf6d987 -           skip     does not change both product and test code | feat: properly handle FSharp List deserialization
+95e6b4111 test-side   excluded broken state does not build for a non-code reason | ArrayNodeDeserializer can now deserialize circular reference
+23991bd3d -           skip     does not change both product and test code | Add FSharpOption support
+191087f45 -           skip     does not change both product and test code | Include symbols and deterministic build
+846ebf752 test-side   skip     also changes build files: YamlDotNet.Benchmark/YamlDotNet.Benchmark.cs | use correct framework
+53cfe3e71 product-bug skip     category quota already reached | Fix infinite recursion of the hash code function of YamlMapp
+22070fd40 -           skip     does not change both product and test code | Add a regression test for #656
+4da74f4cd -           skip     does not change both product and test code | Switch to using PackageLicenseExpression
+7ae209bae -           skip     does not change both product and test code | Quoted test changes to not log to stdout
+33ed33b97 product-bug skip     category quota already reached | Fixed #732, quote strings starting with whitespace character
+19d7875b2 product-bug skip     category quota already reached | Fixed #901 - private constructor and tag issue
+fa65881fd -           skip     does not change both product and test code | Handle blank lines in `Yaml.Text()`
+7daf14c9f -           skip     does not change both product and test code | Added .net8 libraries to appveyor
+0ca7b090a -           skip     does not change both product and test code | Make the type converters available to custom pre-processing 
+04a9dbbb4 test-side   skip     also changes build files: YamlDotNet.AotTest/YamlDotNet.AotTest.csproj | Breaking: Removes old frameworks, .net35, .net45
+88a918947 test-side   skip     also changes build files: YamlDotNet.Benchmark/YamlDotNet.Benchmark.cs | Enables #773
+6f8323eda -           skip     does not change both product and test code | Update the NuGet API key
+kept {'test-side': 1, 'product-bug': 3} examined {'test-side': 15, 'product-bug': 6}

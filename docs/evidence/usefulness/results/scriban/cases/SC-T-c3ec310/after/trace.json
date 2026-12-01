@@ -1,0 +1,220 @@
+{
+  "Outcome": "Fixed",
+  "Summary": "Verified fix on attempt 1: 1 file(s) changed, about 1 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 1016 neighbouring test(s) checked, none newly broken.",
+  "Filter": "FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins",
+  "Model": "claude-sonnet-5-5",
+  "Baseline": {
+    "BuildSucceeded": true,
+    "Tests": [
+      {
+        "Name": "A400_builtins(\u0022400-builtins/430-string.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/400-builtins.txt\u0022)",
+        "Outcome": "Failed",
+        "ErrorMessage": "  Assert.That(actual, Is.EqualTo(expected))\n  Expected string length 1549 but was 1558. Strings differ at index 1071.\n  Expected: \u0022...\\n parse_to_string\\n to_string\\n\\nList of all the builtin \u003Ctim...\u0022\n  But was:  \u0022...\\n parse_to_string\\n to_string\\n utc_now\\n\\nList of all the bui...\u0022\n  ----------------------------------------------^\n",
+        "StackTrace": "   at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at Scriban.Tests.TextAssert.AreEqual(String expected, String actual, DiffStyle diffStyle, TextWriter output) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TextAssert.cs:line 97\n   at Scriban.Tests.TextAssert.AreEqual(String expected, String actual) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TextAssert.cs:line 26\n   at Scriban.Tests.TestParser.AssertTemplate(String expected, String input, ScriptLang lang, Boolean isRoundtripTest, Boolean supportExactRoundtrip, Object model, Boolean specialLiquid, Boolean expectParsingErrorForRountrip, Boolean supportRoundTrip, Boolean testASTInstead) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TestParser.cs:line 1150\n   at Scriban.Tests.TestParser.TestFile(String inputName, Boolean testASTInstead) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TestParser.cs:line 943\n   at Scriban.Tests.TestParser.A400_builtins(String inputName) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TestParser.cs:line 704\n\n1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at Scriban.Tests.TextAssert.AreEqual(String expected, String actual, DiffStyle diffSty...",
+        "StdOut": "... add_range\n any\n compact\n concat\n contains\n cycle\n each\n filter\n first\n insert_at\n join\n last\n limit\n map\n offset\n remove_at\n reverse\n size\n sort\n uniq\n\nList of all the builtin \u003Cmath\u003E functions:\n abs\n ceil\n divided_by\n floor\n format\n is_number\n minus\n modulo\n plus\n random\n round\n times\n uuid\n\nList of all the builtin \u003Cstring\u003E functions:\n append\n base64_decode\n base64_encode\n capitalize\n capitalizewords\n contains\n downcase\n empty\n ends_with\n equals_ignore_case\n escape\n handleize\n hmac_sha1\n hmac_sha256\n hmac_sha512\n index_of\n literal\n lstrip\n md5\n pad_left\n pad_right\n pluralize\n prepend\n remove\n remove_first\n remove_last\n replace\n replace_first\n rstrip\n sha1\n sha256\n sha512\n size\n slice\n slice1\n split\n starts_with\n strip\n strip_newlines\n to_double\n to_float\n to_int\n to_long\n truncate\n truncatewords\n upcase\n whitespace\n\nList of all the builtin \u003Cdate\u003E functions:\n add_days\n add_hours\n add_milliseconds\n add_minutes\n add_months\n add_seconds\n add_years\n default_format\n format\n now\n parse\n parse_to_string\n to_string\n\nList of all the builtin \u003Ctimespan\u003E functions:\n from_days\n from_hours\n from_milliseconds\n from_minutes\n from_seconds\n parse\n zero\n\nList of all the builtin \u003Cobject\u003E functions:\n default\n eval\n eval_template\n format\n from_json\n has_key\n has_value\n keys\n kind\n size\n to_json\n typeof\n values\n\nList of all the builtin \u003Cregex\u003E functions:\n escape\n match\n matches\n replace\n split\n unescape\n\nList of all the builtin \u003Chtml\u003E functions:\n escape\n newline_to_br\n strip\n url_encode\n url_escape"
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/410-array.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/460-regex.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/440-date.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/450-object.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/420-math.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/410-array-cycle-error1.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      },
+      {
+        "Name": "A400_builtins(\u0022400-builtins/470-html.txt\u0022)",
+        "Outcome": "Passed",
+        "ErrorMessage": null,
+        "StackTrace": null,
+        "StdOut": null
+      }
+    ],
+    "OutputTail": "...of all the builtin \u003Cobject\u003E functions:\n  default\n  eval\n  eval_template\n  format\n  from_json\n  has_key\n  has_value\n  keys\n  kind\n  size\n  to_json\n  typeof\n  values\n \n List of all the builtin \u003Cregex\u003E functions:\n  escape\n  match\n  matches\n  replace\n  split\n  unescape\n \n List of all the builtin \u003Chtml\u003E functions:\n  escape\n  newline_to_br\n  strip\n  url_encode\n  url_escape\n \n \n Expected\n -----------\n List of all the builtin \u003Carray\u003E functions:\n  add\n  add_range\n  any\n  compact\n  concat\n  contains\n  cycle\n  each\n  filter\n  first\n  insert_at\n  join\n  last\n  limit\n  map\n  offset\n  remove_at\n  reverse\n  size\n  sort\n  uniq\n \n List of all the builtin \u003Cmath\u003E functions:\n  abs\n  ceil\n  divided_by\n  floor\n  format\n  is_number\n  minus\n  modulo\n  plus\n  random\n  round\n  times\n  uuid\n \n List of all the builtin \u003Cstring\u003E functions:\n  append\n  base64_decode\n  base64_encode\n  capitalize\n  capitalizewords\n  contains\n  downcase\n  empty\n  ends_with\n  equals_ignore_case\n  escape\n  handleize\n  hmac_sha1\n  hmac_sha256\n  hmac_sha512\n  index_of\n  literal\n  lstrip\n  md5\n  pad_left\n  pad_right\n  pluralize\n  prepend\n  remove\n  remove_first\n  remove_last\n  replace\n  replace_first\n  rstrip\n  sha1\n  sha256\n  sha512\n  size\n  slice\n  slice1\n  split\n  starts_with\n  strip\n  strip_newlines\n  to_double\n  to_float\n  to_int\n  to_long\n  truncate\n  truncatewords\n  upcase\n  whitespace\n \n List of all the builtin \u003Cdate\u003E functions:\n  add_days\n  add_hours\n  add_milliseconds\n  add_minutes\n  add_months\n  add_seconds\n  add_years\n  default_format\n  format\n  now\n  parse\n  parse_to_string\n  to_string\n \n List of all the builtin \u003Ctimespan\u003E functions:\n  from_days\n  from_hours\n  from_milliseconds\n  from_minutes\n  from_seconds\n  parse\n  zero\n \n List of all the builtin \u003Cobject\u003E functions:\n  default\n  eval\n  eval_template\n  format\n  from_json\n  has_key\n  has_value\n  keys\n  kind\n  size\n  to_json\n  typeof\n  values\n \n List of all the builtin \u003Cregex\u003E functions:\n  escape\n  match\n  matches\n  replace\n  split\n  unescape\n \n List of all the builtin \u003Chtml\u003E functions:\n  escape\n  newline_to_br\n  strip\n  url_encode\n  url_escape\n \n\n\nResults File: /tmp/tah-trx-7b6f1cf12ae04256aacf3b9dad725378/results.trx\n\nFailed!  - Failed:     1, Passed:     8, Skipped:     0, Total:     9, Duration: 876 ms - Scriban.Tests.dll (net10.0)\nVSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.\n",
+    "NoTestsMatched": false,
+    "AllPassed": false,
+    "IsEnvironmentFailure": false,
+    "NotPassedNames": [
+      "A400_builtins(\u0022400-builtins/400-builtins.txt\u0022)"
+    ]
+  },
+  "Signature": {
+    "ExactKey": "a721004b80c50f18",
+    "Shape": "assert.that(actual, is.equalto(expected)) expected string length # but was #. strings differ at index #. expected: * but was: * ----------------------------------------------^",
+    "Headline": "Assert.That(actual, Is.EqualTo(expected))"
+  },
+  "Triage": {
+    "Kind": "Unknown",
+    "Source": "none",
+    "Reason": "No triage rule matched; the model will investigate."
+  },
+  "Attempts": [
+    {
+      "Number": 1,
+      "Loop": {
+        "Answer": "The test failed because the expected output was out of date, not because the product is wrong.\n\nThe diff adds a new built-in, \u0060date.utc_now\u0060. It adds \u0060DateTimeFunctions.UtcNow()\u0060 with documentation, and registers it in \u0060CustomFunction.Generated.cs\u0060. The addition looks deliberate and consistent. The builtins test prints every function in each built-in object, so the \u0060\u003Cdate\u003E\u0060 list now has one more entry, \u0060utc_now\u0060, after \u0060to_string\u0060.\n\nI added \u0060 utc_now\u0060 after \u0060 to_string\u0060 in \u0060src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt\u0060. After that, \u0060run_test\u0060 passed all 9 tests. My first edit was rejected because I had the wrong indentation in the match text, so I retried with the exact text.\n\nA person should confirm that \u0060utc_now\u0060 belongs in the expected \u0060\u003Cdate\u003E\u0060 list.\n\nVERDICT: BEHAVIOUR_CHANGE",
+        "Trace": [
+          {
+            "Index": 1,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "search",
+                "ArgumentsJson": "{\u0022text\u0022: \u0022parse_to_string\u0022}",
+                "Result": "src/Scriban/Functions/LiquidBuiltinsFunctions.cs:55: case \u0022date\u0022: target = \u0022date\u0022; member = \u0022parse_to_string\u0022; return true;\nsrc/Scriban/Functions/DateTimeFunctions.cs:385: /// {{ date.parse_to_string \u00272016/01/05\u0027 \u0027%Y--%m--%d\u0027 }}\nsrc/Scriban/Functions/DateTimeFunctions.cs:386: /// {{ \u002203 14, 2016\u0022 | date.parse_to_string \u0022%b %d, %y\u0022 input_pattern: \u0022%m %d, %Y\u0022 }}\nsrc/Scriban/Functions/DateTimeFunctions.cs:387: /// {{ \u00222025-01-01 14:01:23\u0022 | date.parse_to_string \u0022%r\u0022 input_pattern: \u0022%Y-%m-%d %k:%M:%S\u0022 }}\nsrc/Scriban/Functions/DateTimeFunctions.cs:388: /// {{ \u002203/01/2025 14:01:23\u0022 | date.parse_to_string \u0022%F\u0022 input_culture:\u0027en-US\u0027 output_culture:\u0027en-GB\u0027 }}\nsrc/Scriban.Tests/TestFunctions.cs:202: TestParser.AssertTemplate(\u0022true\u0022, \u0022{{ (null | date.parse_to_string) == null }}\u0022);\nsrc/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt:100: parse_to_string\nsrc/Scriban.Tests/TestFiles/400-builtins/440-date.txt:52: {{ date.parse_to_string \u00272016/01/05\u0027 \u0027%Y--%m--%d\u0027 }}\nsrc/Scriban.Tests/TestFiles/400-builtins/440-date.txt:53: {{ \u0022March 14, 2016\u0022 | date.parse_to_string \u0022%b %d, %y\u0022 }}\nsrc/Scriban.Tests/TestFiles/400-builtins/440-date.txt:54: {{ \u00222026-04-26\u0022 | date.parse_to_string \u0022%Y\u0022 }}\nsrc/Scriban.Tests/TestFiles/400-builtins/440-date.txt:55: This page was last updated at {{ \u00222025-09-22 19:10:00\u0022 | date.parse_to_string \u0022%Y-%m-%d %H:%M\u0022 }}.\nsrc/Scriban.Tests/TestFiles/400-builtins/440-date.txt:56: {{ \u002203 14, 2016\u0022 | date.parse_to_string \u0022%b %d, %y\u0022 input_pattern: \u0022%m %d, %Y\u0022 }}\nsite/docs/builtins/date.md:38: - [\u0060date.parse_to_string\u0060](#dateparse_to_string)\nsite/docs/builtins/date.md:288: ### \u0060date.parse_to_string\u0060\nsite/docs/builtins/date.md:291: date.parse_to_string \u003Ctext\u003E \u003Coutput_pattern\u003E? \u003Coutput_culture\u003E? \u003Cinput_pattern\u003E? \u003Cinput_culture\u003E?\nsite/docs/builtins/date.md:312: \u003E **input** [Try out](/?template=%7B%7B%20date.parse_to_string%20%272016%2F01%2F05%27%20%27%25Y--%25m--%25d%27%20%7D%7D%0A%7B%7B%20%2203%2014%2C%202016%22%20%7C%20date.parse_to_string%20%22%25b%20%25d%2C%20%25y%22%20input_pattern%3A%20%22%25m%20%25d%2C%20%25Y%22%20%7D%7D%0A%7B%7B%20%222025-01-01%2014%3A01%3A23%22%20%7C%20date.parse_to_string%20%22%25r%22%20input_pattern%3A%20%22%25Y-%25m-%25d%20%25k%3A%25M%3A%25S%22%20%7D%7D%0A%7B%7B%20%2203%2F01%2F2025%2014%3A01%3A23%22%20%7C%20date.parse_to_string%20%22%25F%22%20input_culture%3A%27en-US%27%20output_culture%3A%27en-GB%27%20%7D%7D\u0026model=%7B%7D)\nsite/docs/builtins/date.md:314: {{ \u0022{{\u0022 }} date.parse_to_string \u00272016/01/05\u0027 \u0027%Y--%m--%d\u0027 {{ \u0022}}\u0022 }}\nsite/docs/builtins/date.md:315: {{ \u0022{{\u0022 }} \u002203 14, 2016\u0022 | date.parse_to_string \u0022%b %d, %y\u0022 input_pattern: \u0022%m %d, %Y\u0022 {{ \u0022}}\u0022 }}\nsite/docs/builtins/date.md:316: {{ \u0022{{\u0022 }} \u00222025-01-01 14:01:23\u0022 | date.parse_to_string \u0022%r\u0022 input_pattern: \u0022%Y-%m-%d %k:%M:%S\u0022 {{ \u0022}}\u0022 }}\nsite/docs/builtins/date.md:317: {{ \u0022{{\u0022 }} \u002203/01/2025 14:01:23\u0022 | date.parse_to_string \u0022%F\u0022 input_culture:\u0027en-US\u0027 output_culture:\u0027en-GB\u0027 {{ \u0022}}\u0022 }}"
+              }
+            ],
+            "ContextSize": 2,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 2,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt\u0022, \u0022start_line\u0022: 85, \u0022end_line\u0022: 106}",
+                "Result": "85:  upcase\n86:  whitespace\n87: \n88: List of all the builtin \u003Cdate\u003E functions:\n89:  add_days\n90:  add_hours\n91:  add_milliseconds\n92:  add_minutes\n93:  add_months\n94:  add_seconds\n95:  add_years\n96:  default_format\n97:  format\n98:  now\n99:  parse\n100:  parse_to_string\n101:  to_string\n102: \n103: List of all the builtin \u003Ctimespan\u003E functions:\n104:  from_days\n105:  from_hours\n106:  from_milliseconds\n...(lines 107 to 140 not shown)"
+              }
+            ],
+            "ContextSize": 4,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 3,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "replace_in_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt\u0022, \u0022old_text\u0022: \u0022  parse_to_string\\n  to_string\\n\u0022, \u0022new_text\u0022: \u0022  parse_to_string\\n  to_string\\n  utc_now\\n\u0022}",
+                "Result": "Rejected: old_text was not found in the file. Read the file and copy the text exactly."
+              },
+              {
+                "Tool": "run_test",
+                "ArgumentsJson": "{}",
+                "Result": "FAILED: 8 of 9 test(s) passed.\n- A400_builtins(\u0022400-builtins/400-builtins.txt\u0022): Failed\n  Error: Assert.That(actual, Is.EqualTo(expected))\n  Expected string length 1549 but was 1558. Strings differ at index 1071.\n  Expected: \u0022...\\n parse_to_string\\n to_string\\n\\nList of all the builtin \u003Ctim...\u0022\n  But was:  \u0022...\\n parse_to_string\\n to_string\\n utc_now\\n\\nList of all the bui...\u0022\n  ----------------------------------------------^\n  Stack: at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at Scriban.Tests.TextAssert.AreEqual(String expected, String actual, DiffStyle diffStyle, TextWriter output) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TextAssert.cs:line 97\n   at Scriban.Tests.TextAssert.AreEqual(String expected, String actual) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TextAssert.cs:line 26\n   at Scriban.Tests.TestParser.AssertTemplate(String expected, String input, ScriptLang lang, Boolean isRoundtripTest, Boolean supportExactRoundtrip, Object model, Boolean specialLiquid, Boolean expectParsingErrorForRountrip, Boolean supportRoundTrip, Boolean testASTInstead) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TestParser.cs:line 1150\n   at Scriban.Tests.TestParser.TestFile(String inputName, Boolean testASTInstead) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TestParser.cs:line 943\n   at Scriban.Tests.TestParser.A400_builtins(String inputName) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TestParser.cs:line 704\n\n1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at Scriban.Tests.TextAssert.AreEqual(String expected, String actual, DiffStyle diffSty...\n  Output: ... add_range\n any\n compact\n concat\n contains\n cycle\n each\n filter\n first\n insert_at\n join\n last\n limit\n map\n offset\n remove_at\n reverse\n size\n sort\n uniq\n\nList of all the builtin \u003Cmath\u003E functions:\n abs\n ceil\n divided_by\n floor\n format\n is_number\n minus\n modulo\n plus\n random\n round\n times\n uuid\n\nList of all the builtin \u003Cstring\u003E functions:\n append\n base64_decode\n base64_encode\n capitalize\n capitalizewords\n contains\n downcase\n empty\n ends_with\n equals_ignore_case\n escape\n handleize\n hmac_sha1\n hmac_sha256\n hmac_sha512\n index_of\n literal\n lstrip\n md5\n pad_left\n pad_right\n pluralize\n prepend\n remove\n remove_first\n remove_last\n replace\n replace_first\n rstrip\n sha1\n sha256\n sha512\n size\n slice\n slice1\n split\n starts_with\n strip\n strip_newlines\n to_double\n to_float\n to_int\n to_long\n truncate\n truncatewords\n upcase\n whitespace\n\nList of all the builtin \u003Cdate\u003E functions:\n add_days\n add_hours\n add_milliseconds\n add_minutes\n add_months\n add_seconds\n add_years\n default_format\n format\n now\n parse\n parse_to_string\n to_string\n\nList of all the builtin \u003Ctimespan\u003E functions:\n from_days\n from_hours\n from_milliseconds\n from_minutes\n from_seconds\n parse\n zero\n\nList of all the builtin \u003Cobject\u003E functions:\n default\n eval\n eval_template\n format\n from_json\n has_key\n has_value\n keys\n kind\n size\n to_json\n typeof\n values\n\nList of all the builtin \u003Cregex\u003E func\n...(truncated)"
+              }
+            ],
+            "ContextSize": 6,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 4,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "replace_in_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt\u0022, \u0022old_text\u0022: \u0022parse_to_string\\n to_string\u0022, \u0022new_text\u0022: \u0022parse_to_string\\n to_string\\n utc_now\u0022}",
+                "Result": "Edited src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt."
+              },
+              {
+                "Tool": "run_test",
+                "ArgumentsJson": "{}",
+                "Result": "PASSED: 9 of 9 test(s) passed."
+              }
+            ],
+            "ContextSize": 9,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 5,
+            "Answered": true,
+            "ToolEvents": [],
+            "ContextSize": 12,
+            "ContextTrimmed": false
+          }
+        ],
+        "StoppedBy": "Model",
+        "Iterations": 5,
+        "ToolEvents": [
+          {
+            "Tool": "search",
+            "ArgumentsJson": "{\u0022text\u0022: \u0022parse_to_string\u0022}",
+            "Result": "src/Scriban/Functions/LiquidBuiltinsFunctions.cs:55: case \u0022date\u0022: target = \u0022date\u0022; member = \u0022parse_to_string\u0022; return true;\nsrc/Scriban/Functions/DateTimeFunctions.cs:385: /// {{ date.parse_to_string \u00272016/01/05\u0027 \u0027%Y--%m--%d\u0027 }}\nsrc/Scriban/Functions/DateTimeFunctions.cs:386: /// {{ \u002203 14, 2016\u0022 | date.parse_to_string \u0022%b %d, %y\u0022 input_pattern: \u0022%m %d, %Y\u0022 }}\nsrc/Scriban/Functions/DateTimeFunctions.cs:387: /// {{ \u00222025-01-01 14:01:23\u0022 | date.parse_to_string \u0022%r\u0022 input_pattern: \u0022%Y-%m-%d %k:%M:%S\u0022 }}\nsrc/Scriban/Functions/DateTimeFunctions.cs:388: /// {{ \u002203/01/2025 14:01:23\u0022 | date.parse_to_string \u0022%F\u0022 input_culture:\u0027en-US\u0027 output_culture:\u0027en-GB\u0027 }}\nsrc/Scriban.Tests/TestFunctions.cs:202: TestParser.AssertTemplate(\u0022true\u0022, \u0022{{ (null | date.parse_to_string) == null }}\u0022);\nsrc/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt:100: parse_to_string\nsrc/Scriban.Tests/TestFiles/400-builtins/440-date.txt:52: {{ date.parse_to_string \u00272016/01/05\u0027 \u0027%Y--%m--%d\u0027 }}\nsrc/Scriban.Tests/TestFiles/400-builtins/440-date.txt:53: {{ \u0022March 14, 2016\u0022 | date.parse_to_string \u0022%b %d, %y\u0022 }}\nsrc/Scriban.Tests/TestFiles/400-builtins/440-date.txt:54: {{ \u00222026-04-26\u0022 | date.parse_to_string \u0022%Y\u0022 }}\nsrc/Scriban.Tests/TestFiles/400-builtins/440-date.txt:55: This page was last updated at {{ \u00222025-09-22 19:10:00\u0022 | date.parse_to_string \u0022%Y-%m-%d %H:%M\u0022 }}.\nsrc/Scriban.Tests/TestFiles/400-builtins/440-date.txt:56: {{ \u002203 14, 2016\u0022 | date.parse_to_string \u0022%b %d, %y\u0022 input_pattern: \u0022%m %d, %Y\u0022 }}\nsite/docs/builtins/date.md:38: - [\u0060date.parse_to_string\u0060](#dateparse_to_string)\nsite/docs/builtins/date.md:288: ### \u0060date.parse_to_string\u0060\nsite/docs/builtins/date.md:291: date.parse_to_string \u003Ctext\u003E \u003Coutput_pattern\u003E? \u003Coutput_culture\u003E? \u003Cinput_pattern\u003E? \u003Cinput_culture\u003E?\nsite/docs/builtins/date.md:312: \u003E **input** [Try out](/?template=%7B%7B%20date.parse_to_string%20%272016%2F01%2F05%27%20%27%25Y--%25m--%25d%27%20%7D%7D%0A%7B%7B%20%2203%2014%2C%202016%22%20%7C%20date.parse_to_string%20%22%25b%20%25d%2C%20%25y%22%20input_pattern%3A%20%22%25m%20%25d%2C%20%25Y%22%20%7D%7D%0A%7B%7B%20%222025-01-01%2014%3A01%3A23%22%20%7C%20date.parse_to_string%20%22%25r%22%20input_pattern%3A%20%22%25Y-%25m-%25d%20%25k%3A%25M%3A%25S%22%20%7D%7D%0A%7B%7B%20%2203%2F01%2F2025%2014%3A01%3A23%22%20%7C%20date.parse_to_string%20%22%25F%22%20input_culture%3A%27en-US%27%20output_culture%3A%27en-GB%27%20%7D%7D\u0026model=%7B%7D)\nsite/docs/builtins/date.md:314: {{ \u0022{{\u0022 }} date.parse_to_string \u00272016/01/05\u0027 \u0027%Y--%m--%d\u0027 {{ \u0022}}\u0022 }}\nsite/docs/builtins/date.md:315: {{ \u0022{{\u0022 }} \u002203 14, 2016\u0022 | date.parse_to_string \u0022%b %d, %y\u0022 input_pattern: \u0022%m %d, %Y\u0022 {{ \u0022}}\u0022 }}\nsite/docs/builtins/date.md:316: {{ \u0022{{\u0022 }} \u00222025-01-01 14:01:23\u0022 | date.parse_to_string \u0022%r\u0022 input_pattern: \u0022%Y-%m-%d %k:%M:%S\u0022 {{ \u0022}}\u0022 }}\nsite/docs/builtins/date.md:317: {{ \u0022{{\u0022 }} \u002203/01/2025 14:01:23\u0022 | date.parse_to_string \u0022%F\u0022 input_culture:\u0027en-US\u0027 output_culture:\u0027en-GB\u0027 {{ \u0022}}\u0022 }}"
+          },
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt\u0022, \u0022start_line\u0022: 85, \u0022end_line\u0022: 106}",
+            "Result": "85:  upcase\n86:  whitespace\n87: \n88: List of all the builtin \u003Cdate\u003E functions:\n89:  add_days\n90:  add_hours\n91:  add_milliseconds\n92:  add_minutes\n93:  add_months\n94:  add_seconds\n95:  add_years\n96:  default_format\n97:  format\n98:  now\n99:  parse\n100:  parse_to_string\n101:  to_string\n102: \n103: List of all the builtin \u003Ctimespan\u003E functions:\n104:  from_days\n105:  from_hours\n106:  from_milliseconds\n...(lines 107 to 140 not shown)"
+          },
+          {
+            "Tool": "replace_in_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt\u0022, \u0022old_text\u0022: \u0022  parse_to_string\\n  to_string\\n\u0022, \u0022new_text\u0022: \u0022  parse_to_string\\n  to_string\\n  utc_now\\n\u0022}",
+            "Result": "Rejected: old_text was not found in the file. Read the file and copy the text exactly."
+          },
+          {
+            "Tool": "run_test",
+            "ArgumentsJson": "{}",
+            "Result": "FAILED: 8 of 9 test(s) passed.\n- A400_builtins(\u0022400-builtins/400-builtins.txt\u0022): Failed\n  Error: Assert.That(actual, Is.EqualTo(expected))\n  Expected string length 1549 but was 1558. Strings differ at index 1071.\n  Expected: \u0022...\\n parse_to_string\\n to_string\\n\\nList of all the builtin \u003Ctim...\u0022\n  But was:  \u0022...\\n parse_to_string\\n to_string\\n utc_now\\n\\nList of all the bui...\u0022\n  ----------------------------------------------^\n  Stack: at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at Scriban.Tests.TextAssert.AreEqual(String expected, String actual, DiffStyle diffStyle, TextWriter output) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TextAssert.cs:line 97\n   at Scriban.Tests.TextAssert.AreEqual(String expected, String actual) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TextAssert.cs:line 26\n   at Scriban.Tests.TestParser.AssertTemplate(String expected, String input, ScriptLang lang, Boolean isRoundtripTest, Boolean supportExactRoundtrip, Object model, Boolean specialLiquid, Boolean expectParsingErrorForRountrip, Boolean supportRoundTrip, Boolean testASTInstead) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TestParser.cs:line 1150\n   at Scriban.Tests.TestParser.TestFile(String inputName, Boolean testASTInstead) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TestParser.cs:line 943\n   at Scriban.Tests.TestParser.A400_builtins(String inputName) in /tmp/tah-ws-2fe76904f8/src/Scriban.Tests/TestParser.cs:line 704\n\n1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)\n   at Scriban.Tests.TextAssert.AreEqual(String expected, String actual, DiffStyle diffSty...\n  Output: ... add_range\n any\n compact\n concat\n contains\n cycle\n each\n filter\n first\n insert_at\n join\n last\n limit\n map\n offset\n remove_at\n reverse\n size\n sort\n uniq\n\nList of all the builtin \u003Cmath\u003E functions:\n abs\n ceil\n divided_by\n floor\n format\n is_number\n minus\n modulo\n plus\n random\n round\n times\n uuid\n\nList of all the builtin \u003Cstring\u003E functions:\n append\n base64_decode\n base64_encode\n capitalize\n capitalizewords\n contains\n downcase\n empty\n ends_with\n equals_ignore_case\n escape\n handleize\n hmac_sha1\n hmac_sha256\n hmac_sha512\n index_of\n literal\n lstrip\n md5\n pad_left\n pad_right\n pluralize\n prepend\n remove\n remove_first\n remove_last\n replace\n replace_first\n rstrip\n sha1\n sha256\n sha512\n size\n slice\n slice1\n split\n starts_with\n strip\n strip_newlines\n to_double\n to_float\n to_int\n to_long\n truncate\n truncatewords\n upcase\n whitespace\n\nList of all the builtin \u003Cdate\u003E functions:\n add_days\n add_hours\n add_milliseconds\n add_minutes\n add_months\n add_seconds\n add_years\n default_format\n format\n now\n parse\n parse_to_string\n to_string\n\nList of all the builtin \u003Ctimespan\u003E functions:\n from_days\n from_hours\n from_milliseconds\n from_minutes\n from_seconds\n parse\n zero\n\nList of all the builtin \u003Cobject\u003E functions:\n default\n eval\n eval_template\n format\n from_json\n has_key\n has_value\n keys\n kind\n size\n to_json\n typeof\n values\n\nList of all the builtin \u003Cregex\u003E func\n...(truncated)"
+          },
+          {
+            "Tool": "replace_in_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt\u0022, \u0022old_text\u0022: \u0022parse_to_string\\n to_string\u0022, \u0022new_text\u0022: \u0022parse_to_string\\n to_string\\n utc_now\u0022}",
+            "Result": "Edited src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt."
+          },
+          {
+            "Tool": "run_test",
+            "ArgumentsJson": "{}",
+            "Result": "PASSED: 9 of 9 test(s) passed."
+          }
+        ]
+      },
+      "Patch": "diff --git a/src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt b/src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt\nindex dc51f8e..7dc6f9f 100644\n--- a/src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt\n\u002B\u002B\u002B b/src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt\n@@ -99,6 \u002B99,7 @@ List of all the builtin \u003Cdate\u003E functions:\n  parse\n  parse_to_string\n  to_string\n\u002B utc_now\n \n List of all the builtin \u003Ctimespan\u003E functions:\n  from_days\n",
+      "Verification": {
+        "Passed": true,
+        "Reason": "1 file(s) changed, about 1 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 1016 neighbouring test(s) checked, none newly broken",
+        "Checks": [
+          "1 file(s) changed, about 1 line(s)",
+          "diff obeys the patch policy",
+          "target test passed 3 of 3 runs",
+          "1016 neighbouring test(s) checked, none newly broken"
+        ]
+      }
+    }
+  ],
+  "Patch": "diff --git a/src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt b/src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt\nindex dc51f8e..7dc6f9f 100644\n--- a/src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt\n\u002B\u002B\u002B b/src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt\n@@ -99,6 \u002B99,7 @@ List of all the builtin \u003Cdate\u003E functions:\n  parse\n  parse_to_string\n  to_string\n\u002B utc_now\n \n List of all the builtin \u003Ctimespan\u003E functions:\n  from_days\n",
+  "ReplayedFromMemory": false,
+  "LessonsUsed": [],
+  "Duration": "00:02:17.1557435",
+  "ModelCalls": 5
+}

@@ -1,0 +1,26 @@
+{
+ "id": "SC-B-a114779",
+ "arm": "before",
+ "project": "Scriban",
+ "sha": "a11477946359f6b817d2894e9e44a1587e42efbd",
+ "title": "Fix date.parse_to_string formatting output with the parse pattern converter (#688)",
+ "date": "2026-09-20",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Scriban.Tests.TestParser.A400_builtins"
+ ],
+ "filter": "FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "**Product defect. I changed nothing.**\n\n- **What fails:** `date.parse_to_string '%j'` at line 59 of `440-date.txt` throws \"The pattern %j is not supported for the parse method\". The test expects `005`.\n- **Cause:** The diff changes the output side of `parse_to_string` in `DateTimeFunctions.cs`. It used to call `FormatDateTime(...)`, the strftime formatter that handles every specifier, including `%j`. It now sends `output_pattern` through `ParseCustomFormat` and then calls `DateTime.ToString`.\n- **Why that breaks `%j`:** `ParseCustomFormat` is the helper for the parse direction. It converts strftime specifiers into .NET custom formats. Specifiers with no .NET equivalent, such as `%j`, `%C`, `%u` and `%U`, are registered in `Formats` with a `null` custom-format string. For those it throws the \"not supported for the parse method\" error. That restriction makes sense when parsing input, but not when formatting output.\n- **The test is correct:** The expected output (`005`) matches the documented behaviour. The docs list `%j` as \"Day of the year (001..366)\", and `date.to_string '%g%j'` still yields `005`. Only the `parse_to_string` output path regressed.\n- **Likely fix (product side):** Restore `FormatDateTime(datetime.Value, output_pattern ?? DefaultFormat, outputCulture)` for the output formatting.\n\nThe other 8 test cases pass, and the failure is a runtime exception in product code, not an environment or connectivity problem.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 74,
+ "modelCalls": 7,
+ "promptTokens": 79851,
+ "completionTokens": 1930,
+ "httpErrors": 0
+}

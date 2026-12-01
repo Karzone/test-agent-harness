@@ -1,0 +1,26 @@
+{
+ "id": "NT-B-fa91eef",
+ "arm": "before",
+ "project": "NodaTime",
+ "sha": "fa91eefaa39153da91ca27adf6834c1411eaf136",
+ "title": "fix: honor nanosecond units in Period.Between",
+ "date": "2026-11-05",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits"
+ ],
+ "filter": "FullyQualifiedName~NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect, so I changed nothing and didn't re-run the test.\n\n**Evidence:** the change in `Period.cs` made the nanoseconds calculation in `Period.Between(LocalDateTime, LocalDateTime, units)` check the wrong flag:\n\n```csharp\nnanoseconds = UnitsBetween(PeriodUnits.Ticks, TimePeriodField.Nanoseconds);\n```\n\nIt was previously `UnitsBetween(PeriodUnits.Nanoseconds, TimePeriodField.Nanoseconds)`. `UnitsBetween` only computes a unit if the matching flag is in the requested `units`. After the change, the nanosecond value is gated on the `Ticks` flag instead of the `Nanoseconds` flag.\n\nThe two failing cases show this exactly:\n- **`Hours | Nanoseconds`:** the nanoseconds are never computed because `Ticks` isn't requested. The result is `PT3506328H` and the test expects `PT3506328H123n`.\n- **`Hours | Ticks`:** the nanoseconds are computed even though `Nanoseconds` wasn't requested. The result is `PT3506328H1t23n` and the test expects `PT3506328H1t`.\n\nThe third case (`Hours | Ticks | Nanoseconds`) passes only because both flags are set.\n\nThe test is correct. Requesting a subset of units should return only those units, and the expected values (123 ns, or 1 tick plus 23 ns) follow from the 123 ns offset in the test. The fix is to revert that line to `PeriodUnits.Nanoseconds` in `src/NodaTime/Period.cs`. That is product code, which I'm not allowed to change.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 69,
+ "modelCalls": 2,
+ "promptTokens": 10713,
+ "completionTokens": 992,
+ "httpErrors": 0
+}

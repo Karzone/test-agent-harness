@@ -1,0 +1,135 @@
+{
+  "Outcome": "ProductDefect",
+  "Summary": "Product defect, in the model\u0027s judgement (no rule matched, so a person should confirm).",
+  "Filter": "FullyQualifiedName~Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph",
+  "Model": "claude-sonnet-5-5",
+  "Baseline": {
+    "BuildSucceeded": true,
+    "Tests": [
+      {
+        "Name": "TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(\u0022| a | b |\\n|---|---|\\n| **x** | y |\\n| \u0022)",
+        "Outcome": "Failed",
+        "ErrorMessage": "  Assert.That(document, Has.Count.EqualTo(1))\n  Expected: property Count equal to 1\n  But was:  2\n",
+        "StackTrace": "   at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n1)    at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n",
+        "StdOut": null
+      },
+      {
+        "Name": "TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(\u0022| a | b |\\n|---|---|\\n| x | **y** |\\n|\u0022)",
+        "Outcome": "Failed",
+        "ErrorMessage": "  Assert.That(document, Has.Count.EqualTo(1))\n  Expected: property Count equal to 1\n  But was:  2\n",
+        "StackTrace": "   at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n1)    at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n",
+        "StdOut": null
+      },
+      {
+        "Name": "TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(\u0022| Type | \u0060float\u0060 |\\n|---|---|\\n| *Alias* | \u0060single\u0060 |\\n|\u0022)",
+        "Outcome": "Failed",
+        "ErrorMessage": "  Assert.That(document, Has.Count.EqualTo(1))\n  Expected: property Count equal to 1\n  But was:  2\n",
+        "StackTrace": "   at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n1)    at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n",
+        "StdOut": null
+      },
+      {
+        "Name": "TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(\u0022| Type | \u0060float\u0060 | \u0060double\u0060 |\\n|---|---|---|\\n| **Alias** | \u0060single\u0060 | \u0060double\u0060 |\\n|\\n\u0022)",
+        "Outcome": "Failed",
+        "ErrorMessage": "  Assert.That(document, Has.Count.EqualTo(1))\n  Expected: property Count equal to 1\n  But was:  2\n",
+        "StackTrace": "   at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n1)    at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n",
+        "StdOut": null
+      },
+      {
+        "Name": "TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(\u0022| Type | \u0060float\u0060 | \u0060double\u0060 |\\r\\n|---|---|---|\\r\\n| **Alias** | \u0060single\u0060 | \u0060double\u0060 |\\r\\n|\u0022)",
+        "Outcome": "Failed",
+        "ErrorMessage": "  Assert.That(document, Has.Count.EqualTo(1))\n  Expected: property Count equal to 1\n  But was:  2\n",
+        "StackTrace": "   at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n1)    at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n",
+        "StdOut": null
+      },
+      {
+        "Name": "TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(\u0022| Type | \u0060float\u0060 | \u0060double\u0060 |\\n|---|---|---|\\n| **Alias** | \u0060single\u0060 | \u0060double\u0060 |\\n|\u0022)",
+        "Outcome": "Failed",
+        "ErrorMessage": "  Assert.That(document, Has.Count.EqualTo(1))\n  Expected: property Count equal to 1\n  But was:  2\n",
+        "StackTrace": "   at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n\n1)    at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n\n",
+        "StdOut": null
+      }
+    ],
+    "OutputTail": "...arkdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n1)    at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n\n  Failed TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(\u0022| a | b |\\n|---|---|\\n| **x** | y |\\n| \u0022) [\u003C 1 ms]\n  Error Message:\n     Assert.That(document, Has.Count.EqualTo(1))\n  Expected: property Count equal to 1\n  But was:  2\n\n  Stack Trace:\n     at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n1)    at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n\n  Failed TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(\u0022| a | b |\\n|---|---|\\n| x | **y** |\\n|\u0022) [\u003C 1 ms]\n  Error Message:\n     Assert.That(document, Has.Count.EqualTo(1))\n  Expected: property Count equal to 1\n  But was:  2\n\n  Stack Trace:\n     at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n1)    at Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(String markdown) in /tmp/tah-ws-ad8634ab14/src/Markdig.Tests/TestPipeTable.cs:line 278\n   at InvokeStub_TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(Object, Span\u00601)\n\n\nResults File: /tmp/tah-trx-37adce6a40d04d978f982bca16ad39bd/results.trx\n\nFailed!  - Failed:     6, Passed:     0, Skipped:     0, Total:     6, Duration: 187 ms - Markdig.Tests.dll (net8.0)\nVSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.\n",
+    "NoTestsMatched": false,
+    "AllPassed": false,
+    "IsEnvironmentFailure": false,
+    "NotPassedNames": [
+      "TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(\u0022| a | b |\\n|---|---|\\n| **x** | y |\\n| \u0022)",
+      "TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(\u0022| a | b |\\n|---|---|\\n| x | **y** |\\n|\u0022)",
+      "TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(\u0022| Type | \u0060float\u0060 |\\n|---|---|\\n| *Alias* | \u0060single\u0060 |\\n|\u0022)",
+      "TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(\u0022| Type | \u0060float\u0060 | \u0060double\u0060 |\\n|---|---|---|\\n| **Alias** | \u0060single\u0060 | \u0060double\u0060 |\\n|\\n\u0022)",
+      "TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(\u0022| Type | \u0060float\u0060 | \u0060double\u0060 |\\r\\n|---|---|---|\\r\\n| **Alias** | \u0060single\u0060 | \u0060double\u0060 |\\r\\n|\u0022)",
+      "TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(\u0022| Type | \u0060float\u0060 | \u0060double\u0060 |\\n|---|---|---|\\n| **Alias** | \u0060single\u0060 | \u0060double\u0060 |\\n|\u0022)"
+    ]
+  },
+  "Signature": {
+    "ExactKey": "c6b7b589b5346750",
+    "Shape": "assert.that(document, has.count.equalto(#)) expected: property count equal to # but was: #",
+    "Headline": "Assert.That(document, Has.Count.EqualTo(1))"
+  },
+  "Triage": {
+    "Kind": "ProductDefect",
+    "Source": "model",
+    "Reason": "This is a product defect. I changed nothing.\n\nThe test covers issue #977. A pipe table whose last row has emphasis, followed by a lone trailing \u0060|\u0060, should parse to a single \u0060Table\u0060 block with no leading paragraph. That expectation is reasonable, and a sibling test (\u0060TableWithEmphasisAndTrailingLonePipeKeepsLeadingParagraph\u0060) checks that real leading text still keeps its paragraph.\n\nThe diff to \u0060PipeTableParser.PostProcess\u0060 removed the guard that handled this case. The old code only treated the paragraph as a leading paragraph when its inline content was not empty or whitespace. The comment it carried said that delimiter promotion can leave empty plain containers or whitespace in the root, for example from a trailing lone \u0060|\u0060 after a row with emphasis. Those leftovers are not a leading paragraph.\n\nThe new condition is just \u0060Inline.FirstChild: not null\u0060. In the failing inputs, the empty container left behind by emphasis promotion now counts as a non-empty leading paragraph. The parser then keeps a stray paragraph, and the document has 2 blocks instead of 1.\n\nThe helper \u0060IsEmptyOrWhitespaceInline\u0060 still exists and is used elsewhere in the file, so the removal looks like an accidental loss of the check rather than a deliberate behaviour change. The fix belongs in the product: restore the \u0060!IsEmptyOrWhitespaceInline(leadingInline)\u0060 condition.\n\nI did not run the test, since I made no edit.\n\nVERDICT: PRODUCT_DEFECT"
+  },
+  "Attempts": [
+    {
+      "Number": 1,
+      "Loop": {
+        "Answer": "This is a product defect. I changed nothing.\n\nThe test covers issue #977. A pipe table whose last row has emphasis, followed by a lone trailing \u0060|\u0060, should parse to a single \u0060Table\u0060 block with no leading paragraph. That expectation is reasonable, and a sibling test (\u0060TableWithEmphasisAndTrailingLonePipeKeepsLeadingParagraph\u0060) checks that real leading text still keeps its paragraph.\n\nThe diff to \u0060PipeTableParser.PostProcess\u0060 removed the guard that handled this case. The old code only treated the paragraph as a leading paragraph when its inline content was not empty or whitespace. The comment it carried said that delimiter promotion can leave empty plain containers or whitespace in the root, for example from a trailing lone \u0060|\u0060 after a row with emphasis. Those leftovers are not a leading paragraph.\n\nThe new condition is just \u0060Inline.FirstChild: not null\u0060. In the failing inputs, the empty container left behind by emphasis promotion now counts as a non-empty leading paragraph. The parser then keeps a stray paragraph, and the document has 2 blocks instead of 1.\n\nThe helper \u0060IsEmptyOrWhitespaceInline\u0060 still exists and is used elsewhere in the file, so the removal looks like an accidental loss of the check rather than a deliberate behaviour change. The fix belongs in the product: restore the \u0060!IsEmptyOrWhitespaceInline(leadingInline)\u0060 condition.\n\nI did not run the test, since I made no edit.\n\nVERDICT: PRODUCT_DEFECT",
+        "Trace": [
+          {
+            "Index": 1,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "search",
+                "ArgumentsJson": "{\u0022text\u0022: \u0022IsEmptyOrWhitespaceInline\u0022}",
+                "Result": "src/Markdig/Extensions/Tables/PipeTableParser.cs:821: while (inline is not null \u0026\u0026 IsEmptyOrWhitespaceInline(inline))\nsrc/Markdig/Extensions/Tables/PipeTableParser.cs:834: if (!IsEmptyOrWhitespaceInline(inline))\nsrc/Markdig/Extensions/Tables/PipeTableParser.cs:855: private static bool IsEmptyOrWhitespaceInline(Inline inline)\nsrc/Markdig/Extensions/Tables/PipeTableParser.cs:1000: while (container.FirstChild is not null \u0026\u0026 IsEmptyOrWhitespaceInline(container.FirstChild))\nsrc/Markdig/Extensions/Tables/PipeTableParser.cs:1005: while (container.LastChild is not null \u0026\u0026 IsEmptyOrWhitespaceInline(container.LastChild))"
+              },
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022src/Markdig.Tests/TestPipeTable.cs\u0022, \u0022start_line\u0022: 250, \u0022end_line\u0022: 290}",
+                "Result": "250:             \u0022\u0022\u0022.ReplaceLineEndings(\u0022\\n\u0022);\n251: \n252:         var pipeline = new MarkdownPipelineBuilder()\n253:             .UseAdvancedExtensions()\n254:             .Build();\n255: \n256:         var html = Markdown.ToHtml(markdown, pipeline);\n257: \n258:         Assert.That(html, Does.Contain(\u0022\u003Cp\u003E\u003Ccode\u003E|| hidden text ||\u003C/code\u003E\u003C/p\u003E\u0022));\n259:         Assert.That(html, Does.Contain(\u0022\u003Ctable\u0022));\n260:         Assert.That(html, Does.Contain(\u0022\u003Ctd\u003EB\u003C/td\u003E\u0022));\n261:     }\n262: \n263:     // https://github.com/xoofx/markdig/issues/977\n264:     [TestCase(\u0022| Type | \u0060float\u0060 | \u0060double\u0060 |\\n|---|---|---|\\n| **Alias** | \u0060single\u0060 | \u0060double\u0060 |\\n|\u0022)]\n265:     [TestCase(\u0022| Type | \u0060float\u0060 | \u0060double\u0060 |\\n|---|---|---|\\n| **Alias** | \u0060single\u0060 | \u0060double\u0060 |\\n|\\n\u0022)]\n266:     [TestCase(\u0022| Type | \u0060float\u0060 | \u0060double\u0060 |\\r\\n|---|---|---|\\r\\n| **Alias** | \u0060single\u0060 | \u0060double\u0060 |\\r\\n|\u0022)]\n267:     [TestCase(\u0022| Type | \u0060float\u0060 |\\n|---|---|\\n| *Alias* | \u0060single\u0060 |\\n|\u0022)]\n268:     [TestCase(\u0022| a | b |\\n|---|---|\\n| **x** | y |\\n| \u0022)]\n269:     [TestCase(\u0022| a | b |\\n|---|---|\\n| x | **y** |\\n|\u0022)]\n270:     public void TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(string markdown)\n271:     {\n272:         var pipeline = new MarkdownPipelineBuilder()\n273:             .UsePipeTables()\n274:             .Build();\n275: \n276:         var document = Markdown.Parse(markdown, pipeline);\n277: \n278:         Assert.That(document, Has.Count.EqualTo(1));\n279:         Assert.That(document[0], Is.InstanceOf\u003CTable\u003E());\n280:         Assert.That(Markdown.ToHtml(markdown, pipeline), Does.Not.Contain(\u0022\u003Cp\u003E\u0022));\n281:     }\n282: \n283:     [Test]\n284:     public void TableWithEmphasisAndTrailingLonePipeKeepsLeadingParagraph()\n285:     {\n286:         const string markdown = \u0022Some text\\n| a | b |\\n|---|---|\\n| **x** | y |\\n|\u0022;\n287: \n288:         var pipeline = new MarkdownPipelineBuilder()\n289:             .UsePipeTables()\n290:             .Build();\n...(lines 291 to 301 not shown)"
+              }
+            ],
+            "ContextSize": 2,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 2,
+            "Answered": true,
+            "ToolEvents": [],
+            "ContextSize": 5,
+            "ContextTrimmed": false
+          }
+        ],
+        "StoppedBy": "Model",
+        "Iterations": 2,
+        "ToolEvents": [
+          {
+            "Tool": "search",
+            "ArgumentsJson": "{\u0022text\u0022: \u0022IsEmptyOrWhitespaceInline\u0022}",
+            "Result": "src/Markdig/Extensions/Tables/PipeTableParser.cs:821: while (inline is not null \u0026\u0026 IsEmptyOrWhitespaceInline(inline))\nsrc/Markdig/Extensions/Tables/PipeTableParser.cs:834: if (!IsEmptyOrWhitespaceInline(inline))\nsrc/Markdig/Extensions/Tables/PipeTableParser.cs:855: private static bool IsEmptyOrWhitespaceInline(Inline inline)\nsrc/Markdig/Extensions/Tables/PipeTableParser.cs:1000: while (container.FirstChild is not null \u0026\u0026 IsEmptyOrWhitespaceInline(container.FirstChild))\nsrc/Markdig/Extensions/Tables/PipeTableParser.cs:1005: while (container.LastChild is not null \u0026\u0026 IsEmptyOrWhitespaceInline(container.LastChild))"
+          },
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022src/Markdig.Tests/TestPipeTable.cs\u0022, \u0022start_line\u0022: 250, \u0022end_line\u0022: 290}",
+            "Result": "250:             \u0022\u0022\u0022.ReplaceLineEndings(\u0022\\n\u0022);\n251: \n252:         var pipeline = new MarkdownPipelineBuilder()\n253:             .UseAdvancedExtensions()\n254:             .Build();\n255: \n256:         var html = Markdown.ToHtml(markdown, pipeline);\n257: \n258:         Assert.That(html, Does.Contain(\u0022\u003Cp\u003E\u003Ccode\u003E|| hidden text ||\u003C/code\u003E\u003C/p\u003E\u0022));\n259:         Assert.That(html, Does.Contain(\u0022\u003Ctable\u0022));\n260:         Assert.That(html, Does.Contain(\u0022\u003Ctd\u003EB\u003C/td\u003E\u0022));\n261:     }\n262: \n263:     // https://github.com/xoofx/markdig/issues/977\n264:     [TestCase(\u0022| Type | \u0060float\u0060 | \u0060double\u0060 |\\n|---|---|---|\\n| **Alias** | \u0060single\u0060 | \u0060double\u0060 |\\n|\u0022)]\n265:     [TestCase(\u0022| Type | \u0060float\u0060 | \u0060double\u0060 |\\n|---|---|---|\\n| **Alias** | \u0060single\u0060 | \u0060double\u0060 |\\n|\\n\u0022)]\n266:     [TestCase(\u0022| Type | \u0060float\u0060 | \u0060double\u0060 |\\r\\n|---|---|---|\\r\\n| **Alias** | \u0060single\u0060 | \u0060double\u0060 |\\r\\n|\u0022)]\n267:     [TestCase(\u0022| Type | \u0060float\u0060 |\\n|---|---|\\n| *Alias* | \u0060single\u0060 |\\n|\u0022)]\n268:     [TestCase(\u0022| a | b |\\n|---|---|\\n| **x** | y |\\n| \u0022)]\n269:     [TestCase(\u0022| a | b |\\n|---|---|\\n| x | **y** |\\n|\u0022)]\n270:     public void TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph(string markdown)\n271:     {\n272:         var pipeline = new MarkdownPipelineBuilder()\n273:             .UsePipeTables()\n274:             .Build();\n275: \n276:         var document = Markdown.Parse(markdown, pipeline);\n277: \n278:         Assert.That(document, Has.Count.EqualTo(1));\n279:         Assert.That(document[0], Is.InstanceOf\u003CTable\u003E());\n280:         Assert.That(Markdown.ToHtml(markdown, pipeline), Does.Not.Contain(\u0022\u003Cp\u003E\u0022));\n281:     }\n282: \n283:     [Test]\n284:     public void TableWithEmphasisAndTrailingLonePipeKeepsLeadingParagraph()\n285:     {\n286:         const string markdown = \u0022Some text\\n| a | b |\\n|---|---|\\n| **x** | y |\\n|\u0022;\n287: \n288:         var pipeline = new MarkdownPipelineBuilder()\n289:             .UsePipeTables()\n290:             .Build();\n...(lines 291 to 301 not shown)"
+          }
+        ]
+      },
+      "Patch": "",
+      "Verification": {
+        "Passed": false,
+        "Reason": "Not verified: the model concluded this is a product defect.",
+        "Checks": []
+      }
+    }
+  ],
+  "Patch": null,
+  "ReplayedFromMemory": false,
+  "LessonsUsed": [],
+  "Duration": "00:00:37.8295761",
+  "ModelCalls": 2
+}

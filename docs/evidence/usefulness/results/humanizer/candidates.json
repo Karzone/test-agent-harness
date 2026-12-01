@@ -1,0 +1,2286 @@
+[
+ {
+  "sha": "4574b93883bf48e3f0f3bca73297054537317ab2",
+  "title": "Merge through the Mergify queue (#1980)",
+  "date": "2026-10-07",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "e4da08c5e631975e15bb98ae020aede819d376ca",
+  "title": "ci: build with .NET 11 RC across GitHub and Azure (#1979)",
+  "date": "2026-10-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d8568a9276d7c1217eed1a83790e0ede11f00dba",
+  "title": "build(deps): bump System.Text.Json to 10.0.12 (#1970)",
+  "date": "2026-10-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "023d48a292ea6d7a75031e38106c80814b540a64",
+  "title": "build(deps): bump Nerdbank.GitVersioning to 3.10.94 (#1961)",
+  "date": "2026-10-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "34df3db7b552bd809198e48c1048d0877682e0da",
+  "title": "build(deps): bump pnpm/action-setup from 6.0.9 to 6.1.0 (#1971)",
+  "date": "2026-10-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "f811dd0364326a0c626d42c46bccebe6e398a3de",
+  "title": "build(deps): bump actions/deploy-pages from 5.0.0 to 5.0.1 (#1963)",
+  "date": "2026-10-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "10f7bd3368d3d2f2fb9f7da8ac37a910da859715",
+  "title": "Use generic Enum methods (#1956)",
+  "date": "2026-10-03",
+  "productFiles": [
+   "src/Humanizer/EnumCache.cs",
+   "src/Humanizer/PolyfillShims.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ad458c4d0d02f56176a703130df2a4b5ba696e7f",
+  "title": "fix(docs): preserve API identity and content with tool 1.2.6 (#1975)",
+  "date": "2026-10-03",
+  "productFiles": [
+   "src/Humanizer/Bytes/ByteRate.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "755626ef365947f55d720e819d3cca905553c03b",
+  "title": "fix(truncation): treat any whitespace as a word boundary (#1969)",
+  "date": "2026-10-03",
+  "productFiles": [
+   "src/Humanizer/Truncation/DynamicLengthAndPreserveWordsTruncator.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/TruncatorTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(107,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveRuleCore(string, out CardinalPluralRuleKind)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(111,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveBundleCore(string, out InflectionBundle?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 61
+ },
+ {
+  "sha": "66e5c56dfbc6936e1e331074f8fea75a1516e3fb",
+  "title": "Add Bits(double) extension for fractional bit values (#1953)",
+  "date": "2026-10-03",
+  "productFiles": [
+   "src/Humanizer/Bytes/ByteSizeExtensions.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/Bytes/ByteSizeExtensionsTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(111,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveBundleCore(string, out InflectionBundle?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 48
+ },
+ {
+  "sha": "3e06e140a6adec85f650a90abafe11f960d9a5b2",
+  "title": "fix(vocabularies): fix various English plurals (#1968)",
+  "date": "2026-10-03",
+  "productFiles": [
+   "src/Humanizer/Inflections/Vocabularies.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/InflectorTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(107,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveRuleCore(string, out CardinalPluralRuleKind)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(111,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveBundleCore(string, out InflectionBundle?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 54
+ },
+ {
+  "sha": "55e4dda167bf9d4464a6a8e9463b027b2766b258",
+  "title": "build(deps): bump github/codeql-action from 4.37.4 to 4.38.2 (#1976)",
+  "date": "2026-10-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a3e0f5b92de74f900f6c8321326384bcae75fc4d",
+  "title": "Add regression test: Dehumanize() with trailing digit after a word (#1972)",
+  "date": "2026-10-03",
+  "productFiles": [],
+  "testFiles": [
+   "tests/Humanizer.Tests/StringDehumanizeTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "bdbf717a2a3a853b0f8ed2513038f7e4892ae171",
+  "title": "Fix Portuguese locale: correct milhar cardinal value and milissegundo spelling (#1967)",
+  "date": "2026-10-03",
+  "productFiles": [
+   "src/Humanizer/Locales/pt.yml"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/Localisation/LocalePhraseTheoryData.cs",
+   "tests/Humanizer.Tests/Localisation/pt/PortugueseNumberToWordsTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(107,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveRuleCore(string, out CardinalPluralRuleKind)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(111,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveBundleCore(string, out InflectionBundle?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 53
+ },
+ {
+  "sha": "e7f110fa150f695fa45cf40053f388aa568b21bd",
+  "title": "fix(ci): qualify native behavior on Linux ICU and Windows NLS (#1978)",
+  "date": "2026-10-03",
+  "productFiles": [],
+  "testFiles": [
+   "tests/Humanizer.Tests/Humanizer.Tests.csproj",
+   "tests/Humanizer.Tests/Localisation/LocaleFormatterExactTheoryData.cs",
+   "tests/Humanizer.Tests/Localisation/LocaleOrdinalizerMatrixData.cs",
+   "tests/Humanizer.Tests/Localisation/et/EstonianLocaleParityTests.cs",
+   "tests/Humanizer.Tests/MetricNumeralTests.cs",
+   "tests/Humanizer.Tests/ModuleInitializer.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ffc2b77c0f30d2fb176875841424379319d0ae9b",
+  "title": "Add GitHub Sponsors funding configuration (#1952)",
+  "date": "2026-08-05",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "cc337be1937868ca5311f0a628c19b08ba34d4a1",
+  "title": "fix(security): bound suffix-scale parsing",
+  "date": "2026-08-03",
+  "productFiles": [
+   "src/Humanizer/Localisation/WordsToNumber/SuffixScaleWordsToNumberConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/CoverageGapTests.cs",
+   "tests/Humanizer.Tests/WordsToNumberTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(107,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveRuleCore(string, out CardinalPluralRuleKind)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(111,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveBundleCore(string, out InflectionBundle?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 39
+ },
+ {
+  "sha": "b5684d8ff2b6cf85d3689eb2f90021208f3d929d",
+  "title": "fix(localization): avoid float equality in plural operands",
+  "date": "2026-08-03",
+  "productFiles": [
+   "src/Humanizer/Localisation/GrammaticalNumber/CardinalPluralOperands.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/CardinalPluralOperandsTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(111,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveBundleCore(string, out InflectionBundle?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 45
+ },
+ {
+  "sha": "091f05a5a58129ebb29526ba34c9dce1ec0fbc4d",
+  "title": "fix(inflections): group direct reverse selection state",
+  "date": "2026-08-03",
+  "productFiles": [
+   "src/Humanizer/Inflections/InflectionEngine.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "bd6df6130e15c980103f2ea2c9a69ad97013a467",
+  "title": "fix(security): bound prefixed-scale parsing",
+  "date": "2026-08-03",
+  "productFiles": [
+   "src/Humanizer/Localisation/WordsToNumber/PrefixedTensScaleWordsToNumberConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/WordsToNumberTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(111,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveBundleCore(string, out InflectionBundle?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 42
+ },
+ {
+  "sha": "81836ba5c0fbe33fca0ef7ec6a9ad86e2d9dea8d",
+  "title": "fix(security): remove linking-affix recursion (#1947)",
+  "date": "2026-08-03",
+  "productFiles": [
+   "src/Humanizer/Localisation/WordsToNumber/LinkingAffixWordsToNumberConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/WordsToNumberTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(111,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveBundleCore(string, out InflectionBundle?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 16
+ },
+ {
+  "sha": "81fdfa55ce4312c4fd25f1b9ba6e477ccc01fd83",
+  "title": "fix(security): bound inverted-tens parsing",
+  "date": "2026-08-03",
+  "productFiles": [
+   "src/Humanizer/Localisation/WordsToNumber/InvertedTensWordsToNumberConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/CoverageGapTests.cs",
+   "tests/Humanizer.Tests/Localisation/so/SomaliNumberToWordsTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(111,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveBundleCore(string, out InflectionBundle?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 21
+ },
+ {
+  "sha": "01b355becc2c77088007def041dd5463a09aae45",
+  "title": "feat(docs): add generated API reference index",
+  "date": "2026-08-03",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "3875517c9ce30f984f5cdbad3126d3f29707ab8c",
+  "title": "fix(security): bound compound-scale parsing",
+  "date": "2026-08-03",
+  "productFiles": [
+   "src/Humanizer/Localisation/WordsToNumber/CompoundScaleWordsToNumberConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/CoverageGapTests.cs",
+   "tests/Humanizer.Tests/WordsToNumberTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(107,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveRuleCore(string, out CardinalPluralRuleKind)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(111,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveBundleCore(string, out InflectionBundle?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 22
+ },
+ {
+  "sha": "c43c454b093f8ddb51f876d43fbeb639bd26c110",
+  "title": "fix(words): honor South Slavic feminine cardinal agreement",
+  "date": "2026-08-03",
+  "productFiles": [
+   "src/Humanizer/Locales/bs.yml",
+   "src/Humanizer/Locales/hr.yml",
+   "src/Humanizer/Locales/sl.yml",
+   "src/Humanizer/Localisation/NumberToWords/SouthSlavicCardinalNumberToWordsConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/Localisation/LocaleNumberOverloadTheoryData.cs",
+   "tests/Humanizer.Tests/Localisation/LocaleNumberTheoryData.cs",
+   "tests/Humanizer.Tests/Localisation/bs/BosnianLocaleParityTests.cs",
+   "tests/Humanizer.Tests/Localisation/hr/CroatianClockNotationTests.cs",
+   "tests/Humanizer.Tests/Localisation/hr/CroatianGenderedOrdinalTests.cs",
+   "tests/Humanizer.Tests/Localisation/sl/SlovenianGenderedOrdinalTests.cs",
+   "tests/Humanizer.Tests/Localisation/sr-Latn/SerbianLatinGenderedOrdinalTests.cs",
+   "tests/Humanizer.Tests/Localisation/sr/SerbianGenderedOrdinalTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(111,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveBundleCore(string, out InflectionBundle?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 38
+ },
+ {
+  "sha": "d6d200786294fe21c281cc5ea1337c1803d9ea5f",
+  "title": "fix(clock): correct Latvian and Maltese minute agreement",
+  "date": "2026-08-02",
+  "productFiles": [
+   "src/Humanizer/Locales/lv.yml",
+   "src/Humanizer/Locales/mt.yml"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/Localisation/LocaleCoverageData.cs",
+   "tests/Humanizer.Tests/Localisation/lv/LatvianClockNotationTests.cs",
+   "tests/Humanizer.Tests/Localisation/mt/MalteseClockNotationTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(107,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveRuleCore(string, out CardinalPluralRuleKind)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(111,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveBundleCore(string, out InflectionBundle?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 30
+ },
+ {
+  "sha": "76e14811f5da3a82bb71156a5793317b17c65dc4",
+  "title": "fix(security): bound token-map glued-scale recursion",
+  "date": "2026-08-02",
+  "productFiles": [
+   "src/Humanizer/Localisation/WordsToNumber/TokenMapWordsToNumberConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/Localisation/km/KhmerLocaleParityTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(111,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveBundleCore(string, out InflectionBundle?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 35
+ },
+ {
+  "sha": "8a752fe1962c77bd153359cf94878fa1d0cfddbf",
+  "title": "fix(security): bound stemmed-scale cardinal parsing",
+  "date": "2026-08-02",
+  "productFiles": [
+   "src/Humanizer/Localisation/WordsToNumber/StemmedScaleWordsToNumberConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/Localisation/si/SinhalaLocaleParityTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "izer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 17
+ },
+ {
+  "sha": "d6fc84b2211a59bf49cb227b98c827856052b64d",
+  "title": "feat(localization): add fail-closed localized inflection",
+  "date": "2026-08-02",
+  "productFiles": [
+   "src/Humanizer/Configuration/LocaliserRegistry.cs",
+   "src/Humanizer/Inflections/CultureResolutionRecord.cs",
+   "src/Humanizer/Inflections/InflectionBundle.Text.cs",
+   "src/Humanizer/Inflections/InflectionEngine.cs",
+   "src/Humanizer/Inflections/InflectionModels.cs",
+   "src/Humanizer/Inflections/InflectionUnicodeData.cs",
+   "src/Humanizer/Inflections/LocalizedInflectionCatalog.cs",
+   "src/Humanizer/Locales/vi.yml",
+   "src/Humanizer/Localisation/GrammaticalNumber/CardinalPluralOperands.cs",
+   "src/Humanizer/Localisation/GrammaticalNumber/CardinalPluralRuleMetadata.cs",
+   "src/Humanizer/Localisation/GrammaticalNumber/CardinalPluralRules.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/CardinalPluralOperandsTests.cs",
+   "tests/Humanizer.Tests/Localisation/LocaliserRegistryTests.cs",
+   "tests/Humanizer.Tests/Localisation/vi/VietnameseClockNotationTests.cs",
+   "tests/Humanizer.Tests/LocalizedInflectionEngineTests.Fixtures.cs",
+   "tests/Humanizer.Tests/LocalizedInflectionEngineTests.RulesAndSafety.cs",
+   "tests/Humanizer.Tests/LocalizedInflectionEngineTests.cs",
+   "tests/Humanizer.Tests/LocalizedInflectionTests.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: Humanizer.slnx, src/Humanizer.SourceGenerators/Humanizer.SourceGenerators.csproj, src/Humanizer/Humanizer.csproj"
+ },
+ {
+  "sha": "36b262a61a83133fcd3e0958eb4ce570ebdc11a9",
+  "title": "fix(security): linearize byte-size token replacement",
+  "date": "2026-08-02",
+  "productFiles": [
+   "src/Humanizer/Bytes/ByteSize.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/Bytes/ByteSizeUnitSystemTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocaleDurationCaseTable.cs(77,54): error CS8795: Partial method 'LocaleDurationCaseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 29
+ },
+ {
+  "sha": "0593e2f1af91787067ebf965111c376e14ec610c",
+  "title": "fix(deps): update uuid",
+  "date": "2026-08-02",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "92aefe62aca0f9432a05bb6c5e988854ef91c868",
+  "title": "fix(deps): update serialize-javascript",
+  "date": "2026-08-02",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "98522306c45e43d5de26779b443e9c4b1c3ecac2",
+  "title": "fix(deps): update brace-expansion",
+  "date": "2026-08-02",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "6e48fe2a7b3b8a628c1ff95335ad6e4a92f7a13c",
+  "title": "docs: require public issue updates",
+  "date": "2026-08-02",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "fc14e5e8c056b85294548976e33d9cdf352ec44b",
+  "title": "fix(security): bound metric fixed precision",
+  "date": "2026-08-02",
+  "productFiles": [
+   "src/Humanizer/MetricNumeralExtensions.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/MetricNumeralTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocaleDurationCaseTable.cs(77,54): error CS8795: Partial method 'LocaleDurationCaseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 24
+ },
+ {
+  "sha": "37c0326880e91c27c6faa441bd55c622c3f49770",
+  "title": "docs: define terminal pull request gate (#1934)",
+  "date": "2026-08-02",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "49fab51911a76961458741c826adb476c4b5a163",
+  "title": "docs: complete major-version migration guidance",
+  "date": "2026-08-02",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "087cde3f5de637a2a8e6bbaacd7451a9f5f28e28",
+  "title": "fix(clock): correct minute agreement and sparse overrides (#1931)",
+  "date": "2026-08-02",
+  "productFiles": [
+   "src/Humanizer/Locales/cs.yml",
+   "src/Humanizer/Locales/ps.yml",
+   "src/Humanizer/Locales/pt-BR.yml",
+   "src/Humanizer/Locales/pt.yml",
+   "src/Humanizer/Locales/ro.yml",
+   "src/Humanizer/Locales/sk.yml",
+   "src/Humanizer/Localisation/TimeToClockNotation/PhraseClockNotationConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/CoverageGapTests.cs",
+   "tests/Humanizer.Tests/Localisation/cs/CzechClockNotationTests.cs",
+   "tests/Humanizer.Tests/Localisation/pt-BR/BrazilianPortugueseRegressionTests.cs",
+   "tests/Humanizer.Tests/Localisation/pt/PortugueseClockNotationTests.cs",
+   "tests/Humanizer.Tests/Localisation/ro/RomanianLocaleRegressionTests.cs",
+   "tests/Humanizer.Tests/Localisation/sk/SlovakClockNotationTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "er/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(42,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveCore(string, out CardinalPluralRuleKind)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 16
+ },
+ {
+  "sha": "146d74c025b80fa615bd8660f3c4c4949f61ac56",
+  "title": "refactor(words): make token membership scans explicit (#1930)",
+  "date": "2026-08-01",
+  "productFiles": [
+   "src/Humanizer/Localisation/WordsToNumber/TokenMapWordsToNumberConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/WordsToNumberTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocaleDurationCaseTable.cs(77,54): error CS8795: Partial method 'LocaleDurationCaseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 24
+ },
+ {
+  "sha": "54501f260d823adb11085f6ae663af4d47db861a",
+  "title": "refactor(words): avoid duplicate ordinal lookup (#1928)",
+  "date": "2026-08-01",
+  "productFiles": [
+   "src/Humanizer/Localisation/WordsToNumber/GreedyCompoundWordsToNumberConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/CoverageGapTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocaleDurationCaseTable.cs(77,54): error CS8795: Partial method 'LocaleDurationCaseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 12
+ },
+ {
+  "sha": "03ba60a309c996e2fccf4712da57ebc0d237b8c4",
+  "title": "fix: simplify terminal conjunction condition (#1925)",
+  "date": "2026-08-01",
+  "productFiles": [
+   "src/Humanizer/Localisation/NumberToWords/ConjunctionalScaleNumberToWordsConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/CoverageGapTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocaleDurationCaseTable.cs(77,54): error CS8795: Partial method 'LocaleDurationCaseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 15
+ },
+ {
+  "sha": "a137fdbd2678d9f8acab7f812ecebe8dafa1b850",
+  "title": "fix: defer exact ordinal suffix concatenation (#1927)",
+  "date": "2026-07-31",
+  "productFiles": [
+   "src/Humanizer/Localisation/NumberToWords/TriadScaleNumberToWordsConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/Localisation/NumberWordPhraseTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocaleDurationCaseTable.cs(77,54): error CS8795: Partial method 'LocaleDurationCaseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 19
+ },
+ {
+  "sha": "cec5a34ce9120f0d8a42e98ab616e641c8d70a91",
+  "title": "refactor(words): simplify token membership checks (#1926)",
+  "date": "2026-07-31",
+  "productFiles": [
+   "src/Humanizer/Localisation/WordsToNumber/InvertedTensWordsToNumberConverter.cs",
+   "src/Humanizer/Localisation/WordsToNumber/LinkingAffixWordsToNumberConverter.cs",
+   "src/Humanizer/Localisation/WordsToNumber/VigesimalCompoundWordsToNumberConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/CoverageGapTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocaleDurationCaseTable.cs(77,54): error CS8795: Partial method 'LocaleDurationCaseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 19
+ },
+ {
+  "sha": "7a8a8f1694db0292f46adea83b4fa9e994f2645e",
+  "title": "refactor(words): avoid token map lookup shadowing (#1924)",
+  "date": "2026-07-31",
+  "productFiles": [
+   "src/Humanizer/Localisation/WordsToNumber/TokenMapWordsToNumberConverter.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "9ffd054e0914eae7adb15a277ad2e3cc58897bdc",
+  "title": "perf: reduce appended-group rendering allocations (#1923)",
+  "date": "2026-07-31",
+  "productFiles": [
+   "src/Humanizer/Localisation/NumberToWords/AppendedGroupNumberToWordsConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/Localisation/LocaleNumberMagnitudeTheoryData.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "rk-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(42,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveCore(string, out CardinalPluralRuleKind)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 14
+ },
+ {
+  "sha": "909a06ab2a0bc65c3b86a9d5bc6955b4f83c5d6b",
+  "title": "fix(docs): anchor recovery releases to main (#1922)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "542bf8aa9d37a264f8e8ad8d6d2b75d86cc5f94c",
+  "title": "fix(generator): simplify locale resolution filters (#1919)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "1fb65d7732fd4d5fb1415cb642918c21a62875a8",
+  "title": "test(docs): align production smoke with versioned heading (#1921)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "4ee66d4f34a8c1a6a03c70919ca5ed1fb51b231f",
+  "title": "perf: remove linked-vigesimal parser allocations (#1920)",
+  "date": "2026-07-31",
+  "productFiles": [
+   "src/Humanizer/Localisation/WordsToNumber/LinkedVigesimalWordsToNumberConverter.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "e997755055f3cede6f275d8a7c610386d1e44a96",
+  "title": "fix(generator): filter invalid canonical entries (#1917)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "5cb5e3d987ea3e7ace96dba9b56e73db8ba6e5bf",
+  "title": "fix: simplify long-scale round-number conditions (#1916)",
+  "date": "2026-07-31",
+  "productFiles": [
+   "src/Humanizer/Localisation/NumberToWords/LongScaleStemOrdinalNumberToWordsConverter.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "6a16ff1aa1f15f1cd5fa5f0d6e1331604a54a16d",
+  "title": "fix(generator): reuse token map builder (#1912)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a2a8098446f52ffc5994da208de5ea47f23bab00",
+  "title": "fix: make decimal marker boundaries explicit (#1910)",
+  "date": "2026-07-31",
+  "productFiles": [
+   "src/Humanizer/Localisation/WordsToNumber/LocalizedWordsToDecimalNumberConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/Localisation/en/WordsToDecimalNumberTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "er/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(42,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveCore(string, out CardinalPluralRuleKind)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 33
+ },
+ {
+  "sha": "4a91e35b4933afe942aee4ec603e31968f7e632b",
+  "title": "fix(generator): reuse generation projections (#1911)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ee2d240b7d6f97f410e1d337ee4b690bd3f691fc",
+  "title": "fix(generator): project phrase placeholders once (#1909)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "064b3ac8776f3e6542b2c4bc8088e36aa2d9fa14",
+  "title": "refactor: simplify phrase clock rendering (#1908)",
+  "date": "2026-07-31",
+  "productFiles": [
+   "src/Humanizer/Localisation/TimeToClockNotation/PhraseClockNotationConverter.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "fda0fa8527ff15859e11eadb983a5f40bccd9866",
+  "title": "fix(generator): make duration filters explicit (#1907)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "7ce6dbe9bce458848a2e3a296f92fe9e837fea74",
+  "title": "fix(generator): make profile filters explicit (#1906)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "76dbe8c3fd54520c3c4791458dbe47cc87942077",
+  "title": "fix: require exact ByteRate types for equality (#1904)",
+  "date": "2026-07-31",
+  "productFiles": [
+   "src/Humanizer/Bytes/ByteRate.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/Bytes/ByteRateTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocaleDurationCaseTable.cs(77,54): error CS8795: Partial method 'LocaleDurationCaseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 30
+ },
+ {
+  "sha": "27e173307d0f8638b9d10ae740dfecc213cee8e4",
+  "title": "fix(generator): project profile features directly (#1905)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "138383c967414628ee4e311683cc4b07c8b536da",
+  "title": "docs: add historical release overviews (#1899)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "af727e0b21775e26d38a9c1511eee9658d70d4ed",
+  "title": "docs: add Humanizer 4 release guides (#1898)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "3f617e5909846476a3ec054b968fc8254ed9a73b",
+  "title": "fix(generator): simplify list template fallback (#1903)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "401477e5eac5b15cc06d81f18855fa8c3daa3c8b",
+  "title": "docs: refresh v4 reference and contributor guidance (#1897)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "0990c1d6e102f0082b384f9f60b77e7f56d5e2ce",
+  "title": "docs: make v4 scenarios runnable (#1900)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "ab1c28f74e211c1571040fad706d6d91abdba8f4",
+  "title": "chore(deps): bump github/codeql-action from 4 to 4.37.4 (#1901)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "c4f671ed615433e67af755ce6ccb526224a915dd",
+  "title": "docs(ui): add responsive no-scroll tables (#1896)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "deec416275e3b7e518d795572f140385e67b7ac6",
+  "title": "docs: establish v4 onboarding contract (#1895)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d89bb9633667f3539250396e03ccb48267eacd4b",
+  "title": "chore(release): configure generated notes taxonomy (#1894)",
+  "date": "2026-07-31",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "42b876dd85a882e3ebee377d36be388b2fbb0b34",
+  "title": "fix(localization): complete supported culture APIs (#1893)",
+  "date": "2026-07-29",
+  "productFiles": [
+   "src/Humanizer/Configuration/WordsToDecimalNumberConverterRegistry.cs",
+   "src/Humanizer/Locales/af.yml",
+   "src/Humanizer/Locales/am.yml",
+   "src/Humanizer/Locales/ar.yml",
+   "src/Humanizer/Locales/as.yml",
+   "src/Humanizer/Locales/az.yml",
+   "src/Humanizer/Locales/be.yml",
+   "src/Humanizer/Locales/bg.yml",
+   "src/Humanizer/Locales/bn.yml",
+   "src/Humanizer/Locales/bs.yml",
+   "src/Humanizer/Locales/ca.yml",
+   "src/Humanizer/Locales/cs.yml",
+   "src/Humanizer/Locales/cy.yml",
+   "src/Humanizer/Locales/da.yml",
+   "src/Humanizer/Locales/de.yml",
+   "src/Humanizer/Locales/el.yml",
+   "src/Humanizer/Locales/en.yml",
+   "src/Humanizer/Locales/es.yml",
+   "src/Humanizer/Locales/et.yml",
+   "src/Humanizer/Locales/eu.yml",
+   "src/Humanizer/Locales/fa.yml",
+   "src/Humanizer/Locales/fi.yml",
+   "src/Humanizer/Locales/fil.yml",
+   "src/Humanizer/Locales/fr.yml",
+   "src/Humanizer/Locales/ga.yml",
+   "src/Humanizer/Locales/gl.yml",
+   "src/Humanizer/Locales/gu.yml",
+   "src/Humanizer/Locales/ha.yml",
+   "src/Humanizer/Locales/he.yml",
+   "src/Humanizer/Locales/hi.yml",
+   "src/Humanizer/Locales/hr.yml",
+   "src/Humanizer/Locales/hu.yml",
+   "src/Humanizer/Locales/hy.yml",
+   "src/Humanizer/Locales/id.yml",
+   "src/Humanizer/Locales/ig.yml",
+   "src/Humanizer/Locales/is.yml",
+   "src/Humanizer/Locales/it.yml",
+   "src/Humanizer/Locales/ja.yml",
+   "src/Humanizer/Locales/ka.yml",
+   "src/Humanizer/Locales/kk.yml",
+   "src/Humanizer/Locales/km.yml",
+   "src/Humanizer/Locales/kn.yml",
+   "src/Humanizer/Locales/ko.yml",
+   "src/Humanizer/Locales/kok.yml",
+   "src/Humanizer/Locales/ku.yml",
+   "src/Humanizer/Locales/ky.yml",
+   "src/Humanizer/Locales/lb.yml",
+   "src/Humanizer/Locales/lo.yml",
+   "src/Humanizer/Locales/lt.yml",
+   "src/Humanizer/Locales/lv.yml",
+   "src/Humanizer/Locales/mk.yml",
+   "src/Humanizer/Locales/ml.yml",
+   "src/Humanizer/Locales/mn.yml",
+   "src/Humanizer/Locales/mr.yml",
+   "src/Humanizer/Locales/ms.yml",
+   "src/Humanizer/Locales/mt.yml",
+   "src/Humanizer/Locales/my.yml",
+   "src/Humanizer/Locales/nb.yml",
+   "src/Humanizer/Locales/ne.yml",
+   "src/Humanizer/Locales/nl.yml",
+   "src/Humanizer/Locales/or.yml",
+   "src/Humanizer/Locales/pa-Arab.yml",
+   "src/Humanizer/Locales/pa.yml",
+   "src/Humanizer/Locales/pl.yml",
+   "src/Humanizer/Locales/ps.yml",
+   "src/Humanizer/Locales/pt.yml",
+   "src/Humanizer/Locales/ro.yml",
+   "src/Humanizer/Locales/ru.yml",
+   "src/Humanizer/Locales/si.yml",
+   "src/Humanizer/Locales/sk.yml",
+   "src/Humanizer/Locales/sl.yml",
+   "src/Humanizer/Locales/so.yml",
+   "src/Humanizer/Locales/sq.yml",
+   "src/Humanizer/Locales/sr-Latn.yml",
+   "src/Humanizer/Locales/sr.yml",
+   "src/Humanizer/Locales/sv.yml",
+   "src/Humanizer/Locales/sw.yml",
+   "src/Humanizer/Locales/ta.yml",
+   "src/Humanizer/Locales/te.yml",
+   "src/Humanizer/Locales/th.yml",
+   "src/Humanizer/Locales/tk.yml",
+   "src/Humanizer/Locales/tr.yml",
+   "src/Humanizer/Locales/uk.yml",
+   "src/Humanizer/Locales/ur.yml",
+   "src/Humanizer/Locales/uz-Cyrl-UZ.yml",
+   "src/Humanizer/Locales/uz-Latn-UZ.yml",
+   "src/Humanizer/Locales/vi.yml",
+   "src/Humanizer/Locales/yo.yml",
+   "src/Humanizer/Locales/zh-Hans.yml",
+   "src/Humanizer/Locales/zh-Hant.yml",
+   "src/Humanizer/Locales/zu-ZA.yml",
+   "src/Humanizer/Localisation/NumberToWords/MacedonianNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/VariantDecadeNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/WordsToNumber/EnglishWordsToDecimalNumberConverter.cs",
+   "src/Humanizer/Localisation/WordsToNumber/LocalizedWordsToDecimalNumberConverter.cs",
+   "src/Humanizer/LocalizedMetricScaleWordCatalog.cs",
+   "src/Humanizer/MetricNumeralExtensions.cs",
+   "src/Humanizer/MetricNumeralFormats.cs",
+   "src/Humanizer/WordsToDecimalNumberExtension.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/CollectionHumanizeTests.cs",
+   "tests/Humanizer.Tests/DateOnlyHumanizeTests.cs",
+   "tests/Humanizer.Tests/DateTimeOffsetHumanizeTests.cs",
+   "tests/Humanizer.Tests/Localisation/LocaleRegistrySweepTests.cs",
+   "tests/Humanizer.Tests/Localisation/en/WordsToDecimalNumberTests.cs",
+   "tests/Humanizer.Tests/MetricNumeralTests.cs",
+   "tests/Humanizer.Tests/OrdinalizeTests.cs",
+   "tests/Humanizer.Tests/TimeOnlyHumanizeTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocaleDurationCaseTable.cs(77,54): error CS8795: Partial method 'LocaleDurationCaseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/LocalizedMetricScaleWordCatalog.cs(28,33): error CS8795: Partial method 'LocalizedMetricScaleWordCatalog.TryResolveCore(string, char, CardinalPluralCategory, out string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 26
+ },
+ {
+  "sha": "c67498a9f68a37928a9a51d0f2a96672a56e3f3e",
+  "title": "docs: redesign the Humanizer documentation experience (#1891)",
+  "date": "2026-07-29",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "abf6e2e27a1d72042d0f4f06e77436ad57121600",
+  "title": "docs: document full number word ranges (#1889) (#1890)",
+  "date": "2026-07-29",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "4ad62899b1fa47b7516c32f98393321141376b61",
+  "title": "fix: complete localized number-word parity (#1889)",
+  "date": "2026-07-29",
+  "productFiles": [
+   "src/Humanizer/Locales/az.yml",
+   "src/Humanizer/Locales/ca.yml",
+   "src/Humanizer/Locales/et.yml",
+   "src/Humanizer/Locales/eu.yml",
+   "src/Humanizer/Locales/gl.yml",
+   "src/Humanizer/Locales/it.yml",
+   "src/Humanizer/Locales/kk.yml",
+   "src/Humanizer/Locales/km.yml",
+   "src/Humanizer/Locales/ky.yml",
+   "src/Humanizer/Locales/my.yml",
+   "src/Humanizer/Locales/pt-BR.yml",
+   "src/Humanizer/Locales/pt.yml",
+   "src/Humanizer/Locales/ro.yml",
+   "src/Humanizer/Locales/sl.yml",
+   "src/Humanizer/Locales/sq.yml",
+   "src/Humanizer/Locales/tk.yml",
+   "src/Humanizer/Locales/tr.yml",
+   "src/Humanizer/Locales/uz-Cyrl-UZ.yml",
+   "src/Humanizer/Locales/uz-Latn-UZ.yml",
+   "src/Humanizer/Localisation/NumberToWords/AgglutinativeOrdinalScaleNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/AppendedGroupNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/BillionStrategyNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/ConjoinedGenderedScaleNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/ConjunctionalScaleNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/ConstructStateScaleNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/ContextualDecimalNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/ContractedOneScaleNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/DualFormScaleNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/GenderedScaleOrdinalNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/HarmonyOrdinalNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/HyphenatedOrdinalNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/HyphenatedScaleNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/IndianGroupingNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/InvertedTensNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/JoinedScaleNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/LinkingScaleNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/LongScaleStemOrdinalNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/MacedonianNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/OrdinalPrefixScaleNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/ScaleStrategyNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/SegmentedScaleNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/SouthSlavicCardinalNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/TerminalOrdinalScaleNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/TriadScaleNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/UnitLeadingCompoundNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/VariantDecadeNumberToWordsConverter.cs",
+   "src/Humanizer/Localisation/NumberToWords/WestSlavicGenderedNumberToWordsConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/CoverageGapTests.cs",
+   "tests/Humanizer.Tests/Localisation/JoinedScaleNumberToWordsConverterTests.cs",
+   "tests/Humanizer.Tests/Localisation/LocaleAdditionalNumberTheoryData.cs",
+   "tests/Humanizer.Tests/Localisation/LocaleNumberMagnitudeTheoryData.cs",
+   "tests/Humanizer.Tests/Localisation/LocaleNumberOverloadTheoryData.cs",
+   "tests/Humanizer.Tests/Localisation/LocaleNumberTheoryData.cs",
+   "tests/Humanizer.Tests/Localisation/LocaleRegistrySweepTests.cs",
+   "tests/Humanizer.Tests/Localisation/bg/BulgarianNumberToWordsTests.cs",
+   "tests/Humanizer.Tests/Localisation/et/EstonianLocaleParityTests.cs",
+   "tests/Humanizer.Tests/Localisation/mk/MacedonianLocaleParityTests.cs",
+   "tests/Humanizer.Tests/Localisation/ro/RomanianLocaleRegressionTests.cs",
+   "tests/Humanizer.Tests/Localisation/sq/AlbanianLocaleParityTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "work=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(42,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveCore(string, out CardinalPluralRuleKind)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocaleDurationCaseTable.cs(77,54): error CS8795: Partial method 'LocaleDurationCaseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 28
+ },
+ {
+  "sha": "4f26639dc3a4f54cf27b120d6fd0b38d427de271",
+  "title": "feat: expose localized pluralization forms (#1888)",
+  "date": "2026-07-29",
+  "productFiles": [
+   "src/Humanizer/CardinalInflectionForms.cs",
+   "src/Humanizer/Inflections/LocalizedInflectionCatalog.cs",
+   "src/Humanizer/InflectorExtensions.Localized.cs",
+   "src/Humanizer/Locales/af.yml",
+   "src/Humanizer/Locales/am.yml",
+   "src/Humanizer/Locales/ar.yml",
+   "src/Humanizer/Locales/as.yml",
+   "src/Humanizer/Locales/az.yml",
+   "src/Humanizer/Locales/be.yml",
+   "src/Humanizer/Locales/bg.yml",
+   "src/Humanizer/Locales/bn.yml",
+   "src/Humanizer/Locales/bs.yml",
+   "src/Humanizer/Locales/ca.yml",
+   "src/Humanizer/Locales/cs.yml",
+   "src/Humanizer/Locales/cy.yml",
+   "src/Humanizer/Locales/da.yml",
+   "src/Humanizer/Locales/de.yml",
+   "src/Humanizer/Locales/el.yml",
+   "src/Humanizer/Locales/en.yml",
+   "src/Humanizer/Locales/es.yml",
+   "src/Humanizer/Locales/et.yml",
+   "src/Humanizer/Locales/eu.yml",
+   "src/Humanizer/Locales/fa.yml",
+   "src/Humanizer/Locales/fi.yml",
+   "src/Humanizer/Locales/fil.yml",
+   "src/Humanizer/Locales/fr.yml",
+   "src/Humanizer/Locales/ga.yml",
+   "src/Humanizer/Locales/gl.yml",
+   "src/Humanizer/Locales/gu.yml",
+   "src/Humanizer/Locales/ha.yml",
+   "src/Humanizer/Locales/he.yml",
+   "src/Humanizer/Locales/hi.yml",
+   "src/Humanizer/Locales/hr.yml",
+   "src/Humanizer/Locales/hu.yml",
+   "src/Humanizer/Locales/hy.yml",
+   "src/Humanizer/Locales/id.yml",
+   "src/Humanizer/Locales/ig.yml",
+   "src/Humanizer/Locales/is.yml",
+   "src/Humanizer/Locales/it.yml",
+   "src/Humanizer/Locales/ja.yml",
+   "src/Humanizer/Locales/ka.yml",
+   "src/Humanizer/Locales/kk.yml",
+   "src/Humanizer/Locales/km.yml",
+   "src/Humanizer/Locales/kn.yml",
+   "src/Humanizer/Locales/ko.yml",
+   "src/Humanizer/Locales/kok.yml",
+   "src/Humanizer/Locales/ku.yml",
+   "src/Humanizer/Locales/ky.yml",
+   "src/Humanizer/Locales/lb.yml",
+   "src/Humanizer/Locales/lo.yml",
+   "src/Humanizer/Locales/lt.yml",
+   "src/Humanizer/Locales/lv.yml",
+   "src/Humanizer/Locales/mk.yml",
+   "src/Humanizer/Locales/ml.yml",
+   "src/Humanizer/Locales/mn.yml",
+   "src/Humanizer/Locales/mr.yml",
+   "src/Humanizer/Locales/ms.yml",
+   "src/Humanizer/Locales/mt.yml",
+   "src/Humanizer/Locales/my.yml",
+   "src/Humanizer/Locales/nb.yml",
+   "src/Humanizer/Locales/ne.yml",
+   "src/Humanizer/Locales/nl.yml",
+   "src/Humanizer/Locales/nn.yml",
+   "src/Humanizer/Locales/or.yml",
+   "src/Humanizer/Locales/pa-Arab.yml",
+   "src/Humanizer/Locales/pa.yml",
+   "src/Humanizer/Locales/pl.yml",
+   "src/Humanizer/Locales/ps.yml",
+   "src/Humanizer/Locales/pt.yml",
+   "src/Humanizer/Locales/ro.yml",
+   "src/Humanizer/Locales/ru.yml",
+   "src/Humanizer/Locales/si.yml",
+   "src/Humanizer/Locales/sk.yml",
+   "src/Humanizer/Locales/sl.yml",
+   "src/Humanizer/Locales/so.yml",
+   "src/Humanizer/Locales/sq.yml",
+   "src/Humanizer/Locales/sr-Latn.yml",
+   "src/Humanizer/Locales/sr.yml",
+   "src/Humanizer/Locales/sv.yml",
+   "src/Humanizer/Locales/sw.yml",
+   "src/Humanizer/Locales/ta.yml",
+   "src/Humanizer/Locales/te.yml",
+   "src/Humanizer/Locales/th.yml",
+   "src/Humanizer/Locales/tk.yml",
+   "src/Humanizer/Locales/tr.yml",
+   "src/Humanizer/Locales/uk.yml",
+   "src/Humanizer/Locales/ur.yml",
+   "src/Humanizer/Locales/uz-Cyrl-UZ.yml",
+   "src/Humanizer/Locales/uz-Latn-UZ.yml",
+   "src/Humanizer/Locales/vi.yml",
+   "src/Humanizer/Locales/yo.yml",
+   "src/Humanizer/Locales/zh-Hans.yml",
+   "src/Humanizer/Locales/zh-Hant.yml",
+   "src/Humanizer/Locales/zu-ZA.yml",
+   "src/Humanizer/PluralizationForms.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/LocalizedInflectionTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(172,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocaleDurationCaseTable.cs(77,54): error CS8795: Partial method 'LocaleDurationCaseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 25
+ },
+ {
+  "sha": "66b021f15361fbbbd13115df60692a964487e0d1",
+  "title": "feat: add explicit SI and IEC ByteSize systems (#1880)",
+  "date": "2026-07-29",
+  "productFiles": [
+   "src/Humanizer/Bytes/ByteRate.cs",
+   "src/Humanizer/Bytes/ByteSize.cs",
+   "src/Humanizer/Bytes/ByteSizeExtensions.cs",
+   "src/Humanizer/Bytes/ByteSizeUnitSystem.cs",
+   "src/Humanizer/Locales/af.yml",
+   "src/Humanizer/Locales/am.yml",
+   "src/Humanizer/Locales/ar.yml",
+   "src/Humanizer/Locales/as.yml",
+   "src/Humanizer/Locales/az.yml",
+   "src/Humanizer/Locales/be.yml",
+   "src/Humanizer/Locales/bg.yml",
+   "src/Humanizer/Locales/bn.yml",
+   "src/Humanizer/Locales/bs.yml",
+   "src/Humanizer/Locales/ca.yml",
+   "src/Humanizer/Locales/cs.yml",
+   "src/Humanizer/Locales/cy.yml",
+   "src/Humanizer/Locales/da.yml",
+   "src/Humanizer/Locales/de.yml",
+   "src/Humanizer/Locales/el.yml",
+   "src/Humanizer/Locales/en.yml",
+   "src/Humanizer/Locales/es.yml",
+   "src/Humanizer/Locales/et.yml",
+   "src/Humanizer/Locales/eu.yml",
+   "src/Humanizer/Locales/fa.yml",
+   "src/Humanizer/Locales/fi.yml",
+   "src/Humanizer/Locales/fil.yml",
+   "src/Humanizer/Locales/fr.yml",
+   "src/Humanizer/Locales/ga.yml",
+   "src/Humanizer/Locales/gl.yml",
+   "src/Humanizer/Locales/gu.yml",
+   "src/Humanizer/Locales/ha.yml",
+   "src/Humanizer/Locales/he.yml",
+   "src/Humanizer/Locales/hi.yml",
+   "src/Humanizer/Locales/hr.yml",
+   "src/Humanizer/Locales/hu.yml",
+   "src/Humanizer/Locales/hy.yml",
+   "src/Humanizer/Locales/id.yml",
+   "src/Humanizer/Locales/ig.yml",
+   "src/Humanizer/Locales/is.yml",
+   "src/Humanizer/Locales/it.yml",
+   "src/Humanizer/Locales/ja.yml",
+   "src/Humanizer/Locales/ka.yml",
+   "src/Humanizer/Locales/kk.yml",
+   "src/Humanizer/Locales/km.yml",
+   "src/Humanizer/Locales/kn.yml",
+   "src/Humanizer/Locales/ko.yml",
+   "src/Humanizer/Locales/kok.yml",
+   "src/Humanizer/Locales/ku.yml",
+   "src/Humanizer/Locales/ky.yml",
+   "src/Humanizer/Locales/lb.yml",
+   "src/Humanizer/Locales/lo.yml",
+   "src/Humanizer/Locales/lt.yml",
+   "src/Humanizer/Locales/lv.yml",
+   "src/Humanizer/Locales/mk.yml",
+   "src/Humanizer/Locales/ml.yml",
+   "src/Humanizer/Locales/mn.yml",
+   "src/Humanizer/Locales/mr.yml",
+   "src/Humanizer/Locales/ms.yml",
+   "src/Humanizer/Locales/mt.yml",
+   "src/Humanizer/Locales/my.yml",
+   "src/Humanizer/Locales/nb.yml",
+   "src/Humanizer/Locales/ne.yml",
+   "src/Humanizer/Locales/nl.yml",
+   "src/Humanizer/Locales/or.yml",
+   "src/Humanizer/Locales/pa-Arab.yml",
+   "src/Humanizer/Locales/pa.yml",
+   "src/Humanizer/Locales/pl.yml",
+   "src/Humanizer/Locales/ps.yml",
+   "src/Humanizer/Locales/pt.yml",
+   "src/Humanizer/Locales/ro.yml",
+   "src/Humanizer/Locales/ru.yml",
+   "src/Humanizer/Locales/si.yml",
+   "src/Humanizer/Locales/sk.yml",
+   "src/Humanizer/Locales/sl.yml",
+   "src/Humanizer/Locales/so.yml",
+   "src/Humanizer/Locales/sq.yml",
+   "src/Humanizer/Locales/sr-Latn.yml",
+   "src/Humanizer/Locales/sr.yml",
+   "src/Humanizer/Locales/sv.yml",
+   "src/Humanizer/Locales/sw.yml",
+   "src/Humanizer/Locales/ta.yml",
+   "src/Humanizer/Locales/te.yml",
+   "src/Humanizer/Locales/th.yml",
+   "src/Humanizer/Locales/tk.yml",
+   "src/Humanizer/Locales/tr.yml",
+   "src/Humanizer/Locales/uk.yml",
+   "src/Humanizer/Locales/ur.yml",
+   "src/Humanizer/Locales/uz-Cyrl-UZ.yml",
+   "src/Humanizer/Locales/uz-Latn-UZ.yml",
+   "src/Humanizer/Locales/vi.yml",
+   "src/Humanizer/Locales/yo.yml",
+   "src/Humanizer/Locales/zh-Hans.yml",
+   "src/Humanizer/Locales/zh-Hant.yml",
+   "src/Humanizer/Locales/zu-ZA.yml",
+   "src/Humanizer/Localisation/DataUnit.cs",
+   "src/Humanizer/Localisation/Formatters/DefaultFormatter.cs",
+   "src/Humanizer/Localisation/Formatters/ProfiledFormatter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/Bytes/ArithmeticTests.cs",
+   "tests/Humanizer.Tests/Bytes/ByteRateTests.cs",
+   "tests/Humanizer.Tests/Bytes/ByteSizeMultiSectionFormatTests.cs",
+   "tests/Humanizer.Tests/Bytes/ByteSizeUnitSystemLocaleTests.cs",
+   "tests/Humanizer.Tests/Bytes/ByteSizeUnitSystemLocaleTheoryData.cs",
+   "tests/Humanizer.Tests/Bytes/ByteSizeUnitSystemTests.cs",
+   "tests/Humanizer.Tests/ModuleInitializer.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(147,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveCore(string, out LocalizedInflectionProfile?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 26
+ },
+ {
+  "sha": "6da32164176f4243e043b6e67e1cf86c94f9b348",
+  "title": "Add grammatical-case-aware TimeSpan humanization (#1879)",
+  "date": "2026-07-29",
+  "productFiles": [
+   "src/Humanizer/GrammaticalCase.cs",
+   "src/Humanizer/Locales/af.yml",
+   "src/Humanizer/Locales/am.yml",
+   "src/Humanizer/Locales/ar.yml",
+   "src/Humanizer/Locales/as.yml",
+   "src/Humanizer/Locales/az.yml",
+   "src/Humanizer/Locales/be.yml",
+   "src/Humanizer/Locales/bg.yml",
+   "src/Humanizer/Locales/bn.yml",
+   "src/Humanizer/Locales/bs.yml",
+   "src/Humanizer/Locales/ca.yml",
+   "src/Humanizer/Locales/cs.yml",
+   "src/Humanizer/Locales/cy.yml",
+   "src/Humanizer/Locales/da.yml",
+   "src/Humanizer/Locales/de.yml",
+   "src/Humanizer/Locales/el.yml",
+   "src/Humanizer/Locales/en.yml",
+   "src/Humanizer/Locales/es.yml",
+   "src/Humanizer/Locales/et.yml",
+   "src/Humanizer/Locales/eu.yml",
+   "src/Humanizer/Locales/fa.yml",
+   "src/Humanizer/Locales/fi.yml",
+   "src/Humanizer/Locales/fil.yml",
+   "src/Humanizer/Locales/fr.yml",
+   "src/Humanizer/Locales/ga.yml",
+   "src/Humanizer/Locales/gl.yml",
+   "src/Humanizer/Locales/gu.yml",
+   "src/Humanizer/Locales/ha.yml",
+   "src/Humanizer/Locales/he.yml",
+   "src/Humanizer/Locales/hi.yml",
+   "src/Humanizer/Locales/hr.yml",
+   "src/Humanizer/Locales/hu.yml",
+   "src/Humanizer/Locales/hy.yml",
+   "src/Humanizer/Locales/id.yml",
+   "src/Humanizer/Locales/ig.yml",
+   "src/Humanizer/Locales/is.yml",
+   "src/Humanizer/Locales/it.yml",
+   "src/Humanizer/Locales/ja.yml",
+   "src/Humanizer/Locales/ka.yml",
+   "src/Humanizer/Locales/kk.yml",
+   "src/Humanizer/Locales/km.yml",
+   "src/Humanizer/Locales/kn.yml",
+   "src/Humanizer/Locales/ko.yml",
+   "src/Humanizer/Locales/kok.yml",
+   "src/Humanizer/Locales/ku.yml",
+   "src/Humanizer/Locales/ky.yml",
+   "src/Humanizer/Locales/lb.yml",
+   "src/Humanizer/Locales/lo.yml",
+   "src/Humanizer/Locales/lt.yml",
+   "src/Humanizer/Locales/lv.yml",
+   "src/Humanizer/Locales/mk.yml",
+   "src/Humanizer/Locales/ml.yml",
+   "src/Humanizer/Locales/mn.yml",
+   "src/Humanizer/Locales/mr.yml",
+   "src/Humanizer/Locales/ms.yml",
+   "src/Humanizer/Locales/mt.yml",
+   "src/Humanizer/Locales/my.yml",
+   "src/Humanizer/Locales/nb.yml",
+   "src/Humanizer/Locales/ne.yml",
+   "src/Humanizer/Locales/nl.yml",
+   "src/Humanizer/Locales/nn.yml",
+   "src/Humanizer/Locales/or.yml",
+   "src/Humanizer/Locales/pa-Arab.yml",
+   "src/Humanizer/Locales/pa.yml",
+   "src/Humanizer/Locales/pl.yml",
+   "src/Humanizer/Locales/ps.yml",
+   "src/Humanizer/Locales/pt.yml",
+   "src/Humanizer/Locales/ro.yml",
+   "src/Humanizer/Locales/ru.yml",
+   "src/Humanizer/Locales/si.yml",
+   "src/Humanizer/Locales/sk.yml",
+   "src/Humanizer/Locales/sl.yml",
+   "src/Humanizer/Locales/so.yml",
+   "src/Humanizer/Locales/sq.yml",
+   "src/Humanizer/Locales/sr-Latn.yml",
+   "src/Humanizer/Locales/sr.yml",
+   "src/Humanizer/Locales/sv.yml",
+   "src/Humanizer/Locales/sw.yml",
+   "src/Humanizer/Locales/ta.yml",
+   "src/Humanizer/Locales/te.yml",
+   "src/Humanizer/Locales/th.yml",
+   "src/Humanizer/Locales/tk.yml",
+   "src/Humanizer/Locales/tr.yml",
+   "src/Humanizer/Locales/uk.yml",
+   "src/Humanizer/Locales/ur.yml",
+   "src/Humanizer/Locales/uz-Cyrl-UZ.yml",
+   "src/Humanizer/Locales/uz-Latn-UZ.yml",
+   "src/Humanizer/Locales/vi.yml",
+   "src/Humanizer/Locales/yo.yml",
+   "src/Humanizer/Locales/zh-Hans.yml",
+   "src/Humanizer/Locales/zh-Hant.yml",
+   "src/Humanizer/Locales/zu-ZA.yml",
+   "src/Humanizer/Localisation/Formatters/DefaultFormatter.cs",
+   "src/Humanizer/Localisation/Formatters/IGrammaticalCaseTimeSpanFormatter.cs",
+   "src/Humanizer/Localisation/Formatters/LocaleDurationCaseTable.cs",
+   "src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs",
+   "src/Humanizer/Localisation/Formatters/ProfiledFormatter.cs",
+   "src/Humanizer/TimeSpanHumanizeExtensions.cs",
+   "src/Humanizer/TimeSpanHumanizeStrategy/DefaultTimeSpanHumanizeStrategy.cs",
+   "src/Humanizer/TimeSpanHumanizeStrategy/IGrammaticalCaseTimeSpanHumanizeStrategy.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/CoverageGapTests.cs",
+   "tests/Humanizer.Tests/Localisation/GeneratedLocaleData/CldrDurationCaseTests.cs",
+   "tests/Humanizer.Tests/Localisation/de/GermanDurationCaseTests.cs",
+   "tests/Humanizer.Tests/Localisation/fi/FinnishDurationCaseTests.cs",
+   "tests/Humanizer.Tests/Localisation/hu/HungarianDurationCaseTests.cs",
+   "tests/Humanizer.Tests/Localisation/ml/MalayalamDurationCaseTests.cs",
+   "tests/Humanizer.Tests/TimeSpanHumanizeTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(172,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 31
+ },
+ {
+  "sha": "15b5d85b1f3e25e492cc566acb510e609bdcfc7b",
+  "title": "docs: improve Pascalize examples (#1883)",
+  "date": "2026-07-29",
+  "productFiles": [
+   "src/Humanizer/InflectorExtensions.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "133fc81b6b75acfab07ced969a7933dde1c2a317",
+  "title": "feat: support fractional seconds in TimeSpan humanization (#1885)",
+  "date": "2026-07-29",
+  "productFiles": [
+   "src/Humanizer/Configuration/Configurator.cs",
+   "src/Humanizer/Localisation/Formatters/DefaultFormatter.cs",
+   "src/Humanizer/Localisation/Formatters/IFractionalTimeSpanFormatter.cs",
+   "src/Humanizer/Localisation/Formatters/ProfiledFormatter.cs",
+   "src/Humanizer/TimeSpanHumanizeExtensions.cs",
+   "src/Humanizer/TimeSpanHumanizeStrategy/DefaultTimeSpanHumanizeStrategy.cs",
+   "src/Humanizer/TimeSpanHumanizeStrategy/IFractionalTimeSpanHumanizeStrategy.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/CoverageGapTests.cs",
+   "tests/Humanizer.Tests/FractionalTimeSpanHumanizeTests.cs",
+   "tests/Humanizer.Tests/Localisation/FractionalTimeSpanLocaleSweepTests.cs",
+   "tests/Humanizer.Tests/ModuleInitializer.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(147,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveCore(string, out LocalizedInflectionProfile?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 25
+ },
+ {
+  "sha": "f412ed35bea5c4030668e66360541467c8446448",
+  "title": "fix(docs): retry final release discovery (#1887)",
+  "date": "2026-07-29",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "63c30c18c31d69c939a693769646b9838a351149",
+  "title": "fix(docs): retry draft release discovery (#1886)",
+  "date": "2026-07-29",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "1fce8b4101d960b44b4297009e7920ecc9c26453",
+  "title": "fix(docs): preserve legacy fragments after static redirects (#1884)",
+  "date": "2026-07-29",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a53c9585255c06e67cf61cd2fbd93e6acca51764",
+  "title": "fix(docs): support immutable rollback releases and parallel validation (#1882)",
+  "date": "2026-07-29",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "567fa79f7d3f0563910bb73ed9ad27db5e82d58c",
+  "title": "feat: add localized cardinal inflection (#1878)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/CardinalInflectionForms.cs",
+   "src/Humanizer/CardinalPluralCategory.cs",
+   "src/Humanizer/Inflections/LocalizedInflectionCatalog.cs",
+   "src/Humanizer/InflectorExtensions.Localized.cs",
+   "src/Humanizer/Locales/af.yml",
+   "src/Humanizer/Locales/am.yml",
+   "src/Humanizer/Locales/ar.yml",
+   "src/Humanizer/Locales/as.yml",
+   "src/Humanizer/Locales/az.yml",
+   "src/Humanizer/Locales/be.yml",
+   "src/Humanizer/Locales/bg.yml",
+   "src/Humanizer/Locales/bn.yml",
+   "src/Humanizer/Locales/bs.yml",
+   "src/Humanizer/Locales/ca.yml",
+   "src/Humanizer/Locales/cs.yml",
+   "src/Humanizer/Locales/cy.yml",
+   "src/Humanizer/Locales/da.yml",
+   "src/Humanizer/Locales/de.yml",
+   "src/Humanizer/Locales/el.yml",
+   "src/Humanizer/Locales/en.yml",
+   "src/Humanizer/Locales/es.yml",
+   "src/Humanizer/Locales/et.yml",
+   "src/Humanizer/Locales/eu.yml",
+   "src/Humanizer/Locales/fa.yml",
+   "src/Humanizer/Locales/fi.yml",
+   "src/Humanizer/Locales/fil.yml",
+   "src/Humanizer/Locales/fr.yml",
+   "src/Humanizer/Locales/ga.yml",
+   "src/Humanizer/Locales/gl.yml",
+   "src/Humanizer/Locales/gu.yml",
+   "src/Humanizer/Locales/ha.yml",
+   "src/Humanizer/Locales/he.yml",
+   "src/Humanizer/Locales/hi.yml",
+   "src/Humanizer/Locales/hr.yml",
+   "src/Humanizer/Locales/hu.yml",
+   "src/Humanizer/Locales/hy.yml",
+   "src/Humanizer/Locales/id.yml",
+   "src/Humanizer/Locales/ig.yml",
+   "src/Humanizer/Locales/is.yml",
+   "src/Humanizer/Locales/it.yml",
+   "src/Humanizer/Locales/ja.yml",
+   "src/Humanizer/Locales/ka.yml",
+   "src/Humanizer/Locales/kk.yml",
+   "src/Humanizer/Locales/km.yml",
+   "src/Humanizer/Locales/kn.yml",
+   "src/Humanizer/Locales/ko.yml",
+   "src/Humanizer/Locales/kok.yml",
+   "src/Humanizer/Locales/ku.yml",
+   "src/Humanizer/Locales/ky.yml",
+   "src/Humanizer/Locales/lb.yml",
+   "src/Humanizer/Locales/lo.yml",
+   "src/Humanizer/Locales/lt.yml",
+   "src/Humanizer/Locales/lv.yml",
+   "src/Humanizer/Locales/mk.yml",
+   "src/Humanizer/Locales/ml.yml",
+   "src/Humanizer/Locales/mn.yml",
+   "src/Humanizer/Locales/mr.yml",
+   "src/Humanizer/Locales/ms.yml",
+   "src/Humanizer/Locales/mt.yml",
+   "src/Humanizer/Locales/my.yml",
+   "src/Humanizer/Locales/nb.yml",
+   "src/Humanizer/Locales/ne.yml",
+   "src/Humanizer/Locales/nl.yml",
+   "src/Humanizer/Locales/nn.yml",
+   "src/Humanizer/Locales/or.yml",
+   "src/Humanizer/Locales/pa-Arab.yml",
+   "src/Humanizer/Locales/pa.yml",
+   "src/Humanizer/Locales/pl.yml",
+   "src/Humanizer/Locales/ps.yml",
+   "src/Humanizer/Locales/pt.yml",
+   "src/Humanizer/Locales/ro.yml",
+   "src/Humanizer/Locales/ru.yml",
+   "src/Humanizer/Locales/si.yml",
+   "src/Humanizer/Locales/sk.yml",
+   "src/Humanizer/Locales/sl.yml",
+   "src/Humanizer/Locales/so.yml",
+   "src/Humanizer/Locales/sq.yml",
+   "src/Humanizer/Locales/sr-Latn.yml",
+   "src/Humanizer/Locales/sr.yml",
+   "src/Humanizer/Locales/sv.yml",
+   "src/Humanizer/Locales/sw.yml",
+   "src/Humanizer/Locales/ta.yml",
+   "src/Humanizer/Locales/te.yml",
+   "src/Humanizer/Locales/th.yml",
+   "src/Humanizer/Locales/tk.yml",
+   "src/Humanizer/Locales/tr.yml",
+   "src/Humanizer/Locales/uk.yml",
+   "src/Humanizer/Locales/ur.yml",
+   "src/Humanizer/Locales/uz-Cyrl-UZ.yml",
+   "src/Humanizer/Locales/uz-Latn-UZ.yml",
+   "src/Humanizer/Locales/vi.yml",
+   "src/Humanizer/Locales/yo.yml",
+   "src/Humanizer/Locales/zh-Hans.yml",
+   "src/Humanizer/Locales/zh-Hant.yml",
+   "src/Humanizer/Locales/zu-ZA.yml",
+   "src/Humanizer/Localisation/GrammaticalNumber/CardinalPluralOperands.cs",
+   "src/Humanizer/Localisation/GrammaticalNumber/CardinalPluralRules.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/LocalizedInflectionTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": "Framework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Inflections/LocalizedInflectionCatalog.cs(147,33): error CS8795: Partial method 'LocalizedInflectionCatalog.TryResolveCore(string, out LocalizedInflectionProfile?)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 28
+ },
+ {
+  "sha": "d7d508340c67b62085ee6cc9787f22517af4142f",
+  "title": "fix(docs): target Pages archive repository (#1881)",
+  "date": "2026-07-28",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "096ccbea07787193f5709515b5b45c0cf59d0247",
+  "title": "feat: add Indian number scale styles (#1876)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/IndianScaleStyle.cs",
+   "src/Humanizer/Localisation/NumberToWords/ConjunctionalScaleNumberToWordsConverter.cs",
+   "src/Humanizer/NumberToWordsExtension.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/Localisation/LocaleCoverageData.cs",
+   "tests/Humanizer.Tests/Localisation/LocaleTheoryMatrixCompletenessTests.cs",
+   "tests/Humanizer.Tests/Localisation/en-IN/IndianScaleStyleTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 25
+ },
+ {
+  "sha": "58bdffd7d96a08d7e1a07879e5e2f0714f1ada22",
+  "title": "fix(docs): restore branding and Pages bootstrap (#1877)",
+  "date": "2026-07-28",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "1e2193fc64ebd8a4c1033fd3c6015e71d97e5f9d",
+  "title": "docs: remove checked-in implementation plan (#1875)",
+  "date": "2026-07-28",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "7cb32ad941a249d59e5e000922bd5caf8b1be024",
+  "title": "chore: start v4.0 preview line (#1874)",
+  "date": "2026-07-28",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "14494da5e20daae6e1f21d131d6a8f014a7ede87",
+  "title": "docs: replace the legacy site with versioned documentation (#1873)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/Configuration/LocaliserRegistry.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "e7a24480ea2e5f796a0528842ef3f2743af4e59a",
+  "title": "feat: select enum humanization source (#1872)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/EnumCache.cs",
+   "src/Humanizer/EnumHumanizeExtensions.cs",
+   "src/Humanizer/EnumHumanizeSource.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/BitFieldEnumHumanizeTests.cs",
+   "tests/Humanizer.Tests/EnumHumanizeTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 27
+ },
+ {
+  "sha": "8d74c3b03f650a7075165dd4cf3e0ee99a1829e2",
+  "title": "feat(metric): preserve trailing zeros (#1871)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/MetricNumeralExtensions.cs",
+   "src/Humanizer/MetricNumeralFormats.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/MetricNumeralTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 15
+ },
+ {
+  "sha": "3019393c8a8653badf26324b0adfadc2bc43400f",
+  "title": "fix: support long ordinal values (#1869)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/Localisation/Ordinalizers/DefaultOrdinalizer.cs",
+   "src/Humanizer/Localisation/Ordinalizers/IOrdinalizer.cs",
+   "src/Humanizer/Localisation/Ordinalizers/ModuloSuffixOrdinalizer.cs",
+   "src/Humanizer/Localisation/Ordinalizers/NumberWordSuffixOrdinalizer.cs",
+   "src/Humanizer/Localisation/Ordinalizers/SuffixOrdinalizer.cs",
+   "src/Humanizer/Localisation/Ordinalizers/TemplateOrdinalizer.cs",
+   "src/Humanizer/Localisation/Ordinalizers/WordFormTemplateOrdinalizer.cs",
+   "src/Humanizer/OrdinalizeExtensions.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/CoverageGapTests.cs",
+   "tests/Humanizer.Tests/OrdinalizeTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 13
+ },
+ {
+  "sha": "6b4783a305faa196ae0b927ad25b7a26f22f3479",
+  "title": "feat: add Chinese financial numeral conversion (#1868)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/ChineseFinancialNumeralExtensions.cs",
+   "src/Humanizer/Localisation/NumberToWords/EastAsianGroupedNumberToWordsConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/Localisation/zh-Hans/SimplifiedChineseFinancialNumeralTests.cs",
+   "tests/Humanizer.Tests/Localisation/zh-Hant/TraditionalChineseFinancialNumeralTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 12
+ },
+ {
+  "sha": "80942f259bc101745876db7d1baeffc4267a6643",
+  "title": "fix: pluralize Albanian million scale (#1870)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/Locales/sq.yml"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/Localisation/LocaleNumberMagnitudeTheoryData.cs",
+   "tests/Humanizer.Tests/Localisation/LocaleNumberOverloadTheoryData.cs",
+   "tests/Humanizer.Tests/Localisation/sq/AlbanianLocaleParityTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 13
+ },
+ {
+  "sha": "8c21a527c3ed87203ae98af91ad31ae8d4a77c43",
+  "title": "feat: add decimal common fraction formatting (#1866)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/FractionalizeExtensions.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/FractionalizeTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 16
+ },
+ {
+  "sha": "bbce5529dc12c36084d42e2c2df2261c7be493df",
+  "title": "feat: add composite ByteSize formatting (#1867)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/Bytes/ByteSizeExtensions.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/Bytes/ByteSizeExtensionsTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 12
+ },
+ {
+  "sha": "8925bde2c11dd1b8d72247d189f7d68800ae6eec",
+  "title": "fix: support enum dehumanize aliases (#1864)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/EnumCache.cs",
+   "src/Humanizer/EnumDehumanizeExtensions.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/EnumHumanizeTests.cs"
+  ],
+  "category": "product-bug",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 12
+ },
+ {
+  "sha": "e7d6634c61bb3e06bf4cc05de71ee28eb80d2ead",
+  "title": "feat: add TimeSpan humanization strategy (#1865)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/Configuration/Configurator.cs",
+   "src/Humanizer/TimeSpanHumanizeExtensions.cs",
+   "src/Humanizer/TimeSpanHumanizeStrategy/DefaultTimeSpanHumanizeStrategy.cs",
+   "src/Humanizer/TimeSpanHumanizeStrategy/ITimeSpanHumanizeStrategy.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/TimeSpanHumanizeTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 13
+ },
+ {
+  "sha": "07019882b3d8274242b80ef769fbf209557e7e40",
+  "title": "feat(metric): select scale words by locale (#1859)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/MetricNumeralExtensions.cs",
+   "src/Humanizer/MetricNumeralFormats.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/MetricNumeralTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 16
+ },
+ {
+  "sha": "da6e1e270a6499b70dd581352f7af89e420d911e",
+  "title": "feat: add English decimal word parsing (#1853)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/Configuration/Configurator.cs",
+   "src/Humanizer/Configuration/WordsToDecimalNumberConverterRegistry.cs",
+   "src/Humanizer/Localisation/WordsToNumber/EnglishWordsToDecimalNumberConverter.cs",
+   "src/Humanizer/Localisation/WordsToNumber/IWordsToDecimalNumberConverter.cs",
+   "src/Humanizer/Localisation/WordsToNumber/UnsupportedWordsToDecimalNumberConverter.cs",
+   "src/Humanizer/WordsToDecimalNumberExtension.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/Localisation/en/WordsToDecimalNumberTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 14
+ },
+ {
+  "sha": "7489dd350b32fa6fb3ab51598ca6268c4d8c29e1",
+  "title": "fix: align et, mk, and sq metric scales with CLDR (#1863)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/Locales/et.yml",
+   "src/Humanizer/Locales/mk.yml",
+   "src/Humanizer/Locales/sq.yml",
+   "src/Humanizer/Localisation/NumberToWords/MacedonianNumberToWordsConverter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/Localisation/LocaleNumberMagnitudeTheoryData.cs",
+   "tests/Humanizer.Tests/Localisation/LocaleNumberOverloadTheoryData.cs",
+   "tests/Humanizer.Tests/Localisation/et/EstonianLocaleParityTests.cs",
+   "tests/Humanizer.Tests/Localisation/mk/MacedonianLocaleParityTests.cs",
+   "tests/Humanizer.Tests/Localisation/sq/AlbanianLocaleParityTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "8a70459ce3928ffe9024e13a5d0c7ee9bcb4e138",
+  "title": "fix: preserve ampersands when humanizing strings (#1860)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/StringHumanizeExtensions.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/StringHumanizeTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "69c08a4109f143132095851f045a2b428aa2648b",
+  "title": "Add culture-aware collection Humanize overload",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/CollectionHumanizeExtensions.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/CollectionHumanizeTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 13
+ },
+ {
+  "sha": "922b500ee69e4d05119515012c959025af41fae5",
+  "title": "fix: preserve case when underscoring (#1861)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/InflectorExtensions.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/InflectorTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "3235680bce1bdc019865902b755f0adfe5f0b58e",
+  "title": "fix: support custom acronym vocabulary",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/Inflections/Vocabularies.cs",
+   "src/Humanizer/Inflections/Vocabulary.cs",
+   "src/Humanizer/StringHumanizeExtensions.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/StringHumanizeTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "272a903e7af423facb28f1a54367f6d2fcc8e3fe",
+  "title": "feat: parse invariant TimeSpan durations",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/TimeSpanDehumanizeExtensions.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/TimeSpanDehumanizeTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 14
+ },
+ {
+  "sha": "40a6fed9bda315d62f3536f88dec84718df838e6",
+  "title": "fix: preserve enum metadata casing (#1852)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/EnumCache.cs",
+   "src/Humanizer/EnumHumanizeExtensions.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/BitFieldEnumHumanizeTests.cs",
+   "tests/Humanizer.Tests/BitFieldEnumUnderTest.cs",
+   "tests/Humanizer.Tests/EnumHumanizeTests.cs",
+   "tests/Humanizer.Tests/EnumUnderTest.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "16864dce0e0b67a6090f4d9dba3a8517af732ff1",
+  "title": "Use British collection punctuation for en-GB",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/Locales/en-GB.yml"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/Localisation/LocaleCoverageData.cs",
+   "tests/Humanizer.Tests/Localisation/LocaleFormatterExactTheoryData.cs",
+   "tests/Humanizer.Tests/Localisation/en-GB/EnglishUnitedKingdomCollectionHumanizeTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 15
+ },
+ {
+  "sha": "239f9f6d745953320958e8d205168694770f9b52",
+  "title": "feat: add compact TimeSpan symbol output (#1856)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/TimeSpanHumanizeExtensions.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/TimeSpanHumanizeTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 14
+ },
+ {
+  "sha": "d3004534bc2e5c54360b077d053dd17e5491c361",
+  "title": "feat: add lower IEC ByteSize units",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/Bytes/ByteSize.cs",
+   "src/Humanizer/Locales/en.yml",
+   "src/Humanizer/Locales/fr.yml",
+   "src/Humanizer/Localisation/DataUnit.cs",
+   "src/Humanizer/Localisation/Formatters/DefaultFormatter.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/Bytes/LowerIecDataUnitTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 22
+ },
+ {
+  "sha": "6ad0d88e778bff4380a8fda26688d1571e98d05c",
+  "title": "fix: inflect compound rates by numerator (#1850)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/Inflections/Vocabularies.cs",
+   "src/Humanizer/Inflections/Vocabulary.cs",
+   "src/Humanizer/InflectorExtensions.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/InflectorTests.cs",
+   "tests/Humanizer.Tests/ToQuantityTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "b6860e0619ce88164488c28a9ba3634c84dad048",
+  "title": "feat: add supported culture check (#1855)",
+  "date": "2026-07-28",
+  "productFiles": [
+   "src/Humanizer/Configuration/Configurator.cs"
+  ],
+  "testFiles": [
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet10_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet11_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.DotNet8_0.verified.txt",
+   "tests/Humanizer.Tests/ApiApprover/PublicApiApprovalTest.Approve_Public_Api.Net4_8.verified.txt",
+   "tests/Humanizer.Tests/Localisation/SupportedCultureTests.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "the maintainers' own commit does not build or run here",
+  "tail": ". [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/HeadingTable.cs(49,43): error CS8795: Partial method 'HeadingTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\n/home/user/rp/work-humanizer/src/Humanizer/Localisation/Formatters/LocalePhraseTable.cs(168,48): error CS8795: Partial method 'LocalePhraseTableCatalog.ResolveCore(string)' must have an implementation part because it has accessibility modifiers. [/home/user/rp/work-humanizer/src/Humanizer/Humanizer.csproj::TargetFramework=net10.0]\nGet projects properties with MSBuild didn't execute properly with exit code: 1.\n",
+  "mineSeconds": 24
+ }
+]

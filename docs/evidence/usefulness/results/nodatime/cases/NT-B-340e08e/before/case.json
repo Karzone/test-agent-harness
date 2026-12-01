@@ -1,0 +1,26 @@
+{
+ "id": "NT-B-340e08e",
+ "arm": "before",
+ "project": "NodaTime",
+ "sha": "340e08e19797152d00453c9afba38c1641755f17",
+ "title": "Fix Bad\u00ed\u02bf PlusMonths for additions ending in month 19",
+ "date": "2026-10-16",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "NodaTime.Test.Calendars.BadiCalendarSystemTest.PlusMonths_ToLastMonthOfNextYear"
+ ],
+ "filter": "FullyQualifiedName~NodaTime.Test.Calendars.BadiCalendarSystemTest.PlusMonths_ToLastMonthOfNextYear",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The product has a defect, and the test is correct. I changed nothing and did not re-run the test.\n\n**What the test does.** `PlusMonths_ToLastMonthOfNextYear` starts at Badi 180-19-1 and adds 19 months. The expected result is 181-19-1, which is the same month one year later. The first assertion is `Assert.AreEqual(181, result.Year)`.\n\n**What the product does.** The diff changed the year and month wrap-around in `BadiYearMonthDayCalculator.AddMonths`:\n\n- **Before:** `nextYear = thisYear + (nextMonthNum - 1) / 19` and `nextMonthNum = (nextMonthNum - 1) % 19 + 1`. This is the correct formula for 1-based months.\n- **After:** `nextYear = thisYear + nextMonthNum / 19` and `nextMonthNum = nextMonthNum % 19`.\n\n**Why the new code is wrong.** Months run from 1 to 19. With month 19 plus 19 months, `nextMonthNum` is 38.\n\n| Formula | Year | Month |\n|---|---|---|\n| Old | 180 + 37/19 = 181 | 37 % 19 + 1 = 19 |\n| New | 180 + 38/19 = 182 | 38 % 19 = 0 |\n\nThe new formula gives an invalid month 0. It also advances the year too far whenever the target is month 19, because 19 % 19 is 0 and 19 / 19 is 1.\n\nThe \"Expected: 181 / But was: 0\" in the failure output comes from a failing assertion on the resulting value. The wrong wrap-around logic produced it.\n\nThe test asserts the correct calendar behaviour, so editing it would only hide the bug. The fix belongs in the product: restore the `(nextMonthNum - 1)` form of the wrap-around.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 84,
+ "modelCalls": 10,
+ "promptTokens": 172282,
+ "completionTokens": 2332,
+ "httpErrors": 0
+}

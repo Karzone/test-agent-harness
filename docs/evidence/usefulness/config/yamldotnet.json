@@ -1,0 +1,26 @@
+{
+ "name": "YamlDotNet",
+ "url": "https://github.com/aaubry/YamlDotNet",
+ "repo": "/home/user/rp/yamldotnet",
+ "work": "/home/user/rp/work-yamldotnet",
+ "branch": "origin/master",
+ "since": "2024-01-01",
+ "until": "2026-11-30",
+ "productRoots": [
+  "YamlDotNet"
+ ],
+ "testRoots": [
+  "YamlDotNet.Test"
+ ],
+ "testProjects": [
+  "YamlDotNet.Test/YamlDotNet.Test.csproj"
+ ],
+ "tfm": "net10.0",
+ "maxCases": {
+  "test-side": 5,
+  "product-bug": 3
+ },
+ "maxCandidatesPerCategory": 25,
+ "short": "YD",
+ "neighbourNamespace": "YamlDotNet.Test"
+}

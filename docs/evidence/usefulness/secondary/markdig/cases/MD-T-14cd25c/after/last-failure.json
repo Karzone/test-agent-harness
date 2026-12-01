@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~Markdig.Tests.Specs.GFMPipeTables.TestExtensionsGfmPipeTable.ExtensionsGfmPipeTable_Example020|FullyQualifiedName~Markdig.Tests.Specs.GFMPipeTables.TestExtensionsGfmPipeTable.ExtensionsGfmPipeTable_Example021",
+  "ExactKey": "a238d82a41a0465a",
+  "Shape": "assert.that(actual, is.equalto(expected)) expected string length # but was #. strings differ at index #. expected: *http://google.com* but was: * -----------------------------------------------^",
+  "Headline": "Assert.That(actual, Is.EqualTo(expected))"
+}

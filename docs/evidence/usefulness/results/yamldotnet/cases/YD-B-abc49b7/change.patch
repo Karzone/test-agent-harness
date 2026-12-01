@@ -1,0 +1,31 @@
+diff --git a/YamlDotNet/Serialization/Converters/SystemTypeConverter.cs b/YamlDotNet/Serialization/Converters/SystemTypeConverter.cs
+index 01b4116..841664b 100644
+--- a/YamlDotNet/Serialization/Converters/SystemTypeConverter.cs
++++ b/YamlDotNet/Serialization/Converters/SystemTypeConverter.cs
+@@ -38,24 +38,15 @@ namespace YamlDotNet.Serialization.Converters
+             return typeof(Type).IsAssignableFrom(type);
+         }
+ 
+-        public object? ReadYaml(IParser parser, Type type, ObjectDeserializer rootDeserializer)
++        public object ReadYaml(IParser parser, Type type, ObjectDeserializer rootDeserializer)
+         {
+             var value = parser.Consume<Scalar>().Value;
+-            if (string.IsNullOrEmpty(value))
+-            {
+-                return null;
+-            }
+             return Type.GetType(value, throwOnError: true)!; // Will throw instead of returning null
+         }
+ 
+         public void WriteYaml(IEmitter emitter, object? value, Type type, ObjectSerializer serializer)
+         {
+-            if (value == null)
+-            {
+-                emitter.Emit(new Scalar(AnchorName.Empty, TagName.Empty, "", ScalarStyle.Any, true, false));
+-                return;
+-            }
+-            var systemType = (Type)value;
++            var systemType = (Type)value!;
+             emitter.Emit(new Scalar(AnchorName.Empty, TagName.Empty, systemType.AssemblyQualifiedName!, ScalarStyle.Any, true, false));
+         }
+     }

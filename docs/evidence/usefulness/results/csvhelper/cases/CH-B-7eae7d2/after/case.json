@@ -1,0 +1,26 @@
+{
+ "id": "CH-B-7eae7d2",
+ "arm": "after",
+ "project": "CsvHelper",
+ "sha": "7eae7d2062f27324424d3d123e8ea0d8b7e6c6b6",
+ "title": "Merge branch 'Soulrein-fix-empty-dataframe-when-loading-HasHeaderRecord-false'",
+ "date": "2024-01-24",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "CsvHelper.Tests.DataTableTests.CsvDataReaderTests.DataTableLoadNoHeaderTest"
+ ],
+ "filter": "FullyQualifiedName~CsvHelper.Tests.DataTableTests.CsvDataReaderTests.DataTableLoadNoHeaderTest",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect in `CsvDataReader.GetSchemaTable`, so I changed nothing.\n\n- **What the test does:** `DataTableLoadNoHeaderTest` reads a headerless CSV (`HasHeaderRecord = false`) through `CsvDataReader` into an empty `DataTable`. It expects 2 rows and gets 0.\n- **What the diff changed:** `GetSchemaTable` used to loop over `csv.ColumnCount` and, when there was no header, name each column by its index. The new code only builds schema rows inside `if (csv.Configuration.HasHeaderRecord)`, looping over `header.Length`.\n- **Effect:** with no header, the schema table is now empty. `DataTable.Load` builds its columns from that schema, so it creates none and loads no rows. The same loss of columns would hit any consumer that relies on the schema of a headerless file.\n- **Why I don't treat it as intended:** nothing in the diff says headerless files should stop producing a schema. The `CsvReader.cs` edits in the same diff only reorder `using` directives. `ReadWithNoHeaderTest` and `IsNullTest` still treat headerless input as supported. The test's expectations (2 rows, `\"1\"` and `\"one\"` in the first row) are what a headerless read should give. The no-header branch looks dropped by mistake.\n\nThe fix belongs in the product: the schema should be built for the headerless case too, using `csv.ColumnCount` and the column index as the name.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 34,
+ "modelCalls": 2,
+ "promptTokens": 10984,
+ "completionTokens": 879,
+ "httpErrors": 0
+}

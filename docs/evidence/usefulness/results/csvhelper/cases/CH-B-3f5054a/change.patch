@@ -1,0 +1,84 @@
+diff --git a/src/CsvHelper/CsvWriter.cs b/src/CsvHelper/CsvWriter.cs
+index 768049d..61ba821 100644
+--- a/src/CsvHelper/CsvWriter.cs
++++ b/src/CsvHelper/CsvWriter.cs
+@@ -2,22 +2,23 @@
+ // This file is a part of CsvHelper and is dual licensed under MS-PL and Apache 2.0.
+ // See LICENSE.txt for details or visit http://www.opensource.org/licenses/ms-pl.html for MS-PL and http://opensource.org/licenses/Apache-2.0 for Apache 2.0.
+ // https://github.com/JoshClose/CsvHelper
+-using CsvHelper.Configuration;
+-using CsvHelper.Expressions;
+-using CsvHelper.TypeConversion;
+ using System;
+-using System.Buffers;
+ using System.Collections;
+ using System.Collections.Generic;
+-using System.Dynamic;
+-using System.Globalization;
+ using System.IO;
++using System.Reflection;
++using CsvHelper.Configuration;
++using CsvHelper.TypeConversion;
+ using System.Linq;
+ using System.Linq.Expressions;
+-using System.Reflection;
++using System.Dynamic;
++using System.Threading.Tasks;
++using CsvHelper.Expressions;
++using System.Globalization;
+ using System.Runtime.CompilerServices;
++using System.Text;
++using System.Buffers;
+ using System.Threading;
+-using System.Threading.Tasks;
+ 
+ #pragma warning disable 649
+ #pragma warning disable 169
+@@ -794,7 +795,6 @@ namespace CsvHelper
+ 			if (!isPrimitive && recordType != typeof(object))
+ 			{
+ 				WriteHeader(recordType);
+-
+ 				return hasHeaderBeenWritten;
+ 			}
+ 
+@@ -803,20 +803,16 @@ namespace CsvHelper
+ 
+ 		private bool WriteHeader(IEnumerable records)
+ 		{
+-			if (!hasHeaderRecord || hasHeaderBeenWritten)
+-			{
+-				return false;
+-			}
+-
++			object record = null;
+ 			foreach (var r in records)
+ 			{
+ 				if (r != null)
+ 				{
+-					return WriteHeader(r);
++					record = r;
+ 				}
+ 			}
+ 
+-			return false;
++			return WriteHeader(record);
+ 		}
+ 
+ 		private bool WriteHeader(object record)
+@@ -829,7 +825,6 @@ namespace CsvHelper
+ 			if (record is IDynamicMetaObjectProvider dynamicObject)
+ 			{
+ 				WriteDynamicHeader(dynamicObject);
+-
+ 				return true;
+ 			}
+ 
+@@ -838,7 +833,6 @@ namespace CsvHelper
+ 			if (!isPrimitive)
+ 			{
+ 				WriteHeader(recordType);
+-
+ 				return true;
+ 			}
+ 

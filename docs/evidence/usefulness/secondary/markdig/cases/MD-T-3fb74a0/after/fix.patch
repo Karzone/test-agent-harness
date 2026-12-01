@@ -1,0 +1,16 @@
+diff --git a/src/Markdig.Tests/TestReferralLinks.cs b/src/Markdig.Tests/TestReferralLinks.cs
+index 855cf1f..6345781 100644
+--- a/src/Markdig.Tests/TestReferralLinks.cs
++++ b/src/Markdig.Tests/TestReferralLinks.cs
+@@ -9,10 +9,8 @@ public void TestLinksWithNoFollowRel()
+         var markdown = "[world](http://example.com)";
+         var expected = "nofollow";
+ 
+-#pragma warning disable 0618
+         var pipeline = new MarkdownPipelineBuilder()
+-            .UseNoFollowLinks()
+-#pragma warning restore 0618
++            .UseReferralLinks("nofollow")
+             .Build();
+         var html = Markdown.ToHtml(markdown, pipeline);
+ 

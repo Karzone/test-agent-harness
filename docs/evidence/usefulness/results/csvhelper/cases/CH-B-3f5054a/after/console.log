@@ -1,0 +1,43 @@
+Model: claude-sonnet-5-5
+Test:  FullyQualifiedName~CsvHelper.Tests.CsvWriterTests.WriteRecords_NonGeneric_HasHeaderRecord
+
+[harness] workspace: /tmp/tah-ws-f920a29c99
+[harness] running the test to capture the failure...
+[harness] triage: Unknown (none) - No triage rule matched; the model will investigate.
+[harness] recording which neighbouring tests already fail...
+[harness] attempt 1 of 3
+[iter 1] read_file({"path": "src/CsvHelper/CsvWriter.cs", "start_line": 770, "end_line": 860}) -> 770: 			{ 771: 				return false; 772: 			} 773:  774: 			var recordType = typeof(T); 775: 			var isPrimitive =...
+[iter 1] read_file({"path": "tests/CsvHelper.Tests/CsvWriterTests.cs", "start_line": 835, "end_line": 900}) -> 835: 			} 836: 		} 837:  838: 		[Theory] 839: 		[InlineData(false)] 840: 		[InlineData(true)] 841: 		public vo...
+[iter 2] search({"text": "WriteHeader("}) -> src/CsvHelper/IWriterRow.cs:126: void WriteHeader(Type type); src/CsvHelper/CsvWriter.cs:248: WriteHeader(type...
+[iter 3] read_file({"path": "src/CsvHelper/CsvWriter.cs", "start_line": 350, "end_line": 380}) -> 350: 			{ 351: 				throw new WriterException(context, "An unexpected error occurred. See inner exception for d...
+[iter 4] answered
+
+--- Attempt 1: agent trace ---
+
+[iter 1] 2 tool call(s) [ctx: 2]
+  -> read_file({"path": "src/CsvHelper/CsvWriter.cs", "start_line": 770, "end_line": 860})
+     770: 			{ 771: 				return false; 772: 			} 773:  774: 			var recordType = typeof(T); 775: 			var isPrimitive = recordType.GetTypeI...
+  -> read_file({"path": "tests/CsvHelper.Tests/CsvWriterTests.cs", "start_line": 835, "end_line": 900})
+     835: 			} 836: 		} 837:  838: 		[Theory] 839: 		[InlineData(false)] 840: 		[InlineData(true)] 841: 		public void WriteRecords_NonG...
+[iter 2] 1 tool call(s) [ctx: 5]
+  -> search({"text": "WriteHeader("})
+     src/CsvHelper/IWriterRow.cs:126: void WriteHeader(Type type); src/CsvHelper/CsvWriter.cs:248: WriteHeader(typeof(T)); src/CsvHelpe...
+[iter 3] 1 tool call(s) [ctx: 7]
+  -> read_file({"path": "src/CsvHelper/CsvWriter.cs", "start_line": 350, "end_line": 380})
+     350: 			{ 351: 				throw new WriterException(context, "An unexpected error occurred. See inner exception for details.", ex); 352: ...
+[iter 4] answered [ctx: 9]
+Stopped by: Model after 4 iteration(s)
+Agent said: This is a product defect. I didn't edit anything.  The diff changed the non-generic `WriteHeader(IEnumerable records)` in `src/CsvHelper/CsvWriter.cs` in two ways:  1. **Lost guard:** the check `if (!...
+Verify:     FAIL - Not verified: the model concluded this is a product defect.
+
+--- Result ---
+
+Outcome:     ProductDefect
+Triage:      ProductDefect (model)
+Attempts:    1
+Model calls: 4
+Time:        28.7 s
+Product defect, in the model's judgement (no rule matched, so a person should confirm).
+
+Output written to /home/user/test-agent-harness/docs/evidence/usefulness/results/csvhelper/cases/CH-B-3f5054a/after
+

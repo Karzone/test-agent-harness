@@ -1,0 +1,87 @@
+2c2dc6521 test-side   no-failure no test fails in the broken state | Make string.capitalize and capitalizewords culture invariant
+9bf8be3d9 product-bug case     tests-fail | Fix string.slice1 throwing when a negative start is before t
+6e278bc7f test-side   no-failure no test fails in the broken state | Cache CultureInfo in format functions and reuse the html.str
+8c98fc6e5 test-side   skip     only adds tests; no existing test was modified | Enforce conversion budgets and reset builtin render state
+466aeb2f0 test-side   no-failure no test fails in the broken state | Guard string-producing builtins with LimitToString (GHSA-95w
+6b9c69bf9 test-side   no-failure no test fails in the broken state | Bound stack depth and CPU of postfix chains, array compare, 
+7f481f465 test-side   no-failure no test fails in the broken state | Make function values opaque to template member access
+eb8d441f5 test-side   no-failure no test fails in the broken state | Support subtracting a timespan from a date (#691)
+b916a4314 product-bug excluded undoing the product fix stops the tests compiling (new API), so it is  | Fix array.sort failing on numbers of different types (#689)
+7da8681ac test-side   skip     only adds tests; no existing test was modified | Make date parsing documentation timezone-independent (#685)
+e4e1f0760 test-side   no-failure no test fails in the broken state | Decouple output and string limits without breaking defaults 
+cf09047a4 product-bug case     tests-fail | Fix date.parse with %x and %X combined with other specifiers
+a11477946 product-bug case     tests-fail | Fix date.parse_to_string formatting output with the parse pa
+a8b8e5a80 product-bug skip     category quota already reached | Fix date.parse not matching full month names with %B (#686)
+8983a5f3a product-bug skip     category quota already reached | Fix string.truncatewords ignoring its ellipsis argument (#68
+ee8311de7 -           skip     does not change both product and test code | Fix TestUtcDateNow comparing utc_now against local time (#68
+47045277b -           skip     does not change both product and test code | Document nullable context guidance for 7.4.0
+d3ed0884e product-bug skip     category quota already reached | Fix custom variable scope and avoid interface helper allocat
+2912180bc test-side   no-failure no test fails in the broken state | Restore rendering hot-path performance
+ab484803d test-side   no-failure no test fails in the broken state | Reset output limit for each render (#679)
+420513a9d -           skip     does not change both product and test code | Allow platform-specific parser depth guard
+ebb0c6382 -           skip     does not change both product and test code | Add NuGet Trusted Publishing via dotnet-releaser
+a1caafbe6 -           skip     does not change both product and test code | Bump deps
+d17bd4bf6 test-side   case     tests-fail | Share LoopLimit across nested iteration
+41c27a183 test-side   no-failure no test fails in the broken state | Enforce LoopLimit when expanding indexed arrays
+9fe9627bd test-side   no-failure no test fails in the broken state | Avoid work when multiplying empty strings
+973edd1f1 test-side   no-failure no test fails in the broken state | Enforce LoopLimit for lazy array multiplication
+c3f03bfc9 -           skip     does not change both product and test code | Fix missing tests
+887291999 test-side   no-failure no test fails in the broken state | Allow nulls in nullable builtin functions
+4ca0455a3 -           skip     does not change both product and test code | Fix build warning
+99cc7c616 test-side   no-failure no test fails in the broken state | Clarify URL escaping semantics
+c7377a60c test-side   no-failure no test fails in the broken state | Restrict reflected writes to public setters
+34d1cd126 -           skip     does not change both product and test code | Document safe include file loading
+29294e1b4 -           skip     does not change both product and test code | Clarify MemberFilter sandbox limitations
+54b781ecd product-bug skip     category quota already reached | Fix parametric function variable scope (#676)
+390db7fff -           skip     does not change both product and test code | Clarify variable scope documentation
+d45f7f03c -           skip     does not change both product and test code | Document member filters as reflection-only
+8fdbd687b test-side   no-failure no test fails in the broken state | Stop parsing at expression depth limit
+205ca6a7c test-side   no-failure no test fails in the broken state | Limit array multiplication growth
+7fdf19df7 test-side   skip     also changes build files: src/Directory.Packages.props | Merge commit from fork
+c8094b09f -           skip     does not change both product and test code | Fix readme with source embedding (#671)
+41e94911e -           skip     does not change both product and test code | Fix System.Text.Json to use 9.0.14 instead (Fixes #668)
+c3ec3103a test-side   case     tests-fail | Added DateTime.UtcNow Support (#667)
+37f226ac0 -           skip     does not change both product and test code | Fix runtime polyfills (#665)
+73895d337 -           skip     does not change both product and test code | Remove H1 headings from site docs
+5946a9316 -           skip     does not change both product and test code | Use GitHub alerts in documentation
+32ce64cd0 -           skip     does not change both product and test code | Document TemplateContext runtime controls
+60ab0d94f product-bug skip     category quota already reached | Fix include indentation after newline
+e8b19f66f -           skip     does not change both product and test code | Remove duplicated runtime attributes
+3f49de508 -           skip     does not change both product and test code | Fix IsPackable for CheckSourceEmbedded.csproj
+10fda3e07 product-bug skip     category quota already reached | Fix nullable builtin string regressions (Fixes #661)
+b02ae9bae -           skip     does not change both product and test code | Fix nullable for source embedded (Fixes #660)
+a0f28c461 -           skip     does not change both product and test code | Remove legacy demo from README (#659)
+0ee308c75 -           skip     does not change both product and test code | Update documentation about source embedded
+5e34a12d0 -           skip     does not change both product and test code | Add Scriban.CheckSourceEmbedded csproj
+dc0d2722c -           skip     does not change both product and test code | Remove old changelog.md from slnx
+10bd302ac -           skip     does not change both product and test code | Update ci
+461f2707b -           skip     does not change both product and test code | Update documentation
+25d148a10 -           skip     does not change both product and test code | Fix NU5129 as no-warning
+ebfc40540 -           skip     does not change both product and test code | Fix Scriban.props and ci
+b3f915e5e -           skip     does not change both product and test code | Update readme
+bafc1b5bf -           skip     does not change both product and test code | Update ci
+f2ea38fa6 -           skip     does not change both product and test code | Remove Nustache
+035db9a39 -           skip     does not change both product and test code | Add public comments to generated visitor code
+0c2291750 test-side   skip     also changes build files: src/Scriban/Scriban.props | Change LexerOptions / ParserOptions to record
+de47d8ad4 -           skip     does not change both product and test code | Fix generator execution after nullable support
+3f0807906 -           skip     does not change both product and test code | Update deps
+e5f6950f1 test-side   skip     also changes build files: src/Directory.Packages.props, src/Scriban.As | Add nullable support
+8557aadf7 -           skip     does not change both product and test code | Remove completed issue plan
+3ec006c9e -           skip     does not change both product and test code | Finalize follow-up plan
+1df80f771 test-side   no-failure no test fails in the broken state | Support dotted array.sort paths
+b3571666b test-side   no-failure no test fails in the broken state | Make array.sort stable
+2f99ca64d -           skip     does not change both product and test code | Update follow-up plan
+ecca082b3 test-side   no-failure no test fails in the broken state | Await async model members
+4cb135ab0 -           skip     does not change both product and test code | Fix pipe argument docs
+d56dc4e18 -           skip     does not change both product and test code | Fix AsyncCodeGen solution lookup
+e4693e771 product-bug skip     category quota already reached | Fix null-conditional indexers
+a12cd0ba0 product-bug skip     category quota already reached | Fix delegate optional defaults
+732715439 -           skip     does not change both product and test code | Fix TemplateLoader doc reference
+a58550f18 test-side   skip     also changes build files: src/Scriban.Tests.Aot/Scriban.Tests.Aot.cspr | Add AOT/trimming compatibility (#656)
+570466a4a -           skip     does not change both product and test code | Add security tests for untested protection paths
+d38410863 test-side   no-failure no test fails in the broken state | Enforce LimitToString in string Append, Prepend, Replace, Re
+9abb65bba -           skip     does not change both product and test code | Disable STJ for source-embedded builds
+b6c65c797 -           skip     does not change both product and test code | Sync builtin overload docs with DocGen
+dde661d36 test-side   no-failure no test fails in the broken state | Apply LoopLimit to internal iteration paths
+2d01bd15a test-side   no-failure no test fails in the broken state | Harden expression evaluation resource bounds
+kept {'test-side': 2, 'product-bug': 3} examined {'test-side': 25, 'product-bug': 4}

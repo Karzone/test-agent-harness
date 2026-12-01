@@ -1,0 +1,26 @@
+{
+ "id": "YD-B-39f9ce3",
+ "arm": "before",
+ "project": "YamlDotNet",
+ "sha": "39f9ce3aa2ff3ee06ac571bc18c9801580c1e516",
+ "title": "Fix IndexOutOfRangeException when applying a naming convention to an empty string",
+ "date": "2026-09-15",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString"
+ ],
+ "filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.NamingConventionTests.ApplyingConventionToEmptyStringReturnsEmptyString",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The test is right; the product guard clauses were removed. I can't edit product code, so I'll leave everything unchanged.\n\nThe test `ApplyingConventionToEmptyStringReturnsEmptyString` expects every naming convention to return an empty string when given an empty string. That is reasonable behaviour. The recent change deleted the `string.IsNullOrEmpty` guards in two places in `StringExtensions.cs`:\n\n- `ToCamelOrPascalCase` now reads `text[0]` on an empty string.\n- `FromCamelCase` now reads `str[0]` on an empty string.\n\nBoth calls throw `IndexOutOfRangeException`, and the stack traces point at exactly those lines. The test itself needs no change.\n\nThis is a product defect. The fix is to restore the two guards in `StringExtensions.cs`.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 55,
+ "modelCalls": 2,
+ "promptTokens": 8497,
+ "completionTokens": 402,
+ "httpErrors": 0
+}

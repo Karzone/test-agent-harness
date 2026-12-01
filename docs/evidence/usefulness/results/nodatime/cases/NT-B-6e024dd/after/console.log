@@ -1,0 +1,35 @@
+Model: claude-sonnet-5-5
+Test:  FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticLeapYearsRepeatEvery2820Years|FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearEndBefore474|FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearsBefore474
+
+[harness] workspace: /tmp/tah-ws-ab8b7a6e85
+[harness] running the test to capture the failure...
+[harness] triage: Unknown (none) - No triage rule matched; the model will investigate.
+[harness] recording which neighbouring tests already fail...
+[harness] attempt 1 of 3
+[iter 1] read_file({"path": "src/NodaTime/Calendars/PersianYearMonthDayCalculator.cs", "start_line": 120, "end_line": 1...) -> 120:         private const int LeapYearCycleLength = 33; 121:  122:         /// <summary>The ticks for the epo...
+[iter 1] read_file({"path": "src/NodaTime.Test/Calendars/PersianCalendarSystemTest.cs", "start_line": 70, "end_line": 1...) -> 70:     } 71:  72:     /// <summary> 73:     /// The arithmetic calendar repeats every 2820 years, including t...
+[iter 2] answered
+
+--- Attempt 1: agent trace ---
+
+[iter 1] 2 tool call(s) [ctx: 2]
+  -> read_file({"path": "src/NodaTime/Calendars/PersianYearMonthDayCalculator.cs", "start_line": 120, "end_line": 170})
+     120:         private const int LeapYearCycleLength = 33; 121:  122:         /// <summary>The ticks for the epoch of March 21st 622...
+  -> read_file({"path": "src/NodaTime.Test/Calendars/PersianCalendarSystemTest.cs", "start_line": 70, "end_line": 140})
+     70:     } 71:  72:     /// <summary> 73:     /// The arithmetic calendar repeats every 2820 years, including the years before 474....
+[iter 2] answered [ctx: 5]
+Stopped by: Model after 2 iteration(s)
+Agent said: The product code regressed, and the tests are correct. I changed nothing.  The diff to `PersianYearMonthDayCalculator.Arithmetic.IsLeapYear` replaced `((offsetYear + 2820) % 2820) + 474` with `(offset...
+Verify:     FAIL - Not verified: the model concluded this is a product defect.
+
+--- Result ---
+
+Outcome:     ProductDefect
+Triage:      ProductDefect (model)
+Attempts:    1
+Model calls: 2
+Time:        68.1 s
+Product defect, in the model's judgement (no rule matched, so a person should confirm).
+
+Output written to /home/user/test-agent-harness/docs/evidence/usefulness/results/nodatime/cases/NT-B-6e024dd/after
+

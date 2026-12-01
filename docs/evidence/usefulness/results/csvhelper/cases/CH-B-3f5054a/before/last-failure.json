@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~CsvHelper.Tests.CsvWriterTests.WriteRecords_NonGeneric_HasHeaderRecord",
+  "ExactKey": "44565764b065b544",
+  "Shape": "assert.equal() failure \u2193 (pos #) expected: name#path,,,,\\r\\n actual: intcolumn,stringcolumn,ignoredcolumn,firs\u00B7\u00B7\u00B7 \u2191 (pos #)",
+  "Headline": "Assert.Equal() Failure"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "MD-B-797ae66",
+ "arm": "after",
+ "project": "Markdig",
+ "sha": "797ae6637eb85a3a6cf94c285344e41760a076fc",
+ "title": "Fix empty paragraph before pipe tables with trailing pipes (#978)",
+ "date": "2026-11-14",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph"
+ ],
+ "filter": "FullyQualifiedName~Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect. I changed nothing.\n\nThe test covers issue #977. A pipe table whose last row has emphasis, followed by a lone trailing `|`, should parse to a single `Table` block with no leading paragraph. That expectation is reasonable, and a sibling test (`TableWithEmphasisAndTrailingLonePipeKeepsLeadingParagraph`) checks that real leading text still keeps its paragraph.\n\nThe diff to `PipeTableParser.PostProcess` removed the guard that handled this case. The old code only treated the paragraph as a leading paragraph when its inline content was not empty or whitespace. The comment it carried said that delimiter promotion can leave empty plain containers or whitespace in the root, for example from a trailing lone `|` after a row with emphasis. Those leftovers are not a leading paragraph.\n\nThe new condition is just `Inline.FirstChild: not null`. In the failing inputs, the empty container left behind by emphasis promotion now counts as a non-empty leading paragraph. The parser then keeps a stray paragraph, and the document has 2 blocks instead of 1.\n\nThe helper `IsEmptyOrWhitespaceInline` still exists and is used elsewhere in the file, so the removal looks like an accidental loss of the check rather than a deliberate behaviour change. The fix belongs in the product: restore the `!IsEmptyOrWhitespaceInline(leadingInline)` condition.\n\nI did not run the test, since I made no edit.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 40,
+ "modelCalls": 2,
+ "promptTokens": 8986,
+ "completionTokens": 705,
+ "httpErrors": 0
+}

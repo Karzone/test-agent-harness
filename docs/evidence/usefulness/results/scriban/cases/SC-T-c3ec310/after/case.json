@@ -1,0 +1,26 @@
+{
+ "id": "SC-T-c3ec310",
+ "arm": "after",
+ "project": "Scriban",
+ "sha": "c3ec3103a8f32a99354ea4c8c3cd4fde264f2d3e",
+ "title": "Added DateTime.UtcNow Support (#667)",
+ "date": "2026-04-07",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Scriban.Tests.TestParser.A400_builtins"
+ ],
+ "filter": "FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins",
+ "exitCode": 0,
+ "outcome": "Fixed",
+ "triageSource": "none",
+ "triageReason": "No triage rule matched; the model will investigate.",
+ "attempts": 1,
+ "summary": "Verified fix on attempt 1: 1 file(s) changed, about 1 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 1016 neighbouring test(s) checked, none newly broken.",
+ "seconds": 139,
+ "modelCalls": 5,
+ "promptTokens": 36585,
+ "completionTokens": 972,
+ "httpErrors": 0
+}

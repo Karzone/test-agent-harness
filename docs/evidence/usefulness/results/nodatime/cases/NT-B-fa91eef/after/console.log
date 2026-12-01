@@ -1,0 +1,39 @@
+Model: claude-sonnet-5-5
+Test:  FullyQualifiedName~NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits
+
+[harness] workspace: /tmp/tah-ws-91170a77cb
+[harness] running the test to capture the failure...
+[harness] triage: Unknown (none) - No triage rule matched; the model will investigate.
+[harness] recording which neighbouring tests already fail...
+[harness] attempt 1 of 3
+[iter 1] read_file({"path": "src/NodaTime/Period.cs", "start_line": 470, "end_line": 535}) -> 470:         // in cases where we've only got time fields... 471:         LocalDate endDate = end.Date; 472:  ...
+[iter 1] read_file({"path": "src/NodaTime.Test/PeriodTest.cs", "start_line": 110, "end_line": 137}) -> 110:         { 111:             // 365.2425 * 14000 = 5113395 112:             Hours = 5113395L * 24 + 1, 113:...
+[iter 2] read_file({"path": "src/NodaTime/Period.cs", "start_line": 534, "end_line": 550}) -> 534:  535:         long UnitsBetween(PeriodUnits mask, TimePeriodField timeField) 536:         { 537:         ...
+[iter 3] answered
+
+--- Attempt 1: agent trace ---
+
+[iter 1] 2 tool call(s) [ctx: 2]
+  -> read_file({"path": "src/NodaTime/Period.cs", "start_line": 470, "end_line": 535})
+     470:         // in cases where we've only got time fields... 471:         LocalDate endDate = end.Date; 472:         if (start < e...
+  -> read_file({"path": "src/NodaTime.Test/PeriodTest.cs", "start_line": 110, "end_line": 137})
+     110:         { 111:             // 365.2425 * 14000 = 5113395 112:             Hours = 5113395L * 24 + 1, 113:             Minutes...
+[iter 2] 1 tool call(s) [ctx: 5]
+  -> read_file({"path": "src/NodaTime/Period.cs", "start_line": 534, "end_line": 550})
+     534:  535:         long UnitsBetween(PeriodUnits mask, TimePeriodField timeField) 536:         { 537:             if ((mask & unit...
+[iter 3] answered [ctx: 7]
+Stopped by: Model after 3 iteration(s)
+Agent said: The mask on the nanoseconds line is wrong, so the product has a defect. The test is correct, and I haven't edited anything.  The failing test is `BetweenLocalDateTimes_NotInt64Representable_SubsecondU...
+Verify:     FAIL - Not verified: the model concluded this is a product defect.
+
+--- Result ---
+
+Outcome:     ProductDefect
+Triage:      ProductDefect (model)
+Attempts:    1
+Model calls: 3
+Time:        70.7 s
+Product defect, in the model's judgement (no rule matched, so a person should confirm).
+
+Output written to /home/user/test-agent-harness/docs/evidence/usefulness/results/nodatime/cases/NT-B-fa91eef/after
+

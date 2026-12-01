@@ -1,0 +1,26 @@
+{
+ "id": "MD-B-8946b42",
+ "arm": "after",
+ "project": "Markdig",
+ "sha": "8946b42492efc99307bc5d21d3e0eb19b540e6c5",
+ "title": "Fix autolink scheme length check to allow 2 to 32 characters (#971)",
+ "date": "2026-10-28",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Markdig.Tests.TestLinkHelper.TestAutoLinkUrlSchemeLength"
+ ],
+ "filter": "FullyQualifiedName~Markdig.Tests.TestLinkHelper.TestAutoLinkUrlSchemeLength",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect, and I changed nothing.\n\nThe test follows the CommonMark rule that a URI scheme is 2 to 32 characters. `TryParseAutolink` in `LinkHelper.cs` no longer enforces that rule correctly. The diff introduced two regressions:\n\n1. **Two-character schemes are rejected.** The check at the `:` branch changed from `builder.Length < 2` to `builder.Length <= 2`. `<ws://localhost:8080>` has a 2-character scheme, so it now fails. That is the assertion failing at line 279.\n2. **The 32-character upper limit is no longer enforced.** The old `builder.Length > 32` check at the colon was removed. It was replaced by a check inside the character loop that is guarded by `state > 0`. During scheme scanning `state` is only ever 0 or -1, because it becomes 1 only at the `:` that ends the loop. So that guard never fires. A 33-character scheme would now be accepted, which would break the test's line 284 assertion once line 279 passes.\n\nThe test expectations match the spec, and the diff gives no sign that changing the limits was intended. The fix belongs in the product: restore `builder.Length < 2 || builder.Length > 32` at the `:` check.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 38,
+ "modelCalls": 2,
+ "promptTokens": 6956,
+ "completionTokens": 888,
+ "httpErrors": 0
+}

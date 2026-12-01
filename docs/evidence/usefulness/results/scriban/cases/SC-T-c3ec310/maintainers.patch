@@ -1,0 +1,41 @@
+diff --git a/src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt b/src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt
+index dc51f8e..7dc6f9f 100644
+--- a/src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt
++++ b/src/Scriban.Tests/TestFiles/400-builtins/400-builtins.out.txt
+@@ -99,6 +99,7 @@ List of all the builtin <date> functions:
+  parse
+  parse_to_string
+  to_string
++ utc_now
+ 
+ List of all the builtin <timespan> functions:
+  from_days
+diff --git a/src/Scriban.Tests/TestParser.cs b/src/Scriban.Tests/TestParser.cs
+index c0a2d7f..f0c2819 100644
+--- a/src/Scriban.Tests/TestParser.cs
++++ b/src/Scriban.Tests/TestParser.cs
+@@ -390,6 +390,24 @@ raw
+             Assert.AreEqual(DateTime.Now.AddYears(1).ToString("yyyy", CultureInfo.InvariantCulture), result);
+         }
+ 
++        [Test]
++        public void TestUtcDateNow()
++        {
++            // default is dd MM yyyy
++            var dateNow = DateTime.Now.ToString("dd MMM yyyy", CultureInfo.InvariantCulture);
++            var template = ParseTemplate(@"{{ date.utc_now }}");
++            var result = template.Render();
++            Assert.AreEqual(dateNow, result);
++
++            template = ParseTemplate(@"{{ date.format = '%Y'; date.utc_now }}");
++            result = template.Render();
++            Assert.AreEqual(DateTime.Now.ToString("yyyy", CultureInfo.InvariantCulture), result);
++
++            template = ParseTemplate(@"{{ date.format = '%Y'; date.utc_now | date.add_years 1 }}");
++            result = template.Render();
++            Assert.AreEqual(DateTime.Now.AddYears(1).ToString("yyyy", CultureInfo.InvariantCulture), result);
++        }
++
+         [Test]
+         public void TestHelloWorld()
+         {

@@ -1,0 +1,28 @@
+{
+ "id": "NT-B-6e024dd",
+ "arm": "after",
+ "project": "NodaTime",
+ "sha": "6e024ddefed3ea21169f0eca5ab5c32312adb9cf",
+ "title": "Fix arithmetic Persian leap years before 474",
+ "date": "2026-11-07",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticLeapYearsRepeatEvery2820Years",
+  "NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearEndBefore474",
+  "NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearsBefore474"
+ ],
+ "filter": "FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticLeapYearsRepeatEvery2820Years|FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearEndBefore474|FullyQualifiedName~NodaTime.Test.Calendars.PersianCalendarSystemTest.ArithmeticYearsBefore474",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The product code regressed, and the tests are correct. I changed nothing.\n\nThe diff to `PersianYearMonthDayCalculator.Arithmetic.IsLeapYear` replaced `((offsetYear + 2820) % 2820) + 474` with `(offsetYear % 2820) + 474`. It also deleted the comment that explained why. For years 1\u2013473, `offsetYear` is negative. C#'s `%` truncates towards zero, so `cycleYear` falls below 474 and outside the 474\u20133293 range that the leap-year formula is defined for. Those years therefore get the wrong leap status.\n\nThe failures match this:\n- Year 24 is reported as leap when it should not be.\n- Years 25 and 58 are reported as non-leap when they should be leap.\n- `ArithmeticLeapYearsRepeatEvery2820Years` fails at year 24, because the 2820-year periodicity no longer holds.\n- `ArithmeticYearEndBefore474` fails for the same reason, since it relies on year 24 being non-leap and year 25 leap.\n\nThe tests encode the intended behaviour: the arithmetic calendar repeats every 2820 years, including before year 474. Nothing in the diff shows a deliberate change to that behaviour. It looks like a lost guard. The fix belongs in the product: restore the floored modulo `((offsetYear + 2820) % 2820) + 474`.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 69,
+ "modelCalls": 2,
+ "promptTokens": 10363,
+ "completionTokens": 796,
+ "httpErrors": 0
+}

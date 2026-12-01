@@ -1,0 +1,26 @@
+{
+ "id": "SC-B-a114779",
+ "arm": "after",
+ "project": "Scriban",
+ "sha": "a11477946359f6b817d2894e9e44a1587e42efbd",
+ "title": "Fix date.parse_to_string formatting output with the parse pattern converter (#688)",
+ "date": "2026-09-20",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Scriban.Tests.TestParser.A400_builtins"
+ ],
+ "filter": "FullyQualifiedName~Scriban.Tests.TestParser.A400_builtins",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect. The test is right and the product regressed.\n\n- **What changed:** `DateTimeFunctions.ParseToString` used to format its output with the shared `FormatDateTime` helper. That helper handles Scriban's `%`-style patterns, the same way `date.to_string` does. The diff removed `FormatDateTime`. `ParseToString` now calls `ParseCustomFormat` and then `DateTime.ToString(...)`.\n- **Why that breaks:** `ParseCustomFormat` is meant for parsing input. It turns `%` specifiers into .NET custom format strings, and it throws `The pattern %j is not supported for the parse method` for specifiers with no .NET equivalent. That is the exact error in the failing output, at line 59 of `440-date.txt` (`date.parse_to_string '%j'`).\n- **Other broken cases:** Literal text in the pattern is now treated as .NET format characters. For example, `'Day %d of %B'` would turn the `D`, `a` and `y` of \"Day\" into .NET specifiers, where `y` is the year. `440-date.out.txt` expects `Day 05 of January` and `005`.\n- **Why it isn't intended:**\n  - Neither the test nor its expected output was changed.\n  - The documented `date.parse_to_string` behaviour (`%b %d, %y` and so on) is the same Scriban formatting used by `to_string`.\n  - The diff has no sign of a deliberate change to output semantics. It looks like an accidental refactor, and it leaves a stray blank line before the closing brace.\n\nI made no edits. The fix belongs in the product: `ParseToString` should go back to the `FormatDateTime` path for output formatting.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 85,
+ "modelCalls": 5,
+ "promptTokens": 47872,
+ "completionTokens": 1640,
+ "httpErrors": 0
+}

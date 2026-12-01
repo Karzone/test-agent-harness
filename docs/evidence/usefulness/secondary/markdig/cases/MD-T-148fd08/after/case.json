@@ -1,0 +1,27 @@
+{
+ "id": "MD-T-148fd08",
+ "arm": "after",
+ "project": "Markdig",
+ "sha": "148fd08b1d5604177637307d82e6b83079642d63",
+ "title": "Add span validation/update APIs and tests",
+ "date": "2026-02-21",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Markdig.Tests.TestSourcePosition.TestDefinitionList",
+  "Markdig.Tests.TestSourcePosition.TestDefinitionList2"
+ ],
+ "filter": "FullyQualifiedName~Markdig.Tests.TestSourcePosition.TestDefinitionList|FullyQualifiedName~Markdig.Tests.TestSourcePosition.TestDefinitionList2",
+ "exitCode": 0,
+ "outcome": "Fixed",
+ "triageSource": "none",
+ "triageReason": "No triage rule matched; the model will investigate.",
+ "attempts": 1,
+ "summary": "Verified fix on attempt 1: 1 file(s) changed, about 4 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 3607 neighbouring test(s) checked, none newly broken.",
+ "seconds": 114,
+ "modelCalls": 4,
+ "promptTokens": 29483,
+ "completionTokens": 1101,
+ "httpErrors": 0
+}

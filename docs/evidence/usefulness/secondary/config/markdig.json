@@ -1,0 +1,24 @@
+{
+ "name": "Markdig",
+ "url": "https://github.com/xoofx/markdig",
+ "repo": "/home/user/rp/markdig",
+ "work": "/home/user/rp/work-markdig",
+ "branch": "origin/main",
+ "since": "2024-01-01",
+ "until": "2026-11-30",
+ "productRoots": [
+  "src/Markdig"
+ ],
+ "testRoots": [
+  "src/Markdig.Tests"
+ ],
+ "testProjects": [
+  "src/Markdig.Tests/Markdig.Tests.csproj"
+ ],
+ "tfm": "net8.0",
+ "maxCasesPerCategory": 4,
+ "maxCandidatesPerCategory": 20,
+ "short": "MD",
+ "neighbourNamespace": "Markdig.Tests",
+ "fixedTfm": true
+}

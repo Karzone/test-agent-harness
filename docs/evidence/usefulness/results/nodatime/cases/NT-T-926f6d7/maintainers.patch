@@ -1,0 +1,12 @@
+diff --git a/src/NodaTime.Test/Xml/XmlSchemaTest.XmlSchema.approved.xml b/src/NodaTime.Test/Xml/XmlSchemaTest.XmlSchema.approved.xml
+index a34e68a2..5857208d 100644
+--- a/src/NodaTime.Test/Xml/XmlSchemaTest.XmlSchema.approved.xml
++++ b/src/NodaTime.Test/Xml/XmlSchemaTest.XmlSchema.approved.xml
+@@ -263,6 +263,7 @@
+       <xs:enumeration value="America/Coral_Harbour" />
+       <xs:enumeration value="America/Cordoba" />
+       <xs:enumeration value="America/Costa_Rica" />
++      <xs:enumeration value="America/Coyhaique" />
+       <xs:enumeration value="America/Creston" />
+       <xs:enumeration value="America/Cuiaba" />
+       <xs:enumeration value="America/Curacao" />

@@ -1,0 +1,15 @@
+diff --git a/src/NodaTime/Calendars/BadiYearMonthDayCalculator.cs b/src/NodaTime/Calendars/BadiYearMonthDayCalculator.cs
+index 2fedb94c..4ab73f26 100644
+--- a/src/NodaTime/Calendars/BadiYearMonthDayCalculator.cs
++++ b/src/NodaTime/Calendars/BadiYearMonthDayCalculator.cs
+@@ -152,8 +152,8 @@ namespace NodaTime.Calendars
+ 
+             if (nextMonthNum > MonthsInYear)
+             {
+-                nextYear = thisYear + nextMonthNum / MonthsInYear;
+-                nextMonthNum = nextMonthNum % MonthsInYear;
++                nextYear = thisYear + (nextMonthNum - 1) / MonthsInYear;
++                nextMonthNum = (nextMonthNum - 1) % MonthsInYear + 1;
+             }
+             else if (nextMonthNum < 1)
+             {

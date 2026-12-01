@@ -1,0 +1,116 @@
+b4151b6db -           skip     does not change both product and test code | Keep updated records from reading as comments
+da59b7019 -           skip     does not change both product and test code | Append records in the format that the table reads its file i
+5e75ac569 -           skip     does not change both product and test code | Point from quoting to NoEscape mode
+06fb8d3cd test-side   no-failure no test fails in the broken state | Merge pull request #2423 from JoshClose/parse-exact-more-typ
+41d509a92 test-side   no-failure no test fails in the broken state | Read records that end with other characters through CsvSepar
+8394ae2f1 -           skip     does not change both product and test code | Give overrides the attributes and column places of the prope
+5c9ef63fd -           skip     does not change both product and test code | Merge pull request #2417 from JoshClose/constructor-paramete
+870f4b561 test-side   no-failure no test fails in the broken state | Merge pull request #2416 from JoshClose/separator-candidates
+7b90c2418 test-side   no-failure no test fails in the broken state | Merge pull request #2415 from JoshClose/writer-quote
+48cbc3185 test-side   no-failure no test fails in the broken state | Merge pull request #2414 from JoshClose/skip-lines
+d001961db -           skip     does not change both product and test code | Document when written records reach the destination
+b6bfa1e4f -           skip     does not change both product and test code | Document writing in an encoding other than UTF-8
+500720b0d -           skip     does not change both product and test code | Fix docs/build.ps1 -CheckSnippets
+121d9847a -           skip     does not change both product and test code | Note the dynamic record names change; drop its benchmark
+977d310e7 test-side   no-failure no test fails in the broken state | perf(dynamic): avoid decoding values when listing column nam
+83f5e43e1 test-side   no-failure no test fails in the broken state | Throw when a type has several [CsvRecordMap] classes
+dffe5e9a6 -           skip     does not change both product and test code | docs: link the .NET Matrix CSV comparison
+a314ac89d test-side   skip     also changes build files: CsvHelper.sln, Directory.Build.props, bench/ | Complete rewrite. (MAJOR)
+33970e518 -           skip     does not change both product and test code | simplify async enumerator disposal
+8d2986df2 -           skip     does not change both product and test code | Merge branch 'CaringDev-patch-1'
+5dad8b8b1 -           skip     does not change both product and test code | Updated docs change log and build.
+bf15714e5 -           skip     does not change both product and test code | Merge branch 'StefanBertels-just-another-working-test'
+aa8adec47 -           skip     does not change both product and test code | Docs typo fix and build.
+5745cebb7 -           skip     does not change both product and test code | Updating Validate
+deb5ccff1 -           skip     does not change both product and test code | fix (typo?): error CS1061 function in class not found
+4bb46f4de test-side   no-failure no test fails in the broken state | Merge branch 'twinee-patch-1'
+34edcc60a -           skip     does not change both product and test code | Docs typo fix and build.
+944093df8 -           skip     does not change both product and test code | Fixed typo in custom-type-conversion example
+e8e9e153b -           skip     does not change both product and test code | Merge branch 'karpinsn-master'
+27577543b -           skip     does not change both product and test code | Merge branch 'vchirikov-fix-csvwriter'
+e75929460 -           skip     does not change both product and test code | Docs changes and build.
+2c5ba53b7 -           skip     does not change both product and test code | Update docs/getting-started/index.html to fix a typo
+031ade812 -           skip     does not change both product and test code | Docs build.
+06736aadc -           skip     does not change both product and test code | Merge branch 'Keboo-patch-1'
+08060f657 -           skip     does not change both product and test code | Merge branch 'scottfavre-scottfavre/thread-safe-object-resol
+5d36c116c -           skip     does not change both product and test code | Updated change log.
+9ca22a6d0 test-side   skip     also changes build files: src/CsvHelper/CsvHelper.csproj, tests/CsvHel | Removed out of support frameworks.
+0112ccfce -           skip     does not change both product and test code | Merge branch 'jnyrup-IsDefined'
+9178c6698 -           skip     does not change both product and test code | Xml comments and ncrunch setting.
+852bd465e -           skip     does not change both product and test code | Updated readme.
+7c067f141 -           skip     does not change both product and test code | Updated readme.
+c2ed3dd60 -           skip     does not change both product and test code | Updated readme.
+dc3f8af0f -           skip     does not change both product and test code | Updated donations/sponsors on website.
+f9e5fa47d test-side   case     compile-break | Added nullable to FastDynamicObject.
+7dbb3fe71 test-side   skip     also changes build files: tests/CsvHelper.Tests/CsvHelper.Tests.csproj | Added more nullability.
+004c28510 -           skip     does not change both product and test code | Change log updated.
+fa60ff0c5 -           skip     does not change both product and test code | Changed package reference for Microsoft.Bcl.AsyncInterfaces 
+d0b6e3b85 -           skip     does not change both product and test code | Added nullable.
+d2ccb61b3 -           skip     does not change both product and test code | Dispose of IEnumerator in CsvWriter.
+ce6c8e6b2 product-bug skip     also changes build files: tests/CsvHelper.Tests/CsvHelper.Tests.csproj | Fixed issue with writing where an IEnumerable was getting pr
+0b6fa0a1d -           skip     does not change both product and test code | Updated change log.
+78a0ac9af product-bug skip     also changes build files: tests/CsvHelper.Tests/CsvHelper.Tests.csproj | Fixed issue with FastDynamicObject.CopyTo.
+83d3951b7 -           skip     does not change both product and test code | Implement the rest of the IDictionary<string, object> method
+249efdfda -           skip     does not change both product and test code | Change log update.
+d3852d37a test-side   skip     only adds tests; no existing test was modified | Created a fast dynamic object to use when reading. Changed E
+4c5fe74a6 test-side   no-failure no test fails in the broken state | Merge branch 'snaumenko-st-writer-performance-1'
+9da783433 -           skip     does not change both product and test code | Updated change log.
+73f2c5214 test-side   skip     only adds tests; no existing test was modified | 🔨 GuidConverter should be consistent
+f85b1a228 -           skip     does not change both product and test code | Updated docs for configuration attributes.
+25626ce7f -           skip     does not change both product and test code | Fixed typo in change log.
+f0af16836 -           skip     does not change both product and test code | Updated change log. Docs build.
+9a7f09346 product-bug case     tests-fail | Fixed issue with `TypeConverter<T>` where `T` is `Nullable` 
+8599e80f2 -           skip     does not change both product and test code | Updated change log. Docs build.
+2efe3a4f2 test-side   skip     also changes build files: src/CsvHelper/CsvHelper.csproj, tests/CsvHel | Removed dependency on System.Linq.Async. Updated package ref
+5055256c3 -           skip     does not change both product and test code | Removed Microsoft.Bcl.AsyncInterfaces dependency.
+0f7296642 -           skip     does not change both product and test code | Updated change log. Docs build.
+510609039 -           skip     does not change both product and test code | Workflow fix.
+50f413de4 -           skip     does not change both product and test code | Added InformationalVersion to build of NuGet package.
+cfd40cdaf -           skip     does not change both product and test code | Updated github git-version workflow.
+b7a823535 -           skip     does not change both product and test code | Added AWS funding to docs.
+1ce0c853f -           skip     does not change both product and test code | Updated documentation building instructions.
+1bc5abce6 -           skip     does not change both product and test code | Made AWS a link.
+644f86339 -           skip     does not change both product and test code | Added AWS FOSS sponsorship info.
+4e99e5b1f -           skip     does not change both product and test code | Updated change log. Docs build.
+1b585ebd4 product-bug skip     also changes build files: src/CsvHelper/CsvHelper.csproj | Merge branch 'StefanBertels-fix-2153-TypeConverterFactory'
+a9d9f7b23 -           skip     does not change both product and test code | Change log update. Docs build.
+f9a43d93a test-side   skip     only adds tests; no existing test was modified | Merge branch 'Rob-Hague-linebreakinquotes'
+0c59831e6 product-bug skip     also changes build files: src/CsvHelper/CsvHelper.csproj, tests/CsvHel | Fixed compatibility issues.
+53a709bd3 test-side   skip     only adds tests; no existing test was modified | Merge branch 'Rob-Hague-converttostringtypearg'
+3aea6a06e test-side   case     compile-break | Changed name of CsvConfiguration.FromType to FromAttributes.
+3f5054a84 product-bug case     tests-fail | Merge branch 'Rob-Hague-fix-nongeneric-has-header'
+644a5705e -           skip     does not change both product and test code | Merge branch 'MiblaCz-bugfix-2081-generic-types-error'
+2b3ca3b00 test-side   skip     only adds tests; no existing test was modified | Merge branch 'DKStudio-master'
+4deab1af6 test-side   no-failure no test fails in the broken state | Merge branch 'Rob-Hague-attributeqol'
+7eae7d206 product-bug case     tests-fail | Merge branch 'Soulrein-fix-empty-dataframe-when-loading-HasH
+356f84e86 test-side   no-failure no test fails in the broken state | Merge branch 'Rob-Hague-columncount'
+1415c9359 product-bug skip     category quota already reached | Merge branch 'ManelBH-fix-autodetect-delimiter'
+7bc20a6d4 -           skip     does not change both product and test code | Fixed issue with [^1] not available on all versions of .NET.
+1af75c67f -           skip     does not change both product and test code | Merge branch 'alitas-patch-1'
+c3b50cd5f -           skip     does not change both product and test code | Fixed doc errors. Docs build.
+52f2c9e01 -           skip     does not change both product and test code | remove-invalid-loop
+3924fa6d3 -           skip     does not change both product and test code | Docs build.
+2a9aea035 -           skip     does not change both product and test code | Removed unnecessary .NET 5 code.
+c206405bb -           skip     does not change both product and test code | Fixed grammatical error in documentation.
+9face7628 -           skip     does not change both product and test code | Docks build.
+39c10d043 -           skip     does not change both product and test code | Workflow.
+029e3e3da -           skip     does not change both product and test code | Workflow.
+ad1236ee8 -           skip     does not change both product and test code | Workflow.
+a698ddc49 -           skip     does not change both product and test code | Workflow.
+94601ac56 -           skip     does not change both product and test code | Workflow.
+0dc1584e1 -           skip     does not change both product and test code | Workflow.
+5d1d0fad2 -           skip     does not change both product and test code | Workflow.
+95c65581f -           skip     does not change both product and test code | Docs build.
+9f04f9cf1 -           skip     does not change both product and test code | Workflow.
+6be308a3b -           skip     does not change both product and test code | Removed all nullable code until it's turned on.
+02233b54f test-side   no-failure no test fails in the broken state | Updated license headers.
+50b8cb523 product-bug skip     also changes build files: src/CsvHelper/CsvHelper.csproj, tests/CsvHel | Updated output assemblies and fixed preprocessor directives.
+7076885af -           skip     does not change both product and test code | Workflow.
+892bcf125 -           skip     does not change both product and test code | Workflow.
+cc9e88ffe -           skip     does not change both product and test code | Workflow.
+9e0986022 -           skip     does not change both product and test code | Workflow.
+45dfbbab0 -           skip     does not change both product and test code | Workflow.
+fdbcd337a test-side   excluded the maintainers' own commit does not build or run here | Merge branch 'master' of github.com:JoshClose/CsvHelper
+3f6b43412 -           skip     does not change both product and test code | Added CI workflow.
+feaf76d50 test-side   skip     also changes build files: CsvHelper.sln, build/Directory.Build.props,  | Removing net462 and net47 in favor of using netstandard2.0. 
+kept {'test-side': 2, 'product-bug': 3} examined {'test-side': 15, 'product-bug': 3}

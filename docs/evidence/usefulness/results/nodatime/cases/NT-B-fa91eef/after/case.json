@@ -1,0 +1,26 @@
+{
+ "id": "NT-B-fa91eef",
+ "arm": "after",
+ "project": "NodaTime",
+ "sha": "fa91eefaa39153da91ca27adf6834c1411eaf136",
+ "title": "fix: honor nanosecond units in Period.Between",
+ "date": "2026-11-05",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits"
+ ],
+ "filter": "FullyQualifiedName~NodaTime.Test.PeriodTest.BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The mask on the nanoseconds line is wrong, so the product has a defect. The test is correct, and I haven't edited anything.\n\nThe failing test is `BetweenLocalDateTimes_NotInt64Representable_SubsecondUnits`. In `Period.Between` (`Period.cs`, line 531), the non-Int64 fallback now calls `UnitsBetween(PeriodUnits.Ticks, TimePeriodField.Nanoseconds)`. The mask should be `PeriodUnits.Nanoseconds`. The helper only computes a field when `mask & units` is non-zero. With the wrong mask, nanoseconds are decided by whether `Ticks` was requested, not `Nanoseconds`. That matches both failures:\n\n- **`Hours | Nanoseconds` case:** `Ticks` isn't requested, so nanoseconds come back as 0. The result is `PT3506328H`, but the expected result is `PT3506328H123n`.\n- **`Hours | Ticks` case:** `Ticks` is requested, so a nanosecond component appears even though `Nanoseconds` wasn't requested. The result is `PT3506328H1t23n`, but the expected result is `PT3506328H1t`.\n\nThe third case, `Hours | Ticks | Nanoseconds`, still passes because both flags are set.\n\nNothing in the diff suggests the change was deliberate. The line looks like a copy-paste slip. The fix is to change the mask on line 531 back to `PeriodUnits.Nanoseconds` in the product code.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 71,
+ "modelCalls": 3,
+ "promptTokens": 14904,
+ "completionTokens": 921,
+ "httpErrors": 0
+}

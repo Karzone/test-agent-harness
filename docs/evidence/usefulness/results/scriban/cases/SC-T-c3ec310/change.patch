@@ -1,0 +1,45 @@
+diff --git a/src/Scriban/Functions/DateTimeFunctions.cs b/src/Scriban/Functions/DateTimeFunctions.cs
+index 0d1f83d..ffdbe27 100644
+--- a/src/Scriban/Functions/DateTimeFunctions.cs
++++ b/src/Scriban/Functions/DateTimeFunctions.cs
+@@ -123,7 +123,7 @@ namespace Scriban.Functions
+         }
+ 
+         /// <summary>
+-        /// Returns a datetime object of the current time, including the hour, minutes, seconds and milliseconds.
++        /// Returns a datetime object of the current local time, including the hour, minutes, seconds and milliseconds.
+         /// </summary>
+         /// <remarks>
+         /// ```scriban-html
+@@ -135,6 +135,19 @@ namespace Scriban.Functions
+         /// </remarks>
+         public static DateTime Now() => DateTime.Now;
+ 
++        /// <summary>
++        /// Returns a datetime object of the current utc time, including the hour, minutes, seconds and milliseconds in.
++        /// </summary>
++        /// <remarks>
++        /// ```scriban-html
++        /// {{ date.utc_now.year }}
++        /// ```
++        /// ```html
++        /// 2026
++        /// ```
++        /// </remarks>
++        public static DateTime UtcNow() => DateTime.UtcNow;
++
+         /// <summary>
+         /// Adds the specified number of days to the input date.
+         /// </summary>
+diff --git a/src/Scriban/Runtime/CustomFunction.Generated.cs b/src/Scriban/Runtime/CustomFunction.Generated.cs
+index 104aa7e..d79445d 100644
+--- a/src/Scriban/Runtime/CustomFunction.Generated.cs
++++ b/src/Scriban/Runtime/CustomFunction.Generated.cs
+@@ -36,6 +36,7 @@ namespace Scriban.Runtime
+             AddBuiltinFunctionDelegate(typeof(Scriban.Functions.ArrayFunctions).GetMethod(nameof(Scriban.Functions.ArrayFunctions.Contains), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly, null, new[] { typeof(TemplateContext), typeof(SourceSpan), typeof(IEnumerable), typeof(object) }, null), method => new Functionbool_TemplateContext_SourceSpan_IEnumerable_object(method));
+             AddBuiltinFunctionDelegate(typeof(Scriban.Functions.ArrayFunctions).GetMethod(nameof(Scriban.Functions.ArrayFunctions.Any), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly, null, new[] { typeof(TemplateContext), typeof(SourceSpan), typeof(IEnumerable), typeof(object), typeof(Object[]) }, null), method => new Functionbool_TemplateContext_SourceSpan_IEnumerable_object_objectArray(method));
+             AddBuiltinFunctionDelegate(typeof(Scriban.Functions.DateTimeFunctions).GetMethod(nameof(Scriban.Functions.DateTimeFunctions.Now), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly, null, Type.EmptyTypes, null), method => new FunctionDateTime(method));
++            AddBuiltinFunctionDelegate(typeof(Scriban.Functions.DateTimeFunctions).GetMethod(nameof(Scriban.Functions.DateTimeFunctions.UtcNow), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly, null, Type.EmptyTypes, null), method => new FunctionDateTime(method));
+             AddBuiltinFunctionDelegate(typeof(Scriban.Functions.DateTimeFunctions).GetMethod(nameof(Scriban.Functions.DateTimeFunctions.AddDays), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly, null, new[] { typeof(DateTime), typeof(double) }, null), method => new FunctionDateTime_DateTime_double(method));
+             AddBuiltinFunctionDelegate(typeof(Scriban.Functions.DateTimeFunctions).GetMethod(nameof(Scriban.Functions.DateTimeFunctions.AddHours), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly, null, new[] { typeof(DateTime), typeof(double) }, null), method => new FunctionDateTime_DateTime_double(method));
+             AddBuiltinFunctionDelegate(typeof(Scriban.Functions.DateTimeFunctions).GetMethod(nameof(Scriban.Functions.DateTimeFunctions.AddMinutes), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly, null, new[] { typeof(DateTime), typeof(double) }, null), method => new FunctionDateTime_DateTime_double(method));

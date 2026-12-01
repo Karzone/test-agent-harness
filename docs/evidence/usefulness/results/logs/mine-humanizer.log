@@ -1,0 +1,113 @@
+4574b9388 -           skip     does not change both product and test code | Merge through the Mergify queue (#1980)
+e4da08c5e -           skip     does not change both product and test code | ci: build with .NET 11 RC across GitHub and Azure (#1979)
+d8568a927 -           skip     does not change both product and test code | build(deps): bump System.Text.Json to 10.0.12 (#1970)
+023d48a29 -           skip     does not change both product and test code | build(deps): bump Nerdbank.GitVersioning to 3.10.94 (#1961)
+34df3db7b -           skip     does not change both product and test code | build(deps): bump pnpm/action-setup from 6.0.9 to 6.1.0 (#19
+f811dd036 -           skip     does not change both product and test code | build(deps): bump actions/deploy-pages from 5.0.0 to 5.0.1 (
+10f7bd336 -           skip     does not change both product and test code | Use generic Enum methods (#1956)
+ad458c4d0 -           skip     does not change both product and test code | fix(docs): preserve API identity and content with tool 1.2.6
+755626ef3 product-bug excluded the maintainers' own commit does not build or run here | fix(truncation): treat any whitespace as a word boundary (#1
+66e5c56df test-side   excluded the maintainers' own commit does not build or run here | Add Bits(double) extension for fractional bit values (#1953)
+3e06e140a product-bug excluded the maintainers' own commit does not build or run here | fix(vocabularies): fix various English plurals (#1968)
+55e4dda16 -           skip     does not change both product and test code | build(deps): bump github/codeql-action from 4.37.4 to 4.38.2
+a3e0f5b92 -           skip     does not change both product and test code | Add regression test: Dehumanize() with trailing digit after 
+bdbf717a2 product-bug excluded the maintainers' own commit does not build or run here | Fix Portuguese locale: correct milhar cardinal value and mil
+e7f110fa1 -           skip     does not change both product and test code | fix(ci): qualify native behavior on Linux ICU and Windows NL
+ffc2b77c0 -           skip     does not change both product and test code | Add GitHub Sponsors funding configuration (#1952)
+cc337be19 product-bug excluded the maintainers' own commit does not build or run here | fix(security): bound suffix-scale parsing
+b5684d8ff product-bug excluded the maintainers' own commit does not build or run here | fix(localization): avoid float equality in plural operands
+091f05a5a -           skip     does not change both product and test code | fix(inflections): group direct reverse selection state
+bd6df6130 product-bug excluded the maintainers' own commit does not build or run here | fix(security): bound prefixed-scale parsing
+81836ba5c product-bug excluded the maintainers' own commit does not build or run here | fix(security): remove linking-affix recursion (#1947)
+81fdfa55c product-bug excluded the maintainers' own commit does not build or run here | fix(security): bound inverted-tens parsing
+01b355bec -           skip     does not change both product and test code | feat(docs): add generated API reference index
+3875517c9 product-bug excluded the maintainers' own commit does not build or run here | fix(security): bound compound-scale parsing
+c43c454b0 product-bug excluded the maintainers' own commit does not build or run here | fix(words): honor South Slavic feminine cardinal agreement
+d6d200786 product-bug excluded the maintainers' own commit does not build or run here | fix(clock): correct Latvian and Maltese minute agreement
+76e14811f product-bug excluded the maintainers' own commit does not build or run here | fix(security): bound token-map glued-scale recursion
+8a752fe19 product-bug excluded the maintainers' own commit does not build or run here | fix(security): bound stemmed-scale cardinal parsing
+d6fc84b22 test-side   skip     also changes build files: Humanizer.slnx, src/Humanizer.SourceGenerato | feat(localization): add fail-closed localized inflection
+36b262a61 product-bug excluded the maintainers' own commit does not build or run here | fix(security): linearize byte-size token replacement
+0593e2f1a -           skip     does not change both product and test code | fix(deps): update uuid
+92aefe62a -           skip     does not change both product and test code | fix(deps): update serialize-javascript
+98522306c -           skip     does not change both product and test code | fix(deps): update brace-expansion
+6e48fe2a7 -           skip     does not change both product and test code | docs: require public issue updates
+fc14e5e8c product-bug excluded the maintainers' own commit does not build or run here | fix(security): bound metric fixed precision
+37c032688 -           skip     does not change both product and test code | docs: define terminal pull request gate (#1934)
+49fab5191 -           skip     does not change both product and test code | docs: complete major-version migration guidance
+087cde3f5 product-bug excluded the maintainers' own commit does not build or run here | fix(clock): correct minute agreement and sparse overrides (#
+146d74c02 test-side   excluded the maintainers' own commit does not build or run here | refactor(words): make token membership scans explicit (#1930
+54501f260 test-side   excluded the maintainers' own commit does not build or run here | refactor(words): avoid duplicate ordinal lookup (#1928)
+03ba60a30 product-bug excluded the maintainers' own commit does not build or run here | fix: simplify terminal conjunction condition (#1925)
+a137fdbd2 product-bug excluded the maintainers' own commit does not build or run here | fix: defer exact ordinal suffix concatenation (#1927)
+cec5a34ce test-side   excluded the maintainers' own commit does not build or run here | refactor(words): simplify token membership checks (#1926)
+7a8a8f169 -           skip     does not change both product and test code | refactor(words): avoid token map lookup shadowing (#1924)
+9ffd054e0 test-side   excluded the maintainers' own commit does not build or run here | perf: reduce appended-group rendering allocations (#1923)
+909a06ab2 -           skip     does not change both product and test code | fix(docs): anchor recovery releases to main (#1922)
+542bf8aa9 -           skip     does not change both product and test code | fix(generator): simplify locale resolution filters (#1919)
+1fb65d773 -           skip     does not change both product and test code | test(docs): align production smoke with versioned heading (#
+4ee66d4f3 -           skip     does not change both product and test code | perf: remove linked-vigesimal parser allocations (#1920)
+e99775505 -           skip     does not change both product and test code | fix(generator): filter invalid canonical entries (#1917)
+5cb5e3d98 -           skip     does not change both product and test code | fix: simplify long-scale round-number conditions (#1916)
+6a16ff1aa -           skip     does not change both product and test code | fix(generator): reuse token map builder (#1912)
+a2a809844 product-bug excluded the maintainers' own commit does not build or run here | fix: make decimal marker boundaries explicit (#1910)
+4a91e35b4 -           skip     does not change both product and test code | fix(generator): reuse generation projections (#1911)
+ee2d240b7 -           skip     does not change both product and test code | fix(generator): project phrase placeholders once (#1909)
+064b3ac87 -           skip     does not change both product and test code | refactor: simplify phrase clock rendering (#1908)
+fda0fa852 -           skip     does not change both product and test code | fix(generator): make duration filters explicit (#1907)
+7ce6dbe9b -           skip     does not change both product and test code | fix(generator): make profile filters explicit (#1906)
+76dbe8c3f product-bug excluded the maintainers' own commit does not build or run here | fix: require exact ByteRate types for equality (#1904)
+27e173307 -           skip     does not change both product and test code | fix(generator): project profile features directly (#1905)
+138383c96 -           skip     does not change both product and test code | docs: add historical release overviews (#1899)
+af727e0b2 -           skip     does not change both product and test code | docs: add Humanizer 4 release guides (#1898)
+3f617e590 -           skip     does not change both product and test code | fix(generator): simplify list template fallback (#1903)
+401477e5e -           skip     does not change both product and test code | docs: refresh v4 reference and contributor guidance (#1897)
+0990c1d6e -           skip     does not change both product and test code | docs: make v4 scenarios runnable (#1900)
+ab1c28f74 -           skip     does not change both product and test code | chore(deps): bump github/codeql-action from 4 to 4.37.4 (#19
+c4f671ed6 -           skip     does not change both product and test code | docs(ui): add responsive no-scroll tables (#1896)
+deec41627 -           skip     does not change both product and test code | docs: establish v4 onboarding contract (#1895)
+d89bb9633 -           skip     does not change both product and test code | chore(release): configure generated notes taxonomy (#1894)
+42b876dd8 product-bug excluded the maintainers' own commit does not build or run here | fix(localization): complete supported culture APIs (#1893)
+c67498a9f -           skip     does not change both product and test code | docs: redesign the Humanizer documentation experience (#1891
+abf6e2e27 -           skip     does not change both product and test code | docs: document full number word ranges (#1889) (#1890)
+4ad62899b product-bug excluded the maintainers' own commit does not build or run here | fix: complete localized number-word parity (#1889)
+4f26639dc test-side   excluded the maintainers' own commit does not build or run here | feat: expose localized pluralization forms (#1888)
+66b021f15 test-side   excluded the maintainers' own commit does not build or run here | feat: add explicit SI and IEC ByteSize systems (#1880)
+6da321641 test-side   excluded the maintainers' own commit does not build or run here | Add grammatical-case-aware TimeSpan humanization (#1879)
+15b5d85b1 -           skip     does not change both product and test code | docs: improve Pascalize examples (#1883)
+133fc81b6 test-side   excluded the maintainers' own commit does not build or run here | feat: support fractional seconds in TimeSpan humanization (#
+f412ed35b -           skip     does not change both product and test code | fix(docs): retry final release discovery (#1887)
+63c30c18c -           skip     does not change both product and test code | fix(docs): retry draft release discovery (#1886)
+1fce8b410 -           skip     does not change both product and test code | fix(docs): preserve legacy fragments after static redirects 
+a53c95852 -           skip     does not change both product and test code | fix(docs): support immutable rollback releases and parallel 
+567fa79f7 test-side   excluded the maintainers' own commit does not build or run here | feat: add localized cardinal inflection (#1878)
+d7d508340 -           skip     does not change both product and test code | fix(docs): target Pages archive repository (#1881)
+096ccbea0 test-side   excluded the maintainers' own commit does not build or run here | feat: add Indian number scale styles (#1876)
+58bdffd7d -           skip     does not change both product and test code | fix(docs): restore branding and Pages bootstrap (#1877)
+1e2193fc6 -           skip     does not change both product and test code | docs: remove checked-in implementation plan (#1875)
+7cb32ad94 -           skip     does not change both product and test code | chore: start v4.0 preview line (#1874)
+14494da5e -           skip     does not change both product and test code | docs: replace the legacy site with versioned documentation (
+e7a24480e test-side   excluded the maintainers' own commit does not build or run here | feat: select enum humanization source (#1872)
+8d74c3b03 test-side   excluded the maintainers' own commit does not build or run here | feat(metric): preserve trailing zeros (#1871)
+3019393c8 product-bug excluded the maintainers' own commit does not build or run here | fix: support long ordinal values (#1869)
+6b4783a30 test-side   excluded the maintainers' own commit does not build or run here | feat: add Chinese financial numeral conversion (#1868)
+80942f259 product-bug excluded the maintainers' own commit does not build or run here | fix: pluralize Albanian million scale (#1870)
+8c21a527c test-side   excluded the maintainers' own commit does not build or run here | feat: add decimal common fraction formatting (#1866)
+bbce5529d test-side   excluded the maintainers' own commit does not build or run here | feat: add composite ByteSize formatting (#1867)
+8925bde2c product-bug excluded the maintainers' own commit does not build or run here | fix: support enum dehumanize aliases (#1864)
+e7d6634c6 test-side   excluded the maintainers' own commit does not build or run here | feat: add TimeSpan humanization strategy (#1865)
+07019882b test-side   excluded the maintainers' own commit does not build or run here | feat(metric): select scale words by locale (#1859)
+da6e1e270 test-side   excluded the maintainers' own commit does not build or run here | feat: add English decimal word parsing (#1853)
+7489dd350 product-bug skip     category quota already reached | fix: align et, mk, and sq metric scales with CLDR (#1863)
+8a70459ce product-bug skip     category quota already reached | fix: preserve ampersands when humanizing strings (#1860)
+69c08a410 test-side   excluded the maintainers' own commit does not build or run here | Add culture-aware collection Humanize overload
+922b500ee product-bug skip     category quota already reached | fix: preserve case when underscoring (#1861)
+3235680bc product-bug skip     category quota already reached | fix: support custom acronym vocabulary
+272a903e7 test-side   excluded the maintainers' own commit does not build or run here | feat: parse invariant TimeSpan durations
+40a6fed9b product-bug skip     category quota already reached | fix: preserve enum metadata casing (#1852)
+16864dce0 test-side   excluded the maintainers' own commit does not build or run here | Use British collection punctuation for en-GB
+239f9f6d7 test-side   excluded the maintainers' own commit does not build or run here | feat: add compact TimeSpan symbol output (#1856)
+d3004534b test-side   excluded the maintainers' own commit does not build or run here | feat: add lower IEC ByteSize units
+6ad0d88e7 product-bug skip     category quota already reached | fix: inflect compound rates by numerator (#1850)
+b6860e061 test-side   excluded the maintainers' own commit does not build or run here | feat: add supported culture check (#1855)
+kept {'test-side': 0, 'product-bug': 0} examined {'test-side': 25, 'product-bug': 25}

@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~NodaTime.Test.Xml.XmlSchemaTest.XmlSchema",
+  "ExactKey": "210ff651e33b5009",
+  "Shape": "system.exception : could not find a diff tool for extension: .xml",
+  "Headline": "System.Exception : Could not find a diff tool for extension: .xml"
+}

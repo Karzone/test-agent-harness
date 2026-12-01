@@ -1,0 +1,26 @@
+{
+ "id": "CH-B-3f5054a",
+ "arm": "after",
+ "project": "CsvHelper",
+ "sha": "3f5054a84a730d808eded308241b856a1dc41444",
+ "title": "Merge branch 'Rob-Hague-fix-nongeneric-has-header'",
+ "date": "2024-01-26",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "CsvHelper.Tests.CsvWriterTests.WriteRecords_NonGeneric_HasHeaderRecord"
+ ],
+ "filter": "FullyQualifiedName~CsvHelper.Tests.CsvWriterTests.WriteRecords_NonGeneric_HasHeaderRecord",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect. I didn't edit anything.\n\nThe diff changed the non-generic `WriteHeader(IEnumerable records)` in `src/CsvHelper/CsvWriter.cs` in two ways:\n\n1. **Lost guard:** the check `if (!hasHeaderRecord || hasHeaderBeenWritten) return false;` is gone. With `HasHeaderRecord = false`, a header is now written anyway. That is why the `hasHeaderRecord: False` case fails: the output starts with `IntColumn,StringColumn,\u2026` instead of `test`.\n2. **Wrong record picked:** the old loop returned at the first non-null record, `WriteHeader(r)`. The new loop keeps overwriting `record`, so it ends up with the last non-null one. The header is therefore built from `TestRecord` instead of `TestSinglePropertyRecord`. That is why the `hasHeaderRecord: True` case fails: the expected header is `Name`, and the actual one starts with `IntColumn,\u2026`.\n\nNothing in the diff suggests the behaviour was meant to change. The rest of the diff is import reordering and removed blank lines. The test expectations are consistent with the documented `HasHeaderRecord` setting and the header coming from the first record. The fix belongs in the product: restore the guard and the early return on the first non-null record.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 29,
+ "modelCalls": 4,
+ "promptTokens": 21612,
+ "completionTokens": 1101,
+ "httpErrors": 0
+}

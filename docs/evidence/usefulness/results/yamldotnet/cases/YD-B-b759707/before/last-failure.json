@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~YamlDotNet.Test.Serialization.ScalarNodeDeserializerTests.Base60Integer_RejectsInvalidSexagesimalDigit|FullyQualifiedName~YamlDotNet.Test.Serialization.ScalarNodeDeserializerTests.Base60Integer_RejectsSecondChunkOf60",
+  "ExactKey": "2b7dbca6b0367ed6",
+  "Shape": "expected a \u003Cyamldotnet.core.yamlexception\u003E to be thrown, but no exception was thrown.",
+  "Headline": "Expected a \u003CYamlDotNet.Core.YamlException\u003E to be thrown, but no exception was thrown."
+}

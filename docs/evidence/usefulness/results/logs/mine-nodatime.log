@@ -1,0 +1,125 @@
+6e024ddef product-bug case     tests-fail | Fix arithmetic Persian leap years before 474
+51307d031 test-side   no-failure no test fails in the broken state | Allow Badi week-year 0
+fae3217c8 -           skip     does not change both product and test code | Handle gzip-compressed tar archives in the TZDB compiler
+fa91eefaa product-bug case     tests-fail | fix: honor nanosecond units in Period.Between
+3d2905208 -           skip     does not change both product and test code | Update TZDB to 2026f
+649ce5a1c -           skip     does not change both product and test code | Ignore formatting commit in git blame
+89ad4e98e test-side   no-failure no test fails in the broken state | Reformat all source in the main solution
+b4885d0be -           skip     does not change both product and test code | Regenerate TZDB 2026e with CLDR v49
+2c01b7b6a -           skip     does not change both product and test code | Add CLDR v49
+190ed54bc test-side   no-failure no test fails in the broken state | Check the validity of the template year when using it as a d
+ae1c2173b test-side   no-failure no test fails in the broken state | Introduce a calendar "default era" to use where necessary
+2a61d1617 -           skip     does not change both product and test code | Move ForOrdinalUncached back to just under ForOrdinal
+6b4aaae43 -           skip     does not change both product and test code | Check hashes more thoroughly when updating TZDB
+888ae4323 -           skip     does not change both product and test code | Use an environment variable to push to nuget in update-all.s
+729074ae3 -           skip     does not change both product and test code | Expect quoted strings in pattern text to be short
+6ed7abb82 test-side   no-failure no test fails in the broken state | Check whether a year is valid before finding the days in a m
+8a2831b4e -           skip     does not change both product and test code | Fix test method names
+a7be69075 -           skip     does not change both product and test code | Add more test cases for fix to #1908
+a6ccc2c02 test-side   no-failure no test fails in the broken state | Detect the number of days in Ayyami Ha correctly in the Badi
+3307dc9cd -           skip     does not change both product and test code | Parameterise tests for fix for #1914
+340e08e19 product-bug case     tests-fail | Fix Badíʿ PlusMonths for additions ending in month 19
+a6080513a test-side   no-failure no test fails in the broken state | Return failures (instead of throwing) on date units outside 
+357be71a9 -           skip     does not change both product and test code | Add nesting for PeriodPatternTest
+345457353 test-side   no-failure no test fails in the broken state | Limit date units in roundtrip period parsing to 32-bit integ
+c151ed5cd test-side   no-failure no test fails in the broken state | Improve code coverage
+b18461648 -           skip     does not change both product and test code | Fix runsettings for code coverage
+30246f809 test-side   skip     also changes build files: Directory.Packages.props, src/NodaTime.Test/ | Restore codecov functionality
+331a77359 test-side   no-failure no test fails in the broken state | Apply more checks when parsing
+4dd26f1dd -           skip     does not change both product and test code | Update TZDB to 2026e
+fcd80e112 -           skip     does not change both product and test code | Patch/minor updates to dependencies
+8dc20fb58 -           skip     does not change both product and test code | Update NUnit to 5.0.0
+7f36cf37b -           skip     does not change both product and test code | Move the hour-24 cases into ParseFailureData
+fbd563bf0 test-side   no-failure no test fails in the broken state | Reject hour 24 in OffsetTime patterns
+3d72198fb -           skip     does not change both product and test code | Remove gsutil from scripts
+7aa2e026e -           skip     does not change both product and test code | Update to TZDB 2026d
+67f788570 -           skip     does not change both product and test code | Bump the github-actions group with 2 updates
+26394006a -           skip     does not change both product and test code | Add Dependabot configuration
+b27468135 -           skip     does not change both product and test code | Fix declaration of AOT compatibility for .NET 8 target
+d3964660c -           skip     does not change both product and test code | Update TZDB to 2026c
+f52cfc79b -           skip     does not change both product and test code | Retire v3.2.x from TZDB updates
+a23a74ab8 -           skip     does not change both product and test code | Accept unambiguous, case-insensitive prefixes in TZDB month/
+c69933acf -           skip     does not change both product and test code | Initial Claude docs
+59692eaa5 -           skip     does not change both product and test code | Add CLDR v48.2 Windows zone data
+1ef4466c4 -           skip     does not change both product and test code | Update GitHub actions
+985c7bc7d -           skip     does not change both product and test code | Use the CLDR version for the WindowsZones Version property
+769ee7b1a -           skip     does not change both product and test code | Remove SharpCompress in NodaTime tools
+333f7d098 -           skip     does not change both product and test code | Update dependencies
+2dfc9852d -           skip     does not change both product and test code | Update TZDB to 2026b
+050dc107f -           skip     does not change both product and test code | Update TZDB to 2026a
+a7417764c -           skip     does not change both product and test code | Fix main branch update script
+9a1728f41 -           skip     does not change both product and test code | Fix 3.3 update script
+bab76f949 -           skip     does not change both product and test code | Use slnx file when updating main
+9322d2d23 -           skip     does not change both product and test code | Add tests for the range of Duration64 and Instant64 values
+c8b0f81dd -           skip     does not change both product and test code | Update 3.3.x when updating tzdb
+69c79edf2 -           skip     does not change both product and test code | Update PackageValidationBaselineVersion to 3.3.0
+0c28177ce -           skip     does not change both product and test code | Release v3.3.0
+c7e0c6b96 -           skip     does not change both product and test code | Minor documentation tweaks for Duration64.
+a2f4c1cb2 test-side   no-failure no test fails in the broken state | Address review comments.
+34fc82c92 test-side   no-failure no test fails in the broken state | Add conversions between Duration64/Instant64 and BCL types
+86d8637d7 test-side   skip     also changes build files: src/NodaTime.Test/NodaTime.Test.csproj | First pass at the HighPerformance types, Duration64 and Inst
+aa89b043c -           skip     does not change both product and test code | Update NUnit3TestAdapter to 6.0.1
+6480fc61b -           skip     does not change both product and test code | Add CLDR files for v46 and v47
+20f1f56b0 -           skip     does not change both product and test code | TFM and dependency updates, migration to slnx
+d2f61694f -           skip     does not change both product and test code | Update to TZDB 2025c
+bf473b4ed -           skip     does not change both product and test code | 3.1 is now EOL, effectively - no need to update it with TZDB
+59faeaa1f -           skip     does not change both product and test code | Remove NodaTime.Testing dependency from benchmarks
+13fd6e1b1 -           skip     does not change both product and test code | Update depedencies
+d76811e99 -           skip     does not change both product and test code | Remove net6.0 targets for testing
+926f6d7c9 test-side   case     tests-fail | Update TZDB to 2025b
+d0f7542e4 -           skip     does not change both product and test code | Remove all coverage and AppVeyor files
+e73e3483f -           skip     does not change both product and test code | Update all packages
+9a35f4f44 -           skip     does not change both product and test code | Adopt central package management
+28ca4e7b1 -           skip     does not change both product and test code | Update SystemClock test to account for time passing.
+d0d2cc86c -           skip     does not change both product and test code | Tiny tweaks to Period
+d32e15b5e test-side   no-failure no test fails in the broken state | Add NanosecondsBetween method to Period (#1836)
+db8b0587a -           skip     does not change both product and test code | Fix a typo in the doc comments for DaysBetween().
+10b8f5a7e -           skip     does not change both product and test code | Add hard-coded mapping for Turkey time zone standard name on
+72e1aedf2 -           skip     does not change both product and test code | Update TZDB update scripts post-3.2 release
+9e568e2b0 -           skip     does not change both product and test code | From now on, compare against 3.2.0 for compatibility.
+71c1434fe -           skip     does not change both product and test code | More release action fixes
+cbcdf9740 -           skip     does not change both product and test code | Fix typo in release action
+91827e976 -           skip     does not change both product and test code | Fix push action
+25f33413e -           skip     does not change both product and test code | Release Noda Time 3.2.0
+28cbe50fc -           skip     does not change both product and test code | Add CLDR v45 data (pre-3.2.0 release)
+fd047c043 test-side   skip     also changes build files: src/NodaTime.Test/NodaTime.Test.csproj | Add TimeProvider extension methods
+945b61222 -           skip     does not change both product and test code | Add tests for otherwise-not-covered members
+7656f76bf -           skip     does not change both product and test code | Move members in Offset for consistency
+6d4ff4633 test-side   no-failure no test fails in the broken state | Added generic math support.
+34a6d4444 -           skip     does not change both product and test code | Update TZDB to 2024b
+65e90ae30 test-side   no-failure no test fails in the broken state | Improve perf of LocalDate.WithCalendar if calendar is unchan
+bdc193d87 test-side   no-failure no test fails in the broken state | feat: add Period.MinValue and Period.MaxValue (#1808)
+016483fd9 -           skip     does not change both product and test code | Remove nonsensical aspect of capture for invariant methods.
+65cdf8f52 -           skip     does not change both product and test code | remove `TemplateValueData`
+388e606db -           skip     does not change both product and test code | move `DefaultPatternData` test cases into `FormatAndParseDat
+a50139ad5 -           skip     does not change both product and test code | `Period.Between()` test should cover `LocalDateTime` overloa
+8c41fe377 -           skip     does not change both product and test code | Conditionalize the dependency on System.Runtime.CompilerServ
+93c3dc153 -           skip     does not change both product and test code | Stricter API compatibility checking
+f75a634c0 -           skip     does not change both product and test code | Add compatibility checks on each PR and push.
+40c5fbf9c test-side   no-failure no test fails in the broken state | Miscellaneous small bits of tidying up
+b3d6d9d8d -           skip     does not change both product and test code | Use invariant formatting for all interpolated strings
+73bb6d933 -           skip     does not change both product and test code | Convert all internal static readonly fields into read-only a
+e913a53d2 test-side   no-failure no test fails in the broken state | Remove trailing whitespace
+ebcfcd16a -           skip     does not change both product and test code | Validate AOT compatibility with both analyzers and a test ap
+45e7fa7e5 -           skip     does not change both product and test code | Remove now-unnecessary netstandard2.0 package reference
+5716089fb -           skip     does not change both product and test code | Add a README.md for NuGet packages
+92b59fa0e -           skip     does not change both product and test code | Update SauceControl.InheritDoc; remove SourceLink target
+6976c2f90 -           skip     does not change both product and test code | Upgrade to NUnit 4
+41cfd8aa5 -           skip     does not change both product and test code | Update dependencies in all projects
+394d8443d test-side   skip     also changes build files: src/NodaTime.Benchmarks/NodaTime.Benchmarks. | Add Duration.ToInt128Nanoseconds and Duration.FromNanosecond
+2783722d5 test-side   no-failure no test fails in the broken state | Add Instant.ToUnixTimeSecondsAndNanoseconds
+7db1e6634 test-side   no-failure no test fails in the broken state | Restore previously-removed constructors
+52e8d58f4 -           skip     does not change both product and test code | Fix testing under AppVeyor
+52a90920f -           skip     does not change both product and test code | Go back to .NET SDK 8.0.100 to fix AppVeyor build
+1fc41a244 -           skip     does not change both product and test code | Code and project changes to support .NET 8
+8b0a42777 -           skip     does not change both product and test code | First pass at building with .NET 8.0
+b4dbfc314 -           skip     does not change both product and test code | Complete the sentence for an ancient comment
+bad0e39ab test-side   excluded test project stops compiling and no changed test class could be named | Optimize NodaFormatInfo for instances we expect to be reused
+580e8c555 -           skip     does not change both product and test code | Update the maximum size of the internal cache for NodaFormat
+8c6e16b23 -           skip     does not change both product and test code | Avoid using NodaTime.Text in FixedDateTimeZone
+12cdd3da8 -           skip     does not change both product and test code | Add custom benchmarking for concurrent operations
+199ca894e -           skip     does not change both product and test code | Update TZDB to 2024a
+071b055d5 -           skip     does not change both product and test code | Add tests for type initialization
+01590f3d2 -           skip     does not change both product and test code | Show the actual file used from CLDR when generating nzd
+cd5e6e777 -           skip     does not change both product and test code | Add CLDR v44 Windows time zone mapping
+kept {'test-side': 1, 'product-bug': 3} examined {'test-side': 23, 'product-bug': 3}
