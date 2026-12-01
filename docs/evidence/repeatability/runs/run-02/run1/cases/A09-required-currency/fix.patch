@@ -1,0 +1,13 @@
+diff --git a/Ledgerly.ApiTests/LedgerlyClient.cs b/Ledgerly.ApiTests/LedgerlyClient.cs
+index 7b85f4b..ad09f0f 100644
+--- a/Ledgerly.ApiTests/LedgerlyClient.cs
++++ b/Ledgerly.ApiTests/LedgerlyClient.cs
+@@ -36,7 +36,7 @@ public sealed class LedgerlyClient(HttpClient http)
+     // ── Invoices ─────────────────────────────────────────────────────────
+ 
+     public Task<HttpResponseMessage> PostInvoiceAsync(string customerId) =>
+-        http.PostAsJsonAsync("/invoices", new { customerId, issueDate = IssueDate });
++        http.PostAsJsonAsync("/invoices", new { customerId, issueDate = IssueDate, currency = "GBP" });
+ 
+     public async Task<InvoiceDto> CreateInvoiceAsync(string customerId = "acme")
+     {

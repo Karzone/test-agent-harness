@@ -1,0 +1,136 @@
+{
+  "Outcome": "Fixed",
+  "Summary": "Verified fix on attempt 1: 1 file(s) changed, about 2 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 22 neighbouring test(s) checked, none newly broken.",
+  "Filter": "FullyQualifiedName~PaymentTests.PayingInFullMarksTheInvoicePaid",
+  "Model": "claude-sonnet-5-5",
+  "Baseline": {
+    "BuildSucceeded": true,
+    "Tests": [
+      {
+        "Name": "PayingInFullMarksTheInvoicePaid",
+        "Outcome": "Failed",
+        "ErrorMessage": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 404 (Not Found).",
+        "StackTrace": "   at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()\n   at Ledgerly.ApiTests.LedgerlyClient.Read[T](HttpResponseMessage response) in /tmp/tah-ws-97b58f9298/Ledgerly.ApiTests/LedgerlyClient.cs:line 96\n   at Ledgerly.ApiTests.LedgerlyClient.PayAsync(String invoiceId, Int32 amountPence) in /tmp/tah-ws-97b58f9298/Ledgerly.ApiTests/LedgerlyClient.cs:line 81\n   at Ledgerly.ApiTests.PaymentTests.PayingInFullMarksTheInvoicePaid() in /tmp/tah-ws-97b58f9298/Ledgerly.ApiTests/PaymentTests.cs:line 29\n   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter\u00601.BlockUntilCompleted()\n   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)\n   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func\u00601 invoke)\n   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)\n   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)\n   at NUnit.Framework.Internal.Execution.SimpleWorkItem.\u003C\u003Ec__DisplayClass4_0.\u003CPerformWork\u003Eb__0()\n   at NUnit.Framework.Internal.ContextUtils.\u003C\u003Ec__DisplayClass1_0\u00601.\u003CDoIsolated\u003Eb__0(Object _)\n   at System.Threading.Executio...",
+        "StdOut": null
+      }
+    ],
+    "OutputTail": "...8f9298/Ledgerly.ApiTests/bin/Debug/net8.0/Ledgerly.ApiTests.dll (.NETCoreApp,Version=v8.0)\nStarting test execution, please wait...\nA total of 1 test files matched the specified pattern.\n  Failed PayingInFullMarksTheInvoicePaid [214 ms]\n  Error Message:\n   System.Net.Http.HttpRequestException : Response status code does not indicate success: 404 (Not Found).\n  Stack Trace:\n     at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()\n   at Ledgerly.ApiTests.LedgerlyClient.Read[T](HttpResponseMessage response) in /tmp/tah-ws-97b58f9298/Ledgerly.ApiTests/LedgerlyClient.cs:line 96\n   at Ledgerly.ApiTests.LedgerlyClient.PayAsync(String invoiceId, Int32 amountPence) in /tmp/tah-ws-97b58f9298/Ledgerly.ApiTests/LedgerlyClient.cs:line 81\n   at Ledgerly.ApiTests.PaymentTests.PayingInFullMarksTheInvoicePaid() in /tmp/tah-ws-97b58f9298/Ledgerly.ApiTests/PaymentTests.cs:line 29\n   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter\u00601.BlockUntilCompleted()\n   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)\n   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func\u00601 invoke)\n   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)\n   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)\n   at NUnit.Framework.Internal.Execution.SimpleWorkItem.\u003C\u003Ec__DisplayClass4_0.\u003CPerformWork\u003Eb__0()\n   at NUnit.Framework.Internal.ContextUtils.\u003C\u003Ec__DisplayClass1_0\u00601.\u003CDoIsolated\u003Eb__0(Object _)\n   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)\n--- End of stack trace from previous location ---\n   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)\n   at NUnit.Framework.Internal.ContextUtils.DoIsolated(ContextCallback callback, Object state)\n   at NUnit.Framework.Internal.ContextUtils.DoIsolated[T](Func\u00601 func)\n   at NUnit.Framework.Internal.Execution.SimpleWorkItem.PerformWork()\n\nResults File: /tmp/tah-trx-5e9c19cfbf994899a3deafd4b8afce78/results.trx\n\nFailed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 214 ms - Ledgerly.ApiTests.dll (net8.0)\nVSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.\n",
+    "NoTestsMatched": false,
+    "AllPassed": false,
+    "IsEnvironmentFailure": false,
+    "NotPassedNames": [
+      "PayingInFullMarksTheInvoicePaid"
+    ]
+  },
+  "Signature": {
+    "ExactKey": "31fe4989eeeb5a32",
+    "Shape": "system.net.http.httprequestexception : response status code does not indicate success: # (not found).",
+    "Headline": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 404 (Not Found)."
+  },
+  "Triage": {
+    "Kind": "TestIssue",
+    "Source": "NotFoundAfterRouteChange",
+    "Reason": "A request returned 404 and the change altered a route (app.MapPost(\u0022/invoices/{id}/payments\u0022, (string id, PaymentRequest request) =\u003E), so the test is calling an address that moved."
+  },
+  "Attempts": [
+    {
+      "Number": 1,
+      "Loop": {
+        "Answer": "The test was out of date, so this was a test issue. PR #433 intentionally renamed \u0060POST /invoices/{id}/payments\u0060 to \u0060/invoices/{id}/settlements\u0060. The \u0060LedgerlyClient\u0060 test helper was still posting to the old route, which is why the API returned 404.\n\nI changed the route in \u0060LedgerlyClient.PostPaymentAsync\u0060 (\u0060Ledgerly.ApiTests/LedgerlyClient.cs\u0060) to \u0060/invoices/{invoiceId}/settlements\u0060. No assertions or expected values were touched. A search found no other uses of the old route in the test project, and \u0060PayingInFullMarksTheInvoicePaid\u0060 now passes.\n\nVERDICT: TEST_ISSUE",
+        "Trace": [
+          {
+            "Index": 1,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022Ledgerly.ApiTests/LedgerlyClient.cs\u0022}",
+                "Result": "using System.Net.Http.Json;\n\nnamespace Ledgerly.ApiTests;\n\n// What the tests expect the API to send back. These mirror the API\u0027s contract;\n// when the contract changes on purpose, this is the file that goes stale.\n\npublic sealed record LineDto(string Description, int Quantity, int UnitPricePence, int NetPence);\n\npublic sealed record InvoiceDto(\n    string Id,\n    string CustomerId,\n    string? Number,\n    string Status,\n    LineDto[] Lines,\n    int SubtotalPence,\n    int DiscountPence,\n    int VatPence,\n    int TotalPence,\n    int AmountDuePence,\n    DateOnly IssueDate,\n    DateOnly DueDate);\n\npublic sealed record StatusDto(string Id, string Status, DateOnly AsOf);\n\npublic sealed record ConvertedTotalDto(string Id, string Currency, decimal Total);\n\n/// \u003Csummary\u003E\n/// The tests\u0027 view of the API: one method per endpoint. The API equivalent of\n/// a page object, so routes and payload shapes live in one place.\n/// \u003C/summary\u003E\npublic sealed class LedgerlyClient(HttpClient http)\n{\n    public static readonly DateOnly IssueDate = new(2026, 12, 1);\n\n    // \u2500\u2500 Invoices \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public Task\u003CHttpResponseMessage\u003E PostInvoiceAsync(string customerId) =\u003E\n        http.PostAsJsonAsync(\u0022/invoices\u0022, new { customerId, issueDate = IssueDate });\n\n    public async Task\u003CInvoiceDto\u003E CreateInvoiceAsync(string customerId = \u0022acme\u0022)\n    {\n        var response = await PostInvoiceAsync(customerId);\n        return await Read\u003CInvoiceDto\u003E(response);\n    }\n\n    public async Task\u003CInvoiceDto\u003E GetInvoiceAsync(string id) =\u003E\n        (await http.GetFromJsonAsync\u003CInvoiceDto\u003E($\u0022/invoices/{id}\u0022))!;\n\n    // \u2500\u2500 Lines \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    /// \u003Csummary\u003EReturns the raw response so tests can assert on rejected lines as well as accepted ones.\u003C/summary\u003E\n    public Task\u003CHttpResponseMessage\u003E PostLineAsync(string invoiceId, string description, int quantity, int unitPricePence) =\u003E\n        http.PostAsJsonAsync($\u0022/invoices/{invoiceId}/lines\u0022, new { description, quantity, unitPricePence });\n\n    public async Task\u003CInvoiceDto\u003E AddLineAsync(string invoiceId, string description, int quantity, int unitPricePence) =\u003E\n        await Read\u003CInvoiceDto\u003E(await PostLineAsync(invoiceId, description, quantity, unitPricePence));\n\n    // \u2500\u2500 Discounts \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public Task\u003CHttpResponseMessage\u003E PostDiscountAsync(string invoiceId, string code) =\u003E\n        http.PostAsJsonAsync($\u0022/invoices/{invoiceId}/discount\u0022, new { code });\n\n    public async Task\u003CInvoiceDto\u003E ApplyDiscountAsync(string invoiceId, string code) =\u003E\n        await Read\u003CInvoiceDto\u003E(await PostDiscountAsync(invoiceId, code));\n\n    // \u2500\u2500 Issuing \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public Task\u003CHttpResponseMessage\u003E PostFinaliseAsync(string invoiceId) =\u003E\n        http.PostAsync($\u0022/invoices/{invoiceId}/finalise\u0022, null);\n\n    public async Task\u003CInvoiceDto\u003E FinaliseAsync(string invoiceId) =\u003E\n        await Read\u003CInvoiceDto\u003E(await PostFinaliseAsync(invoiceId));\n\n    // \u2500\u2500 Payments \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public Task\u003CHttpResponseMessage\u003E PostPaymentAsync(string invoiceId, int amountPence) =\u003E\n        http.PostAsJsonAsync($\u0022/invoices/{invoiceId}/payments\u0022, new { amountPence });\n\n    public async Task\u003CInvoiceDto\u003E PayAsync(string invoiceId, int amountPence) =\u003E\n        await Read\u003CInvoiceDto\u003E(await PostPaymentAsync(invoiceId, amountPence));\n\n    // \u2500\u2500 Status and currency \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public async Task\u003CStatusDto\u003E GetStatusAsync(string invoiceId, DateOnly asOf) =\u003E\n        (await http.GetFromJsonAsync\u003CStatusDto\u003E($\u0022/invoices/{invoiceId}/status?asOf={asOf:yyyy-MM-dd}\u0022))!;\n\n    public Task\u003CHttpResponseMessage\u003E GetTotalInAsync(string invoiceId, string currency) =\u003E\n        http.GetAsync($\u0022/invoices/{invoiceId}/total-in/{currency}\u0022);\n\n    public async Task\u003CConvertedTotalDto\u003E TotalInAsync(string invoiceId, string currency) =\u003E\n        await Read\u003CConvertedTotalDto\u003E(await GetTotalInAsync(invoiceId, currency));\n\n    private static async Task\u003CT\u003E Read\u003CT\u003E(HttpResponseMessage response)\n    {\n        response.EnsureSuccessStatusCode();\n        return (await response.Content.ReadFromJsonAsync\u003CT\u003E())!;\n    }\n}\n"
+              },
+              {
+                "Tool": "search",
+                "ArgumentsJson": "{\u0022text\u0022: \u0022/payments\u0022}",
+                "Result": "Ledgerly.ApiTests/LedgerlyClient.cs:78: http.PostAsJsonAsync($\u0022/invoices/{invoiceId}/payments\u0022, new { amountPence });"
+              }
+            ],
+            "ContextSize": 2,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 2,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "replace_in_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022Ledgerly.ApiTests/LedgerlyClient.cs\u0022, \u0022old_text\u0022: \u0022{invoiceId}/payments\\\u0022\u0022, \u0022new_text\u0022: \u0022{invoiceId}/settlements\\\u0022\u0022}",
+                "Result": "Edited Ledgerly.ApiTests/LedgerlyClient.cs."
+              }
+            ],
+            "ContextSize": 5,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 3,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "run_test",
+                "ArgumentsJson": "{}",
+                "Result": "PASSED: 1 of 1 test(s) passed."
+              }
+            ],
+            "ContextSize": 7,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 4,
+            "Answered": true,
+            "ToolEvents": [],
+            "ContextSize": 9,
+            "ContextTrimmed": false
+          }
+        ],
+        "StoppedBy": "Model",
+        "Iterations": 4,
+        "ToolEvents": [
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022Ledgerly.ApiTests/LedgerlyClient.cs\u0022}",
+            "Result": "using System.Net.Http.Json;\n\nnamespace Ledgerly.ApiTests;\n\n// What the tests expect the API to send back. These mirror the API\u0027s contract;\n// when the contract changes on purpose, this is the file that goes stale.\n\npublic sealed record LineDto(string Description, int Quantity, int UnitPricePence, int NetPence);\n\npublic sealed record InvoiceDto(\n    string Id,\n    string CustomerId,\n    string? Number,\n    string Status,\n    LineDto[] Lines,\n    int SubtotalPence,\n    int DiscountPence,\n    int VatPence,\n    int TotalPence,\n    int AmountDuePence,\n    DateOnly IssueDate,\n    DateOnly DueDate);\n\npublic sealed record StatusDto(string Id, string Status, DateOnly AsOf);\n\npublic sealed record ConvertedTotalDto(string Id, string Currency, decimal Total);\n\n/// \u003Csummary\u003E\n/// The tests\u0027 view of the API: one method per endpoint. The API equivalent of\n/// a page object, so routes and payload shapes live in one place.\n/// \u003C/summary\u003E\npublic sealed class LedgerlyClient(HttpClient http)\n{\n    public static readonly DateOnly IssueDate = new(2026, 12, 1);\n\n    // \u2500\u2500 Invoices \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public Task\u003CHttpResponseMessage\u003E PostInvoiceAsync(string customerId) =\u003E\n        http.PostAsJsonAsync(\u0022/invoices\u0022, new { customerId, issueDate = IssueDate });\n\n    public async Task\u003CInvoiceDto\u003E CreateInvoiceAsync(string customerId = \u0022acme\u0022)\n    {\n        var response = await PostInvoiceAsync(customerId);\n        return await Read\u003CInvoiceDto\u003E(response);\n    }\n\n    public async Task\u003CInvoiceDto\u003E GetInvoiceAsync(string id) =\u003E\n        (await http.GetFromJsonAsync\u003CInvoiceDto\u003E($\u0022/invoices/{id}\u0022))!;\n\n    // \u2500\u2500 Lines \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    /// \u003Csummary\u003EReturns the raw response so tests can assert on rejected lines as well as accepted ones.\u003C/summary\u003E\n    public Task\u003CHttpResponseMessage\u003E PostLineAsync(string invoiceId, string description, int quantity, int unitPricePence) =\u003E\n        http.PostAsJsonAsync($\u0022/invoices/{invoiceId}/lines\u0022, new { description, quantity, unitPricePence });\n\n    public async Task\u003CInvoiceDto\u003E AddLineAsync(string invoiceId, string description, int quantity, int unitPricePence) =\u003E\n        await Read\u003CInvoiceDto\u003E(await PostLineAsync(invoiceId, description, quantity, unitPricePence));\n\n    // \u2500\u2500 Discounts \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public Task\u003CHttpResponseMessage\u003E PostDiscountAsync(string invoiceId, string code) =\u003E\n        http.PostAsJsonAsync($\u0022/invoices/{invoiceId}/discount\u0022, new { code });\n\n    public async Task\u003CInvoiceDto\u003E ApplyDiscountAsync(string invoiceId, string code) =\u003E\n        await Read\u003CInvoiceDto\u003E(await PostDiscountAsync(invoiceId, code));\n\n    // \u2500\u2500 Issuing \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public Task\u003CHttpResponseMessage\u003E PostFinaliseAsync(string invoiceId) =\u003E\n        http.PostAsync($\u0022/invoices/{invoiceId}/finalise\u0022, null);\n\n    public async Task\u003CInvoiceDto\u003E FinaliseAsync(string invoiceId) =\u003E\n        await Read\u003CInvoiceDto\u003E(await PostFinaliseAsync(invoiceId));\n\n    // \u2500\u2500 Payments \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public Task\u003CHttpResponseMessage\u003E PostPaymentAsync(string invoiceId, int amountPence) =\u003E\n        http.PostAsJsonAsync($\u0022/invoices/{invoiceId}/payments\u0022, new { amountPence });\n\n    public async Task\u003CInvoiceDto\u003E PayAsync(string invoiceId, int amountPence) =\u003E\n        await Read\u003CInvoiceDto\u003E(await PostPaymentAsync(invoiceId, amountPence));\n\n    // \u2500\u2500 Status and currency \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    public async Task\u003CStatusDto\u003E GetStatusAsync(string invoiceId, DateOnly asOf) =\u003E\n        (await http.GetFromJsonAsync\u003CStatusDto\u003E($\u0022/invoices/{invoiceId}/status?asOf={asOf:yyyy-MM-dd}\u0022))!;\n\n    public Task\u003CHttpResponseMessage\u003E GetTotalInAsync(string invoiceId, string currency) =\u003E\n        http.GetAsync($\u0022/invoices/{invoiceId}/total-in/{currency}\u0022);\n\n    public async Task\u003CConvertedTotalDto\u003E TotalInAsync(string invoiceId, string currency) =\u003E\n        await Read\u003CConvertedTotalDto\u003E(await GetTotalInAsync(invoiceId, currency));\n\n    private static async Task\u003CT\u003E Read\u003CT\u003E(HttpResponseMessage response)\n    {\n        response.EnsureSuccessStatusCode();\n        return (await response.Content.ReadFromJsonAsync\u003CT\u003E())!;\n    }\n}\n"
+          },
+          {
+            "Tool": "search",
+            "ArgumentsJson": "{\u0022text\u0022: \u0022/payments\u0022}",
+            "Result": "Ledgerly.ApiTests/LedgerlyClient.cs:78: http.PostAsJsonAsync($\u0022/invoices/{invoiceId}/payments\u0022, new { amountPence });"
+          },
+          {
+            "Tool": "replace_in_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022Ledgerly.ApiTests/LedgerlyClient.cs\u0022, \u0022old_text\u0022: \u0022{invoiceId}/payments\\\u0022\u0022, \u0022new_text\u0022: \u0022{invoiceId}/settlements\\\u0022\u0022}",
+            "Result": "Edited Ledgerly.ApiTests/LedgerlyClient.cs."
+          },
+          {
+            "Tool": "run_test",
+            "ArgumentsJson": "{}",
+            "Result": "PASSED: 1 of 1 test(s) passed."
+          }
+        ]
+      },
+      "Patch": "diff --git a/Ledgerly.ApiTests/LedgerlyClient.cs b/Ledgerly.ApiTests/LedgerlyClient.cs\nindex 7b85f4b..5a7ea51 100644\n--- a/Ledgerly.ApiTests/LedgerlyClient.cs\n\u002B\u002B\u002B b/Ledgerly.ApiTests/LedgerlyClient.cs\n@@ -75,7 \u002B75,7 @@ public sealed class LedgerlyClient(HttpClient http)\n     // \u2500\u2500 Payments \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n \n     public Task\u003CHttpResponseMessage\u003E PostPaymentAsync(string invoiceId, int amountPence) =\u003E\n-        http.PostAsJsonAsync($\u0022/invoices/{invoiceId}/payments\u0022, new { amountPence });\n\u002B        http.PostAsJsonAsync($\u0022/invoices/{invoiceId}/settlements\u0022, new { amountPence });\n \n     public async Task\u003CInvoiceDto\u003E PayAsync(string invoiceId, int amountPence) =\u003E\n         await Read\u003CInvoiceDto\u003E(await PostPaymentAsync(invoiceId, amountPence));\n",
+      "Verification": {
+        "Passed": true,
+        "Reason": "1 file(s) changed, about 2 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 22 neighbouring test(s) checked, none newly broken",
+        "Checks": [
+          "1 file(s) changed, about 2 line(s)",
+          "diff obeys the patch policy",
+          "target test passed 3 of 3 runs",
+          "22 neighbouring test(s) checked, none newly broken"
+        ]
+      }
+    }
+  ],
+  "Patch": "diff --git a/Ledgerly.ApiTests/LedgerlyClient.cs b/Ledgerly.ApiTests/LedgerlyClient.cs\nindex 7b85f4b..5a7ea51 100644\n--- a/Ledgerly.ApiTests/LedgerlyClient.cs\n\u002B\u002B\u002B b/Ledgerly.ApiTests/LedgerlyClient.cs\n@@ -75,7 \u002B75,7 @@ public sealed class LedgerlyClient(HttpClient http)\n     // \u2500\u2500 Payments \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n \n     public Task\u003CHttpResponseMessage\u003E PostPaymentAsync(string invoiceId, int amountPence) =\u003E\n-        http.PostAsJsonAsync($\u0022/invoices/{invoiceId}/payments\u0022, new { amountPence });\n\u002B        http.PostAsJsonAsync($\u0022/invoices/{invoiceId}/settlements\u0022, new { amountPence });\n \n     public async Task\u003CInvoiceDto\u003E PayAsync(string invoiceId, int amountPence) =\u003E\n         await Read\u003CInvoiceDto\u003E(await PostPaymentAsync(invoiceId, amountPence));\n",
+  "ReplayedFromMemory": false,
+  "LessonsUsed": [],
+  "Duration": "00:00:27.6880870",
+  "ModelCalls": 4
+}

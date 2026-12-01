@@ -1,0 +1,1791 @@
+{
+  "after": {
+    "api": {
+      "total": 22,
+      "passed": 10,
+      "failed": 12,
+      "tests": [
+        {
+          "name": "CurrencyTests.TotalCanBeShownInEuros",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 503 (Service Unavailable)."
+        },
+        {
+          "name": "CurrencyTests.UnsupportedCurrencyIsRejected",
+          "outcome": "Failed",
+          "message": "Expected: BadRequest But was: ServiceUnavailable"
+        },
+        {
+          "name": "InvoiceTests.DueDateFollowsTheCustomersTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.LinesAddUpToTheSubtotal",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.NewInvoiceStartsAsADraft",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownCustomerIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownDiscountCodeIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatIsTwentyPercentOfTheNet",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatRoundsHalfPenniesUp",
+          "outcome": "Failed",
+          "message": "Expected: 200 But was: 199"
+        },
+        {
+          "name": "IssuingTests.AnEmptyInvoiceCannotBeFinalised",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnIssuedInvoiceCannotBeEdited",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "IssuingTests.FinalisingGivesTheInvoiceANumber",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "PaymentTests.InvoiceIsNotOverdueOnItsDueDate",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "PaymentTests.InvoiceIsOverdueTheDayAfterItsDueDate",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "PaymentTests.OverpaymentIsRejected",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "PaymentTests.PaidInvoiceIsNeverOverdue",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "PaymentTests.PartPaymentReducesTheAmountDue",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "PaymentTests.PayingInFullMarksTheInvoicePaid",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "ValidationTests.NegativePriceIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativeQuantityIsRejected",
+          "outcome": "Failed",
+          "message": "Expected: BadRequest But was: OK"
+        },
+        {
+          "name": "ValidationTests.ZeroQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        }
+      ]
+    },
+    "ui": {
+      "total": 9,
+      "passed": 6,
+      "failed": 3,
+      "tests": [
+        {
+          "name": "InvoiceFeature.AddingALineShowsItOnTheInvoice",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Failed",
+          "message": "Microsoft.Playwright.PlaywrightException : Locator expected to have text '\u00a310.00' But was: '\u00a30.05' Call log: - Expect \"ToHaveTextAsync\" Locator(\"[data-testid='discount']\") with timeout 5000ms - waiting for Locator(\"[data-testid='discount']\""
+        },
+        {
+          "name": "InvoiceFeature.RemovingALineUpdatesTheTotal",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.TheTotalIncludesVAT",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.UnknownDiscountCodeShowsAnError",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.ASentInvoiceCannotBeChanged",
+          "outcome": "Failed",
+          "message": "Microsoft.Playwright.PlaywrightException : Locator expected to be disabled Call log: - Expect \"ToBeDisabledAsync\" GetByRole(AriaRole.Button, new() { Name = \"Add to invoice\" }) with timeout 5000ms - waiting for GetByRole(AriaRole.Button, new"
+        },
+        {
+          "name": "SendingFeature.AnEmptyInvoiceCannotBeSent",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.DueDateFollowsTheCustomersPaymentTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.SendingAnInvoiceShowsAConfirmation",
+          "outcome": "Failed",
+          "message": "Microsoft.Playwright.PlaywrightException : Locator expected to have text 'Invoice INV-0001 sent to Acme Ltd' But was: '' Call log: - Expect \"ToHaveTextAsync\" Locator(\"[data-testid='confirmation']\") with timeout 5000ms - waiting for Locator("
+        }
+      ]
+    }
+  },
+  "before": {
+    "api": {
+      "total": 22,
+      "passed": 1,
+      "failed": 21,
+      "tests": [
+        {
+          "name": "CurrencyTests.TotalCanBeShownInEuros",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "CurrencyTests.UnsupportedCurrencyIsRejected",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "InvoiceTests.DueDateFollowsTheCustomersTerms",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "InvoiceTests.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "InvoiceTests.LinesAddUpToTheSubtotal",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "InvoiceTests.NewInvoiceStartsAsADraft",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "InvoiceTests.UnknownCustomerIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownDiscountCodeIsRejected",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "InvoiceTests.VatIsTwentyPercentOfTheNet",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "InvoiceTests.VatRoundsHalfPenniesUp",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "IssuingTests.AnEmptyInvoiceCannotBeFinalised",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "IssuingTests.AnIssuedInvoiceCannotBeEdited",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "IssuingTests.FinalisingGivesTheInvoiceANumber",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "PaymentTests.InvoiceIsNotOverdueOnItsDueDate",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "PaymentTests.InvoiceIsOverdueTheDayAfterItsDueDate",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "PaymentTests.OverpaymentIsRejected",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "PaymentTests.PaidInvoiceIsNeverOverdue",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "PaymentTests.PartPaymentReducesTheAmountDue",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "PaymentTests.PayingInFullMarksTheInvoicePaid",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "ValidationTests.NegativePriceIsRejected",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "ValidationTests.NegativeQuantityIsRejected",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "ValidationTests.ZeroQuantityIsRejected",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        }
+      ]
+    },
+    "ui": {
+      "total": 9,
+      "passed": 2,
+      "failed": 7,
+      "tests": [
+        {
+          "name": "InvoiceFeature.AddingALineShowsItOnTheInvoice",
+          "outcome": "NotExecuted",
+          "message": "No matching step definition found for one or more steps. using System; using Reqnroll; namespace MyNamespace { [Binding] public class StepDefinitions { private readonly ScenarioContext _scenarioContext; public StepDefinitions(ScenarioContex"
+        },
+        {
+          "name": "InvoiceFeature.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = \"Add line\" }) Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        },
+        {
+          "name": "InvoiceFeature.RemovingALineUpdatesTheTotal",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = \"Add line\" }) Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        },
+        {
+          "name": "InvoiceFeature.TheTotalIncludesVAT",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = \"Add line\" }) Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        },
+        {
+          "name": "InvoiceFeature.UnknownDiscountCodeShowsAnError",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = \"Add line\" }) Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        },
+        {
+          "name": "SendingFeature.ASentInvoiceCannotBeChanged",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = \"Add line\" }) Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        },
+        {
+          "name": "SendingFeature.AnEmptyInvoiceCannotBeSent",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.DueDateFollowsTheCustomersPaymentTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.SendingAnInvoiceShowsAConfirmation",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = \"Add line\" }) Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        }
+      ]
+    }
+  },
+  "healthy": {
+    "api": {
+      "total": 22,
+      "passed": 22,
+      "failed": 0,
+      "tests": [
+        {
+          "name": "CurrencyTests.TotalCanBeShownInEuros",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "CurrencyTests.UnsupportedCurrencyIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.DueDateFollowsTheCustomersTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.LinesAddUpToTheSubtotal",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.NewInvoiceStartsAsADraft",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownCustomerIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownDiscountCodeIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatIsTwentyPercentOfTheNet",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatRoundsHalfPenniesUp",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnEmptyInvoiceCannotBeFinalised",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnIssuedInvoiceCannotBeEdited",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.FinalisingGivesTheInvoiceANumber",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.InvoiceIsNotOverdueOnItsDueDate",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.InvoiceIsOverdueTheDayAfterItsDueDate",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.OverpaymentIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PaidInvoiceIsNeverOverdue",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PartPaymentReducesTheAmountDue",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PayingInFullMarksTheInvoicePaid",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativePriceIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativeQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.ZeroQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        }
+      ]
+    },
+    "ui": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "tests": [
+        {
+          "name": "InvoiceFeature.AddingALineShowsItOnTheInvoice",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.RemovingALineUpdatesTheTotal",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.TheTotalIncludesVAT",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.UnknownDiscountCodeShowsAnError",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.ASentInvoiceCannotBeChanged",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.AnEmptyInvoiceCannotBeSent",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.DueDateFollowsTheCustomersPaymentTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.SendingAnInvoiceShowsAConfirmation",
+          "outcome": "Passed",
+          "message": ""
+        }
+      ]
+    }
+  },
+  "plant_A07-renamed-amount-due": {
+    "api": {
+      "total": 22,
+      "passed": 21,
+      "failed": 1,
+      "tests": [
+        {
+          "name": "CurrencyTests.TotalCanBeShownInEuros",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "CurrencyTests.UnsupportedCurrencyIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.DueDateFollowsTheCustomersTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.LinesAddUpToTheSubtotal",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.NewInvoiceStartsAsADraft",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownCustomerIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownDiscountCodeIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatIsTwentyPercentOfTheNet",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatRoundsHalfPenniesUp",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnEmptyInvoiceCannotBeFinalised",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnIssuedInvoiceCannotBeEdited",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.FinalisingGivesTheInvoiceANumber",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.InvoiceIsNotOverdueOnItsDueDate",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.InvoiceIsOverdueTheDayAfterItsDueDate",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.OverpaymentIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PaidInvoiceIsNeverOverdue",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PartPaymentReducesTheAmountDue",
+          "outcome": "Failed",
+          "message": "Expected: 7000 But was: 0"
+        },
+        {
+          "name": "PaymentTests.PayingInFullMarksTheInvoicePaid",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativePriceIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativeQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.ZeroQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        }
+      ]
+    }
+  },
+  "plant_A08-moved-payments-route": {
+    "api": {
+      "total": 22,
+      "passed": 18,
+      "failed": 4,
+      "tests": [
+        {
+          "name": "CurrencyTests.TotalCanBeShownInEuros",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "CurrencyTests.UnsupportedCurrencyIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.DueDateFollowsTheCustomersTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.LinesAddUpToTheSubtotal",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.NewInvoiceStartsAsADraft",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownCustomerIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownDiscountCodeIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatIsTwentyPercentOfTheNet",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatRoundsHalfPenniesUp",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnEmptyInvoiceCannotBeFinalised",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnIssuedInvoiceCannotBeEdited",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.FinalisingGivesTheInvoiceANumber",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.InvoiceIsNotOverdueOnItsDueDate",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.InvoiceIsOverdueTheDayAfterItsDueDate",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.OverpaymentIsRejected",
+          "outcome": "Failed",
+          "message": "Expected: BadRequest But was: NotFound"
+        },
+        {
+          "name": "PaymentTests.PaidInvoiceIsNeverOverdue",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 404 (Not Found)."
+        },
+        {
+          "name": "PaymentTests.PartPaymentReducesTheAmountDue",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 404 (Not Found)."
+        },
+        {
+          "name": "PaymentTests.PayingInFullMarksTheInvoicePaid",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 404 (Not Found)."
+        },
+        {
+          "name": "ValidationTests.NegativePriceIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativeQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.ZeroQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        }
+      ]
+    }
+  },
+  "plant_A09-required-currency": {
+    "api": {
+      "total": 22,
+      "passed": 1,
+      "failed": 21,
+      "tests": [
+        {
+          "name": "CurrencyTests.TotalCanBeShownInEuros",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "CurrencyTests.UnsupportedCurrencyIsRejected",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "InvoiceTests.DueDateFollowsTheCustomersTerms",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "InvoiceTests.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "InvoiceTests.LinesAddUpToTheSubtotal",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "InvoiceTests.NewInvoiceStartsAsADraft",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "InvoiceTests.UnknownCustomerIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownDiscountCodeIsRejected",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "InvoiceTests.VatIsTwentyPercentOfTheNet",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "InvoiceTests.VatRoundsHalfPenniesUp",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "IssuingTests.AnEmptyInvoiceCannotBeFinalised",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "IssuingTests.AnIssuedInvoiceCannotBeEdited",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "IssuingTests.FinalisingGivesTheInvoiceANumber",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "PaymentTests.InvoiceIsNotOverdueOnItsDueDate",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "PaymentTests.InvoiceIsOverdueTheDayAfterItsDueDate",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "PaymentTests.OverpaymentIsRejected",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "PaymentTests.PaidInvoiceIsNeverOverdue",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "PaymentTests.PartPaymentReducesTheAmountDue",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "PaymentTests.PayingInFullMarksTheInvoicePaid",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "ValidationTests.NegativePriceIsRejected",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "ValidationTests.NegativeQuantityIsRejected",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        },
+        {
+          "name": "ValidationTests.ZeroQuantityIsRejected",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 400 (Bad Request)."
+        }
+      ]
+    }
+  },
+  "plant_A10-vat-rounding": {
+    "api": {
+      "total": 22,
+      "passed": 21,
+      "failed": 1,
+      "tests": [
+        {
+          "name": "CurrencyTests.TotalCanBeShownInEuros",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "CurrencyTests.UnsupportedCurrencyIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.DueDateFollowsTheCustomersTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.LinesAddUpToTheSubtotal",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.NewInvoiceStartsAsADraft",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownCustomerIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownDiscountCodeIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatIsTwentyPercentOfTheNet",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatRoundsHalfPenniesUp",
+          "outcome": "Failed",
+          "message": "Expected: 200 But was: 199"
+        },
+        {
+          "name": "IssuingTests.AnEmptyInvoiceCannotBeFinalised",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnIssuedInvoiceCannotBeEdited",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.FinalisingGivesTheInvoiceANumber",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.InvoiceIsNotOverdueOnItsDueDate",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.InvoiceIsOverdueTheDayAfterItsDueDate",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.OverpaymentIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PaidInvoiceIsNeverOverdue",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PartPaymentReducesTheAmountDue",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PayingInFullMarksTheInvoicePaid",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativePriceIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativeQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.ZeroQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        }
+      ]
+    }
+  },
+  "plant_A11-finalise-crash": {
+    "api": {
+      "total": 22,
+      "passed": 14,
+      "failed": 8,
+      "tests": [
+        {
+          "name": "CurrencyTests.TotalCanBeShownInEuros",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "CurrencyTests.UnsupportedCurrencyIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.DueDateFollowsTheCustomersTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.LinesAddUpToTheSubtotal",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.NewInvoiceStartsAsADraft",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownCustomerIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownDiscountCodeIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatIsTwentyPercentOfTheNet",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatRoundsHalfPenniesUp",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnEmptyInvoiceCannotBeFinalised",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnIssuedInvoiceCannotBeEdited",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "IssuingTests.FinalisingGivesTheInvoiceANumber",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "PaymentTests.InvoiceIsNotOverdueOnItsDueDate",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "PaymentTests.InvoiceIsOverdueTheDayAfterItsDueDate",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "PaymentTests.OverpaymentIsRejected",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "PaymentTests.PaidInvoiceIsNeverOverdue",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "PaymentTests.PartPaymentReducesTheAmountDue",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "PaymentTests.PayingInFullMarksTheInvoicePaid",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 500 (Internal Server Error)."
+        },
+        {
+          "name": "ValidationTests.NegativePriceIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativeQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.ZeroQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        }
+      ]
+    }
+  },
+  "plant_A12-overdue-off-by-one": {
+    "api": {
+      "total": 22,
+      "passed": 21,
+      "failed": 1,
+      "tests": [
+        {
+          "name": "CurrencyTests.TotalCanBeShownInEuros",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "CurrencyTests.UnsupportedCurrencyIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.DueDateFollowsTheCustomersTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.LinesAddUpToTheSubtotal",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.NewInvoiceStartsAsADraft",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownCustomerIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownDiscountCodeIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatIsTwentyPercentOfTheNet",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatRoundsHalfPenniesUp",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnEmptyInvoiceCannotBeFinalised",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnIssuedInvoiceCannotBeEdited",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.FinalisingGivesTheInvoiceANumber",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.InvoiceIsNotOverdueOnItsDueDate",
+          "outcome": "Failed",
+          "message": "Expected string length 3 but was 7. Strings differ at index 0. Expected: \"Due\" But was: \"Overdue\" -----------^"
+        },
+        {
+          "name": "PaymentTests.InvoiceIsOverdueTheDayAfterItsDueDate",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.OverpaymentIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PaidInvoiceIsNeverOverdue",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PartPaymentReducesTheAmountDue",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PayingInFullMarksTheInvoicePaid",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativePriceIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativeQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.ZeroQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        }
+      ]
+    }
+  },
+  "plant_A13-negative-quantity-accepted": {
+    "api": {
+      "total": 22,
+      "passed": 21,
+      "failed": 1,
+      "tests": [
+        {
+          "name": "CurrencyTests.TotalCanBeShownInEuros",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "CurrencyTests.UnsupportedCurrencyIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.DueDateFollowsTheCustomersTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.LinesAddUpToTheSubtotal",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.NewInvoiceStartsAsADraft",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownCustomerIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownDiscountCodeIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatIsTwentyPercentOfTheNet",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatRoundsHalfPenniesUp",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnEmptyInvoiceCannotBeFinalised",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnIssuedInvoiceCannotBeEdited",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.FinalisingGivesTheInvoiceANumber",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.InvoiceIsNotOverdueOnItsDueDate",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.InvoiceIsOverdueTheDayAfterItsDueDate",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.OverpaymentIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PaidInvoiceIsNeverOverdue",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PartPaymentReducesTheAmountDue",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PayingInFullMarksTheInvoicePaid",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativePriceIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativeQuantityIsRejected",
+          "outcome": "Failed",
+          "message": "Expected: BadRequest But was: OK"
+        },
+        {
+          "name": "ValidationTests.ZeroQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        }
+      ]
+    }
+  },
+  "plant_A14-fx-sandbox-down": {
+    "api": {
+      "total": 22,
+      "passed": 20,
+      "failed": 2,
+      "tests": [
+        {
+          "name": "CurrencyTests.TotalCanBeShownInEuros",
+          "outcome": "Failed",
+          "message": "System.Net.Http.HttpRequestException : Response status code does not indicate success: 503 (Service Unavailable)."
+        },
+        {
+          "name": "CurrencyTests.UnsupportedCurrencyIsRejected",
+          "outcome": "Failed",
+          "message": "Expected: BadRequest But was: ServiceUnavailable"
+        },
+        {
+          "name": "InvoiceTests.DueDateFollowsTheCustomersTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.LinesAddUpToTheSubtotal",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.NewInvoiceStartsAsADraft",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownCustomerIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.UnknownDiscountCodeIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatIsTwentyPercentOfTheNet",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceTests.VatRoundsHalfPenniesUp",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnEmptyInvoiceCannotBeFinalised",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.AnIssuedInvoiceCannotBeEdited",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "IssuingTests.FinalisingGivesTheInvoiceANumber",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.InvoiceIsNotOverdueOnItsDueDate",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.InvoiceIsOverdueTheDayAfterItsDueDate",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.OverpaymentIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PaidInvoiceIsNeverOverdue",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PartPaymentReducesTheAmountDue",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "PaymentTests.PayingInFullMarksTheInvoicePaid",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativePriceIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.NegativeQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "ValidationTests.ZeroQuantityIsRejected",
+          "outcome": "Passed",
+          "message": ""
+        }
+      ]
+    }
+  },
+  "plant_L01-renamed-total-id": {
+    "ui": {
+      "total": 9,
+      "passed": 6,
+      "failed": 3,
+      "tests": [
+        {
+          "name": "InvoiceFeature.AddingALineShowsItOnTheInvoice",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for Locator(\"[data-testid='invoice-total']\") Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        },
+        {
+          "name": "InvoiceFeature.RemovingALineUpdatesTheTotal",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for Locator(\"[data-testid='invoice-total']\") Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        },
+        {
+          "name": "InvoiceFeature.TheTotalIncludesVAT",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for Locator(\"[data-testid='invoice-total']\") Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        },
+        {
+          "name": "InvoiceFeature.UnknownDiscountCodeShowsAnError",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.ASentInvoiceCannotBeChanged",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.AnEmptyInvoiceCannotBeSent",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.DueDateFollowsTheCustomersPaymentTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.SendingAnInvoiceShowsAConfirmation",
+          "outcome": "Passed",
+          "message": ""
+        }
+      ]
+    }
+  },
+  "plant_L02-reworded-step": {
+    "ui": {
+      "total": 9,
+      "passed": 8,
+      "failed": 1,
+      "tests": [
+        {
+          "name": "InvoiceFeature.AddingALineShowsItOnTheInvoice",
+          "outcome": "NotExecuted",
+          "message": "No matching step definition found for one or more steps. using System; using Reqnroll; namespace MyNamespace { [Binding] public class StepDefinitions { private readonly ScenarioContext _scenarioContext; public StepDefinitions(ScenarioContex"
+        },
+        {
+          "name": "InvoiceFeature.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.RemovingALineUpdatesTheTotal",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.TheTotalIncludesVAT",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.UnknownDiscountCodeShowsAnError",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.ASentInvoiceCannotBeChanged",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.AnEmptyInvoiceCannotBeSent",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.DueDateFollowsTheCustomersPaymentTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.SendingAnInvoiceShowsAConfirmation",
+          "outcome": "Passed",
+          "message": ""
+        }
+      ]
+    }
+  },
+  "plant_L03-async-totals": {
+    "ui": {
+      "total": 9,
+      "passed": 8,
+      "failed": 1,
+      "tests": [
+        {
+          "name": "InvoiceFeature.AddingALineShowsItOnTheInvoice",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.RemovingALineUpdatesTheTotal",
+          "outcome": "Failed",
+          "message": "Expected string length 7 but was 5. Strings differ at index 1. Expected: \"\u00a3120.00\" But was: \"\u00a30.00\" ------------^"
+        },
+        {
+          "name": "InvoiceFeature.TheTotalIncludesVAT",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.UnknownDiscountCodeShowsAnError",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.ASentInvoiceCannotBeChanged",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.AnEmptyInvoiceCannotBeSent",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.DueDateFollowsTheCustomersPaymentTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.SendingAnInvoiceShowsAConfirmation",
+          "outcome": "Passed",
+          "message": ""
+        }
+      ]
+    }
+  },
+  "plant_L04-relabelled-add-button": {
+    "ui": {
+      "total": 9,
+      "passed": 2,
+      "failed": 7,
+      "tests": [
+        {
+          "name": "InvoiceFeature.AddingALineShowsItOnTheInvoice",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = \"Add line\" }) Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        },
+        {
+          "name": "InvoiceFeature.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = \"Add line\" }) Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        },
+        {
+          "name": "InvoiceFeature.RemovingALineUpdatesTheTotal",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = \"Add line\" }) Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        },
+        {
+          "name": "InvoiceFeature.TheTotalIncludesVAT",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = \"Add line\" }) Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        },
+        {
+          "name": "InvoiceFeature.UnknownDiscountCodeShowsAnError",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = \"Add line\" }) Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        },
+        {
+          "name": "SendingFeature.ASentInvoiceCannotBeChanged",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = \"Add line\" }) Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        },
+        {
+          "name": "SendingFeature.AnEmptyInvoiceCannotBeSent",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.DueDateFollowsTheCustomersPaymentTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.SendingAnInvoiceShowsAConfirmation",
+          "outcome": "Failed",
+          "message": "System.TimeoutException : Timeout 5000ms exceeded. Call log: - waiting for GetByRole(AriaRole.Button, new() { Name = \"Add line\" }) Data: playwright.errorDetails: <null> playwright.log: System.String[]"
+        }
+      ]
+    }
+  },
+  "plant_L05-send-crash": {
+    "ui": {
+      "total": 9,
+      "passed": 7,
+      "failed": 2,
+      "tests": [
+        {
+          "name": "InvoiceFeature.AddingALineShowsItOnTheInvoice",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.RemovingALineUpdatesTheTotal",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.TheTotalIncludesVAT",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.UnknownDiscountCodeShowsAnError",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.ASentInvoiceCannotBeChanged",
+          "outcome": "Failed",
+          "message": "Microsoft.Playwright.PlaywrightException : Locator expected to be disabled Call log: - Expect \"ToBeDisabledAsync\" GetByRole(AriaRole.Button, new() { Name = \"Add line\" }) with timeout 5000ms - waiting for GetByRole(AriaRole.Button, new() { N"
+        },
+        {
+          "name": "SendingFeature.AnEmptyInvoiceCannotBeSent",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.DueDateFollowsTheCustomersPaymentTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.SendingAnInvoiceShowsAConfirmation",
+          "outcome": "Failed",
+          "message": "Microsoft.Playwright.PlaywrightException : Locator expected to have text 'Invoice INV-0001 sent to Acme Ltd' But was: '' Call log: - Expect \"ToHaveTextAsync\" Locator(\"[data-testid='confirmation']\") with timeout 5000ms - waiting for Locator("
+        }
+      ]
+    }
+  },
+  "plant_L06-wrong-discount-ui": {
+    "ui": {
+      "total": 9,
+      "passed": 8,
+      "failed": 1,
+      "tests": [
+        {
+          "name": "InvoiceFeature.AddingALineShowsItOnTheInvoice",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.EarlyPaymentCodeTakesFivePercentOff",
+          "outcome": "Failed",
+          "message": "Microsoft.Playwright.PlaywrightException : Locator expected to have text '\u00a310.00' But was: '\u00a30.05' Call log: - Expect \"ToHaveTextAsync\" Locator(\"[data-testid='discount']\") with timeout 5000ms - waiting for Locator(\"[data-testid='discount']\""
+        },
+        {
+          "name": "InvoiceFeature.RemovingALineUpdatesTheTotal",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.TheTotalIncludesVAT",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "InvoiceFeature.UnknownDiscountCodeShowsAnError",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.ASentInvoiceCannotBeChanged",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.AnEmptyInvoiceCannotBeSent",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.DueDateFollowsTheCustomersPaymentTerms",
+          "outcome": "Passed",
+          "message": ""
+        },
+        {
+          "name": "SendingFeature.SendingAnInvoiceShowsAConfirmation",
+          "outcome": "Passed",
+          "message": ""
+        }
+      ]
+    }
+  }
+}
