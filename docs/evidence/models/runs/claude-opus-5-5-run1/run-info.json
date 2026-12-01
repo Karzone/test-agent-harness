@@ -1,0 +1,9 @@
+{
+  "model": "claude-opus-5-5",
+  "date": "2026-11-30T21:33:50Z",
+  "dotnet": "8.0.134",
+  "os": "Ubuntu 24.04.5 LTS",
+  "beforeSuiteSeconds": 38.6,
+  "run1Seconds": 375.0,
+  "run2Seconds": 280.8
+}

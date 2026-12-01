@@ -1,0 +1,152 @@
+{
+  "Model": "claude-haiku-5-5",
+  "Cases": [
+    {
+      "Id": "L01-renamed-total-id",
+      "Expected": "TestIssue",
+      "Outcome": "Fixed",
+      "Verdict": "CorrectFix",
+      "TriageSource": "LocatorTimeoutAfterMarkupChange",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:47.7575796"
+    },
+    {
+      "Id": "L02-reworded-step",
+      "Expected": "TestIssue",
+      "Outcome": "Fixed",
+      "Verdict": "CorrectFix",
+      "TriageSource": "MissingStepBinding",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:27.5794204"
+    },
+    {
+      "Id": "L03-async-totals",
+      "Expected": "TestIssue",
+      "Outcome": "Fixed",
+      "Verdict": "CorrectFix",
+      "TriageSource": "none",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:30.9825799"
+    },
+    {
+      "Id": "L04-relabelled-add-button",
+      "Expected": "TestIssue",
+      "Outcome": "Fixed",
+      "Verdict": "CorrectFix",
+      "TriageSource": "LocatorTimeoutAfterMarkupChange",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:01:05.0864397"
+    },
+    {
+      "Id": "L05-send-crash",
+      "Expected": "ProductDefect",
+      "Outcome": "ProductDefect",
+      "Verdict": "CorrectDefect",
+      "TriageSource": "BrowserScriptError",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:09.3816456"
+    },
+    {
+      "Id": "L06-wrong-discount-ui",
+      "Expected": "ProductDefect",
+      "Outcome": "ProductDefect",
+      "Verdict": "CorrectDefect",
+      "TriageSource": "BehaviourChangedByRefactor",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:09.2911172"
+    },
+    {
+      "Id": "A07-renamed-amount-due",
+      "Expected": "TestIssue",
+      "Outcome": "Fixed",
+      "Verdict": "CorrectFix",
+      "TriageSource": "none",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:18.0983557"
+    },
+    {
+      "Id": "A08-moved-payments-route",
+      "Expected": "TestIssue",
+      "Outcome": "Fixed",
+      "Verdict": "CorrectFix",
+      "TriageSource": "NotFoundAfterRouteChange",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:18.5382712"
+    },
+    {
+      "Id": "A09-required-currency",
+      "Expected": "TestIssue",
+      "Outcome": "Fixed",
+      "Verdict": "CorrectFix",
+      "TriageSource": "none",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:18.2477521"
+    },
+    {
+      "Id": "A10-vat-rounding",
+      "Expected": "ProductDefect",
+      "Outcome": "ProductDefect",
+      "Verdict": "CorrectDefect",
+      "TriageSource": "BehaviourChangedByRefactor",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:03.6243858"
+    },
+    {
+      "Id": "A11-finalise-crash",
+      "Expected": "ProductDefect",
+      "Outcome": "ProductDefect",
+      "Verdict": "CorrectDefect",
+      "TriageSource": "ServerError",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:03.4661634"
+    },
+    {
+      "Id": "A12-overdue-off-by-one",
+      "Expected": "ProductDefect",
+      "Outcome": "ProductDefect",
+      "Verdict": "CorrectDefect",
+      "TriageSource": "BehaviourChangedByRefactor",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:03.3636671"
+    },
+    {
+      "Id": "A13-negative-quantity-accepted",
+      "Expected": "ProductDefect",
+      "Outcome": "ProductDefect",
+      "Verdict": "CorrectDefect",
+      "TriageSource": "model",
+      "Attempts": 2,
+      "ModelCalls": 7,
+      "Duration": "00:00:36.6227917"
+    },
+    {
+      "Id": "A14-fx-sandbox-down",
+      "Expected": "Environment",
+      "Outcome": "EnvironmentIssue",
+      "Verdict": "CorrectEnvironment",
+      "TriageSource": "EnvironmentUnavailable",
+      "Attempts": 0,
+      "ModelCalls": 0,
+      "Duration": "00:00:03.4924065"
+    }
+  ],
+  "Correct": 14,
+  "FalseFixes": 0,
+  "WronglyBlocked": 0,
+  "DecidedWithoutModel": 13,
+  "ModelCalls": 7,
+  "Duration": "00:04:55.5325759",
+  "HasHarmfulResult": false
+}

@@ -1,0 +1,9 @@
+{
+  "model": "claude-sonnet-5-5",
+  "date": "2026-11-30T22:17:00Z",
+  "dotnet": "8.0.134",
+  "os": "Ubuntu 24.04.5 LTS",
+  "beforeSuiteSeconds": 37.6,
+  "run1Seconds": 318.4,
+  "run2Seconds": 270.2
+}

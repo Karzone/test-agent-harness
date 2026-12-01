@@ -1,0 +1,9 @@
+{
+  "model": "claude-haiku-5-5",
+  "date": "2026-11-30T22:03:50Z",
+  "dotnet": "8.0.134",
+  "os": "Ubuntu 24.04.5 LTS",
+  "beforeSuiteSeconds": 37.5,
+  "run1Seconds": 374.1,
+  "run2Seconds": 319.2
+}

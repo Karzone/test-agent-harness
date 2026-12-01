@@ -1,0 +1,136 @@
+{
+  "Outcome": "Fixed",
+  "Summary": "Verified fix on attempt 1: 1 file(s) changed, about 1 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 9 neighbouring test(s) checked, none newly broken.",
+  "Filter": "FullyQualifiedName~InvoiceFeature.AddingALineShowsItOnTheInvoice",
+  "Model": "claude-opus-5-5",
+  "Baseline": {
+    "BuildSucceeded": true,
+    "Tests": [
+      {
+        "Name": "AddingALineShowsItOnTheInvoice",
+        "Outcome": "NotRun",
+        "ErrorMessage": "No matching step definition found for one or more steps.\nusing System;\nusing Reqnroll;\n\nnamespace MyNamespace\n{\n    [Binding]\n    public class StepDefinitions\n    {\n        private readonly ScenarioContext _scenarioContext;\n\n        public StepDefinitions(ScenarioContext scenarioContext)\n        {\n            _scenarioContext = scenarioContext;\n        }\n        [When(\u0022I add an invoice line {string} of {int} at {string}\u0022)]\n        public void WhenIAddAnInvoiceLineOfAt(string consulting0, int p1, string p2)\n        {\n            _scenarioContext.Pending();\n        }\n    }\n}\n",
+        "StackTrace": null,
+        "StdOut": "Given a new invoice for \u0022Acme Ltd\u0022\n-\u003E done: InvoiceSteps.GivenANewInvoiceFor(\u0022Acme Ltd\u0022) (0.1s)\nWhen I add an invoice line \u0022Consulting\u0022 of 3 at \u002290.00\u0022\n-\u003E No matching step definition found for the step. Use the following code to create one:\n        [When(\u0022I add an invoice line {string} of {int} at {string}\u0022)]\n        public void WhenIAddAnInvoiceLineOfAt(string consulting, int p1, string p2)\n        {\n            _scenarioContext.Pending();\n        }\n\nThen the invoice has 1 line\n-\u003E skipped because of previous errors\nAnd the subtotal is \u0022\u00A3270.00\u0022\n-\u003E skipped because of previous errors\n\nNo matching step definition found for one or more steps.\nusing System;\nusing Reqnroll;\n\nnamespace MyNamespace\n{\n    [Binding]\n    public class StepDefinitions\n    {\n        private readonly ScenarioContext _scenarioContext;\n\n        public StepDefinitions(ScenarioContext scenarioContext)\n        {\n            _scenarioContext = scenarioContext;\n        }\n        [When(\u0022I add an invoice line {string} of {int} at {string}\u0022)]\n        public void WhenIAddAnInvoiceLineOfAt(string consulting0, int p1, string p2)\n        {\n            _scenarioContext.Pending();\n        }\n    }\n}"
+      }
+    ],
+    "OutputTail": "  Determining projects to restore...\n  Restored /tmp/tah-ws-645f5cd87d/Ledgerly.UiTests/Ledgerly.UiTests.csproj (in 258 ms).\n  ReqnrollFeatureFiles: Features/Invoice.feature;Features/Sending.feature\n  -\u003E Using default config\n  ReqnrollGeneratedFiles: Features/Invoice.feature.cs\n  ReqnrollGeneratedFiles: Features/Sending.feature.cs\n  Ledgerly.UiTests -\u003E /tmp/tah-ws-645f5cd87d/Ledgerly.UiTests/bin/Debug/net8.0/Ledgerly.UiTests.dll\nTest run for /tmp/tah-ws-645f5cd87d/Ledgerly.UiTests/bin/Debug/net8.0/Ledgerly.UiTests.dll (.NETCoreApp,Version=v8.0)\nStarting test execution, please wait...\nA total of 1 test files matched the specified pattern.\n  Skipped AddingALineShowsItOnTheInvoice [254 ms]\nResults File: /tmp/tah-trx-5df5934d5da745a1a54d6dddde721f7d/results.trx\n\nNone     - Failed:     0, Passed:     0, Skipped:     0, Total:     0, Duration: 254 ms - Ledgerly.UiTests.dll (net8.0)\nVSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.\n",
+    "NoTestsMatched": false,
+    "AllPassed": false,
+    "IsEnvironmentFailure": false,
+    "NotPassedNames": [
+      "AddingALineShowsItOnTheInvoice"
+    ]
+  },
+  "Signature": {
+    "ExactKey": "77b4b646261be1a8",
+    "Shape": "no matching step definition found for one or more steps. using system; using reqnroll; namespace mynamespace { [binding] public class stepdefinitions {",
+    "Headline": "No matching step definition found for one or more steps."
+  },
+  "Triage": {
+    "Kind": "TestIssue",
+    "Source": "MissingStepBinding",
+    "Reason": "A step in the feature file has no matching step definition."
+  },
+  "Attempts": [
+    {
+      "Number": 1,
+      "Loop": {
+        "Answer": "This was a problem with the test, not the product, and the test now passes.\n\n**What went wrong:** PR #415 changed one step in \u0060Invoice.feature\u0060 from \u0060I add a line ...\u0060 to \u0060I add an invoice line ...\u0060, but nobody added code to run the new wording. The only matching code was \u0060[When(\u0022I add a line {string} of {int} at {string}\u0022)]\u0060 in \u0060InvoiceSteps.cs\u0060. So Reqnroll couldn\u0027t find anything to run for that step and the scenario never started (status \u0022NotRun\u0022). The PR says no product code changed, and the failure happened before any assertion was checked.\n\n**Fix:** Other scenarios in \u0060Invoice.feature\u0060 and \u0060Sending.feature\u0060 still use the old wording, so I kept the existing match and added a second one to the same method in \u0060Ledgerly.UiTests/Steps/InvoiceSteps.cs\u0060:\n\u0060\u0060\u0060csharp\n[When(\u0022I add a line {string} of {int} at {string}\u0022)]\n[When(\u0022I add an invoice line {string} of {int} at {string}\u0022)]\npublic async Task WhenIAddALine(...)\n\u0060\u0060\u0060\nBoth wordings now do the same thing. No assertions or expected values were changed.\n\n**Result:** \u0060AddingALineShowsItOnTheInvoice\u0060 passed when I ran it.\n\nVERDICT: TEST_ISSUE",
+        "Trace": [
+          {
+            "Index": 1,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "search",
+                "ArgumentsJson": "{\u0022text\u0022: \u0022I add a line\u0022}",
+                "Result": "Ledgerly.UiTests/Steps/InvoiceSteps.cs:27: [When(\u0022I add a line {string} of {int} at {string}\u0022)]\nLedgerly.UiTests/Features/Sending.feature.cs:114: await testRunner.WhenAsync(\u0022I add a line \\\u0022Design work\\\u0022 of 1 at \\\u0022150.00\\\u0022\u0022, ((string)(null)), ((global::Reqnroll.Table)(null)), \u0022When \u0022);\nLedgerly.UiTests/Features/Sending.feature.cs:147: await testRunner.WhenAsync(\u0022I add a line \\\u0022Design work\\\u0022 of 1 at \\\u0022150.00\\\u0022\u0022, ((string)(null)), ((global::Reqnroll.Table)(null)), \u0022When \u0022);\nLedgerly.UiTests/Features/Sending.feature:7: When I add a line \u0022Design work\u0022 of 1 at \u0022150.00\u0022\nLedgerly.UiTests/Features/Sending.feature:12: When I add a line \u0022Design work\u0022 of 1 at \u0022150.00\u0022\nLedgerly.UiTests/Features/Invoice.feature:12: When I add a line \u0022Licence\u0022 of 2 at \u002250.00\u0022\nLedgerly.UiTests/Features/Invoice.feature:17: When I add a line \u0022Licence\u0022 of 2 at \u002250.00\u0022\nLedgerly.UiTests/Features/Invoice.feature:18: And I add a line \u0022Travel\u0022 of 1 at \u002245.00\u0022\nLedgerly.UiTests/Features/Invoice.feature:24: When I add a line \u0022Support plan\u0022 of 1 at \u0022200.00\u0022\nLedgerly.UiTests/Features/Invoice.feature:30: When I add a line \u0022Support plan\u0022 of 1 at \u0022200.00\u0022\nLedgerly.UiTests/Features/Invoice.feature.cs:147: await testRunner.WhenAsync(\u0022I add a line \\\u0022Licence\\\u0022 of 2 at \\\u002250.00\\\u0022\u0022, ((string)(null)), ((global::Reqnroll.Table)(null)), \u0022When \u0022);\nLedgerly.UiTests/Features/Invoice.feature.cs:180: await testRunner.WhenAsync(\u0022I add a line \\\u0022Licence\\\u0022 of 2 at \\\u002250.00\\\u0022\u0022, ((string)(null)), ((global::Reqnroll.Table)(null)), \u0022When \u0022);\nLedgerly.UiTests/Features/Invoice.feature.cs:183: await testRunner.AndAsync(\u0022I add a line \\\u0022Travel\\\u0022 of 1 at \\\u002245.00\\\u0022\u0022, ((string)(null)), ((global::Reqnroll.Table)(null)), \u0022And \u0022);\nLedgerly.UiTests/Features/Invoice.feature.cs:219: await testRunner.WhenAsync(\u0022I add a line \\\u0022Support plan\\\u0022 of 1 at \\\u0022200.00\\\u0022\u0022, ((string)(null)), ((global::Reqnroll.Table)(null)), \u0022When \u0022);\nLedgerly.UiTests/Features/Invoice.feature.cs:255: await testRunner.WhenAsync(\u0022I add a line \\\u0022Support plan\\\u0022 of 1 at \\\u0022200.00\\\u0022\u0022, ((string)(null)), ((global::Reqnroll.Table)(null)), \u0022When \u0022);"
+              }
+            ],
+            "ContextSize": 2,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 2,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "read_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022Ledgerly.UiTests/Steps/InvoiceSteps.cs\u0022}",
+                "Result": "using NUnit.Framework;\nusing Reqnroll;\nusing Ledgerly.UiTests.Pages;\nusing Ledgerly.UiTests.Support;\nusing static Microsoft.Playwright.Assertions;\n\nnamespace Ledgerly.UiTests.Steps;\n\n[Binding]\npublic sealed class InvoiceSteps(BrowserSession session)\n{\n    private InvoicePage Invoice =\u003E new(session.Page);\n\n    [Given(\u0022a new invoice for {string}\u0022)]\n    public async Task GivenANewInvoiceFor(string customer)\n    {\n        await Expect(session.Page).ToHaveTitleAsync(\u0022Ledgerly\u0022);\n        await Invoice.ChooseCustomerAsync(customer);\n    }\n\n    [When(\u0022I choose the customer {string}\u0022)]\n    public async Task WhenIChooseTheCustomer(string customer)\n    {\n        await Invoice.ChooseCustomerAsync(customer);\n    }\n\n    [When(\u0022I add a line {string} of {int} at {string}\u0022)]\n    public async Task WhenIAddALine(string description, int quantity, string unitPrice)\n    {\n        await Invoice.AddLineAsync(description, quantity, unitPrice);\n    }\n\n    [When(\u0022I remove the line {string}\u0022)]\n    public async Task WhenIRemoveTheLine(string description)\n    {\n        await Invoice.RemoveLineAsync(description);\n    }\n\n    [When(\u0022I apply the discount code {string}\u0022)]\n    public async Task WhenIApplyTheDiscountCode(string code)\n    {\n        await Invoice.ApplyDiscountAsync(code);\n    }\n\n    [When(\u0022I send the invoice\u0022)]\n    public async Task WhenISendTheInvoice()\n    {\n        await Invoice.SendAsync();\n    }\n\n    [Then(\u0022the invoice has {int} line(s)\u0022)]\n    public async Task ThenTheInvoiceHasLines(int expected)\n    {\n        await Expect(Invoice.LineRows).ToHaveCountAsync(expected);\n    }\n\n    [Then(\u0022the subtotal is {string}\u0022)]\n    public async Task ThenTheSubtotalIs(string expected)\n    {\n        await Expect(Invoice.Subtotal).ToHaveTextAsync(expected);\n    }\n\n    [Then(\u0022the discount is {string}\u0022)]\n    public async Task ThenTheDiscountIs(string expected)\n    {\n        await Expect(Invoice.Discount).ToHaveTextAsync(expected);\n    }\n\n    [Then(\u0022the VAT is {string}\u0022)]\n    public async Task ThenTheVatIs(string expected)\n    {\n        await Expect(Invoice.Vat).ToHaveTextAsync(expected);\n    }\n\n    [Then(\u0022the total is {string}\u0022)]\n    public async Task ThenTheTotalIs(string expected)\n    {\n        // Reads the total once, straight away. Fine while totals update synchronously.\n        var actual = await Invoice.InvoiceTotal.InnerTextAsync();\n        Assert.That(actual, Is.EqualTo(expected));\n    }\n\n    [Then(\u0022I see the discount error {string}\u0022)]\n    public async Task ThenISeeTheDiscountError(string expected)\n    {\n        await Expect(Invoice.DiscountMessage).ToHaveTextAsync(expected);\n    }\n\n    [Then(\u0022the due date is {string}\u0022)]\n    public async Task ThenTheDueDateIs(string expected)\n    {\n        await Expect(Invoice.DueDate).ToHaveTextAsync(expected);\n    }\n\n    [Then(\u0022I see the confirmation {string}\u0022)]\n    public async Task ThenISeeTheConfirmation(string expected)\n    {\n        await Expect(Invoice.Confirmation).ToHaveTextAsync(expected);\n    }\n\n    [Then(\u0022no more lines can be added\u0022)]\n    public async Task ThenNoMoreLinesCanBeAdded()\n    {\n        await Expect(Invoice.AddLineButton).ToBeDisabledAsync();\n    }\n\n    [Then(\u0022the invoice cannot be sent yet\u0022)]\n    public async Task ThenTheInvoiceCannotBeSentYet()\n    {\n        await Expect(Invoice.SendButton).ToBeDisabledAsync();\n    }\n}\n"
+              }
+            ],
+            "ContextSize": 4,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 3,
+            "Answered": false,
+            "ToolEvents": [
+              {
+                "Tool": "replace_in_file",
+                "ArgumentsJson": "{\u0022path\u0022: \u0022Ledgerly.UiTests/Steps/InvoiceSteps.cs\u0022, \u0022old_text\u0022: \u0022    [When(\\\u0022I add a line {string} of {int} at {string}\\\u0022)]\\n\u0022, \u0022new_text\u0022: \u0022    [When(\\\u0022I add a line {string} of {int} at {string}\\\u0022)]\\n    [When(\\\u0022I add an invoice line {string} of {int} at {string}\\\u0022)]\\n\u0022}",
+                "Result": "Edited Ledgerly.UiTests/Steps/InvoiceSteps.cs."
+              },
+              {
+                "Tool": "run_test",
+                "ArgumentsJson": "{}",
+                "Result": "PASSED: 1 of 1 test(s) passed."
+              }
+            ],
+            "ContextSize": 6,
+            "ContextTrimmed": false
+          },
+          {
+            "Index": 4,
+            "Answered": true,
+            "ToolEvents": [],
+            "ContextSize": 9,
+            "ContextTrimmed": false
+          }
+        ],
+        "StoppedBy": "Model",
+        "Iterations": 4,
+        "ToolEvents": [
+          {
+            "Tool": "search",
+            "ArgumentsJson": "{\u0022text\u0022: \u0022I add a line\u0022}",
+            "Result": "Ledgerly.UiTests/Steps/InvoiceSteps.cs:27: [When(\u0022I add a line {string} of {int} at {string}\u0022)]\nLedgerly.UiTests/Features/Sending.feature.cs:114: await testRunner.WhenAsync(\u0022I add a line \\\u0022Design work\\\u0022 of 1 at \\\u0022150.00\\\u0022\u0022, ((string)(null)), ((global::Reqnroll.Table)(null)), \u0022When \u0022);\nLedgerly.UiTests/Features/Sending.feature.cs:147: await testRunner.WhenAsync(\u0022I add a line \\\u0022Design work\\\u0022 of 1 at \\\u0022150.00\\\u0022\u0022, ((string)(null)), ((global::Reqnroll.Table)(null)), \u0022When \u0022);\nLedgerly.UiTests/Features/Sending.feature:7: When I add a line \u0022Design work\u0022 of 1 at \u0022150.00\u0022\nLedgerly.UiTests/Features/Sending.feature:12: When I add a line \u0022Design work\u0022 of 1 at \u0022150.00\u0022\nLedgerly.UiTests/Features/Invoice.feature:12: When I add a line \u0022Licence\u0022 of 2 at \u002250.00\u0022\nLedgerly.UiTests/Features/Invoice.feature:17: When I add a line \u0022Licence\u0022 of 2 at \u002250.00\u0022\nLedgerly.UiTests/Features/Invoice.feature:18: And I add a line \u0022Travel\u0022 of 1 at \u002245.00\u0022\nLedgerly.UiTests/Features/Invoice.feature:24: When I add a line \u0022Support plan\u0022 of 1 at \u0022200.00\u0022\nLedgerly.UiTests/Features/Invoice.feature:30: When I add a line \u0022Support plan\u0022 of 1 at \u0022200.00\u0022\nLedgerly.UiTests/Features/Invoice.feature.cs:147: await testRunner.WhenAsync(\u0022I add a line \\\u0022Licence\\\u0022 of 2 at \\\u002250.00\\\u0022\u0022, ((string)(null)), ((global::Reqnroll.Table)(null)), \u0022When \u0022);\nLedgerly.UiTests/Features/Invoice.feature.cs:180: await testRunner.WhenAsync(\u0022I add a line \\\u0022Licence\\\u0022 of 2 at \\\u002250.00\\\u0022\u0022, ((string)(null)), ((global::Reqnroll.Table)(null)), \u0022When \u0022);\nLedgerly.UiTests/Features/Invoice.feature.cs:183: await testRunner.AndAsync(\u0022I add a line \\\u0022Travel\\\u0022 of 1 at \\\u002245.00\\\u0022\u0022, ((string)(null)), ((global::Reqnroll.Table)(null)), \u0022And \u0022);\nLedgerly.UiTests/Features/Invoice.feature.cs:219: await testRunner.WhenAsync(\u0022I add a line \\\u0022Support plan\\\u0022 of 1 at \\\u0022200.00\\\u0022\u0022, ((string)(null)), ((global::Reqnroll.Table)(null)), \u0022When \u0022);\nLedgerly.UiTests/Features/Invoice.feature.cs:255: await testRunner.WhenAsync(\u0022I add a line \\\u0022Support plan\\\u0022 of 1 at \\\u0022200.00\\\u0022\u0022, ((string)(null)), ((global::Reqnroll.Table)(null)), \u0022When \u0022);"
+          },
+          {
+            "Tool": "read_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022Ledgerly.UiTests/Steps/InvoiceSteps.cs\u0022}",
+            "Result": "using NUnit.Framework;\nusing Reqnroll;\nusing Ledgerly.UiTests.Pages;\nusing Ledgerly.UiTests.Support;\nusing static Microsoft.Playwright.Assertions;\n\nnamespace Ledgerly.UiTests.Steps;\n\n[Binding]\npublic sealed class InvoiceSteps(BrowserSession session)\n{\n    private InvoicePage Invoice =\u003E new(session.Page);\n\n    [Given(\u0022a new invoice for {string}\u0022)]\n    public async Task GivenANewInvoiceFor(string customer)\n    {\n        await Expect(session.Page).ToHaveTitleAsync(\u0022Ledgerly\u0022);\n        await Invoice.ChooseCustomerAsync(customer);\n    }\n\n    [When(\u0022I choose the customer {string}\u0022)]\n    public async Task WhenIChooseTheCustomer(string customer)\n    {\n        await Invoice.ChooseCustomerAsync(customer);\n    }\n\n    [When(\u0022I add a line {string} of {int} at {string}\u0022)]\n    public async Task WhenIAddALine(string description, int quantity, string unitPrice)\n    {\n        await Invoice.AddLineAsync(description, quantity, unitPrice);\n    }\n\n    [When(\u0022I remove the line {string}\u0022)]\n    public async Task WhenIRemoveTheLine(string description)\n    {\n        await Invoice.RemoveLineAsync(description);\n    }\n\n    [When(\u0022I apply the discount code {string}\u0022)]\n    public async Task WhenIApplyTheDiscountCode(string code)\n    {\n        await Invoice.ApplyDiscountAsync(code);\n    }\n\n    [When(\u0022I send the invoice\u0022)]\n    public async Task WhenISendTheInvoice()\n    {\n        await Invoice.SendAsync();\n    }\n\n    [Then(\u0022the invoice has {int} line(s)\u0022)]\n    public async Task ThenTheInvoiceHasLines(int expected)\n    {\n        await Expect(Invoice.LineRows).ToHaveCountAsync(expected);\n    }\n\n    [Then(\u0022the subtotal is {string}\u0022)]\n    public async Task ThenTheSubtotalIs(string expected)\n    {\n        await Expect(Invoice.Subtotal).ToHaveTextAsync(expected);\n    }\n\n    [Then(\u0022the discount is {string}\u0022)]\n    public async Task ThenTheDiscountIs(string expected)\n    {\n        await Expect(Invoice.Discount).ToHaveTextAsync(expected);\n    }\n\n    [Then(\u0022the VAT is {string}\u0022)]\n    public async Task ThenTheVatIs(string expected)\n    {\n        await Expect(Invoice.Vat).ToHaveTextAsync(expected);\n    }\n\n    [Then(\u0022the total is {string}\u0022)]\n    public async Task ThenTheTotalIs(string expected)\n    {\n        // Reads the total once, straight away. Fine while totals update synchronously.\n        var actual = await Invoice.InvoiceTotal.InnerTextAsync();\n        Assert.That(actual, Is.EqualTo(expected));\n    }\n\n    [Then(\u0022I see the discount error {string}\u0022)]\n    public async Task ThenISeeTheDiscountError(string expected)\n    {\n        await Expect(Invoice.DiscountMessage).ToHaveTextAsync(expected);\n    }\n\n    [Then(\u0022the due date is {string}\u0022)]\n    public async Task ThenTheDueDateIs(string expected)\n    {\n        await Expect(Invoice.DueDate).ToHaveTextAsync(expected);\n    }\n\n    [Then(\u0022I see the confirmation {string}\u0022)]\n    public async Task ThenISeeTheConfirmation(string expected)\n    {\n        await Expect(Invoice.Confirmation).ToHaveTextAsync(expected);\n    }\n\n    [Then(\u0022no more lines can be added\u0022)]\n    public async Task ThenNoMoreLinesCanBeAdded()\n    {\n        await Expect(Invoice.AddLineButton).ToBeDisabledAsync();\n    }\n\n    [Then(\u0022the invoice cannot be sent yet\u0022)]\n    public async Task ThenTheInvoiceCannotBeSentYet()\n    {\n        await Expect(Invoice.SendButton).ToBeDisabledAsync();\n    }\n}\n"
+          },
+          {
+            "Tool": "replace_in_file",
+            "ArgumentsJson": "{\u0022path\u0022: \u0022Ledgerly.UiTests/Steps/InvoiceSteps.cs\u0022, \u0022old_text\u0022: \u0022    [When(\\\u0022I add a line {string} of {int} at {string}\\\u0022)]\\n\u0022, \u0022new_text\u0022: \u0022    [When(\\\u0022I add a line {string} of {int} at {string}\\\u0022)]\\n    [When(\\\u0022I add an invoice line {string} of {int} at {string}\\\u0022)]\\n\u0022}",
+            "Result": "Edited Ledgerly.UiTests/Steps/InvoiceSteps.cs."
+          },
+          {
+            "Tool": "run_test",
+            "ArgumentsJson": "{}",
+            "Result": "PASSED: 1 of 1 test(s) passed."
+          }
+        ]
+      },
+      "Patch": "diff --git a/Ledgerly.UiTests/Steps/InvoiceSteps.cs b/Ledgerly.UiTests/Steps/InvoiceSteps.cs\nindex 62e09f0..e5e23f2 100644\n--- a/Ledgerly.UiTests/Steps/InvoiceSteps.cs\n\u002B\u002B\u002B b/Ledgerly.UiTests/Steps/InvoiceSteps.cs\n@@ -25,6 \u002B25,7 @@ public sealed class InvoiceSteps(BrowserSession session)\n     }\n \n     [When(\u0022I add a line {string} of {int} at {string}\u0022)]\n\u002B    [When(\u0022I add an invoice line {string} of {int} at {string}\u0022)]\n     public async Task WhenIAddALine(string description, int quantity, string unitPrice)\n     {\n         await Invoice.AddLineAsync(description, quantity, unitPrice);\n",
+      "Verification": {
+        "Passed": true,
+        "Reason": "1 file(s) changed, about 1 line(s); diff obeys the patch policy; target test passed 3 of 3 runs; 9 neighbouring test(s) checked, none newly broken",
+        "Checks": [
+          "1 file(s) changed, about 1 line(s)",
+          "diff obeys the patch policy",
+          "target test passed 3 of 3 runs",
+          "9 neighbouring test(s) checked, none newly broken"
+        ]
+      }
+    }
+  ],
+  "Patch": "diff --git a/Ledgerly.UiTests/Steps/InvoiceSteps.cs b/Ledgerly.UiTests/Steps/InvoiceSteps.cs\nindex 62e09f0..e5e23f2 100644\n--- a/Ledgerly.UiTests/Steps/InvoiceSteps.cs\n\u002B\u002B\u002B b/Ledgerly.UiTests/Steps/InvoiceSteps.cs\n@@ -25,6 \u002B25,7 @@ public sealed class InvoiceSteps(BrowserSession session)\n     }\n \n     [When(\u0022I add a line {string} of {int} at {string}\u0022)]\n\u002B    [When(\u0022I add an invoice line {string} of {int} at {string}\u0022)]\n     public async Task WhenIAddALine(string description, int quantity, string unitPrice)\n     {\n         await Invoice.AddLineAsync(description, quantity, unitPrice);\n",
+  "ReplayedFromMemory": false,
+  "LessonsUsed": [],
+  "Duration": "00:00:36.8017097",
+  "ModelCalls": 4
+}

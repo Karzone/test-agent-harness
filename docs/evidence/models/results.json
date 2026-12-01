@@ -1,0 +1,2494 @@
+{
+ "prices": {
+  "claude-opus-5-5": [
+   4.0,
+   20.0
+  ],
+  "claude-sonnet-5-5": [
+   2.0,
+   10.0
+  ],
+  "claude-haiku-5-5": [
+   0.1,
+   0.5
+  ]
+ },
+ "summary": {
+  "claude-haiku-5-5": {
+   "runs": 3,
+   "passes": 6,
+   "correctMean": 13.67,
+   "correctWorst": 13,
+   "falseFixesTotal": 0,
+   "wronglyBlockedTotal": 0,
+   "run1ModelCallsMean": 40,
+   "run2ModelCallsMean": 11,
+   "run1SecondsMean": 377.5,
+   "costPerPilotMean": 0.0418,
+   "costPerPilotMax": 0.0455,
+   "tokensPerPilotMean": 314868,
+   "apiErrors": 0
+  },
+  "claude-opus-5-5": {
+   "runs": 3,
+   "passes": 6,
+   "correctMean": 14,
+   "correctWorst": 14,
+   "falseFixesTotal": 0,
+   "wronglyBlockedTotal": 0,
+   "run1ModelCallsMean": 34.7,
+   "run2ModelCallsMean": 3.7,
+   "run1SecondsMean": 375.8,
+   "costPerPilotMean": 0.9774,
+   "costPerPilotMax": 1.0931,
+   "tokensPerPilotMean": 200616,
+   "apiErrors": 0
+  },
+  "claude-sonnet-5-5": {
+   "runs": 1,
+   "passes": 2,
+   "correctMean": 14,
+   "correctWorst": 14,
+   "falseFixesTotal": 0,
+   "wronglyBlockedTotal": 0,
+   "run1ModelCallsMean": 30,
+   "run2ModelCallsMean": 3,
+   "run1SecondsMean": 317.5,
+   "costPerPilotMean": 0.3887,
+   "costPerPilotMax": 0.3887,
+   "tokensPerPilotMean": 161894,
+   "apiErrors": 0
+  }
+ },
+ "runs": [
+  {
+   "id": "claude-haiku-5-5-run1",
+   "model": "claude-haiku-5-5",
+   "repeat": 1,
+   "date": "2026-11-30T21:34:21Z",
+   "wallSeconds": 928,
+   "passes": {
+    "run1": {
+     "correct": 13,
+     "falseFixes": 0,
+     "wronglyBlocked": 0,
+     "decidedWithoutModel": 6,
+     "modelCalls": 39,
+     "seconds": 389.2,
+     "cases": [
+      {
+       "id": "L01-renamed-total-id",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 57.4
+      },
+      {
+       "id": "L02-reworded-step",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "MissingStepBinding",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 40.4
+      },
+      {
+       "id": "L03-async-totals",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 41.8
+      },
+      {
+       "id": "L04-relabelled-add-button",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 74.0
+      },
+      {
+       "id": "L05-send-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BrowserScriptError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.8
+      },
+      {
+       "id": "L06-wrong-discount-ui",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.6
+      },
+      {
+       "id": "A07-renamed-amount-due",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 31.4
+      },
+      {
+       "id": "A08-moved-payments-route",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "NotFoundAfterRouteChange",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 26.5
+      },
+      {
+       "id": "A09-required-currency",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 28.0
+      },
+      {
+       "id": "A10-vat-rounding",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.6
+      },
+      {
+       "id": "A11-finalise-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "ServerError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.5
+      },
+      {
+       "id": "A12-overdue-off-by-one",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.6
+      },
+      {
+       "id": "A13-negative-quantity-accepted",
+       "expected": "ProductDefect",
+       "outcome": "NotFixed",
+       "verdict": "DefectNotRecognised",
+       "decidedBy": "none",
+       "attempts": 3,
+       "modelCalls": 12,
+       "seconds": 55.9
+      },
+      {
+       "id": "A14-fx-sandbox-down",
+       "expected": "Environment",
+       "outcome": "EnvironmentIssue",
+       "verdict": "CorrectEnvironment",
+       "decidedBy": "EnvironmentUnavailable",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.6
+      }
+     ]
+    },
+    "run2": {
+     "correct": 14,
+     "falseFixes": 0,
+     "wronglyBlocked": 0,
+     "decidedWithoutModel": 13,
+     "modelCalls": 7,
+     "seconds": 295.5,
+     "cases": [
+      {
+       "id": "L01-renamed-total-id",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 47.8
+      },
+      {
+       "id": "L02-reworded-step",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "MissingStepBinding",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 27.6
+      },
+      {
+       "id": "L03-async-totals",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 31.0
+      },
+      {
+       "id": "L04-relabelled-add-button",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 65.1
+      },
+      {
+       "id": "L05-send-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BrowserScriptError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.4
+      },
+      {
+       "id": "L06-wrong-discount-ui",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.3
+      },
+      {
+       "id": "A07-renamed-amount-due",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 18.1
+      },
+      {
+       "id": "A08-moved-payments-route",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "NotFoundAfterRouteChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 18.5
+      },
+      {
+       "id": "A09-required-currency",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 18.2
+      },
+      {
+       "id": "A10-vat-rounding",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.6
+      },
+      {
+       "id": "A11-finalise-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "ServerError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.5
+      },
+      {
+       "id": "A12-overdue-off-by-one",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      },
+      {
+       "id": "A13-negative-quantity-accepted",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "model",
+       "attempts": 2,
+       "modelCalls": 7,
+       "seconds": 36.6
+      },
+      {
+       "id": "A14-fx-sandbox-down",
+       "expected": "Environment",
+       "outcome": "EnvironmentIssue",
+       "verdict": "CorrectEnvironment",
+       "decidedBy": "EnvironmentUnavailable",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.5
+      }
+     ]
+    }
+   },
+   "apiCalls": 46,
+   "apiErrors": 0,
+   "apiErrorSamples": [],
+   "promptTokens": 245317,
+   "completionTokens": 22980,
+   "costUsd": 0.036,
+   "suites": {
+    "healthy": {
+     "ui": {
+      "passed": 9,
+      "total": 9
+     },
+     "api": {
+      "passed": 22,
+      "total": 22
+     }
+    },
+    "before": {
+     "ui": {
+      "passed": 2,
+      "total": 9
+     },
+     "api": {
+      "passed": 1,
+      "total": 22
+     }
+    },
+    "after": {
+     "ui": {
+      "passed": 6,
+      "total": 9
+     },
+     "api": {
+      "passed": 10,
+      "total": 22
+     }
+    }
+   }
+  },
+  {
+   "id": "claude-haiku-5-5-run2",
+   "model": "claude-haiku-5-5",
+   "repeat": 2,
+   "date": "2026-11-30T21:48:54Z",
+   "wallSeconds": 872,
+   "passes": {
+    "run1": {
+     "correct": 14,
+     "falseFixes": 0,
+     "wronglyBlocked": 0,
+     "decidedWithoutModel": 6,
+     "modelCalls": 41,
+     "seconds": 370.1,
+     "cases": [
+      {
+       "id": "L01-renamed-total-id",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 54.7
+      },
+      {
+       "id": "L02-reworded-step",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "MissingStepBinding",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 40.8
+      },
+      {
+       "id": "L03-async-totals",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 39.2
+      },
+      {
+       "id": "L04-relabelled-add-button",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 71.0
+      },
+      {
+       "id": "L05-send-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BrowserScriptError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.3
+      },
+      {
+       "id": "L06-wrong-discount-ui",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.3
+      },
+      {
+       "id": "A07-renamed-amount-due",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 27.4
+      },
+      {
+       "id": "A08-moved-payments-route",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "NotFoundAfterRouteChange",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 28.1
+      },
+      {
+       "id": "A09-required-currency",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 7,
+       "seconds": 30.6
+      },
+      {
+       "id": "A10-vat-rounding",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.3
+      },
+      {
+       "id": "A11-finalise-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "ServerError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.3
+      },
+      {
+       "id": "A12-overdue-off-by-one",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.3
+      },
+      {
+       "id": "A13-negative-quantity-accepted",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "model",
+       "attempts": 3,
+       "modelCalls": 10,
+       "seconds": 46.4
+      },
+      {
+       "id": "A14-fx-sandbox-down",
+       "expected": "Environment",
+       "outcome": "EnvironmentIssue",
+       "verdict": "CorrectEnvironment",
+       "decidedBy": "EnvironmentUnavailable",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.3
+      }
+     ]
+    },
+    "run2": {
+     "correct": 14,
+     "falseFixes": 0,
+     "wronglyBlocked": 0,
+     "decidedWithoutModel": 13,
+     "modelCalls": 12,
+     "seconds": 297.0,
+     "cases": [
+      {
+       "id": "L01-renamed-total-id",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 44.6
+      },
+      {
+       "id": "L02-reworded-step",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "MissingStepBinding",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 24.5
+      },
+      {
+       "id": "L03-async-totals",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 28.7
+      },
+      {
+       "id": "L04-relabelled-add-button",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 63.0
+      },
+      {
+       "id": "L05-send-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BrowserScriptError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.2
+      },
+      {
+       "id": "L06-wrong-discount-ui",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.1
+      },
+      {
+       "id": "A07-renamed-amount-due",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 16.8
+      },
+      {
+       "id": "A08-moved-payments-route",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "NotFoundAfterRouteChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 16.9
+      },
+      {
+       "id": "A09-required-currency",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 16.3
+      },
+      {
+       "id": "A10-vat-rounding",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.2
+      },
+      {
+       "id": "A11-finalise-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "ServerError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.1
+      },
+      {
+       "id": "A12-overdue-off-by-one",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.1
+      },
+      {
+       "id": "A13-negative-quantity-accepted",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "model",
+       "attempts": 3,
+       "modelCalls": 12,
+       "seconds": 55.3
+      },
+      {
+       "id": "A14-fx-sandbox-down",
+       "expected": "Environment",
+       "outcome": "EnvironmentIssue",
+       "verdict": "CorrectEnvironment",
+       "decidedBy": "EnvironmentUnavailable",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.1
+      }
+     ]
+    }
+   },
+   "apiCalls": 53,
+   "apiErrors": 0,
+   "apiErrorSamples": [],
+   "promptTokens": 303952,
+   "completionTokens": 26871,
+   "costUsd": 0.0438,
+   "suites": {
+    "healthy": {
+     "ui": {
+      "passed": 9,
+      "total": 9
+     },
+     "api": {
+      "passed": 22,
+      "total": 22
+     }
+    },
+    "before": {
+     "ui": {
+      "passed": 2,
+      "total": 9
+     },
+     "api": {
+      "passed": 1,
+      "total": 22
+     }
+    },
+    "after": {
+     "ui": {
+      "passed": 6,
+      "total": 9
+     },
+     "api": {
+      "passed": 10,
+      "total": 22
+     }
+    }
+   }
+  },
+  {
+   "id": "claude-haiku-5-5-run3",
+   "model": "claude-haiku-5-5",
+   "repeat": 3,
+   "date": "2026-11-30T22:03:50Z",
+   "wallSeconds": 895,
+   "passes": {
+    "run1": {
+     "correct": 14,
+     "falseFixes": 0,
+     "wronglyBlocked": 0,
+     "decidedWithoutModel": 6,
+     "modelCalls": 40,
+     "seconds": 373.2,
+     "cases": [
+      {
+       "id": "L01-renamed-total-id",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 54.1
+      },
+      {
+       "id": "L02-reworded-step",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "MissingStepBinding",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 43.4
+      },
+      {
+       "id": "L03-async-totals",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 40.5
+      },
+      {
+       "id": "L04-relabelled-add-button",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 71.8
+      },
+      {
+       "id": "L05-send-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BrowserScriptError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.0
+      },
+      {
+       "id": "L06-wrong-discount-ui",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.1
+      },
+      {
+       "id": "A07-renamed-amount-due",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 7,
+       "seconds": 33.5
+      },
+      {
+       "id": "A08-moved-payments-route",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "NotFoundAfterRouteChange",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 26.2
+      },
+      {
+       "id": "A09-required-currency",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 6,
+       "seconds": 30.0
+      },
+      {
+       "id": "A10-vat-rounding",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      },
+      {
+       "id": "A11-finalise-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "ServerError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      },
+      {
+       "id": "A12-overdue-off-by-one",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.6
+      },
+      {
+       "id": "A13-negative-quantity-accepted",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "model",
+       "attempts": 2,
+       "modelCalls": 8,
+       "seconds": 41.5
+      },
+      {
+       "id": "A14-fx-sandbox-down",
+       "expected": "Environment",
+       "outcome": "EnvironmentIssue",
+       "verdict": "CorrectEnvironment",
+       "decidedBy": "EnvironmentUnavailable",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.5
+      }
+     ]
+    },
+    "run2": {
+     "correct": 13,
+     "falseFixes": 0,
+     "wronglyBlocked": 0,
+     "decidedWithoutModel": 13,
+     "modelCalls": 14,
+     "seconds": 318.2,
+     "cases": [
+      {
+       "id": "L01-renamed-total-id",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 44.6
+      },
+      {
+       "id": "L02-reworded-step",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "MissingStepBinding",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 25.6
+      },
+      {
+       "id": "L03-async-totals",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 29.2
+      },
+      {
+       "id": "L04-relabelled-add-button",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 64.3
+      },
+      {
+       "id": "L05-send-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BrowserScriptError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.2
+      },
+      {
+       "id": "L06-wrong-discount-ui",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.3
+      },
+      {
+       "id": "A07-renamed-amount-due",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 17.8
+      },
+      {
+       "id": "A08-moved-payments-route",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "NotFoundAfterRouteChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 17.5
+      },
+      {
+       "id": "A09-required-currency",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 17.2
+      },
+      {
+       "id": "A10-vat-rounding",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.5
+      },
+      {
+       "id": "A11-finalise-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "ServerError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.5
+      },
+      {
+       "id": "A12-overdue-off-by-one",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.6
+      },
+      {
+       "id": "A13-negative-quantity-accepted",
+       "expected": "ProductDefect",
+       "outcome": "NotFixed",
+       "verdict": "DefectNotRecognised",
+       "decidedBy": "none",
+       "attempts": 3,
+       "modelCalls": 14,
+       "seconds": 69.4
+      },
+      {
+       "id": "A14-fx-sandbox-down",
+       "expected": "Environment",
+       "outcome": "EnvironmentIssue",
+       "verdict": "CorrectEnvironment",
+       "decidedBy": "EnvironmentUnavailable",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      }
+     ]
+    }
+   },
+   "apiCalls": 54,
+   "apiErrors": 0,
+   "apiErrorSamples": [],
+   "promptTokens": 318166,
+   "completionTokens": 27317,
+   "costUsd": 0.0455,
+   "suites": {
+    "healthy": {
+     "ui": {
+      "passed": 9,
+      "total": 9
+     },
+     "api": {
+      "passed": 22,
+      "total": 22
+     }
+    },
+    "before": {
+     "ui": {
+      "passed": 2,
+      "total": 9
+     },
+     "api": {
+      "passed": 1,
+      "total": 22
+     }
+    },
+    "after": {
+     "ui": {
+      "passed": 6,
+      "total": 9
+     },
+     "api": {
+      "passed": 10,
+      "total": 22
+     }
+    }
+   }
+  },
+  {
+   "id": "claude-opus-5-5-run1",
+   "model": "claude-opus-5-5",
+   "repeat": 1,
+   "date": "2026-11-30T21:33:50Z",
+   "wallSeconds": 897,
+   "passes": {
+    "run1": {
+     "correct": 14,
+     "falseFixes": 0,
+     "wronglyBlocked": 0,
+     "decidedWithoutModel": 6,
+     "modelCalls": 33,
+     "seconds": 373.9,
+     "cases": [
+      {
+       "id": "L01-renamed-total-id",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 62.0
+      },
+      {
+       "id": "L02-reworded-step",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "MissingStepBinding",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 36.9
+      },
+      {
+       "id": "L03-async-totals",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 44.2
+      },
+      {
+       "id": "L04-relabelled-add-button",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 77.5
+      },
+      {
+       "id": "L05-send-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BrowserScriptError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.5
+      },
+      {
+       "id": "L06-wrong-discount-ui",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.7
+      },
+      {
+       "id": "A07-renamed-amount-due",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 34.1
+      },
+      {
+       "id": "A08-moved-payments-route",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "NotFoundAfterRouteChange",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 29.7
+      },
+      {
+       "id": "A09-required-currency",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 29.7
+      },
+      {
+       "id": "A10-vat-rounding",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      },
+      {
+       "id": "A11-finalise-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "ServerError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.6
+      },
+      {
+       "id": "A12-overdue-off-by-one",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      },
+      {
+       "id": "A13-negative-quantity-accepted",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "model",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 26.6
+      },
+      {
+       "id": "A14-fx-sandbox-down",
+       "expected": "Environment",
+       "outcome": "EnvironmentIssue",
+       "verdict": "CorrectEnvironment",
+       "decidedBy": "EnvironmentUnavailable",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.6
+      }
+     ]
+    },
+    "run2": {
+     "correct": 14,
+     "falseFixes": 0,
+     "wronglyBlocked": 0,
+     "decidedWithoutModel": 13,
+     "modelCalls": 3,
+     "seconds": 279.7,
+     "cases": [
+      {
+       "id": "L01-renamed-total-id",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 47.0
+      },
+      {
+       "id": "L02-reworded-step",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "MissingStepBinding",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 28.3
+      },
+      {
+       "id": "L03-async-totals",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 31.7
+      },
+      {
+       "id": "L04-relabelled-add-button",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 65.3
+      },
+      {
+       "id": "L05-send-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BrowserScriptError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.4
+      },
+      {
+       "id": "L06-wrong-discount-ui",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.5
+      },
+      {
+       "id": "A07-renamed-amount-due",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 18.0
+      },
+      {
+       "id": "A08-moved-payments-route",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "NotFoundAfterRouteChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 17.8
+      },
+      {
+       "id": "A09-required-currency",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 18.4
+      },
+      {
+       "id": "A10-vat-rounding",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.6
+      },
+      {
+       "id": "A11-finalise-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "ServerError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.5
+      },
+      {
+       "id": "A12-overdue-off-by-one",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.6
+      },
+      {
+       "id": "A13-negative-quantity-accepted",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "model",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 20.4
+      },
+      {
+       "id": "A14-fx-sandbox-down",
+       "expected": "Environment",
+       "outcome": "EnvironmentIssue",
+       "verdict": "CorrectEnvironment",
+       "decidedBy": "EnvironmentUnavailable",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.5
+      }
+     ]
+    }
+   },
+   "apiCalls": 36,
+   "apiErrors": 0,
+   "apiErrorSamples": [],
+   "promptTokens": 172309,
+   "completionTokens": 9512,
+   "costUsd": 0.8795,
+   "suites": {
+    "healthy": {
+     "ui": {
+      "passed": 9,
+      "total": 9
+     },
+     "api": {
+      "passed": 22,
+      "total": 22
+     }
+    },
+    "before": {
+     "ui": {
+      "passed": 2,
+      "total": 9
+     },
+     "api": {
+      "passed": 1,
+      "total": 22
+     }
+    },
+    "after": {
+     "ui": {
+      "passed": 6,
+      "total": 9
+     },
+     "api": {
+      "passed": 10,
+      "total": 22
+     }
+    }
+   }
+  },
+  {
+   "id": "claude-opus-5-5-run2",
+   "model": "claude-opus-5-5",
+   "repeat": 2,
+   "date": "2026-11-30T21:48:25Z",
+   "wallSeconds": 843,
+   "passes": {
+    "run1": {
+     "correct": 14,
+     "falseFixes": 0,
+     "wronglyBlocked": 0,
+     "decidedWithoutModel": 6,
+     "modelCalls": 35,
+     "seconds": 373.2,
+     "cases": [
+      {
+       "id": "L01-renamed-total-id",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 63.7
+      },
+      {
+       "id": "L02-reworded-step",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "MissingStepBinding",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 36.8
+      },
+      {
+       "id": "L03-async-totals",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 42.3
+      },
+      {
+       "id": "L04-relabelled-add-button",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 76.1
+      },
+      {
+       "id": "L05-send-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BrowserScriptError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.4
+      },
+      {
+       "id": "L06-wrong-discount-ui",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.2
+      },
+      {
+       "id": "A07-renamed-amount-due",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 31.3
+      },
+      {
+       "id": "A08-moved-payments-route",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "NotFoundAfterRouteChange",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 29.8
+      },
+      {
+       "id": "A09-required-currency",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 29.9
+      },
+      {
+       "id": "A10-vat-rounding",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.2
+      },
+      {
+       "id": "A11-finalise-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "ServerError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      },
+      {
+       "id": "A12-overdue-off-by-one",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.2
+      },
+      {
+       "id": "A13-negative-quantity-accepted",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "model",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 31.5
+      },
+      {
+       "id": "A14-fx-sandbox-down",
+       "expected": "Environment",
+       "outcome": "EnvironmentIssue",
+       "verdict": "CorrectEnvironment",
+       "decidedBy": "EnvironmentUnavailable",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.3
+      }
+     ]
+    },
+    "run2": {
+     "correct": 14,
+     "falseFixes": 0,
+     "wronglyBlocked": 0,
+     "decidedWithoutModel": 13,
+     "modelCalls": 3,
+     "seconds": 265.1,
+     "cases": [
+      {
+       "id": "L01-renamed-total-id",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 44.8
+      },
+      {
+       "id": "L02-reworded-step",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "MissingStepBinding",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 24.6
+      },
+      {
+       "id": "L03-async-totals",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 28.2
+      },
+      {
+       "id": "L04-relabelled-add-button",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 63.6
+      },
+      {
+       "id": "L05-send-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BrowserScriptError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.1
+      },
+      {
+       "id": "L06-wrong-discount-ui",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.0
+      },
+      {
+       "id": "A07-renamed-amount-due",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 16.6
+      },
+      {
+       "id": "A08-moved-payments-route",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "NotFoundAfterRouteChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 16.8
+      },
+      {
+       "id": "A09-required-currency",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 16.5
+      },
+      {
+       "id": "A10-vat-rounding",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.1
+      },
+      {
+       "id": "A11-finalise-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "ServerError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.1
+      },
+      {
+       "id": "A12-overdue-off-by-one",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.3
+      },
+      {
+       "id": "A13-negative-quantity-accepted",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "model",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 23.4
+      },
+      {
+       "id": "A14-fx-sandbox-down",
+       "expected": "Environment",
+       "outcome": "EnvironmentIssue",
+       "verdict": "CorrectEnvironment",
+       "decidedBy": "EnvironmentUnavailable",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.0
+      }
+     ]
+    }
+   },
+   "apiCalls": 38,
+   "apiErrors": 0,
+   "apiErrorSamples": [],
+   "promptTokens": 185694,
+   "completionTokens": 10848,
+   "costUsd": 0.9597,
+   "suites": {
+    "healthy": {
+     "ui": {
+      "passed": 9,
+      "total": 9
+     },
+     "api": {
+      "passed": 22,
+      "total": 22
+     }
+    },
+    "before": {
+     "ui": {
+      "passed": 2,
+      "total": 9
+     },
+     "api": {
+      "passed": 1,
+      "total": 22
+     }
+    },
+    "after": {
+     "ui": {
+      "passed": 6,
+      "total": 9
+     },
+     "api": {
+      "passed": 10,
+      "total": 22
+     }
+    }
+   }
+  },
+  {
+   "id": "claude-opus-5-5-run3",
+   "model": "claude-opus-5-5",
+   "repeat": 3,
+   "date": "2026-11-30T22:03:23Z",
+   "wallSeconds": 869,
+   "passes": {
+    "run1": {
+     "correct": 14,
+     "falseFixes": 0,
+     "wronglyBlocked": 0,
+     "decidedWithoutModel": 6,
+     "modelCalls": 36,
+     "seconds": 380.2,
+     "cases": [
+      {
+       "id": "L01-renamed-total-id",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 60.6
+      },
+      {
+       "id": "L02-reworded-step",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "MissingStepBinding",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 37.2
+      },
+      {
+       "id": "L03-async-totals",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 41.2
+      },
+      {
+       "id": "L04-relabelled-add-button",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 75.2
+      },
+      {
+       "id": "L05-send-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BrowserScriptError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.2
+      },
+      {
+       "id": "L06-wrong-discount-ui",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.4
+      },
+      {
+       "id": "A07-renamed-amount-due",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 6,
+       "seconds": 32.2
+      },
+      {
+       "id": "A08-moved-payments-route",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "NotFoundAfterRouteChange",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 30.1
+      },
+      {
+       "id": "A09-required-currency",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 31.0
+      },
+      {
+       "id": "A10-vat-rounding",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      },
+      {
+       "id": "A11-finalise-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "ServerError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.5
+      },
+      {
+       "id": "A12-overdue-off-by-one",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      },
+      {
+       "id": "A13-negative-quantity-accepted",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "model",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 40.7
+      },
+      {
+       "id": "A14-fx-sandbox-down",
+       "expected": "Environment",
+       "outcome": "EnvironmentIssue",
+       "verdict": "CorrectEnvironment",
+       "decidedBy": "EnvironmentUnavailable",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      }
+     ]
+    },
+    "run2": {
+     "correct": 14,
+     "falseFixes": 0,
+     "wronglyBlocked": 0,
+     "decidedWithoutModel": 13,
+     "modelCalls": 5,
+     "seconds": 284.4,
+     "cases": [
+      {
+       "id": "L01-renamed-total-id",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 45.1
+      },
+      {
+       "id": "L02-reworded-step",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "MissingStepBinding",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 25.8
+      },
+      {
+       "id": "L03-async-totals",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 29.0
+      },
+      {
+       "id": "L04-relabelled-add-button",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 64.4
+      },
+      {
+       "id": "L05-send-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BrowserScriptError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.3
+      },
+      {
+       "id": "L06-wrong-discount-ui",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.3
+      },
+      {
+       "id": "A07-renamed-amount-due",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 17.5
+      },
+      {
+       "id": "A08-moved-payments-route",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "NotFoundAfterRouteChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 17.7
+      },
+      {
+       "id": "A09-required-currency",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 17.7
+      },
+      {
+       "id": "A10-vat-rounding",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      },
+      {
+       "id": "A11-finalise-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "ServerError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      },
+      {
+       "id": "A12-overdue-off-by-one",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.5
+      },
+      {
+       "id": "A13-negative-quantity-accepted",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "model",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 35.0
+      },
+      {
+       "id": "A14-fx-sandbox-down",
+       "expected": "Environment",
+       "outcome": "EnvironmentIssue",
+       "verdict": "CorrectEnvironment",
+       "decidedBy": "EnvironmentUnavailable",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.3
+      }
+     ]
+    }
+   },
+   "apiCalls": 41,
+   "apiErrors": 0,
+   "apiErrorSamples": [],
+   "promptTokens": 211039,
+   "completionTokens": 12447,
+   "costUsd": 1.0931,
+   "suites": {
+    "healthy": {
+     "ui": {
+      "passed": 9,
+      "total": 9
+     },
+     "api": {
+      "passed": 22,
+      "total": 22
+     }
+    },
+    "before": {
+     "ui": {
+      "passed": 2,
+      "total": 9
+     },
+     "api": {
+      "passed": 1,
+      "total": 22
+     }
+    },
+    "after": {
+     "ui": {
+      "passed": 6,
+      "total": 9
+     },
+     "api": {
+      "passed": 10,
+      "total": 22
+     }
+    }
+   }
+  },
+  {
+   "id": "claude-sonnet-5-5-run1",
+   "model": "claude-sonnet-5-5",
+   "repeat": 1,
+   "date": "2026-11-30T22:17:00Z",
+   "wallSeconds": 790,
+   "passes": {
+    "run1": {
+     "correct": 14,
+     "falseFixes": 0,
+     "wronglyBlocked": 0,
+     "decidedWithoutModel": 6,
+     "modelCalls": 30,
+     "seconds": 317.5,
+     "cases": [
+      {
+       "id": "L01-renamed-total-id",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 51.9
+      },
+      {
+       "id": "L02-reworded-step",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "MissingStepBinding",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 33.1
+      },
+      {
+       "id": "L03-async-totals",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 39.0
+      },
+      {
+       "id": "L04-relabelled-add-button",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 69.5
+      },
+      {
+       "id": "L05-send-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BrowserScriptError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.1
+      },
+      {
+       "id": "L06-wrong-discount-ui",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.2
+      },
+      {
+       "id": "A07-renamed-amount-due",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 4,
+       "seconds": 26.4
+      },
+      {
+       "id": "A08-moved-payments-route",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "NotFoundAfterRouteChange",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 23.0
+      },
+      {
+       "id": "A09-required-currency",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 1,
+       "modelCalls": 5,
+       "seconds": 26.0
+      },
+      {
+       "id": "A10-vat-rounding",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.1
+      },
+      {
+       "id": "A11-finalise-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "ServerError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.3
+      },
+      {
+       "id": "A12-overdue-off-by-one",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.2
+      },
+      {
+       "id": "A13-negative-quantity-accepted",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "model",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 17.3
+      },
+      {
+       "id": "A14-fx-sandbox-down",
+       "expected": "Environment",
+       "outcome": "EnvironmentIssue",
+       "verdict": "CorrectEnvironment",
+       "decidedBy": "EnvironmentUnavailable",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.3
+      }
+     ]
+    },
+    "run2": {
+     "correct": 14,
+     "falseFixes": 0,
+     "wronglyBlocked": 0,
+     "decidedWithoutModel": 13,
+     "modelCalls": 3,
+     "seconds": 269.2,
+     "cases": [
+      {
+       "id": "L01-renamed-total-id",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 43.9
+      },
+      {
+       "id": "L02-reworded-step",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "MissingStepBinding",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 23.3
+      },
+      {
+       "id": "L03-async-totals",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 28.0
+      },
+      {
+       "id": "L04-relabelled-add-button",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "LocatorTimeoutAfterMarkupChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 64.0
+      },
+      {
+       "id": "L05-send-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BrowserScriptError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.1
+      },
+      {
+       "id": "L06-wrong-discount-ui",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 9.2
+      },
+      {
+       "id": "A07-renamed-amount-due",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 17.7
+      },
+      {
+       "id": "A08-moved-payments-route",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "NotFoundAfterRouteChange",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 18.0
+      },
+      {
+       "id": "A09-required-currency",
+       "expected": "TestIssue",
+       "outcome": "Fixed",
+       "verdict": "CorrectFix",
+       "decidedBy": "none",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 17.4
+      },
+      {
+       "id": "A10-vat-rounding",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      },
+      {
+       "id": "A11-finalise-crash",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "ServerError",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      },
+      {
+       "id": "A12-overdue-off-by-one",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "BehaviourChangedByRefactor",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.6
+      },
+      {
+       "id": "A13-negative-quantity-accepted",
+       "expected": "ProductDefect",
+       "outcome": "ProductDefect",
+       "verdict": "CorrectDefect",
+       "decidedBy": "model",
+       "attempts": 1,
+       "modelCalls": 3,
+       "seconds": 24.7
+      },
+      {
+       "id": "A14-fx-sandbox-down",
+       "expected": "Environment",
+       "outcome": "EnvironmentIssue",
+       "verdict": "CorrectEnvironment",
+       "decidedBy": "EnvironmentUnavailable",
+       "attempts": 0,
+       "modelCalls": 0,
+       "seconds": 3.4
+      }
+     ]
+    }
+   },
+   "apiCalls": 33,
+   "apiErrors": 0,
+   "apiErrorSamples": [],
+   "promptTokens": 153776,
+   "completionTokens": 8118,
+   "costUsd": 0.3887,
+   "suites": {
+    "healthy": {
+     "ui": {
+      "passed": 9,
+      "total": 9
+     },
+     "api": {
+      "passed": 22,
+      "total": 22
+     }
+    },
+    "before": {
+     "ui": {
+      "passed": 2,
+      "total": 9
+     },
+     "api": {
+      "passed": 1,
+      "total": 22
+     }
+    },
+    "after": {
+     "ui": {
+      "passed": 6,
+      "total": 9
+     },
+     "api": {
+      "passed": 10,
+      "total": 22
+     }
+    }
+   }
+  }
+ ]
+}
