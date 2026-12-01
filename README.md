@@ -22,7 +22,7 @@ The idea and the step-by-step format come from Tejas Kumar's [basically-ai-harne
 | Part | State |
 |---|---|
 | Harness core, CLI, eval | Compiled and covered by 58 self-tests, including end-to-end runs against real git worktrees. |
-| Pilot (`pilot/`) | Run end to end on its own repository: a reference invoicing product with 31 real tests (Reqnroll + Playwright in Chromium, NUnit over HTTP), 14 planted failures, a scripted model. 14 of 14 handled correctly, 0 false fixes. See [`pilot/README.md`](pilot/README.md). |
+| Pilot (`pilot/`) | Run end to end on its own repository: a reference invoicing product with 31 real tests (Reqnroll + Playwright in Chromium, NUnit over HTTP), 14 planted failures. 14 of 14 handled correctly, 0 false fixes, with a scripted model and with live models (see Evidence below). See [`pilot/README.md`](pilot/README.md). |
 | Story testing (`tah story`) | Run end to end in a real Chromium against the sample page, with scripted testers. |
 | Backend (API) support | The sample API is real and runs. Fixes were verified by compiling the test client and calling the API over HTTP, through a package-free mirror of the API tests (`tests/ApiProbe`). |
 | Sample API test suite (`sample/TinyShop.ApiTests`) | **Written but never compiled**, for the same reason as the UI suite: it needs NUnit from NuGet. Its logic is the same as the probe's, which does run. |
@@ -30,9 +30,21 @@ The idea and the step-by-step format come from Tejas Kumar's [basically-ai-harne
 | Sample API and its four planted failures | Checked over real HTTP: green when healthy, and each planted failure breaks exactly the tests it should. |
 | Sample Reqnroll + Playwright suite (`sample/TinyShop.Tests`) | **Written but never compiled.** The environment it was built in could not reach NuGet. Run it once before relying on it; the package versions and the test names in `failures/manifest.json` are the likeliest things to need a tweak. |
 | `dotnet test` runner and TRX parsing | The runner was exercised only as far as a failed restore. The parser is tested against a hand-written TRX file, not one produced by a real run. |
-| Live model client | Request and response formats are unit-tested. It has not been called against a live endpoint. |
+| Live model client | Run against live models through Anthropic's OpenAI-compatible endpoint: Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5 on the pilot, and Sonnet 5.5 on real open-source projects. See [Evidence](#evidence-what-the-harness-has-been-shown-to-do). |
 
 In the self-tests a simulator stands in for `dotnet test`, and scripted "models" stand in for a real one. `docs/capability-report.md` shows one end-to-end test per capability with the evidence each produced.
+
+## Evidence: what the harness has been shown to do
+
+Three studies, each with pass/fail goals written down before the first run, and the raw results committed next to the report. All three ran on 30 November 2026 against the unchanged harness.
+
+| Study | Question | Headline | Report |
+|---|---|---|---|
+| Repeatability | Was the first live pilot result (14 of 14, no bug hidden) a lucky run? | **No.** 8 back-to-back runs on Sonnet 5.5: every run 14 of 14 on both passes, 0 bugs hidden in 16 passes. About 15 minutes and $0.39 of tokens per run. All 6 goals met. | [`docs/evidence/repeatability/REPORT.md`](docs/evidence/repeatability/REPORT.md) |
+| Other models | Does it depend on one model? | **No model hid a bug.** Opus 5.5 and Sonnet 5.5 got 14 of 14 in every pass. Haiku 5.5 averaged 13.67 (worst 13): it twice failed to recognise the A13 defect, and in the traced passes the guardrails blocked all 6 of its attempts to hide that bug by editing the test. Cost per pilot: Opus $0.98, Sonnet $0.39, Haiku $0.04. | [`docs/evidence/models/README.md`](docs/evidence/models/README.md) |
+| Real open-source projects | Does it agree with real maintainers on real failures from Markdig and FluentValidation? | **0 of 8 real bugs hidden**, and all 8 reported as product defects. But **0 of 5 real test-side changes were repaired**, and 2 of those 5 were wrongly blamed on the product (goal G3 missed). Humanizer could not be run at all: its Microsoft.Testing.Platform suite rejects the harness's `dotnet test --logger trx`. | [`docs/evidence/real-projects/REPORT.md`](docs/evidence/real-projects/REPORT.md) |
+
+What this adds up to: across every model and every project tried, the harness has not once hidden a product bug. On planted failures it is accurate and repeatable. On real projects it is safe but not yet useful for repairs: it refuses to change an expected value, which is exactly what maintainers often did, and it can mistake a deliberate behaviour change for a regression. Each report has an HTML version (`report.html`) beside it.
 
 ## Quick start
 
