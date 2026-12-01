@@ -1,0 +1,25 @@
+{
+ "id": "MD-B-8946b42",
+ "project": "Markdig",
+ "sha": "8946b42492efc99307bc5d21d3e0eb19b540e6c5",
+ "title": "Fix autolink scheme length check to allow 2 to 32 characters (#971)",
+ "date": "2026-10-28",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Markdig.Tests.TestLinkHelper.TestAutoLinkUrlSchemeLength"
+ ],
+ "filter": "FullyQualifiedName~Markdig.Tests.TestLinkHelper.TestAutoLinkUrlSchemeLength",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect, and I changed nothing.\n\nThe test is correct. Line 279 asserts that `<ws://localhost:8080>` parses as an autolink. The scheme `ws` has 2 characters, and the CommonMark spec says an autolink scheme is any sequence of 2\u201332 characters.\n\nThe change in `LinkHelper.TryParseAutolink` broke the lower bound:\n- **Before:** the check was `builder.Length < 2`, so a 2-character scheme was accepted.\n- **After:** the check is `builder.Length <= 2`, so a scheme with exactly 2 characters is rejected.\n\nThat off-by-one is why `ws://\u2026` now fails.\n\nThe new upper-bound check (`state > 0 && builder.Length >= 32`) does match the expectations at lines 283\u2013284 for 32 and 33 characters. The one-character `m:abc` case at line 285 is still rejected. The fix is to change `builder.Length <= 2` back to `builder.Length < 2` in the `c == ':'` branch.\n\nI didn't edit the test, because loosening it to fit the regression would hide the bug.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 50,
+ "modelCalls": 11,
+ "promptTokens": 170251,
+ "completionTokens": 2175,
+ "httpErrors": 0
+}

@@ -1,0 +1,25 @@
+{
+ "id": "MD-B-797ae66",
+ "project": "Markdig",
+ "sha": "797ae6637eb85a3a6cf94c285344e41760a076fc",
+ "title": "Fix empty paragraph before pipe tables with trailing pipes (#978)",
+ "date": "2026-11-14",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph"
+ ],
+ "filter": "FullyQualifiedName~Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The product code is wrong, not the test, so I changed nothing.\n\n- **What the test checks:** For a table whose last row has emphasis (`**Alias**`, `**x**`, `**y**`) and then a trailing lone `|`, the test expects the document to contain exactly one block, the `Table`. It also has a sibling test, `TableWithEmphasisAndTrailingLonePipeKeepsLeadingParagraph`, which expects a real preceding paragraph to still be kept.\n- **What changed:** In `PipeTableParser.PostProcess`, the diff removed the guard that ignored an empty or whitespace-only leading inline. Its comment said: \"Delimiter promotion can leave empty plain containers or whitespace in the root (e.g. a trailing lone `|` after a row with emphasis). They are not a leading paragraph.\" The condition went from `Inline: { FirstChild: not null } leadingInline && !IsEmptyOrWhitespaceInline(leadingInline)` to just `Inline.FirstChild: not null`.\n- **Why that causes the failure:** With the guard gone, the empty container left behind by emphasis plus a trailing `|` is treated as a non-empty paragraph before the table. The parser then keeps that paragraph and inserts the table after it, so the document has two blocks. That matches the failure output: `Has.Count.EqualTo(1)` but was 2.\n- **Why it isn't a test issue:** The expectation is sound. A paragraph with no visible content isn't a leading paragraph. The helper `IsEmptyOrWhitespaceInline` is still in the file and used elsewhere, so the removed check was deliberate behaviour.\n\nThe fix is to restore the `!IsEmptyOrWhitespaceInline(leadingInline)` condition in `PostProcess`. I couldn't make that edit because I'm limited to test code. I didn't run `run_test` after any edit, since I made none. The only run was the original failure.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 47,
+ "modelCalls": 9,
+ "promptTokens": 148322,
+ "completionTokens": 2340,
+ "httpErrors": 0
+}

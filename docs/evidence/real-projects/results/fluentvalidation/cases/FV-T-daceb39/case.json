@@ -1,0 +1,28 @@
+{
+ "id": "FV-T-daceb39",
+ "project": "FluentValidation",
+ "sha": "daceb391a3841185bbccbd865339ca77a6c20a3b",
+ "title": "Merge branch 'main' into 12.x-dev",
+ "date": "2024-09-14",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid",
+  "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_nullable",
+  "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_ignoring_trailing_zeroes",
+  "FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_they_are_equal"
+ ],
+ "filter": "FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_nullable|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_ignoring_trailing_zeroes|FullyQualifiedName~FluentValidation.Tests.ScalePrecisionValidatorTests.Scale_precision_should_not_be_valid_when_they_are_equal",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect, so I changed nothing and did not run `run_test`.\n\n**What fails:** four `ScalePrecisionValidatorTests` fail. They compare the `{Digits}` and `{ActualScale}` values in the error message, and `{Digits}` is wrong in each case. The shared English template is \"\u2026{Digits} digits and {ActualScale} decimals were found.\"\n\n| Input | Test expects | Product returns |\n|---|---|---|\n| 123.456778 with precision 4, scale 2 | \"3 digits and 6 decimals\" | \"9 digits and 6 decimals\" |\n| the trailing-zeroes case (value not visible in the output, only the error text) | \"4 digits and 0 decimals\" | \"6 digits and 2 decimals\" |\n\nThe ignore-trailing-zeroes failure shows the scale is wrong as well.\n\n**Cause:** in `src/FluentValidation/Validators/PrecisionScaleValidator.cs`, `IsValid` has been changed to pad the reported numbers:\n- `printedActualScale = Math.Max(scale, Scale)` replaces the real scale, so the message reports 2 decimals for a value with 0.\n- `printedActualPrecision = Math.Max(actualIntegerDigits, 1) + printedActualScale` replaces the integer digit count, so the message reports 9 digits for 123.456778, which has 3 integer digits.\n\nThe code comment calls this \"right-padding with zeros\".\n\n**Why I blame the product:**\n- The tests are internally consistent. Every expected message reports the actual integer digit count and the actual scale: \"0 digits and 3 decimals\" for 0.003, and \"1 digits and 0 decimals\" for a whole number with precision 2, scale 2.\n- The `Changelog.txt` entry \"Fix scale precision error message when digits is calculated as negative (#1790)\" only calls for clamping the digit count at 0. It does not call for padding.\n- Only the padded values in the message are wrong. The validity decision (`scale > Scale || actualIntegerDigits > expectedIntegerDigits`) is correct, so the validator still rejects the right values.\n\nEditing the expected messages to match the padded output would mean rewriting expected values, which I am not allowed to do. The right fix is in the product: report `Digits` as the actual integer digits (clamped at 0) and `ActualScale` as the real scale.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 32,
+ "modelCalls": 4,
+ "promptTokens": 41497,
+ "completionTokens": 1787,
+ "httpErrors": 0
+}

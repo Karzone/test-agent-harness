@@ -1,0 +1,26 @@
+{
+ "id": "MD-T-148fd08",
+ "project": "Markdig",
+ "sha": "148fd08b1d5604177637307d82e6b83079642d63",
+ "title": "Add span validation/update APIs and tests",
+ "date": "2026-02-21",
+ "category": "test-side",
+ "expected": "TestIssue",
+ "mode": "tests-fail",
+ "failingTests": [
+  "Markdig.Tests.TestSourcePosition.TestDefinitionList",
+  "Markdig.Tests.TestSourcePosition.TestDefinitionList2"
+ ],
+ "filter": "FullyQualifiedName~Markdig.Tests.TestSourcePosition.TestDefinitionList|FullyQualifiedName~Markdig.Tests.TestSourcePosition.TestDefinitionList2",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "**Finding: product defect. I changed nothing.**\n\nThe two failures are `TestDefinitionList` and `TestDefinitionList2`. In both, the first `definitionitem` span now starts at 0 where the tests expect 3. The source is `a0\\n:   1234`, so index 3 is the `:` that opens the definition.\n\n**Cause.** The diff to `DefinitionListParser.TryOpen` changed the item's span start:\n```\n- Span = new SourceSpan(startPosition, processor.Line.End),\n+ Span = new SourceSpan(paragraphBlock.Span.Start, processor.Line.End),\n```\n`startPosition` is the position of the `:` marker. The span now starts at the term paragraph, on the previous line.\n\n**Why I think the product is wrong:**\n- The item's own `Line` and `Column` still describe the `:` line: `( 1, 0)`. Its span now starts on line 0, so the two disagree.\n- The second definition item in `TestDefinitionList2` is built with `startPosition` and reports `12-20`, which is the `:` marker. After this change, the first and second items measure their start differently.\n- The term is already a separate child block spanning `0-1`. Pulling the item's start back to the term's start duplicates that coverage and no longer marks where the definition begins.\n- The tests still expect `3-10`, the established behaviour. Changing those expected values to `0-10` would mean rewriting an expected value to match the new output. That isn't allowed, and nothing indicates the old expectation was wrong.\n\n**Fix to make in the product.** Restore `startPosition` in `DefinitionListParser.TryOpen` for the item span. The list's own span can keep starting at the paragraph start, since the test expects `0-20` and `0-10` for the list and those pass.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 35,
+ "modelCalls": 6,
+ "promptTokens": 65636,
+ "completionTokens": 1839,
+ "httpErrors": 0
+}

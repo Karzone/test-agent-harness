@@ -1,0 +1,25 @@
+{
+ "id": "FV-B-bae8916",
+ "project": "FluentValidation",
+ "sha": "bae8916523805170e5dee6ee3e23c2937d2e2ec3",
+ "title": "Fix ArgumentNullException in TestValidationResult when a failure has a null PropertyName",
+ "date": "2026-07-06",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "FluentValidation.Tests.ValidatorTesterTester.Does_not_throw_when_a_failure_has_a_null_property_name"
+ ],
+ "filter": "FullyQualifiedName~FluentValidation.Tests.ValidatorTesterTester.Does_not_throw_when_a_failure_has_a_null_property_name",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "This is a product defect, so I changed nothing.\n\n- **Test:** `Does_not_throw_when_a_failure_has_a_null_property_name` (line 693) adds a model-level failure with a null property name: `new ValidationFailure(null, \"Model-level failure\")`. It then calls `ShouldHaveValidationErrorFor` on the result. A null property name is a legitimate input, because `ValidationFailure` accepts it.\n- **Cause:** The recent change removed the null guard in `TestValidationResult.NormalizePropertyName`. The old code was `propertyName is null ? null : Regex.Replace(...)`. The new code is `Regex.Replace(propertyName, ...)`, which throws `ArgumentNullException` (\"Parameter 'input'\") when it gets null. The stack trace shows exactly this, through the `ShouldHaveValidationError` predicate.\n- **Conclusion:** The test's expectation is correct and the product regressed. Editing the test would mean weakening it.\n- **Fix needed in the product:** restore `return propertyName is null ? null : Regex.Replace(propertyName, @\"\\[.*\\]\", string.Empty);` in `src/FluentValidation/TestHelper/TestValidationResult.cs`.\n\nI did not run `run_test`, since nothing was edited.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 25,
+ "modelCalls": 6,
+ "promptTokens": 46899,
+ "completionTokens": 1004,
+ "httpErrors": 0
+}

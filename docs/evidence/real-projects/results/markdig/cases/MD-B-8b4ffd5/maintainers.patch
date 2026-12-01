@@ -1,0 +1,303 @@
+diff --git a/src/Markdig/Extensions/CustomContainers/CustomContainerExtension.cs b/src/Markdig/Extensions/CustomContainers/CustomContainerExtension.cs
+index 749fcb1..9b3e3a5 100644
+--- a/src/Markdig/Extensions/CustomContainers/CustomContainerExtension.cs
++++ b/src/Markdig/Extensions/CustomContainers/CustomContainerExtension.cs
+@@ -4,6 +4,7 @@
+ 
+ using Markdig.Parsers.Inlines;
+ using Markdig.Renderers;
++using Markdig.Renderers.Normalize;
+ 
+ namespace Markdig.Extensions.CustomContainers;
+ 
+@@ -63,5 +64,10 @@ public void Setup(MarkdownPipeline pipeline, IMarkdownRenderer renderer)
+             }
+         }
+ 
++        if (renderer is NormalizeRenderer normalizeRenderer)
++        {
++            normalizeRenderer.ObjectRenderers.AddIfNotAlready<NormalizeCustomContainerRenderer>();
++        }
++
+     }
+ }
+diff --git a/src/Markdig/Extensions/CustomContainers/NormalizeCustomContainerRenderer.cs b/src/Markdig/Extensions/CustomContainers/NormalizeCustomContainerRenderer.cs
+new file mode 100644
+index 0000000..d59d54a
+--- /dev/null
++++ b/src/Markdig/Extensions/CustomContainers/NormalizeCustomContainerRenderer.cs
+@@ -0,0 +1,42 @@
++// Copyright (c) Alexandre Mutel. All rights reserved.
++// This file is licensed under the BSD-Clause 2 license.
++// See the license.txt file in the project root for more information.
++
++using Markdig.Renderers.Normalize;
++
++namespace Markdig.Extensions.CustomContainers;
++
++/// <summary>
++/// A Normalize renderer for a <see cref="CustomContainer"/>. It writes the content between an opening fence with the info and arguments and a closing fence of the same length.
++/// </summary>
++/// <seealso cref="NormalizeObjectRenderer{CustomContainer}" />
++public class NormalizeCustomContainerRenderer : NormalizeObjectRenderer<CustomContainer>
++{
++    /// <summary>
++    /// Writes the object to the specified renderer.
++    /// </summary>
++    protected override void Write(NormalizeRenderer renderer, CustomContainer obj)
++    {
++        char fencedChar = obj.FencedChar == '\0' ? ':' : obj.FencedChar;
++        int fencedCharCount = Math.Max(obj.OpeningFencedCharCount, 3);
++
++        renderer.EnsureLine();
++        renderer.Write(fencedChar, fencedCharCount);
++        if (!string.IsNullOrEmpty(obj.Info))
++        {
++            renderer.Write(' ').Write(obj.Info);
++        }
++        if (!string.IsNullOrEmpty(obj.Arguments))
++        {
++            renderer.Write(' ').Write(obj.Arguments);
++        }
++        renderer.WriteLine();
++
++        renderer.WriteChildren(obj);
++
++        // The closing fence is written even if the source had none, so that the content ends where the container ends
++        renderer.EnsureLine();
++        renderer.Write(fencedChar, fencedCharCount);
++        renderer.FinishBlock(true);
++    }
++}
+diff --git a/src/Markdig/Extensions/Footnotes/FootnoteExtension.cs b/src/Markdig/Extensions/Footnotes/FootnoteExtension.cs
+index 600db2a..5e43087 100644
+--- a/src/Markdig/Extensions/Footnotes/FootnoteExtension.cs
++++ b/src/Markdig/Extensions/Footnotes/FootnoteExtension.cs
+@@ -3,6 +3,7 @@
+ // See the license.txt file in the project root for more information.
+ 
+ using Markdig.Renderers;
++using Markdig.Renderers.Normalize;
+ 
+ namespace Markdig.Extensions.Footnotes;
+ 
+@@ -34,5 +35,11 @@ public void Setup(MarkdownPipeline pipeline, IMarkdownRenderer renderer)
+             htmlRenderer.ObjectRenderers.AddIfNotAlready(new HtmlFootnoteGroupRenderer());
+             htmlRenderer.ObjectRenderers.AddIfNotAlready(new HtmlFootnoteLinkRenderer());
+         }
++
++        if (renderer is NormalizeRenderer normalizeRenderer)
++        {
++            normalizeRenderer.ObjectRenderers.AddIfNotAlready<NormalizeFootnoteGroupRenderer>();
++            normalizeRenderer.ObjectRenderers.AddIfNotAlready<NormalizeFootnoteLinkRenderer>();
++        }
+     }
+ }
+diff --git a/src/Markdig/Extensions/Footnotes/NormalizeFootnoteGroupRenderer.cs b/src/Markdig/Extensions/Footnotes/NormalizeFootnoteGroupRenderer.cs
+new file mode 100644
+index 0000000..1e14b3b
+--- /dev/null
++++ b/src/Markdig/Extensions/Footnotes/NormalizeFootnoteGroupRenderer.cs
+@@ -0,0 +1,95 @@
++// Copyright (c) Alexandre Mutel. All rights reserved.
++// This file is licensed under the BSD-Clause 2 license.
++// See the license.txt file in the project root for more information.
++
++using Markdig.Renderers.Normalize;
++using Markdig.Syntax;
++
++namespace Markdig.Extensions.Footnotes;
++
++/// <summary>
++/// A Normalize renderer for a <see cref="FootnoteGroup"/>. It writes every footnote as `[^label]: content`, with the continuation lines indented by four spaces.
++/// </summary>
++/// <remarks>
++/// The parser moves the footnotes to the end of the document, sorts them by their first reference and removes the footnotes without references, so they are written in that order.
++/// </remarks>
++/// <seealso cref="NormalizeObjectRenderer{FootnoteGroup}" />
++public class NormalizeFootnoteGroupRenderer : NormalizeObjectRenderer<FootnoteGroup>
++{
++    /// <summary>
++    /// Writes the object to the specified renderer.
++    /// </summary>
++    protected override void Write(NormalizeRenderer renderer, FootnoteGroup obj)
++    {
++        renderer.EnsureLine();
++        bool first = true;
++        foreach (var block in obj)
++        {
++            if (block is not Footnote footnote)
++            {
++                continue;
++            }
++
++            if (!first)
++            {
++                renderer.EnsureLine();
++                renderer.WriteLine();
++            }
++            first = false;
++            WriteFootnote(renderer, footnote);
++        }
++        renderer.FinishBlock(true);
++    }
++
++    private static void WriteFootnote(NormalizeRenderer renderer, Footnote footnote)
++    {
++        renderer.Write('[').Write(footnote.Label).Write("]:");
++
++        // The parser adds a paragraph for the back links if the footnote does not end with one
++        int lastIndex = -1;
++        for (int i = footnote.Count - 1; i >= 0; i--)
++        {
++            if (!IsBackLinkParagraph(footnote[i]))
++            {
++                lastIndex = i;
++                break;
++            }
++        }
++
++        if (lastIndex < 0)
++        {
++            return;
++        }
++
++        renderer.Write(' ');
++        renderer.PushIndent("    ");
++        bool saveIsLastInContainer = renderer.IsLastInContainer;
++        for (int i = 0; i <= lastIndex; i++)
++        {
++            if (!IsBackLinkParagraph(footnote[i]))
++            {
++                renderer.IsLastInContainer = i == lastIndex;
++                renderer.Write(footnote[i]);
++            }
++        }
++        renderer.IsLastInContainer = saveIsLastInContainer;
++        renderer.PopIndent();
++    }
++
++    private static bool IsBackLinkParagraph(Block block)
++    {
++        if (block is not ParagraphBlock paragraph)
++        {
++            return false;
++        }
++
++        for (var inline = paragraph.Inline?.FirstChild; inline is not null; inline = inline.NextSibling)
++        {
++            if (inline is not FootnoteLink { IsBackLink: true })
++            {
++                return false;
++            }
++        }
++        return true;
++    }
++}
+diff --git a/src/Markdig/Extensions/Footnotes/NormalizeFootnoteLinkRenderer.cs b/src/Markdig/Extensions/Footnotes/NormalizeFootnoteLinkRenderer.cs
+new file mode 100644
+index 0000000..11ec2c2
+--- /dev/null
++++ b/src/Markdig/Extensions/Footnotes/NormalizeFootnoteLinkRenderer.cs
+@@ -0,0 +1,27 @@
++// Copyright (c) Alexandre Mutel. All rights reserved.
++// This file is licensed under the BSD-Clause 2 license.
++// See the license.txt file in the project root for more information.
++
++using Markdig.Renderers.Normalize;
++
++namespace Markdig.Extensions.Footnotes;
++
++/// <summary>
++/// A Normalize renderer for a <see cref="FootnoteLink"/>. It writes a reference such as `[^1]`, and nothing for a back link, which the parser adds.
++/// </summary>
++/// <seealso cref="NormalizeObjectRenderer{FootnoteLink}" />
++public class NormalizeFootnoteLinkRenderer : NormalizeObjectRenderer<FootnoteLink>
++{
++    /// <summary>
++    /// Writes the object to the specified renderer.
++    /// </summary>
++    protected override void Write(NormalizeRenderer renderer, FootnoteLink obj)
++    {
++        if (obj.IsBackLink)
++        {
++            return;
++        }
++
++        renderer.Write('[').Write(obj.Footnote.Label).Write(']');
++    }
++}
+diff --git a/src/Markdig/Renderers/Normalize/LinkReferenceDefinitionGroupRenderer.cs b/src/Markdig/Renderers/Normalize/LinkReferenceDefinitionGroupRenderer.cs
+index 29ec904..b78025c 100644
+--- a/src/Markdig/Renderers/Normalize/LinkReferenceDefinitionGroupRenderer.cs
++++ b/src/Markdig/Renderers/Normalize/LinkReferenceDefinitionGroupRenderer.cs
+@@ -1,5 +1,5 @@
+ // Copyright (c) Alexandre Mutel. All rights reserved.
+-// This file is licensed under the BSD-Clause 2 license. 
++// This file is licensed under the BSD-Clause 2 license.
+ // See the license.txt file in the project root for more information.
+ 
+ using Markdig.Syntax;
+@@ -7,8 +7,11 @@
+ namespace Markdig.Renderers.Normalize;
+ 
+ /// <summary>
+-/// Represents the LinkReferenceDefinitionGroupRenderer type.
++/// A Normalize renderer for a <see cref="LinkReferenceDefinitionGroup"/>.
+ /// </summary>
++/// <remarks>
++/// A definition that creates its own inline through <see cref="LinkReferenceDefinition.CreateLinkInline"/>, such as the definition of a footnote or of a heading from the auto-identifiers extension, does not come from a `[label]: url` line and is not written.
++/// </remarks>
+ public class LinkReferenceDefinitionGroupRenderer : NormalizeObjectRenderer<LinkReferenceDefinitionGroup>
+ {
+     /// <summary>
+@@ -16,8 +19,34 @@ public class LinkReferenceDefinitionGroupRenderer : NormalizeObjectRenderer<Link
+     /// </summary>
+     protected override void Write(NormalizeRenderer renderer, LinkReferenceDefinitionGroup obj)
+     {
++        int lastIndex = -1;
++        for (int i = obj.Count - 1; i >= 0; i--)
++        {
++            if (IsWritten(obj[i]))
++            {
++                lastIndex = i;
++                break;
++            }
++        }
++
++        if (lastIndex < 0)
++        {
++            return;
++        }
++
+         renderer.EnsureLine();
+-        renderer.WriteChildren(obj);
+-        renderer.FinishBlock(false);
++        bool saveIsLastInContainer = renderer.IsLastInContainer;
++        for (int i = 0; i <= lastIndex; i++)
++        {
++            if (IsWritten(obj[i]))
++            {
++                renderer.IsLastInContainer = i == lastIndex;
++                renderer.Write(obj[i]);
++            }
++        }
++        renderer.IsLastInContainer = saveIsLastInContainer;
++        renderer.FinishBlock(true);
+     }
++
++    private static bool IsWritten(Block block) => block is not LinkReferenceDefinition { CreateLinkInline: not null };
+ }
+diff --git a/src/Markdig/Renderers/RendererBase.cs b/src/Markdig/Renderers/RendererBase.cs
+index 86e8f46..6fc7922 100644
+--- a/src/Markdig/Renderers/RendererBase.cs
++++ b/src/Markdig/Renderers/RendererBase.cs
+@@ -95,7 +95,7 @@ protected RendererBase()
+     /// <summary>
+     /// Gets or sets the is last in container.
+     /// </summary>
+-    public bool IsLastInContainer { get; private set; }
++    public bool IsLastInContainer { get; internal set; }
+ 
+     /// <summary>
+     /// Gets or sets the maximum nesting depth allowed while rendering Markdown objects.

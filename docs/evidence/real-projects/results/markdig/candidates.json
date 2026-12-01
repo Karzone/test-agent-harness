@@ -1,0 +1,2460 @@
+[
+ {
+  "sha": "743e6f75658a56883281a25f637901eb36a6c9f3",
+  "title": "Add DebuggerDisplay summaries for syntax nodes (#982)",
+  "date": "2026-11-23",
+  "productFiles": [
+   "src/Markdig/Syntax/Block.cs",
+   "src/Markdig/Syntax/ContainerBlock.cs",
+   "src/Markdig/Syntax/FencedCodeBlock.cs",
+   "src/Markdig/Syntax/HeadingBlock.cs",
+   "src/Markdig/Syntax/Inlines/Inline.cs",
+   "src/Markdig/Syntax/Inlines/LineBreakInline.cs",
+   "src/Markdig/Syntax/LeafBlock.cs",
+   "src/Markdig/Syntax/ListBlock.cs",
+   "src/Markdig/Syntax/ListItemBlock.cs",
+   "src/Markdig/Syntax/MarkdownObject.cs",
+   "src/Markdig/Syntax/QuoteBlock.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestDebuggerDisplay.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "only adds tests; no existing test was modified"
+ },
+ {
+  "sha": "df722d0deb14f5140ac2c2a54e0bdf9d95adad43",
+  "title": "Add TOML front matter support (#980)",
+  "date": "2026-11-22",
+  "productFiles": [
+   "src/Markdig/Extensions/Toml/TomlFrontMatterBlock.cs",
+   "src/Markdig/Extensions/Toml/TomlFrontMatterExtension.cs",
+   "src/Markdig/Extensions/Toml/TomlFrontMatterParser.cs",
+   "src/Markdig/Extensions/Yaml/FrontMatterParser.cs",
+   "src/Markdig/Extensions/Yaml/YamlFrontMatterBlock.cs",
+   "src/Markdig/Extensions/Yaml/YamlFrontMatterParser.cs",
+   "src/Markdig/Extensions/Yaml/YamlFrontMatterRoundtripRenderer.cs",
+   "src/Markdig/MarkdownExtensions.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestTomlFrontMatterExtension.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "only adds tests; no existing test was modified"
+ },
+ {
+  "sha": "28d18567ebbc5cbb4bdac0538ebf0e5bf8cc9938",
+  "title": "Add ConfigureHtmlRenderer to MarkdownPipelineBuilder (#385) (#979)",
+  "date": "2026-11-22",
+  "productFiles": [
+   "src/Markdig/Extensions/TextRenderer/ConfigureHtmlRendererExtension.cs",
+   "src/Markdig/Markdown.cs",
+   "src/Markdig/MarkdownExtensions.cs",
+   "src/Markdig/MarkdownPipeline.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestConfigureHtmlRenderer.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "only adds tests; no existing test was modified"
+ },
+ {
+  "sha": "e244cd0d89475f91e7c682d15dee603fffb7a422",
+  "title": "Treat - and + as punctuation for * and _ emphasis flanking (#981)",
+  "date": "2026-11-22",
+  "productFiles": [
+   "src/Markdig/Helpers/CharHelper.cs",
+   "src/Markdig/Parsers/Inlines/EmphasisInlineParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestEmphasisPlus.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 28
+ },
+ {
+  "sha": "797ae6637eb85a3a6cf94c285344e41760a076fc",
+  "title": "Fix empty paragraph before pipe tables with trailing pipes (#978)",
+  "date": "2026-11-14",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestPipeTable.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph"
+  ],
+  "filter": "FullyQualifiedName~Markdig.Tests.TestPipeTable.TableWithEmphasisAndTrailingLonePipeHasNoLeadingParagraph",
+  "badBase": "797ae6637eb85a3a6cf94c285344e41760a076fc",
+  "goodSha": "797ae6637eb85a3a6cf94c285344e41760a076fc",
+  "mineSeconds": 34
+ },
+ {
+  "sha": "ac4f83e79d3829e7d181ec360e07afc3101d4dd0",
+  "title": "Simplify OrderedList.Replace and renderer setup. (#976)",
+  "date": "2026-11-08",
+  "productFiles": [
+   "src/Markdig/Extensions/Footers/FooterExtension.cs",
+   "src/Markdig/Extensions/Footnotes/FootnoteExtension.cs",
+   "src/Markdig/Helpers/OrderedList.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "8b4ffd59be3c5d7e80b5c097ec384e7c583ceb0f",
+  "title": "Fix Markdown.Normalize for custom containers and footnotes",
+  "date": "2026-11-04",
+  "productFiles": [
+   "src/Markdig/Extensions/CustomContainers/CustomContainerExtension.cs",
+   "src/Markdig/Extensions/CustomContainers/NormalizeCustomContainerRenderer.cs",
+   "src/Markdig/Extensions/Footnotes/FootnoteExtension.cs",
+   "src/Markdig/Extensions/Footnotes/NormalizeFootnoteGroupRenderer.cs",
+   "src/Markdig/Extensions/Footnotes/NormalizeFootnoteLinkRenderer.cs",
+   "src/Markdig/Renderers/Normalize/LinkReferenceDefinitionGroupRenderer.cs",
+   "src/Markdig/Renderers/RendererBase.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestNormalize.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 4,
+  "allFailing": [
+   "Markdig.Tests.TestNormalize.AdvancedExtensionsKeepHtml",
+   "Markdig.Tests.TestNormalize.AutoIdentifiersDoNotEmitGeneratedLinkReferenceDefinitionsBesideParsedOnes",
+   "Markdig.Tests.TestNormalize.CustomContainer",
+   "Markdig.Tests.TestNormalize.Footnotes"
+  ],
+  "filter": "FullyQualifiedName~Markdig.Tests.TestNormalize.AdvancedExtensionsKeepHtml|FullyQualifiedName~Markdig.Tests.TestNormalize.AutoIdentifiersDoNotEmitGeneratedLinkReferenceDefinitionsBesideParsedOnes|FullyQualifiedName~Markdig.Tests.TestNormalize.CustomContainer|FullyQualifiedName~Markdig.Tests.TestNormalize.Footnotes",
+  "badBase": "8b4ffd59be3c5d7e80b5c097ec384e7c583ceb0f",
+  "goodSha": "8b4ffd59be3c5d7e80b5c097ec384e7c583ceb0f",
+  "mineSeconds": 40
+ },
+ {
+  "sha": "58d9752a6e4f5a3933987f1f5b5b302e74dbb568",
+  "title": "Add Table of Contents Extension (#975)",
+  "date": "2026-11-04",
+  "productFiles": [
+   "src/Markdig/Extensions/TableOfContents/HtmlTableOfContentsRenderer.cs",
+   "src/Markdig/Extensions/TableOfContents/NormalizeTableOfContentsRenderer.cs",
+   "src/Markdig/Extensions/TableOfContents/TableOfContentsBlock.cs",
+   "src/Markdig/Extensions/TableOfContents/TableOfContentsEntry.cs",
+   "src/Markdig/Extensions/TableOfContents/TableOfContentsExtension.cs",
+   "src/Markdig/Extensions/TableOfContents/TableOfContentsListKind.cs",
+   "src/Markdig/Extensions/TableOfContents/TableOfContentsOptions.cs",
+   "src/Markdig/MarkdownExtensions.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/TableOfContentsSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/TableOfContentsSpecs.md",
+   "src/Markdig.Tests/Specs/readme.md",
+   "src/Markdig.Tests/TestTableOfContents.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 29
+ },
+ {
+  "sha": "bbf197eaf3c96b9a6ada6532ec970b59751ca9c6",
+  "title": "Fix doc and rename ParseSetexHeadings to ParseSetextHeadings (#973)",
+  "date": "2026-10-28",
+  "productFiles": [
+   "src/Markdig/Extensions/Alerts/AlertBlockRenderer.cs",
+   "src/Markdig/Extensions/AutoIdentifiers/AutoIdentifierExtension.cs",
+   "src/Markdig/MarkdownExtensions.cs",
+   "src/Markdig/Parsers/ParagraphBlockParser.cs",
+   "src/Markdig/Parsers/ThematicBreakParser.cs",
+   "src/Markdig/Syntax/ContainerBlock.cs",
+   "src/Markdig/Syntax/LeafBlock.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "also changes build files: src/Markdig/Markdig.targets"
+ },
+ {
+  "sha": "8946b42492efc99307bc5d21d3e0eb19b540e6c5",
+  "title": "Fix autolink scheme length check to allow 2 to 32 characters (#971)",
+  "date": "2026-10-28",
+  "productFiles": [
+   "src/Markdig/Helpers/LinkHelper.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestLinkHelper.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 1,
+  "allFailing": [
+   "Markdig.Tests.TestLinkHelper.TestAutoLinkUrlSchemeLength"
+  ],
+  "filter": "FullyQualifiedName~Markdig.Tests.TestLinkHelper.TestAutoLinkUrlSchemeLength",
+  "badBase": "8946b42492efc99307bc5d21d3e0eb19b540e6c5",
+  "goodSha": "8946b42492efc99307bc5d21d3e0eb19b540e6c5",
+  "mineSeconds": 34
+ },
+ {
+  "sha": "a973d0e43097c2e7a035f9773c642b761d4abfcb",
+  "title": "Fix renderers writing HTML when HTML output is disabled (#972)",
+  "date": "2026-10-28",
+  "productFiles": [
+   "src/Markdig/Extensions/CustomContainers/HtmlCustomContainerInlineRenderer.cs",
+   "src/Markdig/Extensions/Footnotes/HtmlFootnoteGroupRenderer.cs",
+   "src/Markdig/Extensions/Footnotes/HtmlFootnoteLinkRenderer.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestImageAltText.cs",
+   "src/Markdig.Tests/TestPlainText.cs"
+  ],
+  "category": "product-bug",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "Markdig.Tests.TestImageAltText.TestImageHtmlAltTextWithExtensions",
+   "Markdig.Tests.TestPlainText.TestPlainWithExtensions"
+  ],
+  "filter": "FullyQualifiedName~Markdig.Tests.TestImageAltText.TestImageHtmlAltTextWithExtensions|FullyQualifiedName~Markdig.Tests.TestPlainText.TestPlainWithExtensions",
+  "badBase": "a973d0e43097c2e7a035f9773c642b761d4abfcb",
+  "goodSha": "a973d0e43097c2e7a035f9773c642b761d4abfcb",
+  "mineSeconds": 33
+ },
+ {
+  "sha": "f36a2548d19b454cc2a367fd4bf024885832be02",
+  "title": "Fix thematic break inside a list item closing the list (#970)",
+  "date": "2026-10-28",
+  "productFiles": [
+   "src/Markdig/Parsers/ListBlockParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "ac2134b46a869bd6051e79fa96d92b6147f507c8",
+  "title": "Fix tabs after quote markers and in fenced code indentation (#974)",
+  "date": "2026-10-28",
+  "productFiles": [
+   "src/Markdig/Parsers/BlockProcessor.cs",
+   "src/Markdig/Parsers/FencedCodeBlockParser.cs",
+   "src/Markdig/Parsers/QuoteBlockParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs",
+   "src/Markdig.Tests/RoundtripSpecs/TestQuoteBlock.cs",
+   "src/Markdig.Tests/TestFencedCodeBlocks.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "9900e46eacd9e17ba32f1b441a349bcab61777af",
+  "title": "Fix unescaped source URL in media links (#969)",
+  "date": "2026-10-23",
+  "productFiles": [
+   "src/Markdig/Extensions/MediaLinks/MediaLinkExtension.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestMediaLinks.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "18037fea21dbe4c0df841cba7703b5def53bd2b8",
+  "title": "Fix escaped backslash in info strings (#967)",
+  "date": "2026-10-23",
+  "productFiles": [
+   "src/Markdig/Helpers/HtmlHelper.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestFencedCodeBlocks.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "13b2d9a53b8fe64eeae61b25f5111b60e3786d56",
+  "title": "Add relative file links extension (#897) (#968)",
+  "date": "2026-10-23",
+  "productFiles": [
+   "src/Markdig/Extensions/RelativeFileLinks/RelativeFileLinkExtension.cs",
+   "src/Markdig/Extensions/RelativeFileLinks/RelativeFileLinkOptions.cs",
+   "src/Markdig/MarkdownExtensions.cs",
+   "src/Markdig/Renderers/Html/Inlines/AutolinkInlineRenderer.cs",
+   "src/Markdig/Renderers/HtmlRenderer.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/RelativeFileLinkSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/RelativeFileLinkSpecs.md",
+   "src/Markdig.Tests/Specs/readme.md",
+   "src/Markdig.Tests/TestLinkRewriter.cs",
+   "src/Markdig.Tests/TestRelativeFileLinks.cs",
+   "src/Markdig.Tests/TestRelativeUrlReplacement.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 29
+ },
+ {
+  "sha": "96a7f45adaba1594b64fd21db78f79c5acda324a",
+  "title": "Fix trimming of Unicode whitespace other than spaces and tabs (#966)",
+  "date": "2026-10-23",
+  "productFiles": [
+   "src/Markdig/Helpers/StringSlice.cs",
+   "src/Markdig/Parsers/FencedBlockParserBase.cs",
+   "src/Markdig/Parsers/HeadingBlockParser.cs",
+   "src/Markdig/Parsers/ParagraphBlockParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestCodeInline.cs",
+   "src/Markdig.Tests/TestFencedCodeBlocks.cs",
+   "src/Markdig.Tests/TestUnicodeWhitespaceTrimming.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "6a410393ba74c5da30e21202a3a4ea463216829d",
+  "title": "Fix FindClosestBlock/FindBlockAtPosition with definition groups (#677) (#962)",
+  "date": "2026-10-19",
+  "productFiles": [
+   "src/Markdig/Syntax/BlockExtensions.cs",
+   "src/Markdig/Syntax/LinkReferenceDefinitionExtensions.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestPragmaLines.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "55e9ec7a7a12f6f72ecccd68fb3527fc5743980f",
+  "title": "Add IsAotCompatible for net8.0 and later targets (#963)",
+  "date": "2026-10-19",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "f1381b61f3bb7b738759b61b7f5eb505f3f6f559",
+  "title": "Fix setext underlines in block quotes and list items (#965)",
+  "date": "2026-10-19",
+  "productFiles": [
+   "src/Markdig/Parsers/ParagraphBlockParser.cs",
+   "src/Markdig/Parsers/ThematicBreakParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs",
+   "src/Markdig.Tests/RoundtripSpecs/TestSetextHeading.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "78d68077bd7ec90fabd62fdee24513c97977bce3",
+  "title": "Fix setext heading line breaks and indented lazy quote lines (#964)",
+  "date": "2026-10-19",
+  "productFiles": [
+   "src/Markdig/Parsers/Inlines/LineBreakInlineParser.cs",
+   "src/Markdig/Parsers/ParagraphBlockParser.cs",
+   "src/Markdig/Parsers/QuoteBlockParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs",
+   "src/Markdig.Tests/RoundtripSpecs/TestQuoteBlock.cs",
+   "src/Markdig.Tests/RoundtripSpecs/TestSetextHeading.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "ccb9d8593f7a0aac232342a6705e8afc8c4f374d",
+  "title": "Fix concurrent spec generation in parallel builds",
+  "date": "2026-10-16",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "b58e83b427f0075b18256883eb1a7ab96a3e2b50",
+  "title": "Update doc for definition-list continuation rules",
+  "date": "2026-10-16",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a998839f543d12f5633f51c657102a8fb84a7a61",
+  "title": "Fix definition paragraphs inside tight lists",
+  "date": "2026-10-16",
+  "productFiles": [
+   "src/Markdig/Extensions/DefinitionLists/HtmlDefinitionListRenderer.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestDefinitionLists.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "d33c703de0f776b9fae8181cb0afd29de50dc847",
+  "title": "Fix CommonMark inline HTML declarations",
+  "date": "2026-10-16",
+  "productFiles": [
+   "src/Markdig/Helpers/HtmlHelper.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestHtmlHelper.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "2fec2085894e08d0d068fe172e75bd34c3b01c38",
+  "title": "Fix empty list items with trailing marker whitespace",
+  "date": "2026-10-16",
+  "productFiles": [
+   "src/Markdig/Parsers/ListBlockParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "05e638f9081b7275ffffb8f751ca229c89a43a9f",
+  "title": "Fix CommonMark closing-tag block starts and whitespace",
+  "date": "2026-10-15",
+  "productFiles": [
+   "src/Markdig/Helpers/HtmlHelper.cs",
+   "src/Markdig/Parsers/HtmlBlockParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestHtmlCodeBlocks.cs",
+   "src/Markdig.Tests/TestHtmlHelper.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "d5462ae54ff28a1896aaa3a5de9cecfe1f57719c",
+  "title": "Fix CommonMark HTML block start character classes",
+  "date": "2026-10-15",
+  "productFiles": [
+   "src/Markdig/Parsers/HtmlBlockParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestHtmlCodeBlocks.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "e068f060a4dc4a8b36cf841c2b5dcf09bd976ea3",
+  "title": "Fix definition-list marker whitespace requirements (#959)",
+  "date": "2026-10-15",
+  "productFiles": [
+   "src/Markdig/Extensions/DefinitionLists/DefinitionListParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/DefinitionListSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/DefinitionListSpecs.md",
+   "src/Markdig.Tests/TestDefinitionLists.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "76afbbfc424691877c821761d5468cc00ee43a50",
+  "title": "Fix empty list items after closed paragraphs (#961)",
+  "date": "2026-10-15",
+  "productFiles": [
+   "src/Markdig/Parsers/ListBlockParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs",
+   "src/Markdig.Tests/TestSourcePosition.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "cdf8aedd830205db3621e46ad10b34fa8ddeb643",
+  "title": "Fix HTML block whitespace terminators and roundtripping (#960)",
+  "date": "2026-10-15",
+  "productFiles": [
+   "src/Markdig/Parsers/HtmlBlockParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestHtmlCodeBlocks.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "55edc078e6c20b41378dafe67524297fd75dd256",
+  "title": "Fix grid-table open last-cell boundaries (#958)",
+  "date": "2026-10-15",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/GridTableParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "1211a1ac7f0325cbf6a8f938cc65a0370159b1f3",
+  "title": "Fix definition-list continuation markers and source locations (#957)",
+  "date": "2026-10-15",
+  "productFiles": [
+   "src/Markdig/Extensions/DefinitionLists/DefinitionListParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/DefinitionListSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/DefinitionListSpecs.md",
+   "src/Markdig.Tests/TestDefinitionLists.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "56e9c238584a44a169f174c881855c049768634c",
+  "title": "Use NuGet Trusted Publishing via dotnet-releaser",
+  "date": "2026-09-20",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "c6b186b4ce23be8b8b4275e17aff15ab42c91acc",
+  "title": "Bump deps",
+  "date": "2026-09-20",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "96b024c2d61853fddee2aa3151ba011f4b80a504",
+  "title": "Fix tests warnings",
+  "date": "2026-09-20",
+  "productFiles": [],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "237ef72a0fae205976f11607dbd879ba1e47cb81",
+  "title": "Reject emoji-parsing if the slice ends with `**` (#947)",
+  "date": "2026-09-20",
+  "productFiles": [
+   "src/Markdig/Extensions/Emoji/EmojiParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestEmojiEmphasis.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "only adds tests; no existing test was modified"
+ },
+ {
+  "sha": "86866b919c51f873ebe40b7d8a48cf7d26c44f18",
+  "title": "Fix strict GFM tables against native cmark-gfm",
+  "date": "2026-09-19",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/GfmPipeTableParser.cs",
+   "src/Markdig/Extensions/Tables/PipeTableExtension.cs",
+   "src/Markdig/Parsers/InlineProcessor.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/AutolinkInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/LinkInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/LiteralInlineRenderer.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Markdig.Tests.csproj",
+   "src/Markdig.Tests/Specs/GfmPipeTableDifferential.json",
+   "src/Markdig.Tests/Specs/PipeTableGfmSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/PipeTableGfmSpecs.md",
+   "src/Markdig.Tests/TestGfmPipeTableDifferential.cs",
+   "src/Markdig.Tests/TestGfmPipeTables.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "also changes build files: src/Markdig.Tests/Markdig.Tests.csproj, tools/GfmTableDifferential/GfmTableDifferential.csproj"
+ },
+ {
+  "sha": "14cd25c744d282b89f3d72b1780d083d4208b8b8",
+  "title": "Add strict GFM pipe table parsing mode",
+  "date": "2026-09-19",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/GfmPipeTableParser.cs",
+   "src/Markdig/Extensions/Tables/NormalizeTableRenderer.cs",
+   "src/Markdig/Extensions/Tables/PipeTableExtension.cs",
+   "src/Markdig/Extensions/Tables/PipeTableOptions.cs",
+   "src/Markdig/MarkdownExtensions.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/CodeInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/NormalizeHtmlInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/NormalizeRenderer.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/GfmTableSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/GfmTableSpecs.md",
+   "src/Markdig.Tests/Specs/PipeTableGfmSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/PipeTableGfmSpecs.md",
+   "src/Markdig.Tests/TestGfmPipeTables.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "Markdig.Tests.Specs.GFMPipeTables.TestExtensionsGfmPipeTable.ExtensionsGfmPipeTable_Example020",
+   "Markdig.Tests.Specs.GFMPipeTables.TestExtensionsGfmPipeTable.ExtensionsGfmPipeTable_Example021"
+  ],
+  "filter": "FullyQualifiedName~Markdig.Tests.Specs.GFMPipeTables.TestExtensionsGfmPipeTable.ExtensionsGfmPipeTable_Example020|FullyQualifiedName~Markdig.Tests.Specs.GFMPipeTables.TestExtensionsGfmPipeTable.ExtensionsGfmPipeTable_Example021",
+  "badBase": "ad7cc00ac35254eac4164291ee5b53d3f2f5c1eb",
+  "goodSha": "14cd25c744d282b89f3d72b1780d083d4208b8b8",
+  "mineSeconds": 32
+ },
+ {
+  "sha": "ad7cc00ac35254eac4164291ee5b53d3f2f5c1eb",
+  "title": "Fix partially empty pipe table separator regression (#955)",
+  "date": "2026-09-19",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/NormalizeTableRenderer.cs",
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs",
+   "src/Markdig/Extensions/Tables/TableColumnDefinition.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/PipeTableSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/PipeTableSpecs.md",
+   "src/Markdig.Tests/TestNormalize.cs",
+   "src/Markdig.Tests/TestPipeTable.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "6168275c3f0a77605d8ad53dcd5ce66f86651b46",
+  "title": "Add Normalization Support for PipeTables (GFM) (#954)",
+  "date": "2026-09-19",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/NormalizeTableRenderer.cs",
+   "src/Markdig/Extensions/Tables/PipeTableExtension.cs",
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs",
+   "src/Markdig/Extensions/Tables/TableColumnDefinition.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestNormalize.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 24
+ },
+ {
+  "sha": "209b347ac2c83001da70ff3265062c96ac002796",
+  "title": "Fix indent on first list item (#482) (#953)",
+  "date": "2026-09-19",
+  "productFiles": [
+   "src/Markdig/Renderers/Normalize/ListRenderer.cs",
+   "src/Markdig/Renderers/Normalize/QuoteBlockRenderer.cs",
+   "src/Markdig/Renderers/TextRendererBase.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestNormalize.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "27b8c9eb56f0dd29815479f52c1760b6b7ad1db9",
+  "title": "Fix: keep trailing content out of an unmatched emphasis closer (#743) (#950)",
+  "date": "2026-09-19",
+  "productFiles": [
+   "src/Markdig/Parsers/Inlines/EmphasisInlineParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestEmphasisRoundtrip.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "baa95a9ca3fcac1a40eee91752e8724b1ed5e4cc",
+  "title": "Fix heading auto-link hijacking nested link labels (#668) (#949)",
+  "date": "2026-09-19",
+  "productFiles": [
+   "src/Markdig/Extensions/AutoIdentifiers/HeadingLinkReferenceDefinition.cs",
+   "src/Markdig/Parsers/Inlines/LinkInlineParser.cs",
+   "src/Markdig/Polyfills/IsExternalInit.cs",
+   "src/Markdig/Syntax/LinkReferenceDefinition.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestAutoLinks.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "b07b98e1b799db0daec908ebed91bf0cb62a00e1",
+  "title": "Update 3rd party extensions (#945)",
+  "date": "2026-08-18",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "fc705234fa211d179ee1d5e7656b51ab99f70ca9",
+  "title": "Fix emoji table alignment regression (#943)",
+  "date": "2026-06-18",
+  "productFiles": [
+   "src/Markdig/Extensions/Emoji/EmojiExtension.cs",
+   "src/Markdig/Extensions/Tables/PipeTableExtension.cs",
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestCustomEmojis.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "25506f20d96f214f951ac2d881550d8b883bf9f0",
+  "title": "Fix plus superscript parsing (#791)",
+  "date": "2026-06-17",
+  "productFiles": [
+   "src/Markdig/Helpers/CharHelper.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/EmphasisExtraSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/EmphasisExtraSpecs.md"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "50061841a45e142192362131c9ed2ea6043f302e",
+  "title": "Fix LinkHelper non-ASCII urilize (#942)",
+  "date": "2026-06-17",
+  "productFiles": [
+   "src/Markdig/Helpers/LinkHelper.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestLinkHelper.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "bc4e399087e19ddbbdf95dc698bec7f752b3c8e5",
+  "title": "Fix blockquote ordered list parsing (#887)",
+  "date": "2026-06-13",
+  "productFiles": [
+   "src/Markdig/Parsers/BlockProcessor.cs",
+   "src/Markdig/Parsers/ListBlockParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "9dffce52b61068c4451399068f72cdad34f79bdb",
+  "title": "Fix NormalizeRenderer auto identifiers output (#930)",
+  "date": "2026-06-13",
+  "productFiles": [
+   "src/Markdig/Extensions/AutoIdentifiers/AutoIdentifierExtension.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestNormalize.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "d7f13b03cf77d7abadf70c5b9aa310991d5fcfe7",
+  "title": "Fix configurable nesting depth limit (#892)",
+  "date": "2026-06-13",
+  "productFiles": [
+   "src/Markdig/Helpers/ThrowHelper.cs",
+   "src/Markdig/MarkdownPipeline.cs",
+   "src/Markdig/MarkdownPipelineBuilder.cs",
+   "src/Markdig/Parsers/MarkdownParser.cs",
+   "src/Markdig/Renderers/RendererBase.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "b83641351f67e2c2f240167f9314aeb354714dad",
+  "title": "Fix roundtrip autolink URLs (#919)",
+  "date": "2026-06-13",
+  "productFiles": [
+   "src/Markdig/Renderers/Roundtrip/Inlines/LinkInlineRenderer.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/RoundtripSpecs/Inlines/TestAutoLinkInline.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "0f98267a8519ee6563dceae5ee31db3d60d2844f",
+  "title": "Fix pipe table cells with unmatched subscript (#932)",
+  "date": "2026-06-13",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/PipeTableExtension.cs",
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestPipeTable.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "fcbf8170633e7e1025a37718af9c253698166b52",
+  "title": "Fix CJK emphasis after HTML entity newlines (#941)",
+  "date": "2026-06-13",
+  "productFiles": [
+   "src/Markdig/Parsers/Inlines/EmphasisInlineParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestCjkFriendlyEmphasis.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "5dca4149a518a385f40dc7b11a2a86cd4452df4b",
+  "title": "Update AGENTS.md",
+  "date": "2026-06-13",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "31c2baadd084359060e6ecfd21d4a819fd1944d2",
+  "title": "Update readme with Alert extension details (#940)",
+  "date": "2026-06-04",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d72da576ea0200d83cba722a161a0c24d4e7d794",
+  "title": "add InferColumnWidthsFromSeparator docs (#939)",
+  "date": "2026-05-19",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "be4da8b42dfdf4d5009c372d814ac2b9f968a8d2",
+  "title": "Remove old changelog.md",
+  "date": "2026-05-12",
+  "productFiles": [],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "7dceff2130d81a41b3ec4354c7e146ad9d790a8c",
+  "title": "Add opt-in support for nested alert blocks (#938)",
+  "date": "2026-05-07",
+  "productFiles": [
+   "src/Markdig/Extensions/Alerts/AlertExtension.cs",
+   "src/Markdig/Extensions/Alerts/AlertInlineParser.cs",
+   "src/Markdig/MarkdownExtensions.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 23
+ },
+ {
+  "sha": "3d6993320588a0cb0b12aaa7adcb48a4849da860",
+  "title": "Attribute with StringSyntax (#937)",
+  "date": "2026-04-20",
+  "productFiles": [
+   "src/Markdig/Markdown.cs",
+   "src/Markdig/Parsers/MarkdownParser.cs",
+   "src/Markdig/Polyfills/StringSyntaxAttribute.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "5365879a23c9f680b9ca6926783daa3f73795dc5",
+  "title": "Fix AbbreviationExtension corrupting emphasis/bold/italic resolution (#935) (#936)",
+  "date": "2026-04-20",
+  "productFiles": [
+   "src/Markdig/Extensions/Abbreviations/AbbreviationParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/AbbreviationSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/AbbreviationSpecs.md",
+   "src/Markdig.Tests/TestSourcePosition.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "a9bd7c6a5e1a0bd0992555ce3aeeafb4d4aee438",
+  "title": "Fix to calculate LinkReferenceDefinition span positions from StringLineGroup.Lines (#931)",
+  "date": "2026-03-24",
+  "productFiles": [
+   "src/Markdig/Helpers/StringLineGroup.cs",
+   "src/Markdig/Parsers/ParagraphBlockParser.cs",
+   "src/Markdig/Renderers/TextRendererBase.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/RoundtripSpecs/TestLinkReferenceDefinition.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "7cb7583fd774d5d10ad916f55da275f7977e8266",
+  "title": "Fix emoji not rendering in table cells (#928)",
+  "date": "2026-03-04",
+  "productFiles": [
+   "src/Markdig/Extensions/Emoji/EmojiParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/EmojiSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/EmojiSpecs.md",
+   "src/Markdig.Tests/TestCustomEmojis.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "bddaa55da1e61faaeab6c03c86941bb95f83f1a6",
+  "title": "docs(site): document CJK friendly emphasis extension",
+  "date": "2026-03-01",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "6d5a12486304695da7d18c630f2ae3c474a75305",
+  "title": "Add CJK-friendly Emphasis Extension (#921)",
+  "date": "2026-03-01",
+  "productFiles": [
+   "src/Markdig/Helpers/CharHelper.cs",
+   "src/Markdig/MarkdownExtensions.cs",
+   "src/Markdig/Parsers/Inlines/EmphasisInlineParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Markdig.Tests.csproj",
+   "src/Markdig.Tests/Specs/CJKFriendlyEmphasis.generated.cs",
+   "src/Markdig.Tests/Specs/CJKFriendlyEmphasis.md",
+   "src/Markdig.Tests/Specs/readme.md",
+   "src/Markdig.Tests/TestCjkFriendlyEmphasis.cs",
+   "src/Markdig.Tests/TestStringSlice.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: src/Markdig.Tests/Markdig.Tests.csproj"
+ },
+ {
+  "sha": "7959e3b9129f9ad5e7b5b4c2bad149060381c01c",
+  "title": "Reject pipe-only rows as pipe table separators (Fixes #927)",
+  "date": "2026-02-28",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/PipeTableSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/PipeTableSpecs.md"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "391e03b8d0222bdad14f94c37b831bfde1bdc078",
+  "title": "Update readme",
+  "date": "2026-02-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "361231dc9ee843d60c400cb1ff5fb19498f2a4c1",
+  "title": "Fix ci",
+  "date": "2026-02-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "3167f8ef98ff4a83dcb3b980bdf3fa8feeef5804",
+  "title": "Add missing markdown example",
+  "date": "2026-02-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "682a30c1fed5dee4448108db73a2b3ba8f5721b3",
+  "title": "Add mermaid and katex",
+  "date": "2026-02-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "162c0d22646e461121874fad870023b45b88f7bc",
+  "title": "Simplify NuGet description (#925)",
+  "date": "2026-02-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "f735314a772e40fd5e4cb82f0a1b32a4fbf1b852",
+  "title": "Improve site documentation accuracy and structure",
+  "date": "2026-02-22",
+  "productFiles": [
+   "src/Markdig/apidocs/Markdig.Extensions.NoRefLinks.md"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "5de7e42a86fbf2cbe0177b108ae023eb76a4923f",
+  "title": "Add namespace API docs for Markdig",
+  "date": "2026-02-22",
+  "productFiles": [
+   "src/Markdig/apidocs/Markdig.Extensions.Abbreviations.md",
+   "src/Markdig/apidocs/Markdig.Extensions.Alerts.md",
+   "src/Markdig/apidocs/Markdig.Extensions.AutoIdentifiers.md",
+   "src/Markdig/apidocs/Markdig.Extensions.AutoLinks.md",
+   "src/Markdig/apidocs/Markdig.Extensions.Bootstrap.md",
+   "src/Markdig/apidocs/Markdig.Extensions.Citations.md",
+   "src/Markdig/apidocs/Markdig.Extensions.CustomContainers.md",
+   "src/Markdig/apidocs/Markdig.Extensions.DefinitionLists.md",
+   "src/Markdig/apidocs/Markdig.Extensions.Diagrams.md",
+   "src/Markdig/apidocs/Markdig.Extensions.Emoji.md",
+   "src/Markdig/apidocs/Markdig.Extensions.EmphasisExtras.md",
+   "src/Markdig/apidocs/Markdig.Extensions.Figures.md",
+   "src/Markdig/apidocs/Markdig.Extensions.Footers.md",
+   "src/Markdig/apidocs/Markdig.Extensions.Footnotes.md",
+   "src/Markdig/apidocs/Markdig.Extensions.GenericAttributes.md",
+   "src/Markdig/apidocs/Markdig.Extensions.Globalization.md",
+   "src/Markdig/apidocs/Markdig.Extensions.Hardlines.md",
+   "src/Markdig/apidocs/Markdig.Extensions.JiraLinks.md",
+   "src/Markdig/apidocs/Markdig.Extensions.ListExtras.md",
+   "src/Markdig/apidocs/Markdig.Extensions.Mathematics.md",
+   "src/Markdig/apidocs/Markdig.Extensions.MediaLinks.md",
+   "src/Markdig/apidocs/Markdig.Extensions.NoRefLinks.md",
+   "src/Markdig/apidocs/Markdig.Extensions.NonAsciiNoEscape.md",
+   "src/Markdig/apidocs/Markdig.Extensions.PragmaLines.md",
+   "src/Markdig/apidocs/Markdig.Extensions.ReferralLinks.md",
+   "src/Markdig/apidocs/Markdig.Extensions.SelfPipeline.md",
+   "src/Markdig/apidocs/Markdig.Extensions.SmartyPants.md",
+   "src/Markdig/apidocs/Markdig.Extensions.Tables.md",
+   "src/Markdig/apidocs/Markdig.Extensions.TaskLists.md",
+   "src/Markdig/apidocs/Markdig.Extensions.TextRenderer.md",
+   "src/Markdig/apidocs/Markdig.Extensions.Yaml.md",
+   "src/Markdig/apidocs/Markdig.Helpers.md",
+   "src/Markdig/apidocs/Markdig.Parsers.Inlines.md",
+   "src/Markdig/apidocs/Markdig.Parsers.md",
+   "src/Markdig/apidocs/Markdig.Renderers.Html.Inlines.md",
+   "src/Markdig/apidocs/Markdig.Renderers.Html.md",
+   "src/Markdig/apidocs/Markdig.Renderers.Normalize.Inlines.md",
+   "src/Markdig/apidocs/Markdig.Renderers.Normalize.md",
+   "src/Markdig/apidocs/Markdig.Renderers.Roundtrip.Inlines.md",
+   "src/Markdig/apidocs/Markdig.Renderers.Roundtrip.md",
+   "src/Markdig/apidocs/Markdig.Renderers.md",
+   "src/Markdig/apidocs/Markdig.Syntax.Inlines.md",
+   "src/Markdig/apidocs/Markdig.Syntax.md",
+   "src/Markdig/apidocs/Markdig.md"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "3fb74a0f2b31a3c2fe4c5f50c07cc1f6c39bf667",
+  "title": "Remove obsolete APIs (#926)",
+  "date": "2026-02-22",
+  "productFiles": [
+   "src/Markdig/Extensions/NoRefLinks/NoFollowLinksExtension.cs",
+   "src/Markdig/MarkdownExtensions.cs",
+   "src/Markdig/Parsers/Inlines/EmphasisInlineParser.cs",
+   "src/Markdig/Renderers/Html/Inlines/AutolinkInlineRenderer.cs",
+   "src/Markdig/Renderers/Html/Inlines/LinkInlineRenderer.cs",
+   "src/Markdig/Syntax/Inlines/EmphasisInline.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestReferralLinks.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "case",
+  "reason": "compile-break",
+  "mode": "compile-break",
+  "failingCount": null,
+  "allFailing": [
+   "Markdig.Tests.TestReferralLinks"
+  ],
+  "filter": "FullyQualifiedName~Markdig.Tests.TestReferralLinks.",
+  "badBase": "b370c5cca0397f454c6d3a02c2eef9c74ea862da",
+  "goodSha": "3fb74a0f2b31a3c2fe4c5f50c07cc1f6c39bf667",
+  "mineSeconds": 23
+ },
+ {
+  "sha": "b370c5cca0397f454c6d3a02c2eef9c74ea862da",
+  "title": "Update banner",
+  "date": "2026-02-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d1ce1886886db4377fdf65fef014a4789a18d17b",
+  "title": "Add playground to frontpage",
+  "date": "2026-02-22",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "999ccbc7c31da270fe0e08b9dfda6e5b90814352",
+  "title": "Fix top level readme about documentation",
+  "date": "2026-02-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "94cb00d19b20bfcb71fd4d654c125d833e8fa493",
+  "title": "Add GitHub action for site",
+  "date": "2026-02-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "74f429c427a1eac2625f7eb52eb04c4388ecdb05",
+  "title": "Add comprehensive documentation site",
+  "date": "2026-02-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "020a8490dd72c885f6d9c69a7cc001b516b256a9",
+  "title": "Add DotSettings",
+  "date": "2026-02-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "310f084c9f05b2506bde70754f5ba6cfdde220eb",
+  "title": "Move doc to site",
+  "date": "2026-02-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "0cc463b6e131ed7b500815f0dd452f9f7800df3f",
+  "title": "Add XML docs for public Markdig API",
+  "date": "2026-02-21",
+  "productFiles": [
+   "src/Markdig/Extensions/Abbreviations/AbbreviationExtension.cs",
+   "src/Markdig/Extensions/Abbreviations/AbbreviationHelper.cs",
+   "src/Markdig/Extensions/Abbreviations/AbbreviationInline.cs",
+   "src/Markdig/Extensions/Abbreviations/AbbreviationParser.cs",
+   "src/Markdig/Extensions/Abbreviations/HtmlAbbreviationRenderer.cs",
+   "src/Markdig/Extensions/Alerts/AlertInlineParser.cs",
+   "src/Markdig/Extensions/AutoIdentifiers/AutoIdentifierExtension.cs",
+   "src/Markdig/Extensions/AutoIdentifiers/HeadingLinkReferenceDefinition.cs",
+   "src/Markdig/Extensions/AutoLinks/AutoLinkExtension.cs",
+   "src/Markdig/Extensions/AutoLinks/AutoLinkOptions.cs",
+   "src/Markdig/Extensions/AutoLinks/AutoLinkParser.cs",
+   "src/Markdig/Extensions/Bootstrap/BootstrapExtension.cs",
+   "src/Markdig/Extensions/Citations/CitationExtension.cs",
+   "src/Markdig/Extensions/CustomContainers/CustomContainerExtension.cs",
+   "src/Markdig/Extensions/CustomContainers/CustomContainerParser.cs",
+   "src/Markdig/Extensions/CustomContainers/HtmlCustomContainerInlineRenderer.cs",
+   "src/Markdig/Extensions/CustomContainers/HtmlCustomContainerRenderer.cs",
+   "src/Markdig/Extensions/DefinitionLists/DefinitionListExtension.cs",
+   "src/Markdig/Extensions/DefinitionLists/DefinitionListParser.cs",
+   "src/Markdig/Extensions/DefinitionLists/HtmlDefinitionListRenderer.cs",
+   "src/Markdig/Extensions/Diagrams/DiagramExtension.cs",
+   "src/Markdig/Extensions/Emoji/EmojiExtension.cs",
+   "src/Markdig/Extensions/Emoji/EmojiParser.cs",
+   "src/Markdig/Extensions/EmphasisExtras/EmphasisExtraExtension.cs",
+   "src/Markdig/Extensions/Figures/FigureBlockParser.cs",
+   "src/Markdig/Extensions/Figures/FigureExtension.cs",
+   "src/Markdig/Extensions/Figures/HtmlFigureCaptionRenderer.cs",
+   "src/Markdig/Extensions/Figures/HtmlFigureRenderer.cs",
+   "src/Markdig/Extensions/Footers/FooterBlockParser.cs",
+   "src/Markdig/Extensions/Footers/FooterExtension.cs",
+   "src/Markdig/Extensions/Footers/HtmlFooterRenderer.cs",
+   "src/Markdig/Extensions/Footnotes/Footnote.cs",
+   "src/Markdig/Extensions/Footnotes/FootnoteExtension.cs",
+   "src/Markdig/Extensions/Footnotes/FootnoteLink.cs",
+   "src/Markdig/Extensions/Footnotes/FootnoteLinkReferenceDefinition.cs",
+   "src/Markdig/Extensions/Footnotes/FootnoteParser.cs",
+   "src/Markdig/Extensions/Footnotes/HtmlFootnoteGroupRenderer.cs",
+   "src/Markdig/Extensions/Footnotes/HtmlFootnoteLinkRenderer.cs",
+   "src/Markdig/Extensions/GenericAttributes/GenericAttributesExtension.cs",
+   "src/Markdig/Extensions/GenericAttributes/GenericAttributesParser.cs",
+   "src/Markdig/Extensions/Globalization/GlobalizationExtension.cs",
+   "src/Markdig/Extensions/Hardlines/SoftlineBreakAsHardlineExtension.cs",
+   "src/Markdig/Extensions/JiraLinks/JiraLink.cs",
+   "src/Markdig/Extensions/JiraLinks/JiraLinkExtension.cs",
+   "src/Markdig/Extensions/JiraLinks/JiraLinkInlineParser.cs",
+   "src/Markdig/Extensions/JiraLinks/JiraLinkOptions.cs",
+   "src/Markdig/Extensions/JiraLinks/NormalizeJiraLinksRenderer.cs",
+   "src/Markdig/Extensions/ListExtras/ListExtraExtension.cs",
+   "src/Markdig/Extensions/ListExtras/ListExtraItemParser.cs",
+   "src/Markdig/Extensions/Mathematics/HtmlMathBlockRenderer.cs",
+   "src/Markdig/Extensions/Mathematics/HtmlMathInlineRenderer.cs",
+   "src/Markdig/Extensions/Mathematics/MathBlockParser.cs",
+   "src/Markdig/Extensions/Mathematics/MathExtension.cs",
+   "src/Markdig/Extensions/Mathematics/MathInlineParser.cs",
+   "src/Markdig/Extensions/MediaLinks/HostProviderBuilder.cs",
+   "src/Markdig/Extensions/MediaLinks/MediaLinkExtension.cs",
+   "src/Markdig/Extensions/MediaLinks/MediaOptions.cs",
+   "src/Markdig/Extensions/NoRefLinks/NoFollowLinksExtension.cs",
+   "src/Markdig/Extensions/NonAsciiNoEscape/NonAsciiNoEscapeExtension.cs",
+   "src/Markdig/Extensions/PragmaLines/PragmaLineExtension.cs",
+   "src/Markdig/Extensions/ReferralLinks/ReferralLinksExtension.cs",
+   "src/Markdig/Extensions/SelfPipeline/SelfPipelineExtension.cs",
+   "src/Markdig/Extensions/SmartyPants/HtmlSmartyPantRenderer.cs",
+   "src/Markdig/Extensions/SmartyPants/SmartyPant.cs",
+   "src/Markdig/Extensions/SmartyPants/SmartyPantsExtension.cs",
+   "src/Markdig/Extensions/SmartyPants/SmartyPantsInlineParser.cs",
+   "src/Markdig/Extensions/Tables/GridTableExtension.cs",
+   "src/Markdig/Extensions/Tables/GridTableParser.cs",
+   "src/Markdig/Extensions/Tables/HtmlTableRenderer.cs",
+   "src/Markdig/Extensions/Tables/PipeTableBlockParser.cs",
+   "src/Markdig/Extensions/Tables/PipeTableDelimiterInline.cs",
+   "src/Markdig/Extensions/Tables/PipeTableExtension.cs",
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs",
+   "src/Markdig/Extensions/TaskLists/HtmlTaskListRenderer.cs",
+   "src/Markdig/Extensions/TaskLists/NormalizeTaskListRenderer.cs",
+   "src/Markdig/Extensions/TaskLists/TaskList.cs",
+   "src/Markdig/Extensions/TaskLists/TaskListExtension.cs",
+   "src/Markdig/Extensions/TaskLists/TaskListInlineParser.cs",
+   "src/Markdig/Extensions/TextRenderer/ConfigureNewLineExtension.cs",
+   "src/Markdig/Extensions/Yaml/YamlFrontMatterExtension.cs",
+   "src/Markdig/Extensions/Yaml/YamlFrontMatterHtmlRenderer.cs",
+   "src/Markdig/Extensions/Yaml/YamlFrontMatterRoundtripRenderer.cs",
+   "src/Markdig/Helpers/CharHelper.cs",
+   "src/Markdig/Helpers/DefaultObjectCache.cs",
+   "src/Markdig/Helpers/HtmlHelper.cs",
+   "src/Markdig/Helpers/LinkHelper.cs",
+   "src/Markdig/Helpers/Newline.cs",
+   "src/Markdig/Helpers/OrderedList.cs",
+   "src/Markdig/Helpers/StringBuilderCache.cs",
+   "src/Markdig/Helpers/StringLine.cs",
+   "src/Markdig/Helpers/StringLineGroup.cs",
+   "src/Markdig/Helpers/StringSlice.cs",
+   "src/Markdig/Markdown.cs",
+   "src/Markdig/MarkdownExtensions.cs",
+   "src/Markdig/Parsers/BlockParser.cs",
+   "src/Markdig/Parsers/BlockProcessor.cs",
+   "src/Markdig/Parsers/FencedBlockParserBase.cs",
+   "src/Markdig/Parsers/FencedCodeBlockParser.cs",
+   "src/Markdig/Parsers/HeadingBlockParser.cs",
+   "src/Markdig/Parsers/HtmlBlockParser.cs",
+   "src/Markdig/Parsers/IndentedCodeBlockParser.cs",
+   "src/Markdig/Parsers/InlineParserList.cs",
+   "src/Markdig/Parsers/InlineProcessor.cs",
+   "src/Markdig/Parsers/Inlines/AutolinkInlineParser.cs",
+   "src/Markdig/Parsers/Inlines/AutolinkOptions.cs",
+   "src/Markdig/Parsers/Inlines/CodeInlineParser.cs",
+   "src/Markdig/Parsers/Inlines/EmphasisInlineParser.cs",
+   "src/Markdig/Parsers/Inlines/EscapeInlineParser.cs",
+   "src/Markdig/Parsers/Inlines/HtmlEntityParser.cs",
+   "src/Markdig/Parsers/Inlines/LineBreakInlineParser.cs",
+   "src/Markdig/Parsers/Inlines/LinkInlineParser.cs",
+   "src/Markdig/Parsers/Inlines/LiteralInlineParser.cs",
+   "src/Markdig/Parsers/LinkOptions.cs",
+   "src/Markdig/Parsers/ListBlockParser.cs",
+   "src/Markdig/Parsers/ListInfo.cs",
+   "src/Markdig/Parsers/NumberedListItemParser.cs",
+   "src/Markdig/Parsers/ParagraphBlockParser.cs",
+   "src/Markdig/Parsers/ParserList.cs",
+   "src/Markdig/Parsers/QuoteBlockParser.cs",
+   "src/Markdig/Parsers/ThematicBreakParser.cs",
+   "src/Markdig/Parsers/UnorderedListItemParser.cs",
+   "src/Markdig/Renderers/Html/CodeBlockRenderer.cs",
+   "src/Markdig/Renderers/Html/HeadingRenderer.cs",
+   "src/Markdig/Renderers/Html/HtmlBlockRenderer.cs",
+   "src/Markdig/Renderers/Html/Inlines/AutolinkInlineRenderer.cs",
+   "src/Markdig/Renderers/Html/Inlines/CodeInlineRenderer.cs",
+   "src/Markdig/Renderers/Html/Inlines/DelimiterInlineRenderer.cs",
+   "src/Markdig/Renderers/Html/Inlines/EmphasisInlineRenderer.cs",
+   "src/Markdig/Renderers/Html/Inlines/HtmlEntityInlineRenderer.cs",
+   "src/Markdig/Renderers/Html/Inlines/HtmlInlineRenderer.cs",
+   "src/Markdig/Renderers/Html/Inlines/LineBreakInlineRenderer.cs",
+   "src/Markdig/Renderers/Html/Inlines/LinkInlineRenderer.cs",
+   "src/Markdig/Renderers/Html/Inlines/LiteralInlineRenderer.cs",
+   "src/Markdig/Renderers/Html/ListRenderer.cs",
+   "src/Markdig/Renderers/Html/ParagraphRenderer.cs",
+   "src/Markdig/Renderers/Html/QuoteBlockRenderer.cs",
+   "src/Markdig/Renderers/Html/ThematicBreakRenderer.cs",
+   "src/Markdig/Renderers/HtmlRenderer.cs",
+   "src/Markdig/Renderers/MarkdownObjectRenderer.cs",
+   "src/Markdig/Renderers/Normalize/CodeBlockRenderer.cs",
+   "src/Markdig/Renderers/Normalize/HeadingRenderer.cs",
+   "src/Markdig/Renderers/Normalize/HtmlBlockRenderer.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/AutolinkInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/CodeInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/DelimiterInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/EmphasisInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/LineBreakInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/LinkInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/LiteralInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/NormalizeHtmlEntityInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/Inlines/NormalizeHtmlInlineRenderer.cs",
+   "src/Markdig/Renderers/Normalize/LinkReferenceDefinitionGroupRenderer.cs",
+   "src/Markdig/Renderers/Normalize/LinkReferenceDefinitionRenderer.cs",
+   "src/Markdig/Renderers/Normalize/ListRenderer.cs",
+   "src/Markdig/Renderers/Normalize/NormalizeRenderer.cs",
+   "src/Markdig/Renderers/Normalize/ParagraphRenderer.cs",
+   "src/Markdig/Renderers/Normalize/QuoteBlockRenderer.cs",
+   "src/Markdig/Renderers/Normalize/ThematicBreakRenderer.cs",
+   "src/Markdig/Renderers/RendererBase.cs",
+   "src/Markdig/Renderers/Roundtrip/CodeBlockRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/EmptyBlockRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/HeadingRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/HtmlBlockRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/Inlines/AutolinkInlineRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/Inlines/CodeInlineRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/Inlines/DelimiterInlineRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/Inlines/EmphasisInlineRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/Inlines/LineBreakInlineRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/Inlines/LinkInlineRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/Inlines/LiteralInlineRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/Inlines/RoundtripHtmlEntityInlineRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/Inlines/RoundtripHtmlInlineRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/LinkReferenceDefinitionGroupRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/LinkReferenceDefinitionRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/ListRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/ParagraphRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/QuoteBlockRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/RoundtripRenderer.cs",
+   "src/Markdig/Renderers/Roundtrip/ThematicBreakRenderer.cs",
+   "src/Markdig/Renderers/TextRendererBase.cs",
+   "src/Markdig/Syntax/Block.cs",
+   "src/Markdig/Syntax/BlockExtensions.cs",
+   "src/Markdig/Syntax/CharIteratorHelper.cs",
+   "src/Markdig/Syntax/CodeBlock.cs",
+   "src/Markdig/Syntax/ContainerBlock.cs",
+   "src/Markdig/Syntax/Inlines/AutolinkInline.cs",
+   "src/Markdig/Syntax/Inlines/CodeInline.cs",
+   "src/Markdig/Syntax/Inlines/ContainerInline.cs",
+   "src/Markdig/Syntax/Inlines/DelimiterInline.cs",
+   "src/Markdig/Syntax/Inlines/EmphasisDelimiterInline.cs",
+   "src/Markdig/Syntax/Inlines/HtmlInline.cs",
+   "src/Markdig/Syntax/Inlines/Inline.cs",
+   "src/Markdig/Syntax/Inlines/LineBreakInline.cs",
+   "src/Markdig/Syntax/Inlines/LinkDelimiterInline.cs",
+   "src/Markdig/Syntax/Inlines/LinkInline.cs",
+   "src/Markdig/Syntax/Inlines/LiteralInline.cs",
+   "src/Markdig/Syntax/LinkReferenceDefinitionExtensions.cs",
+   "src/Markdig/Syntax/LinkReferenceDefinitionGroup.cs",
+   "src/Markdig/Syntax/ListItemBlock.cs",
+   "src/Markdig/Syntax/MarkdownObject.cs",
+   "src/Markdig/Syntax/NoBlocksFoundBlock.cs",
+   "src/Markdig/Syntax/ParagraphBlock.cs",
+   "src/Markdig/Syntax/SourceSpan.cs",
+   "src/Markdig/Syntax/ThematicBreakBlock.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "148fd08b1d5604177637307d82e6b83079642d63",
+  "title": "Add span validation/update APIs and tests",
+  "date": "2026-02-21",
+  "productFiles": [
+   "src/Markdig/Extensions/DefinitionLists/DefinitionListParser.cs",
+   "src/Markdig/Extensions/JiraLinks/JiraLinkInlineParser.cs",
+   "src/Markdig/Parsers/InlineProcessor.cs",
+   "src/Markdig/Syntax/Block.cs",
+   "src/Markdig/Syntax/ContainerBlock.cs",
+   "src/Markdig/Syntax/Inlines/ContainerInline.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestExtensionSpanCoverage.cs",
+   "src/Markdig.Tests/TestParserAuthoringHelpers.cs",
+   "src/Markdig.Tests/TestSourcePosition.cs",
+   "src/Markdig.Tests/TestSpanConsistency.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "case",
+  "reason": "tests-fail",
+  "mode": "tests-fail",
+  "failingCount": 2,
+  "allFailing": [
+   "Markdig.Tests.TestSourcePosition.TestDefinitionList",
+   "Markdig.Tests.TestSourcePosition.TestDefinitionList2"
+  ],
+  "filter": "FullyQualifiedName~Markdig.Tests.TestSourcePosition.TestDefinitionList|FullyQualifiedName~Markdig.Tests.TestSourcePosition.TestDefinitionList2",
+  "badBase": "c488a27497199aa520df540ffecf1e159fbc06a1",
+  "goodSha": "148fd08b1d5604177637307d82e6b83079642d63",
+  "mineSeconds": 28
+ },
+ {
+  "sha": "c488a27497199aa520df540ffecf1e159fbc06a1",
+  "title": "Document parser authoring contracts and migration risks",
+  "date": "2026-02-21",
+  "productFiles": [
+   "src/Markdig/Parsers/BlockState.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "58e8217ddb0d5a08f5ee235675e23a53bb835ec7",
+  "title": "Add typed markdown object data key helpers",
+  "date": "2026-02-21",
+  "productFiles": [
+   "src/Markdig/Syntax/MarkdownObjectDataKey.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestMarkdownObjectDataExtensions.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "only adds tests; no existing test was modified"
+ },
+ {
+  "sha": "2c9a9a308c1091c8f763ca98c44a07b02acc4abf",
+  "title": "Add AST mutation helpers for block and inline trees",
+  "date": "2026-02-21",
+  "productFiles": [
+   "src/Markdig/Extensions/Alerts/AlertInlineParser.cs",
+   "src/Markdig/Syntax/Block.cs",
+   "src/Markdig/Syntax/ContainerBlock.cs",
+   "src/Markdig/Syntax/Inlines/ContainerInline.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestContainerBlocks.cs",
+   "src/Markdig.Tests/TestContainerInlines.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 23
+ },
+ {
+  "sha": "ab6204cf610d64f507d6d3da67992c4f3bccf18d",
+  "title": "Add parser authoring helper APIs and tests",
+  "date": "2026-02-21",
+  "productFiles": [
+   "src/Markdig/Parsers/BlockProcessor.cs",
+   "src/Markdig/Parsers/InlineProcessor.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestParserAuthoringHelpers.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "only adds tests; no existing test was modified"
+ },
+ {
+  "sha": "5e5112ccca26ee0d4239014b6cd9f4d5d2f15f73",
+  "title": "Expose parser parity APIs for extension authors",
+  "date": "2026-02-21",
+  "productFiles": [
+   "src/Markdig/MarkdownPipelineBuilder.cs",
+   "src/Markdig/Parsers/BlockProcessor.cs",
+   "src/Markdig/Parsers/FencedCodeBlockParser.cs",
+   "src/Markdig/Parsers/HeadingBlockParser.cs",
+   "src/Markdig/Parsers/HtmlBlockParser.cs",
+   "src/Markdig/Parsers/IndentedCodeBlockParser.cs",
+   "src/Markdig/Parsers/InlineProcessor.cs",
+   "src/Markdig/Parsers/ListBlockParser.cs",
+   "src/Markdig/Parsers/MarkdownParser.cs",
+   "src/Markdig/Parsers/ParagraphBlockParser.cs",
+   "src/Markdig/Parsers/QuoteBlockParser.cs",
+   "src/Markdig/Parsers/ThematicBreakParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestParserAuthoringParityApi.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "only adds tests; no existing test was modified"
+ },
+ {
+  "sha": "e9d582a1695bacbbe064fd0d5d91290b2e32b988",
+  "title": "Update deps NuGet",
+  "date": "2026-02-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "e5c88eff00fe6b94fc39dca17c3083896afe33dd",
+  "title": "Move from net9.0 to net10.0",
+  "date": "2026-02-21",
+  "productFiles": [],
+  "testFiles": [
+   "src/Markdig.Tests/Markdig.Tests.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "1a96addeba242312e752d68d0a82ceee75a219a5",
+  "title": "Add api authoring 1.0",
+  "date": "2026-02-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "3f7c09c443ce523798ecb0e9ccb64250a9d6e005",
+  "title": "Add instructions",
+  "date": "2026-02-21",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d47fbc757fcad7c55cfd05be303cd1449cd7d6f5",
+  "title": "Optimize PipeTable parsing: O(n\u00b2) \u2192 O(n) for 3.7x\u201385x speedup, enables 10K+ row tables (#922)",
+  "date": "2026-01-30",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/PipeTableExtension.cs",
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs",
+   "src/Markdig/Helpers/LinkHelper.cs",
+   "src/Markdig/Parsers/Inlines/CodeInlineParser.cs",
+   "src/Markdig/Parsers/Inlines/EmphasisInlineParser.cs",
+   "src/Markdig/Syntax/Inlines/Inline.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "3602433b842a650cbe8074daa4f44ba0f6684373",
+  "title": "Replace null checks with IsEmpty property for ReadOnlySpan<char> (#916)",
+  "date": "2026-01-30",
+  "productFiles": [
+   "src/Markdig/Helpers/LinkHelper.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "1bac4afc9bfd023cb574f5e3d537de7c315c7dec",
+  "title": "Use Dictionary.TryAdd instead of ContainsKey and indexer by reducing lookups. (#917)",
+  "date": "2026-01-30",
+  "productFiles": [
+   "src/Markdig/Helpers/CharacterMap.cs",
+   "src/Markdig/Parsers/ParserList.cs",
+   "src/Markdig/Polyfills/DictionaryExtensions.cs",
+   "src/Markdig/Syntax/LinkReferenceDefinitionGroup.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "a89056d9619f5b8c514221393496ee5c88a48b51",
+  "title": "Recognize supplementary characters (#913)",
+  "date": "2026-01-12",
+  "productFiles": [
+   "src/Markdig/Extensions/SmartyPants/SmartyPantsInlineParser.cs",
+   "src/Markdig/Helpers/CharHelper.cs",
+   "src/Markdig/Helpers/StringSlice.cs",
+   "src/Markdig/Helpers/UnicodeUtility.cs",
+   "src/Markdig/Parsers/Inlines/EmphasisInlineParser.cs",
+   "src/Markdig/Polyfills/Rune.cs",
+   "src/Markdig/Polyfills/UnicodeDebug.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestEmphasisPlus.cs",
+   "src/Markdig.Tests/TestSmartyPants.cs",
+   "src/Markdig.Tests/TestStringSlice.cs",
+   "src/Markdig.Tests/TestStringSliceList.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 17
+ },
+ {
+  "sha": "cd7b9ca0ef66cb582232cbceaefbfe4195cf575b",
+  "title": "Test netstandard (#915)",
+  "date": "2025-11-17",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "fb698598e4ce273dbdba7ae371e34c93b0091356",
+  "title": "Use central package management",
+  "date": "2025-11-17",
+  "productFiles": [],
+  "testFiles": [
+   "src/Markdig.Tests/Markdig.Tests.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "12590e5fbe1730984e0783452666a67df8e0b806",
+  "title": "feat(link-helper): improve ASCII normalization handling (#911)",
+  "date": "2025-11-10",
+  "productFiles": [
+   "src/Markdig/Helpers/LinkHelper.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestLinkHelper.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 19
+ },
+ {
+  "sha": "8c01cf054971a1ec4cd663edaca6e2d035236133",
+  "title": "Add another test for pipe tables (#907)",
+  "date": "2025-10-21",
+  "productFiles": [],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/PipeTableSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/PipeTableSpecs.md"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "bcbd8e47ac388acdac0d3d98b8850eac460777cc",
+  "title": "Lazily allocate ProcessInlinesBegin/End delegates on Blocks (#906)",
+  "date": "2025-10-21",
+  "productFiles": [
+   "src/Markdig/Extensions/Abbreviations/AbbreviationParser.cs",
+   "src/Markdig/Extensions/AutoIdentifiers/AutoIdentifierExtension.cs",
+   "src/Markdig/Extensions/Footnotes/FootnoteParser.cs",
+   "src/Markdig/Extensions/SmartyPants/SmartyPantsInlineParser.cs",
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs",
+   "src/Markdig/Renderers/RendererBase.cs",
+   "src/Markdig/Syntax/Block.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "d6e88f16f7d2d86a096a552250f89415513d09dc",
+  "title": "Fix pipe table parsing with a leading paragraph (#905)",
+  "date": "2025-10-20",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/GridTableSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/GridTableSpecs.md",
+   "src/Markdig.Tests/Specs/PipeTableSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/PipeTableSpecs.md",
+   "src/Markdig.Tests/TestPipeTable.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "03bdf6008631166ea8d288a647e2d1a2da0c389b",
+  "title": "Add a basic fuzzing project (#903)",
+  "date": "2025-10-17",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "5c78932f552f25035521411885296eae2558222a",
+  "title": "Fix edge cases in EmphasisInlineParser (#902)",
+  "date": "2025-10-17",
+  "productFiles": [
+   "src/Markdig/Helpers/UnicodeUtility.cs",
+   "src/Markdig/Parsers/Inlines/EmphasisDescriptor.cs",
+   "src/Markdig/Parsers/Inlines/EmphasisInlineParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestEmphasisExtended.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "191e33ab324d4dc2fd3c3466b1b997e83ebe462d",
+  "title": "Fix build warnings (#899)",
+  "date": "2025-10-16",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/TableHelper.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Markdig.Tests.csproj"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "also changes build files: src/Markdig.Tests/Markdig.Tests.csproj, src/SpecFileGen/SpecFileGen.csproj"
+ },
+ {
+  "sha": "800235ba7ab773ac3ea691d16e4bb17a1f9b0200",
+  "title": "Fix IndexOutOfRangeException in CodeInlineParser (#900)",
+  "date": "2025-10-16",
+  "productFiles": [
+   "src/Markdig/Parsers/Inlines/CodeInlineParser.cs",
+   "src/Markdig/Polyfills/SpanExtensions.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestCodeInline.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "d5f8a809a00dd32975af3cf1c26609e5b7a7f7a3",
+  "title": "Move sln to slnx (#901)",
+  "date": "2025-10-16",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "781d9b536598e0b770c1eabbe58d2ac76b285409",
+  "title": "Remove leading newline in block attributes (#896)",
+  "date": "2025-10-05",
+  "productFiles": [
+   "src/Markdig/Extensions/GenericAttributes/GenericAttributesParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/GenericAttributesSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/GenericAttributesSpecs.md"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 14
+ },
+ {
+  "sha": "543570224e940826c38187f8eda013328d3e70d4",
+  "title": "Fix issue where an inline code block that spans multiple lines doesn't parse correctly (#893)",
+  "date": "2025-10-03",
+  "productFiles": [
+   "src/Markdig/Helpers/HtmlHelper.cs",
+   "src/Markdig/Parsers/Inlines/CodeInlineParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestPipeTable.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "4dc0be88b4538a66284f612b5d56a40a9adb80b1",
+  "title": "add options for link inline (#894)",
+  "date": "2025-10-03",
+  "productFiles": [
+   "src/Markdig/Extensions/AutoLinks/AutoLinkOptions.cs",
+   "src/Markdig/Extensions/JiraLinks/JiraLinkOptions.cs",
+   "src/Markdig/MarkdownExtensions.cs",
+   "src/Markdig/Parsers/Inlines/AutolinkInlineParser.cs",
+   "src/Markdig/Parsers/Inlines/AutolinkOptions.cs",
+   "src/Markdig/Parsers/Inlines/LinkInlineParser.cs",
+   "src/Markdig/Parsers/LinkOptions.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "0e9e80e1cd9c544d77eae59d62efc333bfc0cc3e",
+  "title": "Fix for table depth error when cell contains backticks (#891)",
+  "date": "2025-09-21",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs",
+   "src/Markdig/Parsers/Inlines/CodeInlineParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestPipeTable.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "1b04599c44236b5b1ce18d601653b4cd452c0031",
+  "title": "Fixes issue #845",
+  "date": "2025-09-11",
+  "productFiles": [
+   "src/Markdig/Parsers/ListBlockParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "2aa6780a3071ed9234d4efc6ea8d52598af80c68",
+  "title": "Add source position tracking for grid tables",
+  "date": "2025-08-28",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/GridTableParser.cs",
+   "src/Markdig/Parsers/BlockProcessor.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestSourcePosition.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 14
+ },
+ {
+  "sha": "c43646586c86a21ca1e9a54a25fed9f475cd7944",
+  "title": "Add support for a table without an extra new line before it",
+  "date": "2025-08-28",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestPipeTable.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 14
+ },
+ {
+  "sha": "7ff8db9016593b71f9ae17d9b2b053fbd54e9cdf",
+  "title": "Update readme.md",
+  "date": "2025-06-19",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "c69fb9ae733a6165199b960ee3204eb478060231",
+  "title": "Fixes #878: RoundtripRenderer: render indent and 0 blocks for ordered lists",
+  "date": "2025-06-19",
+  "productFiles": [
+   "src/Markdig/Renderers/Roundtrip/ListRenderer.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/RoundtripSpecs/TestUnorderedList.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "682c727288defba5dfab05ccb4ef847c760d412c",
+  "title": "Fix #872 by reserve null title string.",
+  "date": "2025-06-05",
+  "productFiles": [
+   "src/Markdig/Helpers/LinkHelper.cs",
+   "src/Markdig/Parsers/Inlines/LinkInlineParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestLinkHelper.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "3535701d70066d055d06adaeaa1531b10601c6ac",
+  "title": "Fix bug in `Markdown.ToPlainText` with code blocks",
+  "date": "2025-04-27",
+  "productFiles": [
+   "src/Markdig/Renderers/Html/CodeBlockRenderer.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestPlainText.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "09a4b81a6ed04baaf1f890a2e8665c01f9494ab6",
+  "title": "Update tests",
+  "date": "2025-04-15",
+  "productFiles": [],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/MathSpecs.generated.cs"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "7b14e2e091379801d603f46643a4f23a93d3619c",
+  "title": "Update to CommonMark 0.31.2",
+  "date": "2025-04-15",
+  "productFiles": [
+   "src/Markdig/Helpers/CharHelper.cs",
+   "src/Markdig/Helpers/HtmlHelper.cs",
+   "src/Markdig/Helpers/LinkHelper.cs",
+   "src/Markdig/Parsers/HtmlBlockParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/AutoLinks.generated.cs",
+   "src/Markdig.Tests/Specs/AutoLinks.md",
+   "src/Markdig.Tests/Specs/CommonMark.generated.cs",
+   "src/Markdig.Tests/Specs/CommonMark.md",
+   "src/Markdig.Tests/Specs/EmphasisExtraSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/EmphasisExtraSpecs.md",
+   "src/Markdig.Tests/TestCharHelper.cs",
+   "src/Markdig.Tests/TestHtmlCodeBlocks.cs"
+  ],
+  "category": "test-side",
+  "built": false,
+  "decision": "excluded",
+  "reason": "test project stops compiling and no changed test class could be named",
+  "mineSeconds": 13
+ },
+ {
+  "sha": "1e17dcdd08758501703cba3423cc585d9dbfbcb0",
+  "title": "Improve Alert parsing perf",
+  "date": "2025-04-15",
+  "productFiles": [
+   "src/Markdig/Extensions/Alerts/AlertBlock.cs",
+   "src/Markdig/Extensions/Alerts/AlertInlineParser.cs",
+   "src/Markdig/MarkdownPipeline.cs",
+   "src/Markdig/Syntax/MarkdownObject.cs",
+   "src/Markdig/Syntax/QuoteBlock.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "40e5ab15146763f95a06ed98dec07255a8134a5c",
+  "title": "Infer pipe table column widths from separator row",
+  "date": "2025-04-15",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/GridTableParser.cs",
+   "src/Markdig/Extensions/Tables/PipeTableOptions.cs",
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs",
+   "src/Markdig/Extensions/Tables/TableHelper.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestPipeTable.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 14
+ },
+ {
+  "sha": "2953b026fccb2b834ed27f8810931230f6d20043",
+  "title": "Fix `MathInline` is called \"math block\"",
+  "date": "2025-04-15",
+  "productFiles": [],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/MathSpecs.md"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "7a83a1fd3d28196e1b0e4f3ab67401d4fc83613b",
+  "title": "A couple perf improvements",
+  "date": "2025-04-14",
+  "productFiles": [
+   "src/Markdig/Extensions/Abbreviations/AbbreviationParser.cs",
+   "src/Markdig/Extensions/Alerts/AlertBlockRenderer.cs",
+   "src/Markdig/Extensions/Alerts/AlertInlineParser.cs",
+   "src/Markdig/Extensions/AutoIdentifiers/AutoIdentifierExtension.cs",
+   "src/Markdig/Extensions/AutoLinks/AutoLinkParser.cs",
+   "src/Markdig/Extensions/GenericAttributes/GenericAttributesParser.cs",
+   "src/Markdig/Extensions/Globalization/GlobalizationExtension.cs",
+   "src/Markdig/Extensions/MediaLinks/HostProviderBuilder.cs",
+   "src/Markdig/Extensions/MediaLinks/MediaOptions.cs",
+   "src/Markdig/Extensions/Yaml/YamlFrontMatterParser.cs",
+   "src/Markdig/Globals.cs",
+   "src/Markdig/Helpers/CharHelper.cs",
+   "src/Markdig/Helpers/CharNormalizer.cs",
+   "src/Markdig/Helpers/CharacterMap.cs",
+   "src/Markdig/Helpers/LinkHelper.cs",
+   "src/Markdig/Helpers/StringSlice.cs",
+   "src/Markdig/Markdown.cs",
+   "src/Markdig/MarkdownPipelineBuilder.cs",
+   "src/Markdig/Parsers/FencedBlockParserBase.cs",
+   "src/Markdig/Parsers/HtmlBlockParser.cs",
+   "src/Markdig/Polyfills/FrozenCollections.cs",
+   "src/Markdig/Polyfills/NullableAttributes.cs",
+   "src/Markdig/Polyfills/SearchValues.cs",
+   "src/Markdig/Polyfills/SpanExtensions.cs",
+   "src/Markdig/Polyfills/Unsafe.cs",
+   "src/Markdig/Renderers/Html/CodeBlockRenderer.cs",
+   "src/Markdig/Renderers/HtmlRenderer.cs",
+   "src/Markdig/Syntax/CharIteratorHelper.cs",
+   "src/Markdig/Syntax/MarkdownObject.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestCharHelper.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: src/Markdig/Markdig.targets"
+ },
+ {
+  "sha": "8b845425271616bd1b9af469f162539abe260f1e",
+  "title": "chore: update repository's github path",
+  "date": "2025-03-20",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "97470bd61f2e507321b8b93e86e2b814c3aa52a0",
+  "title": "Add AutoLinkOptions.AllowDomainWithoutPeriod",
+  "date": "2025-03-18",
+  "productFiles": [
+   "src/Markdig/Extensions/AutoLinks/AutoLinkOptions.cs",
+   "src/Markdig/Extensions/AutoLinks/AutoLinkParser.cs",
+   "src/Markdig/Helpers/LinkHelper.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestAutoLinks.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "only adds tests; no existing test was modified"
+ },
+ {
+  "sha": "fb3fe8b261dfdec82edc2d1b07735931df04bbd4",
+  "title": "Implemented better indent control in TextRendererBase",
+  "date": "2025-02-28",
+  "productFiles": [
+   "src/Markdig/Renderers/TextRendererBase.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "abb19ecf379161f0c3997948c560862ca4c86dea",
+  "title": "Replace encoding polyfill with NET5+ one.",
+  "date": "2025-02-28",
+  "productFiles": [
+   "src/Markdig/Polyfills/EncodingExtensions.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "5b32391348835b4e5f451d15871bad490e001639",
+  "title": "Update dependencies NuGet",
+  "date": "2025-01-10",
+  "productFiles": [],
+  "testFiles": [
+   "src/Markdig.Tests/Markdig.Tests.csproj"
+  ],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "55280231586f5a9ed0a81e8722bf9ff0a77fe73c",
+  "title": "Prevent GridTableParser from looking beyond the end of a line.",
+  "date": "2025-01-09",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/GridTableParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 16
+ },
+ {
+  "sha": "d53fd0e87003b6e21f9cfd250214c72c890b7a2d",
+  "title": "Fixes exception in DefinitionListParser.GetCurrentDefinitionList()",
+  "date": "2025-01-06",
+  "productFiles": [
+   "src/Markdig/Extensions/DefinitionLists/DefinitionListParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "9b3f442765a236151776c7a77bd65580b5e78b8a",
+  "title": "Check that the alert candidate is not already in an alert block or nested within other elements.",
+  "date": "2025-01-05",
+  "productFiles": [
+   "src/Markdig/Extensions/Alerts/AlertInlineParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/MiscTests.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 16
+ },
+ {
+  "sha": "d1233ffe66dae3944375b78d2b05d966cd597070",
+  "title": "Fix errors in LinkHelper and LinkInlineParser.",
+  "date": "2024-12-27",
+  "productFiles": [
+   "src/Markdig/Helpers/LinkHelper.cs",
+   "src/Markdig/Parsers/Inlines/LinkInlineParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestLinkHelper.cs",
+   "src/Markdig.Tests/TestPlayParser.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "fdaef77474dff931d25a443b8f9c038202d81942",
+  "title": "Update ci badge",
+  "date": "2024-12-19",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "733c02831112a32f1bf664abfca850083b88e18f",
+  "title": "Fix an error in the AbbreviationParser.",
+  "date": "2024-12-19",
+  "productFiles": [
+   "src/Markdig/Extensions/Abbreviations/AbbreviationParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestSourcePosition.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "a8de2087d883a70699c9d98f646f9869930a79fe",
+  "title": "Include opening and closing pipes in the table span",
+  "date": "2024-12-18",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/PipeTableParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestSourcePosition.cs"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 17
+ },
+ {
+  "sha": "b8a3c270cc8c87a425a79b0fe45a64b5666cdb4c",
+  "title": "Fix an incorrect offset in GridTableParser.",
+  "date": "2024-12-18",
+  "productFiles": [
+   "src/Markdig/Extensions/Tables/GridTableParser.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "57fad6fc1a0713bb770826d60d7f227b6908548a",
+  "title": "Add .NET 9 target, drop .NET 6",
+  "date": "2024-12-17",
+  "productFiles": [
+   "src/Markdig/Helpers/FastStringWriter.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Markdig.Tests.csproj",
+   "src/Markdig.Tests/TestYamlFrontMatterExtension.cs"
+  ],
+  "category": "test-side",
+  "decision": "skip",
+  "reason": "also changes build files: src/Markdig.Tests/Markdig.Tests.csproj, src/Markdig/Markdig.targets, src/SpecFileGen/SpecFileGen.csproj"
+ },
+ {
+  "sha": "260f4d5accca69aa9b0cef2e6ada132c71da17d0",
+  "title": "Set the correct source location in Footnote and FootnoteLinkReferenceDefinition",
+  "date": "2024-12-17",
+  "productFiles": [
+   "src/Markdig/Extensions/Footnotes/FootnoteParser.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "102d02a6c180cf9f674801bc62b32e21d033188d",
+  "title": "Set delimiter char and count in CustomContainerInline instances.",
+  "date": "2024-12-17",
+  "productFiles": [
+   "src/Markdig/Extensions/CustomContainers/CustomContainerExtension.cs"
+  ],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "5ae8ab7a7446a79c95f3f18c4d514787b41f78fa",
+  "title": "Fix incorrect emphasis span calculation.",
+  "date": "2024-12-17",
+  "productFiles": [
+   "src/Markdig/Parsers/Inlines/EmphasisInlineParser.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestSourcePosition.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "49cf59b819a53d3a1d356ce0dfdce014a48fd91f",
+  "title": "Fix extra line feeds in link title (#826)",
+  "date": "2024-11-24",
+  "productFiles": [
+   "src/Markdig/Helpers/LinkHelper.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/TestLinkHelper.cs"
+  ],
+  "category": "product-bug",
+  "decision": "skip",
+  "reason": "category quota already reached"
+ },
+ {
+  "sha": "310a55c724c44a9302a7aa06b0770222817989a9",
+  "title": "Update readme.md",
+  "date": "2024-10-30",
+  "productFiles": [],
+  "testFiles": [],
+  "category": null,
+  "decision": "skip",
+  "reason": "does not change both product and test code"
+ },
+ {
+  "sha": "f734e915682764162cee034aeb50a653e81cbef9",
+  "title": "Update DiagramExtension.cs",
+  "date": "2024-10-25",
+  "productFiles": [
+   "src/Markdig/Extensions/Diagrams/DiagramExtension.cs",
+   "src/Markdig/Renderers/Html/CodeBlockRenderer.cs"
+  ],
+  "testFiles": [
+   "src/Markdig.Tests/Specs/DiagramsSpecs.generated.cs",
+   "src/Markdig.Tests/Specs/DiagramsSpecs.md"
+  ],
+  "category": "test-side",
+  "built": true,
+  "decision": "no-failure",
+  "reason": "no test fails in the broken state",
+  "mineSeconds": 17
+ }
+]

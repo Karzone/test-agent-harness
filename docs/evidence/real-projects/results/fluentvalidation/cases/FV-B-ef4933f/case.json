@@ -1,0 +1,26 @@
+{
+ "id": "FV-B-ef4933f",
+ "project": "FluentValidation",
+ "sha": "ef4933f197829f8b6689e83ac82159400cd88901",
+ "title": "Fix PropertyChain.IsChildChainOf for sibling chains that share a name prefix",
+ "date": "2026-09-27",
+ "category": "product-bug",
+ "expected": "ProductDefect",
+ "mode": "tests-fail",
+ "failingTests": [
+  "FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix",
+  "FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix"
+ ],
+ "filter": "FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_sibling_shares_name_prefix|FullyQualifiedName~FluentValidation.Tests.PropertyChainTests.Is_not_subchain_when_single_segment_shares_prefix",
+ "exitCode": 3,
+ "outcome": "ProductDefect",
+ "triageSource": "model",
+ "triageReason": "The tests are correct. The product change introduced a prefix-matching bug, so I'm not editing anything.\n\nI did not run any code, but the diff and the test file are enough to show the cause.\n\n`IsChildChainOf` used to compare the chains segment by segment. The change replaced that with `ToString().StartsWith(parentChain.ToString())`, which compares raw characters. That causes two wrong results:\n- `Parent.ChildThing` is reported as a child of `Parent.Child`, but it is a sibling.\n- `Foobar` is reported as a child of `Foo`, but it is a different property.\n\nThese are the two failing cases. The new `StartsWith` call also uses the culture-sensitive default comparison, whereas the old code used `Ordinal`.\n\nThe fix belongs in `PropertyChain.cs`. Either restore the segment-wise comparison, or match on a segment boundary: the strings are equal, or the child string starts with the parent string followed by `.` or `[`.\n\nVERDICT: PRODUCT_DEFECT",
+ "attempts": 1,
+ "summary": "Product defect, in the model's judgement (no rule matched, so a person should confirm).",
+ "seconds": 25,
+ "modelCalls": 2,
+ "promptTokens": 6990,
+ "completionTokens": 408,
+ "httpErrors": 0
+}

@@ -1,0 +1,24 @@
+{
+ "name": "FluentValidation",
+ "url": "https://github.com/FluentValidation/FluentValidation",
+ "repo": "/home/user/rp/FluentValidation",
+ "work": "/home/user/rp/work-fv",
+ "branch": "origin/main",
+ "since": "2024-01-01",
+ "until": "2026-11-30",
+ "productRoots": [
+  "src/FluentValidation",
+  "src/FluentValidation.DependencyInjectionExtensions"
+ ],
+ "testRoots": [
+  "src/FluentValidation.Tests"
+ ],
+ "testProjects": [
+  "src/FluentValidation.Tests/FluentValidation.Tests.csproj"
+ ],
+ "tfm": "net8.0",
+ "maxCasesPerCategory": 4,
+ "maxCandidatesPerCategory": 20,
+ "short": "FV",
+ "neighbourNamespace": "FluentValidation.Tests"
+}

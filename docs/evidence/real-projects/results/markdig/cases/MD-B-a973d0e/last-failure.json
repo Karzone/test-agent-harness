@@ -1,0 +1,6 @@
+{
+  "Filter": "FullyQualifiedName~Markdig.Tests.TestImageAltText.TestImageHtmlAltTextWithExtensions|FullyQualifiedName~Markdig.Tests.TestPlainText.TestPlainWithExtensions",
+  "ExactKey": "269285ce0448b4de",
+  "Shape": "assert.that(actual, is.equalto(expected)) expected string length # but was #. strings differ at index #. expected: * but was: *fnref:#*#fn:#*footnote-ref* --------------^",
+  "Headline": "Assert.That(actual, Is.EqualTo(expected))"
+}
