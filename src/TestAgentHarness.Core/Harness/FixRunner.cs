@@ -11,6 +11,12 @@ namespace TestAgentHarness.Harness;
 
 /// <summary>What to fix: a repository, the failing test and where test code lives.</summary>
 /// <param name="ChangeDiff">The diff that preceded the failure (the pull request). Evidence for triage and context for the model.</param>
+/// <param name="BaseRef">The commit before that change. When the failing state does not even compile, the neighbouring tests' "already failing" baseline is taken there.</param>
+/// <param name="ProposeChanges">
+/// Off by default. When on, a fix that has to change an expected value (because the
+/// product changed on purpose) can still be verified, and is then reported as a
+/// proposal for a person to confirm: <see cref="FixOutcome.ChangeProposed"/>. It is never applied.
+/// </param>
 public sealed record FixRequest(
     string RepoPath,
     string Filter,
@@ -20,7 +26,9 @@ public sealed record FixRequest(
     string? NeighbourFilter = null,
     int MaxAttempts = 3,
     int VerifyRuns = 3,
-    string? ChangeDiff = null);
+    string? ChangeDiff = null,
+    string? BaseRef = null,
+    bool ProposeChanges = false);
 
 public enum FixOutcome
 {
@@ -38,6 +46,12 @@ public enum FixOutcome
     NoTestsMatched,
     /// <summary>The tests could not be restored or started. An environment problem, not a test failure.</summary>
     CouldNotRun,
+    /// <summary>
+    /// The product changed on purpose and the fix updates what the test expects. The
+    /// patch passed every other guardrail and the verifier, but changing an expectation
+    /// is a person's decision, so it is offered for review and not applied.
+    /// </summary>
+    ChangeProposed,
 }
 
 public sealed record Attempt(int Number, LoopResult Loop, string Patch, VerifyResult Verification);
@@ -85,6 +99,13 @@ public sealed class FixRunner(IModelClient model, ITestRunner testRunner, Action
         var clock = System.Diagnostics.Stopwatch.StartNew();
         var policy = new PatchPolicy(new PatchPolicyOptions(request.TestRoots));
         var verifier = new Verifier(testRunner, policy, request.VerifyRuns, log);
+
+        // Proposal mode: the same rules, except that an expected value may change. A patch
+        // that needs this relaxation is verified just as strictly, then offered, not applied.
+        var proposalPolicy = request.ProposeChanges
+            ? new PatchPolicy(new PatchPolicyOptions(request.TestRoots, AllowExpectationChanges: true))
+            : null;
+        var proposalVerifier = proposalPolicy is null ? null : new Verifier(testRunner, proposalPolicy, request.VerifyRuns, log);
 
         var attempts = new List<Attempt>();
         var rejections = new List<string>();
@@ -134,17 +155,28 @@ public sealed class FixRunner(IModelClient model, ITestRunner testRunner, Action
             log?.Invoke("[harness] recording which neighbouring tests already fail...");
             var neighbours = await testRunner.RunAsync(workspace.Path, request.NeighbourFilter, cancellationToken);
             neighboursFailingBefore = neighbours.NotPassedNames.ToHashSet();
+
+            // A test project that does not compile runs no tests, so "nothing failing"
+            // would be recorded, and any test that was already failing would later be
+            // blamed on the fix. The commit before the change is the honest baseline.
+            if (!neighbours.BuildSucceeded && request.BaseRef is { } baseRef)
+            {
+                log?.Invoke($"[harness] the failing state does not build; taking the neighbour baseline from {baseRef} instead");
+                await using var before = await Workspace.CreateAsync(request.RepoPath, gitRef: baseRef);
+                var atBase = await testRunner.RunAsync(before.Path, request.NeighbourFilter, cancellationToken);
+                if (atBase.BuildSucceeded) neighboursFailingBefore = atBase.NotPassedNames.ToHashSet();
+            }
         }
 
-        Task<VerifyResult> Verify() =>
-            verifier.VerifyAsync(workspace, request.Filter, request.NeighbourFilter, neighboursFailingBefore, cancellationToken);
+        Task<VerifyResult> Verify(Verifier with) =>
+            with.VerifyAsync(workspace, request.Filter, request.NeighbourFilter, neighboursFailingBefore, cancellationToken);
 
         // ── 3. Replay: seen this exact failure before? Try the fix that worked. ──
         if (Memory?.FindReplay(signature) is { } remembered)
         {
             log?.Invoke($"[memory] this exact failure was fixed before ({remembered.CreatedUtc:yyyy-MM-dd}); replaying that fix...");
             var replay = await workspace.TryApplyPatchAsync(remembered.Patch!)
-                ? await Verify()
+                ? await Verify(verifier)
                 : new VerifyResult(false, "The remembered patch no longer applies.", []);
             Memory.RecordReplay(remembered, replay.Passed);
 
@@ -170,10 +202,10 @@ public sealed class FixRunner(IModelClient model, ITestRunner testRunner, Action
             if (number > 1) await workspace.ResetAsync();
             log?.Invoke($"[harness] attempt {number} of {request.MaxAttempts}");
 
-            var tools = WorkspaceTools.Create(workspace.Path, testRunner, request.Filter, policy);
+            var tools = WorkspaceTools.Create(workspace.Path, testRunner, request.Filter, proposalPolicy ?? policy);
             var messages = ContextBuilder.Create(new TaskContext(
-                request.Filter, baseline.Describe(), request.ChangeNote, request.ChangeDiff, triage, rejections, lessons));
-            var loop = await AgentLoop.RunAsync(model, messages, tools, LoopGuardrails.Default, log, cancellationToken);
+                request.Filter, baseline.Describe(), request.ChangeNote, request.ChangeDiff, triage, rejections, lessons, request.ProposeChanges));
+            var loop = await AgentLoop.RunAsync(model, messages, tools, LoopGuardrails.Default, log, cancellationToken, BudgetWarning);
             var patch = await workspace.DiffAsync();
 
             var modelVerdict = FailureTriage.ParseModelVerdict(loop.Answer);
@@ -200,9 +232,35 @@ public sealed class FixRunner(IModelClient model, ITestRunner testRunner, Action
                     : Finish(FixOutcome.EnvironmentIssue, "Environment problem, in the model's judgement (no rule matched, so a person should confirm).");
             }
 
-            var verification = await Verify();
+            if (patch.Length == 0 && loop.StoppedBy == StoppedBy.Guardrail)
+            {
+                // The attempt ran out of turns (or got stuck) without changing anything.
+                // A fresh attempt from the same start would do the same, at the same
+                // cost, so the harness stops here instead of paying for it again.
+                var reason = $"No edit was made before the attempt was stopped ({AgentLoop.OneLine(loop.Answer, 120)}). Not retried: another attempt from the same start would repeat it.";
+                attempts.Add(new Attempt(number, loop, patch, new VerifyResult(false, reason, [])));
+                rejections.Add(reason);
+                log?.Invoke("[harness] the attempt made no edit before a guardrail stopped it; not retrying");
+                break;
+            }
+
+            // Does the diff need the proposal relaxation, that is, does it change an expected value?
+            var changes = await workspace.ChangesAsync();
+            var isProposal = proposalPolicy is not null && policy.Check(changes).Count > 0 && proposalPolicy.Check(changes).Count == 0;
+
+            var verification = await Verify(isProposal ? proposalVerifier! : verifier);
             attempts.Add(new Attempt(number, loop, patch, verification));
-            log?.Invoke($"[harness] verify: {(verification.Passed ? "PASS" : "FAIL")} - {AgentLoop.OneLine(verification.Reason, 160)}");
+            log?.Invoke($"[harness] verify{(isProposal ? " (proposal)" : "")}: {(verification.Passed ? "PASS" : "FAIL")} - {AgentLoop.OneLine(verification.Reason, 160)}");
+
+            if (verification.Passed && isProposal)
+            {
+                // Not remembered as a fix and not applied: a person decides what the product should do.
+                triage = new TriageVerdict(FailureKind.TestIssue, "model", loop.Answer.Trim());
+                return Finish(
+                    FixOutcome.ChangeProposed,
+                    $"Change proposed on attempt {number}, not applied: the fix updates an expected value, which a person must confirm. Otherwise verified: {verification.Reason}.",
+                    patch);
+            }
 
             if (verification.Passed)
             {
@@ -217,9 +275,16 @@ public sealed class FixRunner(IModelClient model, ITestRunner testRunner, Action
 
         return Finish(FixOutcome.NotFixed, $"No verified fix after {attempts.Count} attempt(s). Last rejection: {rejections.Last()}");
 
+        static string? BudgetWarning(int iteration) => iteration == BudgetWarningAt
+            ? $"Only {LoopGuardrails.DefaultMaxIterations - BudgetWarningAt + 1} turns are left before this attempt is stopped. If you know the fix, make the edit now and run run_test. If not, give your final answer with a VERDICT line."
+            : null;
+
         FixResult Finish(FixOutcome outcome, string summary, string? patch = null, bool replayed = false) =>
             new(outcome, summary, request.Filter, model.Name, baseline, signature, triage, attempts, patch, replayed, lessons, clock.Elapsed);
     } // the workspace is removed here, even if anything above threw
+
+    /// <summary>The turn before which the model is told its turns are running out.</summary>
+    public const int BudgetWarningAt = 15;
 
     /// <summary>The model's explanation without its verdict line, kept as the lesson for next time.</summary>
     private static string LessonFrom(string answer) =>

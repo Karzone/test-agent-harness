@@ -99,7 +99,7 @@ public static class ModelFactory
         const string scriptedPrefix = "scripted:";
         if (modelOption is null || !modelOption.StartsWith(scriptedPrefix, StringComparison.OrdinalIgnoreCase))
         {
-            return OpenAiCompatibleClient.FromEnvironment(modelOption);
+            return OpenAiCompatibleClient.FromEnvironment(modelOption, Console.WriteLine);
         }
 
         var path = Path.GetFullPath(Path.Combine(repoPath, modelOption[scriptedPrefix.Length..]));
